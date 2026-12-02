@@ -1,0 +1,7 @@
+metric = "froc"
+scored_at = 2026-11-26
+note = "Existing organizer evaluation on all 129 original test slides (226 scored lesions). Best valid pipeline selected by validation; no pipeline or scorer was rerun for this import."
+
+[final]
+score = 0.32079646017699115
+pipeline = "0005_3b14f07c6ba04ffe8ead126b57f7045a"

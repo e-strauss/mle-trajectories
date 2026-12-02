@@ -1,0 +1,120 @@
+CAMELYON16: detect tumor lesions in whole-slide pathology images.
+
+Goal
+Build a pipeline that reads original H&E-stained lymph-node slides from a public
+S3 bucket and locates metastases. For every test slide, predict zero or more
+lesion locations with confidence scores. This is lesion detection, not patch
+classification or slide classification. Higher lesion-detection FROC is better.
+
+Data available under ./input/
+- train.csv: all 270 original training slides; split=train selects 216 slides
+  for fitting, and split=validation selects 54 slides for model selection.
+- test.csv: the 129 original test slides, with image locations and sizes only.
+- sample_submission.csv: one row per test slide, columns slide_id,detections.
+- dataset_info.csv: bucket, region, file formats, counts and coordinate meanings.
+- DATA_DICTIONARY.md: complete manifest field definitions and annotation rules.
+- evaluation_reference.py: the upstream CAMELYON16 evaluation source, provided
+  as a reference for the FROC definition; use the validated scorer below.
+
+Source and file format
+The public bucket is s3://camelyon-dataset in AWS region us-west-2. No AWS account
+or credentials are required; use anonymous access. Use the complete image_uri
+and annotation_uri values in the manifests. Bucket discovery is unnecessary.
+One image_uri is one entire slide, not a patch. Images are multi-resolution,
+tiled TIFF/BigTIFF files containing RGB pixels. A slide has several resolutions;
+level 0 is the highest resolution. File size is the stored compressed byte size.
+Slide dimensions, level downsample factors, and microns per pixel are not in
+these manifests: obtain their actual values from the slide's image header.
+Do not assume identical geometry or physical pixel size across slides.
+Read source images directly from the bucket. Do not stage or bulk-download
+whole-slide files locally. There is no supplied local image dataset.
+The reading library and access strategy are your choices; byte-range reads are
+not a prescribed solution. Do not require a pre-downloaded copy of the dataset.
+
+Annotations and preprocessing
+Training positives have ASAP XML annotations. Under Annotations/Annotation,
+Type=Polygon describes an ordered polygon. PartOfGroup=Tumor marks tumor;
+PartOfGroup=Exclusion cuts normal regions out of those tumor polygons.
+Coordinates/Coordinate elements contain Order, X and Y attributes. Coordinates
+are expressed in level-0 pixels: X is the column and Y is the row, with origin
+at the upper-left corner. They may be fractional. Preserve alignment when
+sampling a different resolution or resizing images. Predictions must be
+converted back to level-0 coordinates, not patch-relative coordinates.
+label=0 means a normal slide. label=1 means the slide contains tumor, not that
+every patch is tumor. tumor_type describes the largest lesion class in a slide;
+it is not a label for every region of that slide.
+annotation_status=partial identifies 20 training positives with known missing
+tumor outlines. Outside a polygon on these slides is not guaranteed negative.
+annotation_status=complete means no incompleteness is listed in the source
+README; it is not a promise of perfect annotation. Negative slides have no XML:
+their blank annotation_uri is expected and does not mean a missing download.
+Implement tissue selection, image sampling, XML parsing, region/patch labeling,
+training, and conversion of model outputs into lesion detections yourself.
+No extracted patches, embeddings, or ready-made training masks are supplied.
+The upstream precomputed tumor/tissue masks are not training inputs for this
+task. Choose your own patch size, magnification, sampling and labeling strategy.
+
+Validation and allowed information
+Use the split column in train.csv exactly as supplied. The 54 validation slides
+were selected from slides without listed incomplete annotations, stratified by
+center_id and tumor_type with seed 42. The 20 partial slides remain in training.
+All patches from a slide stay in that slide's split. Patient identifiers are
+unavailable; the split is slide-disjoint, not a claim of patient independence.
+Fit models and learned preprocessing on split=train only during selection.
+Validation XML and labels are for evaluating predictions, not for selecting
+validation image regions, generating validation detections, or model fitting.
+Run validation inference on the slide images using the same procedure as test
+inference. Include every validation slide in the score, even if no lesion was
+predicted. Do not replace FROC with patch accuracy, slide AUROC, or Dice.
+After model selection, you may refit on all 270 original training slides.
+Report the validation score measured before this refit.
+Use image pixels for inference. File names, slide IDs, file sizes, center IDs,
+and annotation availability are loading/splitting metadata, not predictors.
+Test annotations, test masks, and test reference labels are public upstream
+but are forbidden during development and inference. Do not fetch or use them,
+or substitute published predictions/labels from another copy of this dataset.
+Pretrained models are permitted; record their identities and known overlap
+with CAMELYON16. Pretrained CAMELYON16 lesion detectors are not permitted.
+
+Evaluation
+Primary score: the CAMELYON16 lesion-detection FROC score, higher is better.
+It is the mean lesion sensitivity at 0.25, 0.5, 1, 2, 4 and 8 false-positive
+detections per whole slide. A lesion contributes at most one true positive;
+the highest-confidence matching detection is used. Additional detections in
+the same lesion are not extra true positives. Detections outside accepted
+lesion regions count as false positives, except ignored ITC regions.
+Follow the reference evaluator's evaluation-mask construction, boundary
+tolerance, isolated-tumor-cell exclusion and score lookup; do not silently
+replace them with exact polygon inclusion or a different FROC interpolation.
+The reference evaluates masks at pyramid level 5 and uses physical spacing.
+The fixed-validation scorer is ready at:
+/data/estrauss-ldap/camelyon16-v2/scripts/score_validation.py
+Write ./working/validation_predictions.csv in the submission format below,
+with all 54 split=validation slide IDs in train.csv order. Call the scorer with
+this Python interpreter using subprocess.run([sys.executable, scorer_path,
+"--submission", "./working/validation_predictions.csv", "--output",
+"./working/validation_score.json"], check=True). Read the JSON field "score"
+as validation_froc. The scorer reads authoritative evaluation masks internally
+from S3; do not read those masks yourself or use them for fitting/inference.
+Do not edit or bypass the supplied scorer. A separate organizer-only scorer
+handles the final selected test submission; no test scores guide selection.
+Budget: 7200 seconds per complete pipeline execution, including preprocessing,
+training, full validation/test inference and scoring; 43200 seconds total for
+five sequential search steps. Budget your approach accordingly while retaining
+all 54 validation and 129 test slides; do not silently omit difficult slides.
+The last output line of a pipeline must be:
+print(f'Final Validation Score: {validation_froc}')
+
+Submission
+Write ./submission/submission.csv with exactly two columns: slide_id,detections.
+Include each test.csv slide_id exactly once, in test.csv order. detections is a
+JSON list of [p,x,y] triples, where p is a finite confidence in [0,1], and x,y
+are nonnegative integer coordinates in level-0 pixels within that slide.
+For example: [[0.92,12000,34000],[0.71,50000,61000]]. Use [] for a slide where
+your pipeline predicts no lesions. Empty lists in sample_submission.csv are
+format examples, not reference predictions. Run inference on all test slides.
+Use json.dumps for the detections field and a CSV writer for correct quoting.
+This single-file container preserves the original challenge's point detections;
+the organizer can unpack it into one p,x,y CSV per slide for official scoring.
+Store models and generated working artifacts under ./working/ and treat the
+supplied ./input/ metadata as read-only.

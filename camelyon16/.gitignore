@@ -1,0 +1,6 @@
+# These CSVs are small task manifests, not images or predictions.
+!/manifests/*.csv
+/input/
+/working/
+/submission/
+/mlevolve_*/submissions/

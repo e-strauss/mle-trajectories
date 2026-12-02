@@ -1,0 +1,7 @@
+metric = "froc"
+scored_at = 2026-12-01
+note = "Organizer evaluation on all 129 original test slides (226 scored lesions), using the existing saved predictions of the best valid validation pipeline. Selection was fixed before test scoring; no training, inference or LLM calls were rerun."
+
+[final]
+score = 0.693952802359882
+pipeline = "0010_9534748e67454870b590fc4673531f9a"

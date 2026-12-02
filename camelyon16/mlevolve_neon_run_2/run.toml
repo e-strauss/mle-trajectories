@@ -1,0 +1,3 @@
+agent = "mlevolve"
+label = "MLEvolve \u2014 Neon run 2"
+note = "24-hour total budget including 15 minutes reserved for test scoring; four-hour pipeline timeout, two workers on socket 0 with GPUs 0 and 1 and separate working folders. Stopped at user request after about 16h04m when Google credits ran out. Twelve completed attempts: five valid and seven failed; two interrupted scripts are retained separately and excluded from lineage counts. Best validation FROC 0.742424; final test FROC 0.693953 was later measured from the saved submission. The 1000-step setting was a ceiling; time was the budget. Gemini Neon for both code and feedback. Original scripts are unchanged; no DataOps conversion."

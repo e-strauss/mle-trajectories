@@ -1,0 +1,8 @@
+label = "CAMELYON16"
+task = "tumor lesion detection in whole-slide pathology images"
+data = "s3://camelyon-dataset/CAMELYON16"
+note = "Original tiled whole-slide images, read remotely. Agents build tissue sampling, XML lesion labeling, training and point detection. 216 fitting / 54 fixed validation / 129 original test slides; about 753 GB of source images. See DATA.md."
+
+[metric]
+name = "froc"
+lower_is_better = false

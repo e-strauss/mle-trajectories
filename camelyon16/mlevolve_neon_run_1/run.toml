@@ -1,0 +1,3 @@
+agent = "mlevolve"
+label = "MLEvolve \u2014 Neon run 1"
+note = "Five-step trial, one worker on socket 0 / GPU 0, two-hour pipeline timeout and 12-hour total budget. All five attempts completed: three valid, two timed out. Search took about 9h43m; final test FROC was computed after validation-based selection. Gemini Neon for both code and feedback. Original scripts are unchanged; no DataOps conversion."

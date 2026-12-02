@@ -62,14 +62,16 @@ The scripts are idempotent (re-running is a no-op unless passed `--force`) and
 need the competition rules accepted in the browser once, or the download returns
 403 rather than the data.
 
-Four of the others are not on Kaggle and carry a `DATA.md` instead, recording
+Five of the others are not on Kaggle and carry a `DATA.md` instead, recording
 the upstream, the derivation needed to reach the `input/` layout, and the local
 path on this machine where one exists: `house_price` (HM Land Registry
 price-paid plus an out-of-time split), `ttt-task` (TrackTheTrackers),
-`beaver_enroll` (the BEAVER benchmark, not present here), and
+`beaver_enroll` (the BEAVER benchmark, not present here),
 `pathorob-camelyon` (PathoROB histopathology patches with slide-disjoint
-development splits and held-out medical centers). `nyc-housing-violation`
-reads its lake straight from GCS, and `voice-intent` is built by its
+development splits and held-out medical centers), and `camelyon16` (original
+whole-slide images read directly from the public S3 bucket, with XML lesion
+annotations). `nyc-housing-violation` reads its lake straight from GCS, and
+`voice-intent` is built by its
 `prepare.py` from AmazonScience/MASSIVE.
 
 Full data is the wrong size for skrubify's repair loop, which runs the candidate
@@ -83,7 +85,7 @@ sampled number was measured on.
 
 ## Corpus
 
-12 dataset folders, 54 agent runs, **1969 pipelines** in total. One pipeline =
+13 dataset folders, 56 agent runs, **1986 pipelines** in total. One pipeline =
 one script the agent actually executed. Skrubified rewrites (`skrubify*/`) are
 the same pipeline expressed as a skrub DataOps plan, so they are not counted
 again. `voice-intent` is prepared (data on GCS, task description) but has no
@@ -97,6 +99,7 @@ rather than recount by hand.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | aptos2019-blindness-detection | image (retina PNGs + label CSV) | 5-grade ordinal classification | quadratic weighted kappa | 3,662 / 1,928 images | 2 | 86 | – |
 | beaver_enroll | tabular, multi-table (warehouse dump, data discovery) | binary classification | F1 | dozens of tables; not on this machine | 4 | 626 | – |
+| camelyon16 | image (whole-slide TIFFs + XML lesion annotations) | lesion detection | FROC | 216 train + 54 validation / 129 test slides; 753 GB | 2 | 17 | original challenge test |
 | house_price | tabular, single table, temporal | regression, out-of-time split | RMSE on log10(price) | 22.1M / 375k rows | 2 | 59 | – (private labels exist) |
 | nyc-housing-violation | tabular, multi-table (71-table data lake) | binary classification | average precision | lake on GCS | 4 | 155 | – |
 | nyc_taxi_fare | tabular, single table, geo + time | regression | RMSE | 55.4M / 9,914 rows | 14 | 338 | Kaggle public LB |
@@ -114,7 +117,7 @@ rather than recount by hand.
 | --- | --- | --- | --- |
 | MLE-STAR | 8 | 861 | 4 |
 | meta-mle | 22 | 491 | 4 |
-| mlevolve | 17 | 489 | 7 |
+| mlevolve | 19 | 506 | 8 |
 | Claude Code | 5 | 102 | 3 |
 | AIDE | 2 | 26 | 2 |
 
@@ -138,6 +141,8 @@ copies, not agent runs, and are not in the totals.
 | beaver_enroll | mle_star_flash_run_2 | MLE-STAR | Gemini 2.5 Flash | – | **158** | 158 | 1.0000 | – | random forest |
 | beaver_enroll | mle_star_flash_run_3 | MLE-STAR | Gemini 2.5 Flash | – | **155** | 155 | 1.0000 | – | random forest, TabNet |
 | beaver_enroll | mle_star_flash_run_4 | MLE-STAR | Gemini 2.5 Pro | – | **156** | 156 | 0.0000 | – | random forest, LightGBM, TabPFN |
+| camelyon16 | mlevolve_neon_run_1 | mlevolve | Gemini 4 Neon | 5 steps / 12 h | **5** | 6 | 0.5152 | 0.3208 | custom NN, timm CNN, logistic regression |
+| camelyon16 | mlevolve_neon_run_2 | mlevolve | Gemini 4 Neon | 24 h (stopped at 16 h) | **12** | 13 | 0.7424 | 0.6940 | custom NN, timm CNN, LightGBM |
 | house_price | mlevolve_run_1 | mlevolve | Gemini 3.8 Flash | 15 steps / 12 h | **13** | 16 | 0.2203 | – | custom NN, LightGBM |
 | house_price | mlevolve_run_2 | mlevolve | Gemini 3.8 Flash | 50 steps / 16 h | **46** | 51 | 0.2065 | – | LightGBM, custom NN, XGBoost |
 | nyc-housing-violation | mle-claude-run1 | Claude Code | Claude | – | **32** | 32 | 0.7318 | – | HistGB, LightGBM |
@@ -189,7 +194,7 @@ copies, not agent runs, and are not in the totals.
 | ttt-task | mlevolve_run_2 | mlevolve | Gemini 3.8 Flash | 50 steps / 12 h | **19** | 35 | 0.9161 | 0.8862 | custom NN |
 | ttt-task | mlevolve_run_3 | mlevolve | Gemini 3.8 Flash | 10 steps / 16 h | **8** | 11 | 0.8895 | 0.8525 | custom NN |
 | ttt-task | mlevolve_run_4 | mlevolve | Gemini 3.8 Flash | 100 steps / 36 h | **81** | 101 | 0.9091 | 0.8690 | custom NN, SGD |
-| | | | | | **1969** | | | | |
+| | | | | | **1986** | | | | |
 
 ### Models
 
@@ -202,6 +207,7 @@ with no model class, which is what most ttt-task scripts outside the NNs are.
 | --- | --- | --- | --- |
 | aptos2019-blindness-detection | 2 | 86 | custom NN 100%, timm CNN 100% |
 | beaver_enroll | 4 | 626 | random forest 96%, LightGBM 23%, TabNet 23%, TabPFN 22%, logistic regression 2% |
+| camelyon16 | 2 | 17 | custom NN 88%, timm CNN 88%, LightGBM 35%, logistic regression 24%, HistGB 6% |
 | house_price | 2 | 59 | LightGBM 83%, custom NN 66%, XGBoost 36%, CatBoost 24%, Ridge 8% |
 | nyc-housing-violation | 4 | 155 | LightGBM 83%, custom NN 63%, XGBoost 62%, CatBoost 45%, HistGB 12% |
 | nyc_taxi_fare | 14 | 338 | LightGBM 73%, custom NN 59%, XGBoost 57%, CatBoost 6%, Ridge 4% |
@@ -212,8 +218,8 @@ with no model class, which is what most ttt-task scripts outside the NNs are.
 | titanic | 1 | 81 | CatBoost 93%, XGBoost 52%, custom NN 49%, LightGBM 16%, logistic regression 11% |
 | ttt-task | 11 | 215 | custom NN 74%, no ML library 19%, LightGBM 7%, SGD 7%, XGBoost 4% |
 
-Across the corpus: LightGBM 42%, custom NN 37%, random forest 35%, XGBoost 25%,
-CatBoost 17%, TabNet 7%, TabPFN 7%, timm CNN 6%, logistic regression 4%, no ML
+Across the corpus: LightGBM 42%, custom NN 38%, random forest 34%, XGBoost 25%,
+CatBoost 17%, TabNet 7%, TabPFN 7%, timm CNN 7%, logistic regression 4%, no ML
 library 2%, HistGB 2%, Ridge 1%.
 
 - Gradient boosting (LightGBM, XGBoost, CatBoost) is the default on every
@@ -238,7 +244,7 @@ Notes on the counts:
   variants of the current solution, probes rather than candidates) and 5 in
   ttt-task Claude Code runs (`ablation_NN.py` in run 2; `pipeline_05.py` and
   `pipeline_10.py` in run 3, fused-choice grids of 8 and 16 variants). Without
-  them, the corpus is 1788 pipelines.
+  them, the corpus is 1805 pipelines.
 - Degenerate scores: beaver_enroll's best CV values of 1.0 and 0.0 are not
   real (the runs were never validated against real data, see
   `mle_star_flash_run_3/result.txt`). Both aptos runs ended in agent error.
@@ -253,6 +259,16 @@ Notes on the counts:
   a peer of the GBDT libraries in run 3. Neither run used it in any node.
   Their best CV (2.49-2.68) is on the agent's own split and is not comparable
   to the meta-mle runs' locked CV; the Kaggle test column is.
+- `camelyon16` uses original whole-slide images and XML lesion annotations.
+  Both runs use the same fixed 54-slide validation split. Run 1 completed five
+  attempts with a two-hour pipeline limit; its test column is the existing
+  final evaluation on all 129 original test slides. Run 2 used two workers
+  with separate GPUs and a four-hour pipeline limit, and was stopped after
+  about 16 hours when Google credits ran out. It has 12 completed attempts
+  and two interrupted scripts stored separately. Its saved validation-selected
+  submission was test-scored after the stop, without rerunning the pipeline.
+  The collection retains original code and failed attempts, without model
+  weights, extracted patches or prediction files.
 - `pathorob-camelyon` uses fixed slide-disjoint validation; the test column
   reports balanced accuracy on 2,002 unseen-center patches at threshold 0.5.
   Final submissions were selected by validation; per-step hidden scores were

@@ -1,0 +1,18 @@
+property,value
+task,CAMELYON16 lesion detection
+bucket_uri,s3://camelyon-dataset
+aws_region,us-west-2
+access,anonymous; no AWS credentials required
+image_format,multi-resolution tiled RGB TIFF/BigTIFF
+annotation_format,ASAP XML polygons; groups Tumor and Exclusion
+coordinate_system,"level-0 pixels; x=column,y=row; upper-left origin"
+slide_geometry,"read actual dimensions, downsample factors and spacing from image headers"
+original_training_slides,270
+fit_slides,216
+validation_slides,54
+test_slides,129
+partial_annotation_slides,20
+training_image_bytes,531837796382
+test_image_bytes,220667014076
+metric,"CAMELYON16 FROC; mean sensitivity at 0.25,0.5,1,2,4,8 FP/slide"
+input_pixels,remote images; no pre-extracted patches or local images
