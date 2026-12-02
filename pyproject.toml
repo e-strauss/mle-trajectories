@@ -44,7 +44,7 @@ explicit = true
 
 [tool.uv.sources]
 # stratum from the main branch; pinned by commit (uv fetches the rev from any branch)
-stratum-ai = { git = "https://github.com/deem-data/stratum.git", rev = "70671d10247ec251851d4c09f68589fe98b31bae" }
+stratum-ai = { git = "https://github.com/deem-data/stratum.git", rev = "af143eea2723d70f5ff47d3bb0e4d9efa7943a56" }
 torch = { index = "pytorch-cu126", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
 # The gcsfs 2026.8.1 release can deadlock closing a file (prefetcher close ->
 # "Calling sync() from within a running loop"); a data-lake pipeline then hangs
