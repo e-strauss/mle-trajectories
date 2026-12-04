@@ -107,6 +107,11 @@ runtime = "full"               # "full" | "sample": which kind of store to prefe
 
 ```toml
 agent = "mle-star"             # mle-star | mlevolve | mle-claude   (required)
+kind = "agent"                 # default; "derived" for copies/controlled reruns
+# derived_from = "dataset/run" # required for kind = "derived"; canonical id
+# aliases = ["old_run_name"]   # previous folder names in this dataset
+# representation = "rewrite" # default "original"; explain provenance in note
+# lineage_note = "..."        # explain missing lineage when none was retained
 label = "MLE-STAR run 1"
 note = "shown on the run page"
 # variant = "greedy"                       # default: meta-mle's workspace.json policy; the dashboard
@@ -184,7 +189,20 @@ Check the manifests and see what the site will show, without starting it:
 ```bash
 uv run python -m website.backend.registry                 # one line per run + warnings
 uv run python -m website.backend.registry --run ttt-task/mlevolve_run_2
+PYTHONPATH=tools python -m website.backend.check_corpus --check-tracked
 ```
+
+The corpus header counts independent agent runs separately from derived copies.
+Derived copies remain in the corpus table with a badge and an origin link on the
+run page; their inherited lineage scores are not new validation results. They are
+excluded from the cross-run dashboard. The registry CLI, API and README count
+the same 56 agent runs and 1,986 pipelines. Historical run aliases resolve in the
+API and redirect to the canonical website URL, preserving query parameters.
+
+The publication check and its regression tests require only the standard library
+(`PYTHONPATH=tools python -m unittest discover -s website/tests -v`). CI checks
+that required study records are actually tracked, so a local ignored results file
+cannot silently repair an otherwise incomplete checkout.
 
 ## Code analysis
 
@@ -328,4 +346,6 @@ metadata, steps with Δ vs parent, held-out test scores, code analysis, actions 
 Left out on purpose: the static report's per-step diff sections (the
 explorer's "diff vs parent" colouring covers one step on demand).
 
-Next: global views across runs; more actions.
+Global views across runs are available on the dashboard. Derived experiments are
+kept out of independent-agent comparisons; further actions can follow the same
+capability and worker pattern.

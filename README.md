@@ -23,6 +23,9 @@ iteration, and what it kept.
     <agent>_run_<n>/
         pipelines/        the agent's original scripts, untouched
         final_state.json  its state dump / journal (format depends on the agent)
+        workspace.json    run configuration for agents that record it
+        graph.json        meta-mle search graph, including cross-branch references
+        pipelines/results.json  scored candidates for native DataOps agents
         skrubify*/        the skrub DataOps rewrite of each step
 ```
 
@@ -93,6 +96,10 @@ runs yet. The numbers below come from the website's registry and code analysis
 (`/api/corpus`, `/api/runs/<dataset>/<run>`, `/api/dashboard`), so re-query those
 rather than recount by hand.
 
+Two additional folders are derived taxi runtime experiments, recorded with
+`kind = "derived"` and `derived_from` in their `run.toml`. They remain browsable,
+but are excluded from agent-run/pipeline totals and the comparison dashboard.
+
 ### Datasets
 
 | dataset | modality | task | metric | size (train / test) | runs | pipelines | held-out test |
@@ -146,7 +153,6 @@ copies, not agent runs, and are not in the totals.
 | house_price | mlevolve_run_1 | mlevolve | Gemini 3.8 Flash | 15 steps / 12 h | **13** | 16 | 0.2203 | – | custom NN, LightGBM |
 | house_price | mlevolve_run_2 | mlevolve | Gemini 3.8 Flash | 50 steps / 16 h | **46** | 51 | 0.2065 | – | LightGBM, custom NN, XGBoost |
 | nyc-housing-violation | mle-claude-run1 | Claude Code | Claude | – | **32** | 32 | 0.7318 | – | HistGB, LightGBM |
-| nyc-housing-violation | mle-claude-run1_v2 | Claude Code | Claude | – | (32) | 32 | 0.7318 | – | HistGB, LightGBM |
 | nyc-housing-violation | mlevolve_run_0 | mlevolve | Gemini 3.8 Flash | 20 steps / 12 h | **18** | 21 | 0.7195 | – | custom NN, LightGBM, CatBoost |
 | nyc-housing-violation | mlevolve_run_1 | mlevolve | Gemini 3.8 Flash | 20 steps / 12 h | **17** | 21 | 0.7447 | – | LightGBM, XGBoost, custom NN |
 | nyc-housing-violation | mlevolve_run_2 | mlevolve | Gemini 3.8 Flash | 100 steps / 24 h | **88** | 101 | 0.7594 | – | LightGBM, XGBoost, custom NN |
@@ -287,14 +293,68 @@ Notes on the counts:
   and analysis scripts, meta-mle's `evaluation_setup.py`, and `final_pipeline.py` (a refit for submission, "not a
   scored candidate") are not pipelines. Which Claude model ran them is not
   recorded in the run folders.
-- `nyc-housing-violation/mle-claude-run1_v2` is not a separate run. It has the
-  same workspace id and a byte-identical `results.json` as `mle-claude-run1`,
-  with the pipelines rewritten onto a fine-grained DataOps `common.py`.
+- **NYC provenance:** `nyc-housing-violation/mle-claude-run1` now contains the
+  fine-grained DataOps representation previously called `mle-claude-run1_v2`.
+  The former v2 website URL resolves to this canonical run. The two versions had
+  byte-identical workspace metadata, results and submissions; 22 of the 32 scored
+  scripts and the shared `common.py` differed. The promoted files are unchanged.
+  `results.json` preserves the original agent scores, while the runtime store
+  contains separate measurements of the rewrite; these are not an equivalence
+  claim or a second agent run. `representation = "rewrite"` records this explicitly.
+  The original code and original runtime store remain in Git at revision
+  `9fc743352a37b4f9c349a1599d723388c0621b64`, under
+  `nyc-housing-violation/mle-claude-run1/`. For example:
+  `git show 9fc743352a37b4f9c349a1599d723388c0621b64:nyc-housing-violation/mle-claude-run1/pipelines/common.py`.
+  The migration machine also retains the complete old folder, including ignored
+  local artifacts, in `.local-archives/nyc-housing-violation-mle-claude-run1-before-promotion/`.
 - `tab_playground_dec_21/mle_star` is one run; `skrubify_gemini` and
   `skrubify_openai` are two translations of it by different skrubify providers.
 - `titanic/mle_star_flash_run_1` ran two solutions: `pipelines/1/`,
   `pipelines/2/` (solution 2's files are named `*_sol2.py`) and
   `pipelines/ensemble/`.
+
+## Published records and consistency checks
+
+A checkout includes the original scripts (or explicitly documented canonical
+rewrites), run/dataset manifests, retained journals, `pipelines/results.json`,
+`workspace.json`, meta-mle `graph.json`, held-out score summaries, sample manifests,
+and compact `runtime_stats_*.json` measurements. These records are enough to inspect
+lineage, scores, search profiles and references without downloading the datasets.
+Workspace records retain their historical configuration, prompts and paths; those
+paths describe the experiment and are not portable setup instructions.
+
+Datasets, predictions/submissions, model weights, credentials, full memory traces,
+local recovery copies and website caches stay outside Git. Follow each dataset's
+`DATA.md`, download/preparation script or remote-data manifest to obtain inputs;
+see [infra/README.md](infra/README.md) for cloud access and
+[website/README.md](website/README.md) for the explorer. Do not remove the blanket
+JSON ignore rule to add a run: the exceptions admit only the known study records.
+Review new workspace/graph exports for credentials before staging them.
+
+The lightweight check needs only Python 3.14 and the standard library, from the
+repository root (no `uv sync`, data, credentials or ML execution):
+
+```bash
+PYTHONPATH=tools python -m website.backend.check_corpus --check-tracked
+PYTHONPATH=tools python -m unittest discover -s website/tests -v
+```
+
+The check also runs in GitHub Actions. It rejects missing or untracked study
+records, broken lineage, missing original files, invalid aliases or derived-run
+ancestry, broken graph references, ambiguous metrics and stale README totals.
+The two APTOS runs explicitly document unavailable lineage through `lineage_note`;
+their original scripts remain published. Partial skrub translations and absent
+local datasets do not invalidate a study record.
+
+Runtime files are historical measurements, not current validation certificates.
+They retain failed attempts, executor commits, original paths and data provenance.
+The existing stores predate the current stratum pin; compare timings within one
+store and remeasure on a persisted sample when current timings are needed. The
+stored code hashes cover individual pipeline files, not historical versions of
+shared helpers, so a matching hash alone does not establish freshness. Sample
+manifests identify historical sample measurements even in a checkout without the
+ignored sample inputs. Generated website analyses rebuild under their code- and
+path-dependent cache keys after the NYC rename.
 
 ## Tools
 
