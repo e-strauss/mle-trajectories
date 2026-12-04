@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getActions, getAnalysis, getCode, getRun, getRuntimeProfile, getTree } from "@/lib/dal";
 import { capabilities, noPlansReason } from "@/lib/capabilities";
 import { dataLabel, firstLine, fmtScore, fmtSigned, gap, improvement, metricLabel } from "@/lib/format";
@@ -125,6 +125,16 @@ export default async function RunPage({ params, searchParams }: PageProps<"/runs
   const q = await searchParams;
   const run = await getRun(dataset, name, { source: one(q.source), runtime: one(q.runtime) });
   if (!run) notFound();
+  if (run.name !== name) {
+    const query = new URLSearchParams();
+    for (const [key, value] of Object.entries(q)) {
+      for (const item of Array.isArray(value) ? value : value === undefined ? [] : [value]) {
+        query.append(key, item);
+      }
+    }
+    const suffix = query.size ? `?${query}` : "";
+    permanentRedirect(`/runs/${encodeURIComponent(run.dataset)}/${encodeURIComponent(run.name)}${suffix}`);
+  }
   const ds = run.dataset_info;
   const src = run.selection.source?.name ?? null;
   const rtName = run.selection.runtime?.name ?? null;
@@ -151,13 +161,17 @@ export default async function RunPage({ params, searchParams }: PageProps<"/runs
       </h1>
       <p className="muted mono small">{run.path}</p>
       {run.note && <p className="note">{run.note}</p>}
+      {run.kind === "derived" && run.derived_from && <p className="note">
+        Derived copy of <Link href={`/runs/${run.derived_from}`}>{run.derived_from}</Link>.
+        Lineage scores are inherited from the originating run; this copy is excluded from agent-run totals and the comparison dashboard.
+      </p>}
 
       <div className="facts">
         <div><span className="muted">metric</span>{metricLabel(run.metric)}</div>
         <div><span className="muted">lineage</span>
           {run.lineage ? `${run.lineage}${run.trajectory ? ` (${run.trajectory.file})` : ""}` : "none"}</div>
         <div><span className="muted">steps</span>{run.n_steps}</div>
-        <div><span className="muted">best (validation)</span>
+        <div><span className="muted">{run.kind === "derived" ? "best (inherited validation)" : "best (validation)"}</span>
           {fmtScore(run.best?.score)} <span className="mono small muted">{run.best?.module}</span></div>
         <div><span className="muted">test{run.test?.metric ? ` (${run.test.metric})` : ""}</span>
           <TestScore test={run.test} metric={run.metric} detail /></div>
@@ -253,7 +267,7 @@ export default async function RunPage({ params, searchParams }: PageProps<"/runs
 
       <section>
         <h2>Steps</h2>
-        {run.steps.length === 0 ? <p className="muted">No lineage recorded for this run.</p>
+        {run.steps.length === 0 ? <p className="muted">{run.lineage_note ?? "No lineage recorded for this run."}</p>
           : <Steps run={run} diffs={code?.diffs ?? {}} />}
       </section>
 

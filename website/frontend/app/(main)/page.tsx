@@ -26,7 +26,7 @@ function Plans({ run }: { run: RunSummary }) {
   return (
     <span title={src.dirs.join(", ")}>
       <span className={have === total ? "" : "partial"}>{have}/{total}</span>{" "}
-      <span className="muted">{src.skrub && src.name === "pipelines" ? "agent" : src.name}</span>
+      <span className="muted">{src.skrub && src.name === "pipelines" ? (run.representation === "rewrite" ? "rewrite" : "agent") : src.name}</span>
       {extra > 0 && <span className="muted"> +{extra}</span>}
     </span>
   );
@@ -49,13 +49,12 @@ function Runtime({ run, current }: { run: RunSummary; current: string | null }) 
 
 export default async function CorpusPage() {
   const [corpus, jobs] = await Promise.all([getCorpus(), getJobs(20)]);
-  const runs = corpus.datasets.flatMap((d) => d.runs);
-  const steps = runs.reduce((n, r) => n + r.n_steps, 0);
+  const counts = corpus.counts;
   return (
     <>
       <h1>Corpus</h1>
       <p className="muted">
-        {corpus.datasets.length} datasets · {runs.length} runs · {steps} steps ·
+        {counts.datasets} datasets · {counts.agent_runs} agent runs · {counts.derived_runs} derived copies · {counts.pipelines} pipelines ·
         stratum {shortCommit(corpus.stratum_commit)} ·{" "}
         <Link href="/dashboard">global dashboard</Link> ·{" "}
         <Link href="/jobs">
@@ -84,11 +83,14 @@ export default async function CorpusPage() {
                 <tr key={r.id}>
                   <td>
                     <Link href={`/runs/${r.dataset}/${r.name}`}>{r.label}</Link>
+                    {r.kind === "derived" && <span className="badge" title={`Derived from ${r.derived_from}`}>derived copy</span>}
                     <div className="muted small">{r.name}</div>
                   </td>
                   <td><span className={`badge agent-${r.agent}`}>{r.agent ?? "?"}</span></td>
                   <td className="num">{r.n_steps || <span className="muted">—</span>}</td>
-                  <td className="num" title={r.best?.module ?? undefined}>{fmtScore(r.best?.score)}</td>
+                  <td className="num" title={r.kind === "derived" ? "Copied lineage scores belong to the originating run; see this copy's runtime measurements." : r.best?.module ?? undefined}>
+                    {r.kind === "derived" ? <span className="muted">—</span> : fmtScore(r.best?.score)}
+                  </td>
                   <td className="num"><TestScore test={r.test} metric={r.metric} /></td>
                   <td>{r.lineage ?? <span className="muted">none</span>}</td>
                   <td><Plans run={r} /></td>

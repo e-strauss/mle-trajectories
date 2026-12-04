@@ -44,7 +44,8 @@ TRAJECTORY_FILES = ("final_state.json", "journal_slim.json")
 _DATASET_KEYS = {"label", "task", "data", "note", "metric", "defaults", "sample", "prepare"}
 _DEFAULTS_KEYS = {"source", "runtime"}
 _RUN_KEYS = {"agent", "label", "note", "trajectory", "originals", "metric", "sources",
-             "runtime", "variant"}
+             "runtime", "variant", "kind", "derived_from", "aliases", "representation",
+             "lineage_note"}
 _SOURCE_KEYS = {"label", "dirs", "default", "fold_identical_code", "hidden", "note"}
 _RUNTIME_KEYS = {"label", "default", "hidden", "note"}
 _METRIC_KEYS = {"name", "lower_is_better"}
@@ -218,6 +219,11 @@ class Run:
     label: str
     note: str | None = None
     variant: str | None = None      # e.g. meta-mle's search policy
+    kind: str = "agent"            # an independent agent run, or a derived copy
+    derived_from: str | None = None # canonical dataset/run id
+    aliases: list[str] = field(default_factory=list)  # former names in this dataset
+    representation: str = "original"  # original code or a documented rewrite
+    lineage_note: str | None = None   # why no lineage was retained, if unavailable
     metric: Metric = field(default_factory=Metric)
     trajectory_file: Path | None = None
     trajectory_meta: dict = field(default_factory=dict)
@@ -244,6 +250,12 @@ class Run:
     def modules(self) -> list[str]:
         """The pipelines of this run, in trajectory / results order."""
         return [s.module for s in self.steps if s.module]
+
+    @property
+    def pipeline_count(self) -> int:
+        if self.steps:
+            return len(self.modules)
+        return len(self.originals.files) if self.originals else 0
 
     # --- which source / runtime store a view uses --------------------------
     # Resolution order: the page's explicit choice, the only one there is, the
@@ -315,6 +327,12 @@ class Run:
         src = self.default_source()
         return {
             "agent": self.agent,
+            "kind": self.kind,
+            "derived_from": self.derived_from,
+            "aliases": self.aliases,
+            "representation": self.representation,
+            "lineage_note": self.lineage_note,
+            "pipelines": self.pipeline_count,
             "trajectory": self.trajectory_file is not None,
             "test_scores": self.test is not None,
             "lineage": self.lineage_from,
@@ -444,10 +462,19 @@ def _steps_from_results(path: Path, warnings: list[str]) -> tuple[list[StepInfo]
     except (OSError, json.JSONDecodeError) as exc:
         warnings.append(f"{path.name}: unreadable ({exc})")
         return [], Metric()
+    if not isinstance(rows, list) or any(
+        not isinstance(r, dict) or not isinstance(r.get("pipeline"), str) or not r["pipeline"]
+        or (r.get("parent") is not None and not isinstance(r["parent"], str))
+        for r in rows
+    ):
+        warnings.append(f"{path.name}: expected pipeline records with string names and optional string parents")
+        return [], Metric()
     steps = [StepInfo(module=r["pipeline"], parent=r.get("parent"), phase=None,
                       score=r.get("score"), desc=r.get("description"))
              for r in rows if isinstance(r, dict) and r.get("pipeline")]
     names = {r.get("metric") for r in rows if isinstance(r, dict) and r.get("metric")}
+    if len(names) > 1:
+        warnings.append(f"{path.name}: multiple validation metrics: {', '.join(sorted(names))}")
     return steps, Metric(name=names.pop() if len(names) == 1 else None)
 
 
@@ -527,7 +554,10 @@ def _load_runtime(run: Run, commit: str | None, annotations: dict) -> None:
         # which data: the run-in folder is the dataset's own (input/) or one of
         # its sample folders; anything else (an old scratch dir) counts as input/
         run_in = Path(meta.get("run_in") or "").name
-        data = run_in if run_in in run.dataset.samples else "input"
+        # A published sample manifest identifies historical measurements even
+        # when this checkout has not downloaded/built the ignored input files.
+        data = run_in if (run_in in run.dataset.samples or
+                          (run.dataset.path / run_in / MANIFEST).is_file()) else "input"
         rs = RuntimeStore(path=path, source=source.name if source else None, data=data,
                           legacy_rows=meta.get("sample_rows"))
         if rs.legacy_rows:
@@ -581,6 +611,30 @@ def load_run(dataset: Dataset, path: Path, commit: str | None = None) -> Run:
               warnings=warnings)
 
     run.variant = cfg.get("variant") or _variant(path, agent)
+    run.kind = cfg.get("kind", "agent")
+    run.derived_from = cfg.get("derived_from")
+    run.representation = cfg.get("representation", "original")
+    run.lineage_note = cfg.get("lineage_note")
+    if run.derived_from is not None and not isinstance(run.derived_from, str):
+        warnings.append("run.toml: derived_from must be a canonical dataset/run id")
+        run.derived_from = None
+    if run.lineage_note is not None and not isinstance(run.lineage_note, str):
+        warnings.append("run.toml: lineage_note must explain the unavailable record in text")
+        run.lineage_note = None
+    aliases = cfg.get("aliases", [])
+    if (not isinstance(aliases, list) or any(not isinstance(a, str) or not a
+            or a.startswith(".") or "/" in a or "\\" in a for a in aliases)):
+        warnings.append("run.toml: aliases must be a list of run folder names")
+    else:
+        run.aliases = aliases
+    if run.kind not in ("agent", "derived"):
+        warnings.append("run.toml: kind must be 'agent' or 'derived'")
+    if run.kind == "derived" and not run.derived_from:
+        warnings.append("run.toml: a derived run requires derived_from")
+    if run.kind == "agent" and run.derived_from:
+        warnings.append("run.toml: derived_from requires kind = 'derived'")
+    if run.representation not in ("original", "rewrite"):
+        warnings.append("run.toml: representation must be 'original' or 'rewrite'")
 
     # --- the agent's own scripts --------------------------------------------
     orig_rel = cfg.get("originals")
@@ -591,7 +645,8 @@ def load_run(dataset: Dataset, path: Path, commit: str | None = None) -> Run:
     if orig_dirs:
         run.originals = Source(name="pipelines", dirs=orig_dirs,
                                skrub=agent in SKRUB_PLAN_AGENTS,
-                               label="agent's plans" if agent in SKRUB_PLAN_AGENTS else "originals",
+                               label=("rewritten plans" if run.representation == "rewrite" else
+                                      "agent's plans" if agent in SKRUB_PLAN_AGENTS else "originals"),
                                files=_index_files(orig_dirs))
 
     # --- lineage: a trajectory, or mle-claude's results.json -----------------
@@ -619,6 +674,22 @@ def load_run(dataset: Dataset, path: Path, commit: str | None = None) -> Run:
         _add_graph_refs(run, warnings)
     run.metric = _merge_metric(_metric(cfg.get("metric"), "run.toml", warnings),
                                derived_metric, dataset.metric)
+    if not run.steps and not run.lineage_note:
+        warnings.append("no lineage: provide lineage_note to document an unavailable record")
+    modules = run.modules
+    if len(set(modules)) != len(modules):
+        warnings.append("lineage contains duplicate pipeline names")
+    parents = {s.module: s.parent for s in run.steps if s.module}
+    for module, parent in parents.items():
+        if parent and parent not in parents:
+            warnings.append(f"lineage: {module} has unknown parent {parent}")
+        seen = {module}
+        while parent in parents:
+            if parent in seen:
+                warnings.append(f"lineage: parent cycle involving {module}")
+                break
+            seen.add(parent)
+            parent = parents[parent]
 
     # --- skrub plan sources ---------------------------------------------------
     annotations = cfg.get("sources") or {}
@@ -687,7 +758,48 @@ def load_corpus(root: Path = REPO_ROOT) -> list[Dataset]:
         if (p.is_dir() and not p.name.startswith(".")
                 and ((p / "dataset.toml").is_file() or any(_is_run_dir(c) for c in p.iterdir()))):
             out.append(load_dataset(p, commit))
+    _validate_relations(out)
     return out
+
+
+def _validate_relations(corpus: list[Dataset]) -> None:
+    runs = {r.id: r for ds in corpus for r in ds.runs}
+    names = {rid: [r] for rid, r in runs.items()}
+    for r in runs.values():
+        for alias in r.aliases:
+            names.setdefault(f"{r.dataset.name}/{alias}", []).append(r)
+        if r.derived_from and r.derived_from not in runs:
+            r.warnings.append(f"derived_from: no canonical run {r.derived_from!r}")
+        parent, seen = r.derived_from, {r.id}
+        while parent in runs:
+            if parent in seen:
+                r.warnings.append("derived_from: cycle in run ancestry")
+                break
+            seen.add(parent)
+            parent = runs[parent].derived_from
+    for name, owners in names.items():
+        if len(owners) > 1:
+            for r in owners:
+                r.warnings.append(f"aliases: ambiguous run name {name!r}")
+
+
+def find_run(corpus: list[Dataset], run_id: str) -> Run | None:
+    """Resolve a canonical id or an unambiguous historical alias."""
+    runs = [r for ds in corpus for r in ds.runs]
+    direct = next((r for r in runs if r.id == run_id), None)
+    if direct is not None:
+        return direct
+    matches = [r for r in runs if run_id in {f"{r.dataset.name}/{a}" for a in r.aliases}]
+    return matches[0] if len(matches) == 1 else None
+
+
+def corpus_counts(corpus: list[Dataset]) -> dict[str, int]:
+    runs = [r for ds in corpus for r in ds.runs]
+    agents = [r for r in runs if r.kind == "agent"]
+    return {"datasets": len(corpus), "agent_runs": len(agents),
+            "derived_runs": sum(r.kind == "derived" for r in runs),
+            "pipelines": sum(r.pipeline_count for r in agents),
+            "steps": sum(len(r.steps) for r in agents)}
 
 
 # --------------------------------------------------------------------------- #
@@ -722,10 +834,13 @@ def _fmt_runtime(run: Run) -> str:
 
 
 def _print_table(corpus: list[Dataset]) -> None:
-    rows = [("run", "agent", "steps", "best", "test", "lineage", "skrub plans", "runtime", "data", "!")]
+    counts = corpus_counts(corpus)
+    print(f"{counts['datasets']} datasets · {counts['agent_runs']} agent runs · "
+          f"{counts['derived_runs']} derived copies · {counts['pipelines']} pipelines\n")
+    rows = [("run", "agent", "kind", "steps", "best", "test", "lineage", "skrub plans", "runtime", "data", "!")]
     for ds in corpus:
         for r in ds.runs:
-            rows.append((r.id, r.agent or "?", str(len(r.steps)), _fmt_score(r),
+            rows.append((r.id, r.agent or "?", r.kind, str(len(r.steps)), _fmt_score(r),
                          _fmt_test(r),
                          r.lineage_from or "—", _fmt_sources(r), _fmt_runtime(r),
                          ds.data_status(), str(len(r.warnings) + len(ds.warnings)) if
@@ -790,9 +905,10 @@ def main(argv=None) -> int:
     corpus = load_corpus(args.root.resolve())
     runs = {r.id: r for ds in corpus for r in ds.runs}
     if args.run:
-        if args.run not in runs:
+        run = find_run(corpus, args.run)
+        if run is None:
             ap.error(f"no run {args.run!r}; known: {', '.join(runs)}")
-        _print_run(runs[args.run])
+        _print_run(run)
     elif args.json:
         print(json.dumps({rid: {**r.facts(), "warnings": r.warnings}
                           for rid, r in runs.items()}, indent=1))

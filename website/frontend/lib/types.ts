@@ -49,6 +49,10 @@ export type RunSummary = {
   name: string;
   label: string;
   agent: string | null;
+  kind: "agent" | "derived";
+  derived_from: string | null;
+  representation: "original" | "rewrite";
+  lineage_note: string | null;
   metric: Metric;
   lineage: "trajectory" | "results.json" | null;
   n_steps: number;
@@ -75,6 +79,7 @@ export type DatasetInfo = {
 
 export type Corpus = {
   stratum_commit: string | null;
+  counts: { datasets: number; agent_runs: number; derived_runs: number; pipelines: number; steps: number };
   datasets: (DatasetInfo & { runs: RunSummary[] })[];
 };
 

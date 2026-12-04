@@ -9,8 +9,9 @@ export default async function DashboardPage() {
     <>
       <h1>Global dashboard</h1>
       <p className="muted small">
-        Static code analysis (<span className="mono">tools/code_stats</span>) of every run&apos;s original
-        scripts, across the corpus. What a script imports from its run&apos;s own modules (mle-claude&apos;s
+        Static code analysis of the published scripts for independent agent runs.
+        Derived copies are excluded. Documented rewrites, including NYC housing, use their canonical representation.
+        What a script imports from its run&apos;s own modules (mle-claude&apos;s
         <span className="mono"> common.py</span>, <span className="mono">features.py</span>, …) is inlined before
         measuring, each definition once, so a short script over shared helpers counts the code it uses
         {data.skipped.length > 0 && <>. Not covered ({data.skipped.length} run{data.skipped.length > 1 ? "s" : ""}:{" "}

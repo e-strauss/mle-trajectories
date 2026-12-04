@@ -21,7 +21,7 @@ from fastapi import Body, FastAPI, HTTPException, Response
 from . import actions, jobs
 from .code_analysis import run_code, run_dashboard, warm
 from .registry import (REPO_ROOT, Dataset, Metric, Run, RuntimeStore, Source, StepInfo,
-                       TestScores, current_stratum_commit, load_corpus)
+                       TestScores, corpus_counts, current_stratum_commit, find_run, load_corpus)
 from .runtime_profile import build_profile
 from .tree import build_tree
 
@@ -91,6 +91,8 @@ def _run_summary(run: Run) -> dict:
     return {
         "id": run.id, "dataset": run.dataset.name, "name": run.name, "label": run.label,
         "agent": run.agent, "variant": run.variant, "metric": _metric(run.metric), "lineage": run.lineage_from,
+        "kind": run.kind, "derived_from": run.derived_from,
+        "representation": run.representation, "lineage_note": run.lineage_note,
         "n_steps": len(run.steps),
         "best": None if best is None else {"module": best.module, "score": best.score,
                                            "test_score": best.test_score},
@@ -130,11 +132,9 @@ def _corpus() -> list[Dataset]:
 
 
 def _find_run(dataset: str, run: str) -> Run:
-    for ds in _corpus():
-        if ds.name == dataset:
-            for r in ds.runs:
-                if r.name == run:
-                    return r
+    found = find_run(_corpus(), f"{dataset}/{run}")
+    if found is not None:
+        return found
     raise HTTPException(404, f"no run {dataset}/{run}")
 
 
@@ -145,8 +145,10 @@ def health() -> dict:
 
 @app.get("/api/corpus")
 def corpus() -> dict:
+    datasets = _corpus()
     return {"stratum_commit": current_stratum_commit(),
-            "datasets": [_dataset(ds) for ds in _corpus()]}
+            "counts": corpus_counts(datasets),
+            "datasets": [_dataset(ds) for ds in datasets]}
 
 
 def _source_or_404(r: Run, name: str | None) -> Source:
@@ -202,6 +204,10 @@ def dashboard() -> dict:
     runs, skipped = [], []
     for ds in _corpus():
         for r in ds.runs:
+            if r.kind != "agent":
+                skipped.append({"id": r.id, "agent": r.agent,
+                                "reason": f"derived copy of {r.derived_from}; not an independent agent run"})
+                continue
             try:
                 d = run_dashboard(r)
             except Exception as exc:   # noqa: BLE001 - one broken run never blanks the page

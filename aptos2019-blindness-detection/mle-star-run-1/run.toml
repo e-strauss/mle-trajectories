@@ -1,3 +1,4 @@
 agent = "mle-star"
 label = "MLE-STAR run 1"
+lineage_note = "No final_state.json kept; the run ended in agent error. Original scripts remain available."
 note = "No final_state.json kept, so no lineage or scores. The run ended in agent error."
