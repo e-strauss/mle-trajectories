@@ -1,0 +1,346 @@
+[
+ {
+  "pipeline": "pipeline_08",
+  "parent": "pipeline_07",
+  "description": "Expand the leading regularized linear pipeline (score 0.8409) by addressing hub noise on connected domains, spurious diffusion across weak tracker pairs, and head-tracker crowding on graph-isolated domains. Finding_0e6c6c1a7fa5 established that weighting neighbor connections by inverse link authority boosts empirical tracker precision from 1.81% on low-authority hub links to 37.07% on high-authority community edges. We extract Adamic-Adar authority-damped neighbor profiles (w = 1 / log(2 + deg)) strictly from disjoint training domains alongside uniform counts, supplying specific community evidence without hub distortion. In addition, finding_2d3608e019c6 revealed that while genuine tracker syndicates exhibit lifts > 20x to 288x with conditional probabilities > 90%, unthresholded transition diffusion dilutes probability mass across thousands of chance associations; we threshold the fold-level excess transition matrix to pairs with lift >= 3.0 and excess >= 0.02. Furthermore, finding_04424906f7b8 showed that ~9.0% of domains are graph-isolated with fewer true trackers (2.58 vs 3.12) dominated by head trackers; applying uniform power calibration divides weak TF-IDF signals by p^0.2, displacing head trackers in the top 10. We implement connectivity-adaptive calibration that maintains gamma_iso in [0.0, 0.05] for isolated domains while applying gamma = 0.20 for domains with neighbor evidence. We benchmark a 5-variant choose_from grid to isolate the attribution of each component and evaluate their collective synergy.",
+  "metric": "custom:recall_at_10",
+  "cv": "KFold",
+  "score": 0.8475986986406265,
+  "duration_s": 4698.364394414239,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "damped_neighbors",
+     "mean_test_score": 0.8475986986406265
+    },
+    {
+     "model_variant": "combined_synergy",
+     "mean_test_score": 0.8427506833234704
+    },
+    {
+     "model_variant": "parent_baseline",
+     "mean_test_score": 0.8408992308297136
+    },
+    {
+     "model_variant": "adaptive_calibration",
+     "mean_test_score": 0.8407072070201901
+    },
+    {
+     "model_variant": "thresholded_diffusion",
+     "mean_test_score": 0.8352170830739608
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_81168d9ad604",
+   "parent_candidate": "expansion_49aeece00b3b_variant_4",
+   "direction": "Disjoint 1-hop neighbor profiles and co-occurrence diffusion lifted validation recall from 0.7827 to 0.8409, but roughly 9.2% of target domains remain completely isolated from 1-hop neighbors in the web graph and depend solely on domain lexical priors, while connected domains suffer from noisy non-specific tracker propagation from high-degree hubs. The goal is to improve retrieval on graph-isolated domains and refine candidate ranking in dense domain clusters by accounting for community link authority and non-linear multi-label ranking interactions.",
+   "fold_scores": [
+    0.8491574361869642,
+    0.8483100509066956,
+    0.8455640928309734,
+    0.8463832918633653,
+    0.8485786214151347
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_07",
+  "parent": "pipeline_06",
+  "description": "Expand the leading regularized linear pipeline (score 0.7827) by integrating 1-hop web graph neighbor tracker profiles and metric-aligned tracker co-occurrence transition diffusion. Exploration_b2c73ff8d386 established that while direct tracker hyperlinks cover only 13.9% of domains, disjoint 1-hop web graph neighbors cover 91.0% of domains overall and 89.6% of the 86.1% of domains lacking direct tracker links (finding_635d29b826b9). Furthermore, neighbor tracker profiles alone lifted standalone Recall@10 on unlinked domains from 0.7076 to 0.7773 (+0.0697), with perfect distribution parity between target (90.8%) and training (91.0%) sets. By extracting out-neighbor and in-neighbor tracker distributions strictly from the 18.63M training domains disjoint from the 50,000 locked domains, we supply rich contextual tracker evidence for unlinked domains with zero data leakage. In addition, finding_d02a683a5b64 demonstrated that candidate trackers exhibit extreme modular co-occurrence clustering with pairwise lifts exceeding 200x and conditional probabilities over 90% (e.g. t_269/t_270, t_100/t_101, and advertising syndicate {t_34, t_122, t_166, t_283}). To address parent error auditing showing mid-frequency recall lagging at 41.9% and tail recall at 6.4% (finding_4abb4402275b), we introduce excess co-occurrence transition diffusion: S_refined = S + beta * S @ M, where M is the row-normalized excess conditional probability matrix M_{j,k} = max(0, P(k|j) - P(k)) computed strictly within each training fold. We evaluate a 5-variant choose_from grid comparing the parent baseline against out-neighbors alone, combined out+in neighbors, and combined neighbors with co-occurrence diffusion (beta = 0.15, 0.30) to establish clean attribution across web community context and syndicate co-occurrence structure.",
+  "metric": "custom:recall_at_10",
+  "cv": "KFold",
+  "score": 0.8408992308297136,
+  "duration_s": 4253.911323602311,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "ridge_neighbors_diffuse15",
+     "mean_test_score": 0.8408992308297136
+    },
+    {
+     "model_variant": "ridge_neighbors_diffuse30",
+     "mean_test_score": 0.8404918256638443
+    },
+    {
+     "model_variant": "ridge_combined_neighbors",
+     "mean_test_score": 0.8398524720934379
+    },
+    {
+     "model_variant": "ridge_out_neighbors",
+     "mean_test_score": 0.8299659256191007
+    },
+    {
+     "model_variant": "parent_baseline",
+     "mean_test_score": 0.7826585539610029
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_49aeece00b3b",
+   "parent_candidate": "expansion_2037d2a1793a_variant_2",
+   "direction": "Goal: Improve tracker retrieval on the 86% of domains lacking direct tracker hyperlinks and enhance prediction of mid-frequency and specialized tracker co-occurrences. Evidence: Direct tracker hyperlinks provide strong predictive signal but cover only 13.9% of domains (finding_557e00f73e23), leaving the vast majority of domains reliant on sparse lexical signals despite over 93% participating in the hyperlink graph (finding_ad54bb45c7af). Furthermore, parent out-of-fold recall remains heavily skewed toward dominant head trackers (97.7% head vs 41.9% mid and 6.4% tail, finding_4abb4402275b), and validation performance has plateaued around 0.7827 under pure linear ranking, indicating that resolving mid-tier tracker bundles on unlinked domains requires capturing multi-hop web graph context and non-linear tracker co-occurrence patterns.",
+   "fold_scores": [
+    0.8425885498320907,
+    0.8406482500909822,
+    0.8396870698659784,
+    0.8394745237279061,
+    0.8420977606316111
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_06",
+  "parent": "pipeline_05",
+  "description": "Expand the leading regularized linear pipeline (score 0.7809) by integrating regional domain ecosystem features (top-50 TLD indicators and freedom-of-the-press scores) and refining metric-aligned frequency calibration. Finding_fb3f3d68b786 showed that ccTLDs join 27.6% of domains to country press freedom scores and isolate distinctive regional tracker clusters (e.g. .ru domains exhibit massive concentrations of Russian trackers t_320, t_175, and t_321 that rarely appear on generic .com domains). While direct tracker links boosted validation Recall@10 from 0.7583 to 0.7809, they cover only 13.9% of domains, leaving 86.1% of domains dependent solely on hostname and degree signals. By incorporating regional press freedom and TLD indicators, the multi-output Ridge model can learn direct linear affinities between national jurisdictions and regional tracking suites. Furthermore, parent calibration analysis (finding_4abb4402275b) showed head recall saturated at 97.7% while mid-frequency recall was only 41.9% and tail recall 6.4%, with performance monotonically rising up to gamma=0.20. We evaluate a 5-variant choose_from grid comparing the exact parent baseline against regional features at gamma=0.20, gamma=0.23, gamma=0.26, and alpha=150.0 to systematically optimize retrieval on unlinked domains and mid/tail trackers.",
+  "metric": "custom:recall_at_10",
+  "cv": "KFold",
+  "score": 0.7826585539610029,
+  "duration_s": 3183.7904529003426,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "ridge_regional_calib20",
+     "mean_test_score": 0.7826585539610029
+    },
+    {
+     "model_variant": "ridge_regional_calib23",
+     "mean_test_score": 0.7825772500324752
+    },
+    {
+     "model_variant": "ridge_regional_a150_calib23",
+     "mean_test_score": 0.7820362891506498
+    },
+    {
+     "model_variant": "ridge_regional_calib26",
+     "mean_test_score": 0.7817868594034965
+    },
+    {
+     "model_variant": "parent_baseline",
+     "mean_test_score": 0.7808848009239642
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_2037d2a1793a",
+   "parent_candidate": "expansion_67b6905cf85a_variant_5",
+   "direction": "Improve retrieval accuracy on domains without direct tracker links and on mid- and tail-frequency trackers. Out-of-fold recall on head trackers is nearly saturated at 97.7%, whereas recall on mid-frequency trackers is only 41.9% and tail trackers is only 6.4% (finding_4abb4402275b). Furthermore, direct tracker hyperlinks cover only 13.9% of domains (finding_557e00f73e23), leaving the remaining 86.1% of domains without direct link context, while regional domain ecosystems representing over 27.5% of domains exhibit distinct tracker co-occurrence patterns that differ substantially from global marginal frequencies (finding_fb3f3d68b786).",
+   "fold_scores": [
+    0.7845982330758337,
+    0.7824756332431758,
+    0.7820621167128365,
+    0.7802439068774363,
+    0.7839128798957321
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_05",
+  "parent": "pipeline_04",
+  "description": "Expand the leading regularized linear pipeline (MultiOutputRidgeTracker, score 0.7583) by integrating direct tracker hyperlink indicators from link-graph.parquet and metric-aligned frequency-calibrated ranking. In exploration_3d65c2a2f95f, direct hyperlinks to candidate tracker domains were found on ~13.9% of domains with 54.6% empirical precision (exceeding 93% for specific widget/beacon trackers, finding_557e00f73e23). In addition, error auditing revealed severe head-tracker crowding where the parent model achieved 98.2% recall on top-10 head trackers but only 40.1% on mid and 3.3% on tail trackers; frequency-calibrated power scaling boosted validation Recall@10 from 0.7582 to 0.7628 (+0.0046, finding_4abb4402275b). We evaluate a 5-variant choose_from grid comparing the exact graph baseline against tracker links alone, calibration alone (gamma=0.20), and combined links with calibration (gamma in [0.15, 0.20]) to establish clean attribution for both localized web ecosystem context and metric-aligned ranking.",
+  "metric": "custom:recall_at_10",
+  "cv": "KFold",
+  "score": 0.7808848009239642,
+  "duration_s": 3136.6848357934505,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "ridge_graph_links_calib20",
+     "mean_test_score": 0.7808848009239642
+    },
+    {
+     "model_variant": "ridge_graph_links_calib15",
+     "mean_test_score": 0.7798007880765605
+    },
+    {
+     "model_variant": "ridge_graph_links",
+     "mean_test_score": 0.7764462687266294
+    },
+    {
+     "model_variant": "ridge_graph_calib20",
+     "mean_test_score": 0.7618236753393666
+    },
+    {
+     "model_variant": "ridge_graph_baseline",
+     "mean_test_score": 0.7582716924713573
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_67b6905cf85a",
+   "parent_candidate": "expansion_3f35d8ec61ba_variant_2",
+   "direction": "Web ecosystem signals improved validation Recall@10 from 0.7370 to 0.7583 (+0.0213 vs fold spread 0.0011), demonstrating that a domain's broader web context provides vital discriminative signal beyond isolated hostname text. However, tracker distribution is heavily skewed with 347 of 355 trackers occurring on fewer than 5% of domains (finding_0e6958d4dc76), causing global models to over-predict ubiquitous head trackers. The goal is to improve recall on specialized and mid-frequency trackers by leveraging localized web neighborhood context, content-domain affiliations, and regional web structure to distinguish domains that share similar volume but belong to distinct functional ecosystems.",
+   "fold_scores": [
+    0.782369102422775,
+    0.7804385873212615,
+    0.7807880826036708,
+    0.7788302203841909,
+    0.7819980118879228
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_04",
+  "parent": "pipeline_02",
+  "description": "Expand the leading regularized linear pipeline (MultiOutputRidgeTracker, score 0.7370) by incorporating web graph connectivity features from link-graph.parquet and exploring higher regularization penalties (alpha in [100.0, 300.0, 1000.0]). Over 93% of domains are connected in the link graph (finding_ad54bb45c7af), where domain in-degree and out-degree provide strong, label-free signals of site traffic, popularity, and web presence that help disambiguate sparse domain hostnames. In addition, validation recall rose monotonically by over 10 points up to alpha=100.0 in the parent; we benchmark alpha=100 without graph features against alpha=100, 300, and 1000 with graph features to isolate the attribution of graph structure and determine whether broader regularization penalties further suppress high-dimensional n-gram noise.",
+  "metric": "custom:recall_at_10",
+  "cv": "KFold",
+  "score": 0.7582716924713573,
+  "duration_s": 2375.9726492669433,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "ridge_alpha100_graph",
+     "mean_test_score": 0.7582716924713573
+    },
+    {
+     "model_variant": "ridge_alpha300_graph",
+     "mean_test_score": 0.7500124434972492
+    },
+    {
+     "model_variant": "ridge_alpha1000_graph",
+     "mean_test_score": 0.7405509118899676
+    },
+    {
+     "model_variant": "ridge_alpha100_nograph",
+     "mean_test_score": 0.7369563185395616
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_3f35d8ec61ba",
+   "parent_candidate": "expansion_3933bcb33fa5_variant_4",
+   "direction": "Goal: Improve multi-tracker retrieval recall for domains with sparse or ambiguous text by incorporating web graph connectivity and testing broader regularization penalties. Evidence: Over 93% of domains are connected in the web link graph with mean degree exceeding 30 (finding_ad54bb45c7af), whereas the parent evaluates each domain purely in isolation. Furthermore, validation recall rose monotonically by over 10 percentage points (from 0.6335 to 0.7370) as regularization penalty increased without saturating, demonstrating that stronger noise suppression on sparse domain tokens substantially improves ranking accuracy.",
+   "fold_scores": [
+    0.7601034492996683,
+    0.7588662720840391,
+    0.7574079553801032,
+    0.7571174844110138,
+    0.7578633011819622
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_02",
+  "parent": null,
+  "description": "Draft an independent regularized linear model family pipeline from root using multi-output Ridge regression on character n-gram TF-IDF and lexical domain features, testing candidate regularization strengths alpha in [0.1, 1.0, 10.0, 100.0] to benchmark convex linear multi-label ranking against the neural network baseline.",
+  "metric": "custom:recall_at_10",
+  "cv": "KFold",
+  "score": 0.7369563185395616,
+  "duration_s": 168.5028917286545,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "ridge_alpha_100.0",
+     "mean_test_score": 0.7369563185395616
+    },
+    {
+     "model_variant": "ridge_alpha_10.0",
+     "mean_test_score": 0.735794267727027
+    },
+    {
+     "model_variant": "ridge_alpha_1.0",
+     "mean_test_score": 0.683831751434582
+    },
+    {
+     "model_variant": "ridge_alpha_0.1",
+     "mean_test_score": 0.6334928276473268
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_3933bcb33fa5",
+   "parent_candidate": "root",
+   "direction": "Evaluate an alternative model family from the root to establish diverse inductive biases for multi-label top-10 tracker retrieval. Evidence: the initial neural baseline achieved 0.7214 Recall@10, but tracker distributions exhibit extreme skew where only 8 of 355 trackers exceed 5% domain coverage while the remaining 347 occupy an extensive tail; testing a distinct model family will benchmark whether alternative ranking and retrieval paradigms capture co-occurrence patterns and improve overall recall.",
+   "fold_scores": [
+    0.7382139345703316,
+    0.7377769977575743,
+    0.7370990089043223,
+    0.7367224173130791,
+    0.7349692341525004
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_03",
+  "parent": null,
+  "description": "Draft an independent instance-based / k-nearest neighbors model family pipeline from root to learn non-linear localized tracker co-occurrences and discrete domain clusterings. While the neural network (MLP, best score 0.7214) and regularized linear model (Ridge, best score 0.7370) learn global continuous functional mappings that assume additive tracker contributions, web domains naturally cluster into discrete sub-populations (e.g. regional media, e-commerce verticals, platform ecosystems) where specific tracker bundles strictly co-occur. An instance-based domain retrieval model operates directly in the subword TF-IDF space, identifying localized domain neighborhoods via cosine similarity and aggregating empirical tracker bundles directly from matching training domains. We test candidate neighborhood sizes k in [15, 30, 60] with cosine similarity weighting and compare against uniform neighbor weighting at k=60 to determine the optimal neighborhood resolution.",
+  "metric": "custom:recall_at_10",
+  "cv": "KFold",
+  "score": 0.729272022740933,
+  "duration_s": 131.79265073128045,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "knn_k60_uniform",
+     "mean_test_score": 0.729272022740933
+    },
+    {
+     "model_variant": "knn_k60_cosine",
+     "mean_test_score": 0.7265972841947355
+    },
+    {
+     "model_variant": "knn_k30_cosine",
+     "mean_test_score": 0.7065983241495347
+    },
+    {
+     "model_variant": "knn_k15_cosine",
+     "mean_test_score": 0.6701249218236184
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_9ff014c5b2b5",
+   "parent_candidate": "root",
+   "direction": "Goal: Cover a third distinct model family to learn non-linear localized tracker co-occurrences and discrete domain clusterings. Evidence: Current evaluations show scores plateauing near 0.7370 (+/- 0.0011) under global continuous functional mappings, leaving a 26% error gap on domains whose tracker combinations do not follow global additive marginal trends.",
+   "fold_scores": [
+    0.7315591594069845,
+    0.7280371807178889,
+    0.7307061313097807,
+    0.7283211526055644,
+    0.7277364896644464
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_01",
+  "parent": null,
+  "description": "Establish the initial learned baseline pipeline using a GPU-accelerated PyTorch multi-label MLP with character n-gram TF-IDF and lexical domain features to predict tracker probabilities.",
+  "metric": "custom:recall_at_10",
+  "cv": "KFold",
+  "score": 0.7213776993751002,
+  "duration_s": 407.605418802239,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "mlp_256_128_drop0.2",
+     "mean_test_score": 0.7213776993751002
+    },
+    {
+     "model_variant": "mlp_256_128_drop0.1",
+     "mean_test_score": 0.697516924387532
+    },
+    {
+     "model_variant": "mlp_512_256_drop0.2",
+     "mean_test_score": 0.669013849889189
+    },
+    {
+     "model_variant": "mlp_512_256_drop0.1",
+     "mean_test_score": 0.6408750977566464
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_0335c4003705",
+   "parent_candidate": "root",
+   "direction": "Goal: establish an initial baseline pipeline to predict the top 10 third-party trackers per domain to maximize Recall@10 on the locked evaluation population. Evidence: exploration shows tracker occurrences are heavily concentrated in a small set of frequent trackers (top trackers appear on over 20% to 60% of domains) alongside a long tail of rare trackers, while domains exhibit varied network connectivity and naming characteristics that differentiate tracking adoption.",
+   "fold_scores": [
+    0.7220041459641149,
+    0.7214060244253511,
+    0.7209752078356799,
+    0.720919931367652,
+    0.7215831872827035
+   ]
+  }
+ }
+]

@@ -1,0 +1,770 @@
+{
+  "task": {
+    "description": "# Task\n\nPredict the fare amount (`fare_amount`, in USD, inclusive of tolls) for a taxi ride in New York City given the pickup and dropoff locations, the pickup timestamp and the passenger count.\n\n# Metric\n\nSubmissions are evaluated on the root mean squared error (RMSE) between the predicted and the observed fare amounts. Lower is better.\n\n# Submission format\n\nA CSV with a header row and columns `key`, `fare_amount`: one row per test `key` with the predicted fare, e.g.\n\n```\nkey,fare_amount\n2015-01-27 13:08:24.0000002,11.00\n2015-02-27 13:08:24.0000003,12.05\netc.\n```\n\n# Data files\n\nThe dataset is stored in Google Cloud Storage at:\ngs://mle-trajectories-data/nyc_taxi_fare/input\n\n- `train.csv.gz` - the training set (55,423,856 rows, gzip-compressed CSV), with `fare_amount` as target and `key` as identifier\n- `test.csv` - the test set (9,914 rows); predict `fare_amount` for each `key`\n- `sample_submission.csv` - a sample submission file in the correct format\n\nColumns:\n- `key` - unique string identifying each row (the pickup datetime plus a unique integer)\n- `pickup_datetime` - timestamp of the start of the ride\n- `pickup_longitude`, `pickup_latitude` - pickup coordinates\n- `dropoff_longitude`, `dropoff_latitude` - dropoff coordinates\n- `passenger_count` - number of passengers in the taxi\n- `fare_amount` - (train only) the target, the fare in USD\n\nRead the data directly from GCS using the agent reader's Application Default Credentials (ADC), e.g.\n\n```python\nimport pandas as pd\nroot = \"gs://mle-trajectories-data/nyc_taxi_fare/input\"\ntrain = pd.read_csv(f\"{root}/train.csv.gz\")\ntest = pd.read_csv(f\"{root}/test.csv\")\n```\n",
+    "sources": {
+      "train": "gs://mle-trajectories-data/nyc_taxi_fare/input/train.csv.gz",
+      "test": "gs://mle-trajectories-data/nyc_taxi_fare/input/test.csv",
+      "sample_submission": "gs://mle-trajectories-data/nyc_taxi_fare/input/sample_submission.csv"
+    },
+    "train_source": "train",
+    "target": "fare_amount",
+    "drop_columns": []
+  },
+  "sources": {
+    "train": {
+      "path": "gs://mle-trajectories-data/nyc_taxi_fare/input/train.csv.gz"
+    },
+    "test": {
+      "path": "gs://mle-trajectories-data/nyc_taxi_fare/input/test.csv"
+    },
+    "sample_submission": {
+      "path": "gs://mle-trajectories-data/nyc_taxi_fare/input/sample_submission.csv"
+    }
+  },
+  "budget": {
+    "max_actions": 2000,
+    "max_expansions": 100,
+    "max_explorations": 0,
+    "max_evaluation_setups": 3,
+    "max_requested_explorations": 0,
+    "max_evaluations": 1000,
+    "max_probes": 4,
+    "max_repairs": 2,
+    "execution_timeout": 1800,
+    "max_model_calls": 2000,
+    "max_wall_seconds": 28800
+  },
+  "policy": "mlevolve",
+  "memory": {
+    "name": "experience",
+    "params": {}
+  },
+  "model": "gemini/gemini-3.8-flash",
+  "config": {
+    "execution": {
+      "cpu_threads": 8,
+      "grid_n_jobs": 1
+    },
+    "hardware": {
+      "memory_gb": 120,
+      "gpus": [
+        "NVIDIA A100-SXM4-80GB"
+      ]
+    },
+    "plans": {
+      "restrict_primitives": false
+    },
+    "prompts": {
+      "default": {
+        "data_volume_study": true
+      }
+    },
+    "memory": {
+      "window": {},
+      "full": {},
+      "aide": {
+        "explorations": 4
+      }
+    },
+    "policy": {
+      "greedy": {},
+      "draft-greedy": {
+        "num_drafts": 5
+      },
+      "mcts": {
+        "exploration": 1.414
+      },
+      "mcgs": {
+        "seed": 42,
+        "exploration": 1.414
+      }
+    },
+    "controller": {
+      "llm": {},
+      "auto": {
+        "time_margin": 1.0
+      }
+    },
+    "models": {}
+  },
+  "policy_params": {},
+  "controller": "auto",
+  "controller_params": {
+    "time_margin": 1.0
+  },
+  "prompts": {
+    "name": "lean",
+    "params": {}
+  },
+  "elapsed_s": 28576.82897424698,
+  "state": "complete",
+  "evaluation": {
+    "components": {
+      "X": "045ea31d97a4b5553b7920ad79fc1810083748a46d14c9fb2798cbfff7adb413",
+      "y": "8f880b82dc45fc9c11a012b27f1afb57aa1f467e3c1af667ed255d034fba7fa3",
+      "cv": "97ef9f78a1e6ae5e4c04798752f4ca1c593c0f226b57bc08e9728b15a7a9eed2",
+      "scoring": "e79ecd06f9ebfe5de5e6fea08c8427184b38b5ba64e97b3efcce502447a3b4ba",
+      "row_keys": "ca485433c930abb7bff0ee5f1201755007f64bdd1e8d7587482c881a2e939e38"
+    },
+    "boundary_graph": {
+      "roots": {
+        "X": {
+          "node": "e80ea45ed1e0c998fb85653c30aace03c3f697f2c9578dfe483080b8bc6bdecc"
+        },
+        "y": {
+          "node": "afe82f7e3b6422ca75794273b7929d5b854f80738dd47ca35a5ce0efe96f4df3"
+        },
+        "cv": {
+          "splitter": "sklearn.model_selection._split.KFold",
+          "state": {
+            "mapping": [
+              [
+                "n_splits",
+                5
+              ],
+              [
+                "shuffle",
+                true
+              ],
+              [
+                "random_state",
+                42
+              ]
+            ]
+          }
+        },
+        "split_kwargs": {
+          "mapping": []
+        },
+        "scoring": "neg_root_mean_squared_error",
+        "row_keys": null
+      },
+      "nodes": {
+        "ed664795f157330e52884e02e901cddb1b5985532ed6ee8c6d5ae3d31e51eacd": {
+          "op": "Value",
+          "fields": {
+            "value": "gs://mle-trajectories-data/nyc_taxi_fare/input/train.csv.gz"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "c2c84f9a8ff8f1f3eab4cbadf59944bdc3af82f5f8aa64027c6b3d8b0bc51623": {
+          "op": "Call",
+          "fields": {
+            "func": {
+              "callable": "pandas.read_csv"
+            },
+            "args": {
+              "tuple": [
+                {
+                  "node": "ed664795f157330e52884e02e901cddb1b5985532ed6ee8c6d5ae3d31e51eacd"
+                }
+              ]
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "nrows",
+                  1000000
+                ]
+              ]
+            },
+            "globals": {
+              "mapping": []
+            },
+            "closure": {
+              "tuple": []
+            },
+            "defaults": {
+              "tuple": []
+            },
+            "kwdefaults": {
+              "mapping": []
+            },
+            "no_cache": false
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "3dd9d7d7374072bcc55881aeb27e88f5220f911d39134275abdf1f4386a979c4": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "c2c84f9a8ff8f1f3eab4cbadf59944bdc3af82f5f8aa64027c6b3d8b0bc51623"
+            },
+            "key": "fare_amount"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "948cc36ab36223ee6426e87692d91acc94515f325c5da77f08ab401743120cf5": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "3dd9d7d7374072bcc55881aeb27e88f5220f911d39134275abdf1f4386a979c4"
+            },
+            "right": 0,
+            "op": {
+              "callable": "_operator.gt"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "b029bd8ab3757b2b8969c96def0bedf7ad34850f383981d9de1d39bfd4fb9a99": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "3dd9d7d7374072bcc55881aeb27e88f5220f911d39134275abdf1f4386a979c4"
+            },
+            "right": 500.0,
+            "op": {
+              "callable": "_operator.le"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "776f8a0c56430ff61113963565de3ede9776bb8a2a04d09b754939928a507319": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "948cc36ab36223ee6426e87692d91acc94515f325c5da77f08ab401743120cf5"
+            },
+            "right": {
+              "node": "b029bd8ab3757b2b8969c96def0bedf7ad34850f383981d9de1d39bfd4fb9a99"
+            },
+            "op": {
+              "callable": "_operator.and_"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "1116837ffaf875f3de48ef24c98989bd32a773fc4ca686c7c6e5780c0c3fffcf": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "c2c84f9a8ff8f1f3eab4cbadf59944bdc3af82f5f8aa64027c6b3d8b0bc51623"
+            },
+            "key": "pickup_longitude"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "e162c34ab8f4d06d3fad624ff824efed697e97a45ee20954bd05259a9c7f8b83": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "1116837ffaf875f3de48ef24c98989bd32a773fc4ca686c7c6e5780c0c3fffcf"
+            },
+            "right": -75.0,
+            "op": {
+              "callable": "_operator.ge"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "7c2094b2a716c6d595602265f78c78e38cb9313cc41ca7a2db78ccce8b5f7599": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "776f8a0c56430ff61113963565de3ede9776bb8a2a04d09b754939928a507319"
+            },
+            "right": {
+              "node": "e162c34ab8f4d06d3fad624ff824efed697e97a45ee20954bd05259a9c7f8b83"
+            },
+            "op": {
+              "callable": "_operator.and_"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "18de98df965d2f598633a3fc9422e664c096e3f54759566846f901f88e976797": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "1116837ffaf875f3de48ef24c98989bd32a773fc4ca686c7c6e5780c0c3fffcf"
+            },
+            "right": -72.0,
+            "op": {
+              "callable": "_operator.le"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "b273aa1fcd6b3c908f8c13b8655370e01feb5116fd8d9238f8b777cb431ff5cb": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "7c2094b2a716c6d595602265f78c78e38cb9313cc41ca7a2db78ccce8b5f7599"
+            },
+            "right": {
+              "node": "18de98df965d2f598633a3fc9422e664c096e3f54759566846f901f88e976797"
+            },
+            "op": {
+              "callable": "_operator.and_"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "2f5595f1557e7799ce2fda936705181624ffc8930b3d9740de05aabfe8f69ae6": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "c2c84f9a8ff8f1f3eab4cbadf59944bdc3af82f5f8aa64027c6b3d8b0bc51623"
+            },
+            "key": "pickup_latitude"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "62cc9995ed451a24906920fa442ff3cd05873a5bbb75dbc0d718639e8b064a45": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "2f5595f1557e7799ce2fda936705181624ffc8930b3d9740de05aabfe8f69ae6"
+            },
+            "right": 40.0,
+            "op": {
+              "callable": "_operator.ge"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "125651d9bdeb2514078db3b4ef10f659e342e5821e9e07f68a958cc7fc97f1b3": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "b273aa1fcd6b3c908f8c13b8655370e01feb5116fd8d9238f8b777cb431ff5cb"
+            },
+            "right": {
+              "node": "62cc9995ed451a24906920fa442ff3cd05873a5bbb75dbc0d718639e8b064a45"
+            },
+            "op": {
+              "callable": "_operator.and_"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "0122495a79ff69e719f0f126c79aecddb1a2771928014c886caef590445a71b8": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "2f5595f1557e7799ce2fda936705181624ffc8930b3d9740de05aabfe8f69ae6"
+            },
+            "right": 42.0,
+            "op": {
+              "callable": "_operator.le"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "c215dbbb59fb4d6076b95db69d845ee6df83f51afc93d44495c9ba5a02aa4ad6": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "125651d9bdeb2514078db3b4ef10f659e342e5821e9e07f68a958cc7fc97f1b3"
+            },
+            "right": {
+              "node": "0122495a79ff69e719f0f126c79aecddb1a2771928014c886caef590445a71b8"
+            },
+            "op": {
+              "callable": "_operator.and_"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "6c4585c507f24c058f0a8c456ba8a16fa6b21b32692057c25185613ac391defe": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "c2c84f9a8ff8f1f3eab4cbadf59944bdc3af82f5f8aa64027c6b3d8b0bc51623"
+            },
+            "key": "dropoff_longitude"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "aafa4e55c7cde2da8e31cfe66816c3fa86378b245088276901b2764d0a30c7c6": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "6c4585c507f24c058f0a8c456ba8a16fa6b21b32692057c25185613ac391defe"
+            },
+            "right": -75.0,
+            "op": {
+              "callable": "_operator.ge"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "a17fe67df3a78af07fc3ef1bfe008065fd1baa1d752a1fa1040a538b56d2ff46": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "c215dbbb59fb4d6076b95db69d845ee6df83f51afc93d44495c9ba5a02aa4ad6"
+            },
+            "right": {
+              "node": "aafa4e55c7cde2da8e31cfe66816c3fa86378b245088276901b2764d0a30c7c6"
+            },
+            "op": {
+              "callable": "_operator.and_"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "d4ec1e0c75ca931e12c3c0689de2345b1b86bc552b1f3012eeadd1f214758e7a": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "6c4585c507f24c058f0a8c456ba8a16fa6b21b32692057c25185613ac391defe"
+            },
+            "right": -72.0,
+            "op": {
+              "callable": "_operator.le"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "0f0a2cd9a74124e8d8894e3f7f164e314eed0fe7690b059e62f7227b86d0d49b": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "a17fe67df3a78af07fc3ef1bfe008065fd1baa1d752a1fa1040a538b56d2ff46"
+            },
+            "right": {
+              "node": "d4ec1e0c75ca931e12c3c0689de2345b1b86bc552b1f3012eeadd1f214758e7a"
+            },
+            "op": {
+              "callable": "_operator.and_"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "deb19ac2ad2270532a46f53a7a770395506002e1ba6fc53db773e7c9cde01ba2": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "c2c84f9a8ff8f1f3eab4cbadf59944bdc3af82f5f8aa64027c6b3d8b0bc51623"
+            },
+            "key": "dropoff_latitude"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "33025c5cdd8639cd8e6e4c4aa27ee454bdfc2ed332cdbc00d745a3d7edbc455d": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "deb19ac2ad2270532a46f53a7a770395506002e1ba6fc53db773e7c9cde01ba2"
+            },
+            "right": 40.0,
+            "op": {
+              "callable": "_operator.ge"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "e6dd6318b5c01fc850a68369f8fc28732f614281a63fc6e7929ec93639cfb6f7": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "0f0a2cd9a74124e8d8894e3f7f164e314eed0fe7690b059e62f7227b86d0d49b"
+            },
+            "right": {
+              "node": "33025c5cdd8639cd8e6e4c4aa27ee454bdfc2ed332cdbc00d745a3d7edbc455d"
+            },
+            "op": {
+              "callable": "_operator.and_"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "b2754cb35f0aed004265600d8ed539b2318cbbf2be53417b751f4274487f6fe5": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "deb19ac2ad2270532a46f53a7a770395506002e1ba6fc53db773e7c9cde01ba2"
+            },
+            "right": 42.0,
+            "op": {
+              "callable": "_operator.le"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "cc2907e7c1036674c1d68ff70671e63f2d336f398ef6e25d9d76dcaa67e84fdc": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "e6dd6318b5c01fc850a68369f8fc28732f614281a63fc6e7929ec93639cfb6f7"
+            },
+            "right": {
+              "node": "b2754cb35f0aed004265600d8ed539b2318cbbf2be53417b751f4274487f6fe5"
+            },
+            "op": {
+              "callable": "_operator.and_"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "c5ff8bf7cd8d84194f1721dc9ceba6f4c9725432352100c8ff334cbcac651ea8": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "c2c84f9a8ff8f1f3eab4cbadf59944bdc3af82f5f8aa64027c6b3d8b0bc51623"
+            },
+            "key": "passenger_count"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "6f181def7c3fd82c630b08fa9de9159eceff0d68376578a7150424c9d38467ad": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "c5ff8bf7cd8d84194f1721dc9ceba6f4c9725432352100c8ff334cbcac651ea8"
+            },
+            "right": 1,
+            "op": {
+              "callable": "_operator.ge"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "4a903269a690d214dabfc87c25b9b4d389e34c8bdb9dff4673998d2e347470a7": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "cc2907e7c1036674c1d68ff70671e63f2d336f398ef6e25d9d76dcaa67e84fdc"
+            },
+            "right": {
+              "node": "6f181def7c3fd82c630b08fa9de9159eceff0d68376578a7150424c9d38467ad"
+            },
+            "op": {
+              "callable": "_operator.and_"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "a1a57b6dc2b5d96c0ac95fdbc4afafa03dd706f66f048fd0a4969450a593fad5": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "c5ff8bf7cd8d84194f1721dc9ceba6f4c9725432352100c8ff334cbcac651ea8"
+            },
+            "right": 6,
+            "op": {
+              "callable": "_operator.le"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "9d33a1b534ec5cea5b2a61002f4704ba88c6b604f19b3967274738a98f4175e7": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "4a903269a690d214dabfc87c25b9b4d389e34c8bdb9dff4673998d2e347470a7"
+            },
+            "right": {
+              "node": "a1a57b6dc2b5d96c0ac95fdbc4afafa03dd706f66f048fd0a4969450a593fad5"
+            },
+            "op": {
+              "callable": "_operator.and_"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "7bac06f0cfe598bea51e3815836ee0962d1dc46cfd95048abff19b2fce0dd32a": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "9d33a1b534ec5cea5b2a61002f4704ba88c6b604f19b3967274738a98f4175e7"
+            },
+            "method_name": "fillna",
+            "args": {
+              "tuple": [
+                false
+              ]
+            },
+            "kwargs": {
+              "mapping": []
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "94dbe0d770ef598417f3be14b57d759259ae3db4f58d364bbe797fc9b7f10a01": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "c2c84f9a8ff8f1f3eab4cbadf59944bdc3af82f5f8aa64027c6b3d8b0bc51623"
+            },
+            "key": {
+              "node": "7bac06f0cfe598bea51e3815836ee0962d1dc46cfd95048abff19b2fce0dd32a"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "eb46901c2d6fc15c3cf04ddcc63f461c0d87b8699c89b015980eaedff8c0f159": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "94dbe0d770ef598417f3be14b57d759259ae3db4f58d364bbe797fc9b7f10a01"
+            },
+            "method_name": "reset_index",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "drop",
+                  true
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "78ea94f28b4999dd809307c4c8cbd4b307a0b3834ae53246882c0757550042b1": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "eb46901c2d6fc15c3cf04ddcc63f461c0d87b8699c89b015980eaedff8c0f159"
+            },
+            "method_name": "drop",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "columns",
+                  {
+                    "list": [
+                      "fare_amount"
+                    ]
+                  }
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "e80ea45ed1e0c998fb85653c30aace03c3f697f2c9578dfe483080b8bc6bdecc": {
+          "op": "SplitX",
+          "fields": {
+            "X": {
+              "node": "78ea94f28b4999dd809307c4c8cbd4b307a0b3834ae53246882c0757550042b1"
+            },
+            "cv": {
+              "splitter": "sklearn.model_selection._split.KFold",
+              "state": {
+                "mapping": [
+                  [
+                    "n_splits",
+                    5
+                  ],
+                  [
+                    "shuffle",
+                    true
+                  ],
+                  [
+                    "random_state",
+                    42
+                  ]
+                ]
+              }
+            },
+            "split_kwargs": {
+              "mapping": []
+            }
+          },
+          "is_X": true,
+          "is_y": false
+        },
+        "afe82f7e3b6422ca75794273b7929d5b854f80738dd47ca35a5ce0efe96f4df3": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "eb46901c2d6fc15c3cf04ddcc63f461c0d87b8699c89b015980eaedff8c0f159"
+            },
+            "key": "fare_amount"
+          },
+          "is_X": false,
+          "is_y": true
+        }
+      }
+    },
+    "scoring": "neg_root_mean_squared_error",
+    "rows": 975678,
+    "fold_fingerprint": "19d6ba9aa42057a76d87434f1c2bd2fc1f0f45051c2c959783415bb0e2e8fe03",
+    "audit": {
+      "rows": 975678,
+      "folds": 5,
+      "labels_missing": 0,
+      "row_keys": "not declared",
+      "fold_sizes": [
+        {
+          "train": 780542,
+          "test": 195136
+        },
+        {
+          "train": 780542,
+          "test": 195136
+        },
+        {
+          "train": 780542,
+          "test": 195136
+        },
+        {
+          "train": 780543,
+          "test": 195135
+        },
+        {
+          "train": 780543,
+          "test": 195135
+        }
+      ]
+    },
+    "version": 3,
+    "spec": {
+      "scoring": "neg_root_mean_squared_error",
+      "cv": "KFold",
+      "folds": 5,
+      "seed": 42,
+      "group_column": null,
+      "time_column": null,
+      "rationale": "The test set samples rides randomly across the entire time period (2009 to 2015) without group identifiers, matching a standard 5-fold cross-validation scheme. Scoring uses neg_root_mean_squared_error to directly evaluate RMSE as specified by the task metric."
+    },
+    "folds_file": "evaluation/folds.npz",
+    "setup_source": "import pandas as pd\nfrom sklearn.model_selection import KFold\nimport skrub\nTRAIN_PATH = 'gs://mle-trajectories-data/nyc_taxi_fare/input/train.csv.gz'\n\ndef locked_setup_entry():\n    train = skrub.as_data_op(TRAIN_PATH).skb.apply_func(pd.read_csv, nrows=1000000)\n    valid_mask = ((train['fare_amount'] > 0) & (train['fare_amount'] <= 500.0) & (train['pickup_longitude'] >= -75.0) & (train['pickup_longitude'] <= -72.0) & (train['pickup_latitude'] >= 40.0) & (train['pickup_latitude'] <= 42.0) & (train['dropoff_longitude'] >= -75.0) & (train['dropoff_longitude'] <= -72.0) & (train['dropoff_latitude'] >= 40.0) & (train['dropoff_latitude'] <= 42.0) & (train['passenger_count'] >= 1) & (train['passenger_count'] <= 6)).fillna(False)\n    train_clean = train[valid_mask].reset_index(drop=True)\n    cv = KFold(n_splits=5, shuffle=True, random_state=42)\n    split_kwargs = {}\n    y = train_clean['fare_amount'].skb.mark_as_y()\n    X = train_clean.drop(columns=['fare_amount']).skb.mark_as_X(cv=cv, split_kwargs=split_kwargs)\n    return {'X': X, 'y': y, 'scoring': 'neg_root_mean_squared_error'}\nlocked_setup_helper = locked_setup_entry\n\ndef build_evaluation():\n    return locked_setup_entry()\n",
+    "input_assumption": "static/frozen; content checks out of scope",
+    "id": "f0c170258981c95fe2824b913e9a1008e4f499ce5c599ceb6ddcfb3bed09097c"
+  }
+}

@@ -1,0 +1,3009 @@
+{
+  "root": "root",
+  "candidates": [
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": 0.7979730002639833,
+      "std": 0.00783628394376116,
+      "fold_scores": [
+        0.7872749147975349,
+        0.8008171987734488,
+        0.8058268872209662
+      ],
+      "mean_fit_time": 205.0085550149282,
+      "mean_score_time": 89.7131113211314,
+      "id": "expansion_9a85b3316807_variant_1",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4"
+      ],
+      "batch_id": "expansion_9a85b3316807",
+      "description": "Establish a CUDA multilabel neural-network candidate on the locked folds. Hypothesis: hostname character patterns, geography, and label-free graph observables reproduce the useful signal demonstrated by the pre-lock MLP curve (Recall@10 0.791325), while inverse-cardinality-weighted BCE prioritizes domain-averaged recall rather than frequent trackers or high-cardinality domains. This is the first scored family baseline, not a hyperparameter sweep; subsequent root candidates should compare other model families.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_9a85b3316807/attempt_1f691a38bb18/plan.py",
+      "source_sha256": "bc77b5f8e05526d8ab4e4871a8200b75313e126095a7b47e685567a076d6e834"
+    },
+    {
+      "index": 0,
+      "status": "failed",
+      "score": null,
+      "configuration": {},
+      "configuration_description": {},
+      "error": "ValueError: \nAll the 3 fits failed.\nIt is very likely that your model is misconfigured.\nYou can try to debug the error by setting error_score='raise'.\n\nBelow are more details about the failures:\n--------------------------------------------------------------------------------\n3 fits failed with the following error:\nTraceback (most recent call last):\n  File \"/home/estrauss-ldap/repos/nano-mle/.venv/lib/python3.14/site-packages/sklearn/model_selection/_validation.py\", line 855, in _fit_and_score\n    estimator.fit(X_train, y_train, **fit_params)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/estrauss-ldap/repos/nano-mle/.venv/lib/python3.14/site-packages/skrub/_data_ops/_estimator.py\", line 336, in f\n    result = self._eval_in_mode(name, *args, **kwargs)\n  File \"/home/estrauss-ldap/repos/nano-mle/.venv/lib/python3.14/site-packages/skrub/_data_ops/_estimator.py\", line 891, in _eval_in_mode\n    result = evaluate(self.data_op, mode, self._get_env(X, y), clear=True)\n  File \"/home/estrauss-ldap/repos/nano-mle/.venv/lib/python3.14/site-packages/skrub/_data_ops/_evaluation.py\", line 524, in evaluate\n    return _Evaluator(mode=mode, environment=environment, callbacks=callbacks).run(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        data_op\n        ^^^^^^^\n    )\n    ^\n  File \"/home/estrauss-ldap/repos/nano-mle/.venv/lib/python3.14/site-packages/skrub/_data_ops/_evaluation.py\", line 345, in run\n    return super().run(data_op)\n           ~~~~~~~~~~~^^^^^^^^^\n  File \"/home/estrauss-ldap/repos/nano-mle/.venv/lib/python3.14/site-packages/skrub/_data_ops/_evaluation.py\", line 231, in run\n    step()\n    ~~~~^^\n  File \"/home/estrauss-ldap/repos/nano-mle/.venv/lib/python3.14/site-packages/skrub/_data_ops/_evaluation.py\", line 213, in step\n    new_top = top.generator.send(last_result)\n  File \"/home/estrauss-ldap/repos/nano-mle/.venv/lib/python3.14/site-packages/skrub/_data_ops/_evaluation.py\", line 383, in handle_data_op\n    result = yield from self._eval_data_op(data_op)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/estrauss-ldap/repos/nano-mle/.venv/lib/python3.14/site-packages/skrub/_data_ops/_evaluation.py\", line 396, in _eval_data_op\n    yield from impl.eval(mode=self.mode, environment=self.environment)\n  File \"/home/estrauss-ldap/repos/nano-mle/.venv/lib/python3.14/site-packages/skrub/_data_ops/_data_ops.py\", line 1569, in eval\n    self.estimator_, result, self.estimator_id_ = _MEMORY.call_fitting_method(\n                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        self.estimator_, method_name, args, kwargs, no_cache=no_cache\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/estrauss-ldap/repos/nano-mle/.venv/lib/python3.14/site-packages/skrub/_data_ops/_caching.py\", line 134, in call_fitting_method\n    result = getattr(estimator, method_name)(*args, **kwargs)\n  File \"/home/estrauss-ldap/repos/nano-mle/workspaces/sol-trackers-full-16h-v2-20261005/run/artifacts/expansion_2e8d84fc50df/attempt_89c4a4d01177/plan.py\", line 133, in fit\n    self.model_.fit(\n    ~~~~~~~~~~~~~~~^\n        frame,\n        ^^^^^^\n    ...<2 lines>...\n        cat_features=['tld', 'category'],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/estrauss-ldap/repos/nano-mle/.venv/lib/python3.14/site-packages/catboost/core.py\", line 5547, in fit\n    self._fit(X, y, cat_features, text_features, embedding_features, None, graph, sample_weight, None, None, None, None, baseline, use_best_model,\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n              eval_set, verbose, logging_level, plot, plot_file, column_description, verbose_eval, metric_period,\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n              silent, early_stopping_rounds, save_snapshot, snapshot_file, snapshot_interval, init_model, callbacks, log_cout, log_cerr)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/estrauss-ldap/repos/nano-mle/.venv/lib/python3.14/site-packages/catboost/core.py\", line 2701, in _fit\n    train_params = self._prepare_train_params(\n        X=X, y=y, cat_features=cat_features, text_features=text_features, embedding_features=embedding_features,\n    ...<6 lines>...\n        callbacks=callbacks\n    )\n  File \"/home/estrauss-ldap/repos/nano-mle/.venv/lib/python3.14/site-packages/catboost/core.py\", line 2627, in _prepare_train_params\n    _check_train_params(params)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"_catboost.pyx\", line 7029, in _catboost._check_train_params\n  File \"_catboost.pyx\", line 7051, in _catboost._check_train_params\n_catboost.CatBoostError: catboost/private/libs/options/cat_feature_options.cpp:268: Error in one_hot_max_size: maximum value of one-hot-encoding is 256\nEvaluation of node <Apply WeightedMultilabelTrees> failed. See above for full traceback. This node was defined here:\n      File \"/home/estrauss-ldap/repos/nano-mle/workspaces/sol-trackers-full-16h-v2-20261005/run/artifacts/expansion_2e8d84fc50df/attempt_89c4a4d01177/plan.py\", line 258, in build\n        prediction = X.skb.apply(WeightedMultilabelTrees(), y=setup['y'])\n",
+      "id": "expansion_2e8d84fc50df_variant_1",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4"
+      ],
+      "batch_id": "expansion_2e8d84fc50df",
+      "description": "Establish a GPU gradient-boosted tree family from root, rather than tuning the neural network. Hypothesis: trees capture nonlinear interactions between geography, hostname structure, graph connectivity, and neighbourhood categories that the existing MLP may miss, providing complementary predictions. The neural baseline scores 0.797973 \u00b1 0.007836; evaluate the new family on identical locked folds and treat differences within that spread as inconclusive. Use inverse-cardinality-weighted multilabel log loss: its population-optimal scores rank trackers by expected domain-normalized relevance, matching the ordering rewarded by Recall@10.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_2e8d84fc50df/attempt_89c4a4d01177/plan.py",
+      "source_sha256": "75d6e58bdca6fe4893c691d54fdf3088946f49449d1f8d26d7b959ae0273ccfb"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "linear_l2": 0
+      },
+      "configuration_description": {
+        "linear_l2": "l2_0_0001"
+      },
+      "score": 0.8452669113430143,
+      "std": 0.004434780045472608,
+      "fold_scores": [
+        0.8390076015036734,
+        0.8487381673881673,
+        0.848054965137202
+      ],
+      "mean_fit_time": 270.4657247861226,
+      "mean_score_time": 128.75735330581665,
+      "id": "expansion_4eb94a5a4098_variant_1",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4"
+      ],
+      "batch_id": "expansion_4eb94a5a4098",
+      "description": "Establish a learned linear relational family from root. Hypothesis: domains linked to similar externally labelled domains share tracker usage, providing signal complementary to hostname-based neural predictions. Fit a CUDA multilabel logistic model on one-hop neighbour tracker profiles and label-free domain metadata. The neural baseline is 0.797973 \u00b1 0.007836 Recall@10; compare on the unchanged locked folds and treat differences within fold spread as inconclusive. The failed tree fit supplies no performance evidence.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_4eb94a5a4098/attempt_076cc08fa365/plan.py",
+      "source_sha256": "1655302052159351a4e495117fac46bc0c273146234173b19d5b9b6436c6520b"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "linear_l2": 1
+      },
+      "configuration_description": {
+        "linear_l2": "l2_0_001"
+      },
+      "score": 0.8415005882289938,
+      "std": 0.005831226825897826,
+      "fold_scores": [
+        0.8332569195467415,
+        0.8454320165945166,
+        0.8458128285457233
+      ],
+      "mean_fit_time": 269.9084366162618,
+      "mean_score_time": 128.47826290130615,
+      "id": "expansion_4eb94a5a4098_variant_2",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4"
+      ],
+      "batch_id": "expansion_4eb94a5a4098",
+      "description": "Establish a learned linear relational family from root. Hypothesis: domains linked to similar externally labelled domains share tracker usage, providing signal complementary to hostname-based neural predictions. Fit a CUDA multilabel logistic model on one-hop neighbour tracker profiles and label-free domain metadata. The neural baseline is 0.797973 \u00b1 0.007836 Recall@10; compare on the unchanged locked folds and treat differences within fold spread as inconclusive. The failed tree fit supplies no performance evidence.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_4eb94a5a4098/attempt_076cc08fa365/plan.py",
+      "source_sha256": "1655302052159351a4e495117fac46bc0c273146234173b19d5b9b6436c6520b"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": 0.8648372862968644,
+      "std": 0.004010614514030861,
+      "fold_scores": [
+        0.8593648111649272,
+        0.8688644751082251,
+        0.866282572617441
+      ],
+      "mean_fit_time": 269.39213434855145,
+      "mean_score_time": 127.96040399869283,
+      "id": "expansion_03b365ebffa6_variant_1",
+      "parent_id": "expansion_4eb94a5a4098_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4"
+      ],
+      "batch_id": "expansion_03b365ebffa6",
+      "description": "Replace the parent's linear relational learner with a CUDA residual multilabel MLP, keeping its features and locked evaluation unchanged. Hypothesis: nonlinear interactions between incoming and outgoing tracker profiles, neighbourhood coverage, and TLD improve tracker ordering beyond the linear parent's Recall@10 of 0.845267 \u00b1 0.004435. The earlier hostname MLP used different evidence, so its lower score does not test this hypothesis. This is a model-family comparison, not another regularization sweep.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_03b365ebffa6/attempt_7dfc8eb95d87/plan.py",
+      "source_sha256": "87bd940079bbe43c0d3e97769102698175c7fb6932cdb3730681ee83ecf05f58"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "hostname_signal": 0
+      },
+      "configuration_description": {
+        "hostname_signal": "relational_only"
+      },
+      "score": 0.8648372862968644,
+      "std": 0.004010614514030861,
+      "fold_scores": [
+        0.8593648111649272,
+        0.8688644751082251,
+        0.866282572617441
+      ],
+      "mean_fit_time": 299.7066767215729,
+      "mean_score_time": 128.5336876710256,
+      "id": "expansion_728623f58d1d_variant_1",
+      "parent_id": "expansion_03b365ebffa6_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4",
+        "finding_1d6e3956bcc0",
+        "finding_ff8e14259cc6",
+        "finding_edca7cc48d68",
+        "finding_27a71df1b55c",
+        "finding_30517f4bae6b",
+        "finding_b8a824505097"
+      ],
+      "batch_id": "expansion_728623f58d1d",
+      "description": "Add learned hostname character signal to the selected relational residual MLP. Hypothesis: lexical patterns supply complementary tracker evidence beyond neighbour profiles and TLD, improving the parent's Recall@10 of 0.864837 \u00b1 0.004011. The independently learned hostname-based candidate scored 0.797973, supporting this signal source but not proving complementarity. Approximately 7% of validation and target domains have no hyperlinks; test this slice without assuming it has higher error. Change only the hostname feature block, retaining the objective, relational features, training schedule, population, and folds.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_728623f58d1d/attempt_b9355fff1e35/plan.py",
+      "source_sha256": "a84f028b0126a22c67ced1a381b4a46166bb5a24620994c033ebbc4929e6b228"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "hostname_signal": 1
+      },
+      "configuration_description": {
+        "hostname_signal": "relational_plus_character_ngrams"
+      },
+      "score": 0.8652270902429184,
+      "std": 0.002455165975358645,
+      "fold_scores": [
+        0.8617823156268396,
+        0.8673261814574315,
+        0.8665727736444842
+      ],
+      "mean_fit_time": 336.01379108428955,
+      "mean_score_time": 128.67173759142557,
+      "id": "expansion_728623f58d1d_variant_2",
+      "parent_id": "expansion_03b365ebffa6_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4",
+        "finding_1d6e3956bcc0",
+        "finding_ff8e14259cc6",
+        "finding_edca7cc48d68",
+        "finding_27a71df1b55c",
+        "finding_30517f4bae6b",
+        "finding_b8a824505097"
+      ],
+      "batch_id": "expansion_728623f58d1d",
+      "description": "Add learned hostname character signal to the selected relational residual MLP. Hypothesis: lexical patterns supply complementary tracker evidence beyond neighbour profiles and TLD, improving the parent's Recall@10 of 0.864837 \u00b1 0.004011. The independently learned hostname-based candidate scored 0.797973, supporting this signal source but not proving complementarity. Approximately 7% of validation and target domains have no hyperlinks; test this slice without assuming it has higher error. Change only the hostname feature block, retaining the objective, relational features, training schedule, population, and folds.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_728623f58d1d/attempt_b9355fff1e35/plan.py",
+      "source_sha256": "a84f028b0126a22c67ced1a381b4a46166bb5a24620994c033ebbc4929e6b228"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "retrieval_objective": 0
+      },
+      "configuration_description": {
+        "retrieval_objective": "inverse_cardinality_bce"
+      },
+      "score": 0.8652270902429184,
+      "std": 0.002455165975358645,
+      "fold_scores": [
+        0.8617823156268396,
+        0.8673261814574315,
+        0.8665727736444842
+      ],
+      "mean_fit_time": 337.4810411930084,
+      "mean_score_time": 127.1950204372406,
+      "id": "expansion_77b388a6fe82_variant_1",
+      "parent_id": "expansion_728623f58d1d_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4",
+        "finding_1d6e3956bcc0",
+        "finding_ff8e14259cc6",
+        "finding_edca7cc48d68",
+        "finding_27a71df1b55c",
+        "finding_30517f4bae6b",
+        "finding_b8a824505097"
+      ],
+      "batch_id": "expansion_77b388a6fe82",
+      "description": "Test domain-normalized listwise softmax loss on the selected relational-plus-hostname residual MLP. Hypothesis: allocating learning effort to relative tracker scores improves finite-budget top-ten retrieval compared with independent label-probability fitting. The parent's Recall@10 is 0.865227 \u00b1 0.002455; the hostname gain of 0.000390 is inconclusive. Existing inverse-cardinality-weighted BCE already has a population-optimal ordering consistent with domain-averaged recall, so this experiment tests optimization and inductive bias, not a correction of an inherently misaligned baseline. For normalized positive targets, softmax cross-entropy learns expected domain-normalized tracker relevance directly. The approximately 0.9983 validation cardinality ceiling supports pursuing better retrieval rather than changing the ten-guess limit.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_77b388a6fe82/attempt_49e18f8a9d0f/plan.py",
+      "source_sha256": "220ef99e3d8b0f0d3d8ac35388400816570eafcc81261d373cf76a458e32c53d"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "retrieval_objective": 1
+      },
+      "configuration_description": {
+        "retrieval_objective": "normalized_positive_softmax"
+      },
+      "score": 0.8646230863764145,
+      "std": 0.001261898457487002,
+      "fold_scores": [
+        0.8631398722149883,
+        0.8662241341991341,
+        0.864505252715121
+      ],
+      "mean_fit_time": 333.3565691312154,
+      "mean_score_time": 126.88915634155273,
+      "id": "expansion_77b388a6fe82_variant_2",
+      "parent_id": "expansion_728623f58d1d_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4",
+        "finding_1d6e3956bcc0",
+        "finding_ff8e14259cc6",
+        "finding_edca7cc48d68",
+        "finding_27a71df1b55c",
+        "finding_30517f4bae6b",
+        "finding_b8a824505097"
+      ],
+      "batch_id": "expansion_77b388a6fe82",
+      "description": "Test domain-normalized listwise softmax loss on the selected relational-plus-hostname residual MLP. Hypothesis: allocating learning effort to relative tracker scores improves finite-budget top-ten retrieval compared with independent label-probability fitting. The parent's Recall@10 is 0.865227 \u00b1 0.002455; the hostname gain of 0.000390 is inconclusive. Existing inverse-cardinality-weighted BCE already has a population-optimal ordering consistent with domain-averaged recall, so this experiment tests optimization and inductive bias, not a correction of an inherently misaligned baseline. For normalized positive targets, softmax cross-entropy learns expected domain-normalized tracker relevance directly. The approximately 0.9983 validation cardinality ceiling supports pursuing better retrieval rather than changing the ten-guess limit.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_77b388a6fe82/attempt_49e18f8a9d0f/plan.py",
+      "source_sha256": "220ef99e3d8b0f0d3d8ac35388400816570eafcc81261d373cf76a458e32c53d"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": 0.8323667937755399,
+      "std": 0.003349942113074127,
+      "fold_scores": [
+        0.8281032403827683,
+        0.8362873556998557,
+        0.8327097852439959
+      ],
+      "mean_fit_time": 477.4313720067342,
+      "mean_score_time": 127.23469177881877,
+      "id": "expansion_5ab9f9b22745_variant_1",
+      "parent_id": "expansion_728623f58d1d_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4",
+        "finding_1d6e3956bcc0",
+        "finding_ff8e14259cc6",
+        "finding_edca7cc48d68",
+        "finding_27a71df1b55c",
+        "finding_30517f4bae6b",
+        "finding_b8a824505097"
+      ],
+      "batch_id": "expansion_5ab9f9b22745",
+      "description": "Replace the selected residual MLP with GPU multi-output gradient-boosted trees. Hypothesis: threshold-based interactions between incoming/outgoing tracker profiles, coverage, and geography provide a useful alternative inductive bias. The linear-to-MLP change improved Recall@10 by 0.01957, whereas adding hostname signal and changing to softmax loss produced differences below fold noise; another neural tuning sweep is therefore not justified. The earlier tree attempt failed before scoring and supplies no evidence against this family. Compare against the selected parent's 0.865227 \u00b1 0.002455 and the relational-only MLP's 0.864837 \u00b1 0.004011, acknowledging that trees will not consume the learned hostname embedding.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_5ab9f9b22745/attempt_257adf5c2032/plan.py",
+      "source_sha256": "24209bf0ff49860477ee8e24f7bcf7e8aa4e26a155c8011d71a1d07b046c219f"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "two_hop_evidence": 0
+      },
+      "configuration_description": {
+        "two_hop_evidence": "shared_destination_only"
+      },
+      "score": 0.8794452363025118,
+      "std": 0.0007060212610187196,
+      "fold_scores": [
+        0.8802084675085837,
+        0.8796211219336219,
+        0.87850611946533
+      ],
+      "mean_fit_time": 634.2294631799062,
+      "mean_score_time": 400.1842433611552,
+      "id": "expansion_00a937188bb8_variant_1",
+      "parent_id": "expansion_728623f58d1d_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4",
+        "finding_1d6e3956bcc0",
+        "finding_ff8e14259cc6",
+        "finding_edca7cc48d68",
+        "finding_27a71df1b55c",
+        "finding_30517f4bae6b",
+        "finding_b8a824505097",
+        "finding_ef0363c61acf",
+        "finding_ac1707c23b2f",
+        "finding_517e0d8bc208",
+        "finding_c3a7d0c30796",
+        "finding_7e41d4c57c68",
+        "finding_73c2cff6994a",
+        "finding_f594649c80c6",
+        "finding_880d1c994aff"
+      ],
+      "batch_id": "expansion_00a937188bb8",
+      "description": "Add bounded shared-neighbour tracker profiles to the selected CUDA residual MLP. Hypothesis: websites sharing hyperlink destinations or sources supply complementary tracker evidence beyond the parent's one-hop profiles. Exploration_e27a0cf3248d found shared-destination Recall@10 of 0.831\u20130.839 on covered validation domains and shared-source recall of 0.777\u20130.782, with target coverage of 72.4% and 86.1%, respectively. Both recovered substantial true-tracker relevance outside diagnostic one-hop guesses, but that comparator was not the learned parent, so learned-model improvement remains unproven. Compare against the parent's 0.865227 \u00b1 0.002455 on unchanged locked folds.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_00a937188bb8/attempt_c349c2ae26e8/plan.py",
+      "source_sha256": "2d6f16e49f58c46499d5341f5217f80741db90afcb39dd3c5d11d4ebc52fccec"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "two_hop_evidence": 1
+      },
+      "configuration_description": {
+        "two_hop_evidence": "shared_destination_and_source"
+      },
+      "score": 0.8838668893499002,
+      "std": 0.0009614875864183428,
+      "fold_scores": [
+        0.8825166244251964,
+        0.8844031836219336,
+        0.8846808600025705
+      ],
+      "mean_fit_time": 652.4624671141306,
+      "mean_score_time": 396.9476758639018,
+      "id": "expansion_00a937188bb8_variant_2",
+      "parent_id": "expansion_728623f58d1d_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4",
+        "finding_1d6e3956bcc0",
+        "finding_ff8e14259cc6",
+        "finding_edca7cc48d68",
+        "finding_27a71df1b55c",
+        "finding_30517f4bae6b",
+        "finding_b8a824505097",
+        "finding_ef0363c61acf",
+        "finding_ac1707c23b2f",
+        "finding_517e0d8bc208",
+        "finding_c3a7d0c30796",
+        "finding_7e41d4c57c68",
+        "finding_73c2cff6994a",
+        "finding_f594649c80c6",
+        "finding_880d1c994aff"
+      ],
+      "batch_id": "expansion_00a937188bb8",
+      "description": "Add bounded shared-neighbour tracker profiles to the selected CUDA residual MLP. Hypothesis: websites sharing hyperlink destinations or sources supply complementary tracker evidence beyond the parent's one-hop profiles. Exploration_e27a0cf3248d found shared-destination Recall@10 of 0.831\u20130.839 on covered validation domains and shared-source recall of 0.777\u20130.782, with target coverage of 72.4% and 86.1%, respectively. Both recovered substantial true-tracker relevance outside diagnostic one-hop guesses, but that comparator was not the learned parent, so learned-model improvement remains unproven. Compare against the parent's 0.865227 \u00b1 0.002455 on unchanged locked folds.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_00a937188bb8/attempt_c349c2ae26e8/plan.py",
+      "source_sha256": "2d6f16e49f58c46499d5341f5217f80741db90afcb39dd3c5d11d4ebc52fccec"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": 0.8821205770192999,
+      "std": 0.0011760180013357952,
+      "fold_scores": [
+        0.8815720407409068,
+        0.8837545725108226,
+        0.8810351178061704
+      ],
+      "mean_fit_time": 667.9013523260752,
+      "mean_score_time": 405.86269187927246,
+      "id": "expansion_0536ffa28893_variant_1",
+      "parent_id": "expansion_00a937188bb8_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4",
+        "finding_1d6e3956bcc0",
+        "finding_ff8e14259cc6",
+        "finding_edca7cc48d68",
+        "finding_27a71df1b55c",
+        "finding_30517f4bae6b",
+        "finding_b8a824505097",
+        "finding_ef0363c61acf",
+        "finding_ac1707c23b2f",
+        "finding_517e0d8bc208",
+        "finding_c3a7d0c30796",
+        "finding_7e41d4c57c68",
+        "finding_73c2cff6994a",
+        "finding_f594649c80c6",
+        "finding_880d1c994aff"
+      ],
+      "batch_id": "expansion_0536ffa28893",
+      "description": "Replace equal averaging of covered two-hop intermediaries with degree-based information weighting. Hypothesis: widely shared hyperlink hubs dilute tracker evidence, whereas less ubiquitous hubs identify more specific website communities. Both two-hop blocks improved the learned model, but their covered profiles frequently span nearly all 355 trackers; exploration_e27a0cf3248d also found intermediaries with over a million external terminals. Test whether weighting hub specificity improves ordering beyond the selected parent's Recall@10 of 0.883867 \u00b1 0.000961. This isolates evidence weighting; it does not test removal of parquet-order truncation.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_0536ffa28893/attempt_9fcc105bc8cd/plan.py",
+      "source_sha256": "10abb5d03fe4380799850de071644bd03ab7e4fdb2eea2234fe58e598fd9866c"
+    },
+    {
+      "index": 0,
+      "status": "failed",
+      "score": null,
+      "configuration": {},
+      "error": "TypeError: cannot create expression literal for value of type type.\n\nHint: Pass `allow_object=True` to accept any value and create a literal of type Object.",
+      "id": "expansion_ea3b76dfad30_variant_1",
+      "parent_id": "expansion_00a937188bb8_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4",
+        "finding_1d6e3956bcc0",
+        "finding_ff8e14259cc6",
+        "finding_edca7cc48d68",
+        "finding_27a71df1b55c",
+        "finding_30517f4bae6b",
+        "finding_b8a824505097",
+        "finding_ef0363c61acf",
+        "finding_ac1707c23b2f",
+        "finding_517e0d8bc208",
+        "finding_c3a7d0c30796",
+        "finding_7e41d4c57c68",
+        "finding_73c2cff6994a",
+        "finding_f594649c80c6",
+        "finding_880d1c994aff"
+      ],
+      "batch_id": "expansion_ea3b76dfad30",
+      "description": "Replace parquet-order truncation with deterministic hash-based neighbour sampling in both two-hop blocks. Hypothesis: source-order selection systematically omits useful communities; approximately 21\u201324% of focal domains and 17\u201320% of intermediaries are truncated (finding_ac1707c23b2f). A representative bounded sample may improve Recall@10 without increasing graph volume. Compare against the selected parent's 0.883867 \u00b1 0.000961 on unchanged locked folds. The unsuccessful specificity-weighting experiment does not test this sampling hypothesis.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_ea3b76dfad30/attempt_475f9384bfe2/plan.py",
+      "source_sha256": "35ae9d4faff236649ca8a44af2b160047afb3c939c48d77730192b1727b02e50"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": 0.8831580844973453,
+      "std": 0.0024076989096302,
+      "fold_scores": [
+        0.8799718217498016,
+        0.8857910804473303,
+        0.8837113512949041
+      ],
+      "mean_fit_time": 1294.1932685375214,
+      "mean_score_time": 1019.2442547480265,
+      "id": "expansion_4365594765e3_variant_1",
+      "parent_id": "expansion_00a937188bb8_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4",
+        "finding_1d6e3956bcc0",
+        "finding_ff8e14259cc6",
+        "finding_edca7cc48d68",
+        "finding_27a71df1b55c",
+        "finding_30517f4bae6b",
+        "finding_b8a824505097",
+        "finding_ef0363c61acf",
+        "finding_ac1707c23b2f",
+        "finding_517e0d8bc208",
+        "finding_c3a7d0c30796",
+        "finding_7e41d4c57c68",
+        "finding_73c2cff6994a",
+        "finding_f594649c80c6",
+        "finding_880d1c994aff"
+      ],
+      "batch_id": "expansion_4365594765e3",
+      "description": "Test source-order-independent bounded neighbourhood sampling on the selected CUDA residual MLP. Hypothesis: deterministic uniform hash sampling recovers more representative communities than taking the first parquet rows, improving Recall@10 beyond 0.883867 \u00b1 0.000961. Finding_ac1707c23b2f shows truncation affects approximately 21\u201324% of focal domains and 17\u201320% of intermediaries. The previous sampling experiment failed before scoring, so this hypothesis remains untested; specificity weighting scored lower and addresses a different mechanism. Change only neighbour selection, preserving the locked evaluation, model, loss, normalization and neighbourhood caps.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_4365594765e3/attempt_f5cfba7f574f/plan.py",
+      "source_sha256": "bcb1df9b8a860ab4b01eda21dc07bc84d4d7a744ea2a9ef6b077debe19d4ec43"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": 0.8833209513282269,
+      "std": 0.0025971461407179783,
+      "fold_scores": [
+        0.8797131503257664,
+        0.885721158008658,
+        0.8845285456502562
+      ],
+      "mean_fit_time": 677.3056373596191,
+      "mean_score_time": 399.6509751478831,
+      "id": "expansion_de4b02b79e03_variant_1",
+      "parent_id": "expansion_00a937188bb8_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4",
+        "finding_1d6e3956bcc0",
+        "finding_ff8e14259cc6",
+        "finding_edca7cc48d68",
+        "finding_27a71df1b55c",
+        "finding_30517f4bae6b",
+        "finding_b8a824505097",
+        "finding_ef0363c61acf",
+        "finding_ac1707c23b2f",
+        "finding_517e0d8bc208",
+        "finding_c3a7d0c30796",
+        "finding_7e41d4c57c68",
+        "finding_73c2cff6994a",
+        "finding_f594649c80c6",
+        "finding_880d1c994aff"
+      ],
+      "batch_id": "expansion_de4b02b79e03",
+      "description": "Test domain-normalized listwise softmax training on the selected two-hop residual MLP in one configuration. Hypothesis: competition among tracker scores makes better use of the complementary relational evidence for top-ten retrieval than independent BCE optimization. The selected parent scores 0.883867 \u00b1 0.000961; neighbourhood sampling and specificity weighting did not improve it. The earlier softmax experiment scored 0.864623 versus 0.865227 on weaker one-hop evidence, an inconclusive difference that does not establish its effect here. Inverse-cardinality BCE already supports the population-optimal ordering for domain-averaged recall, so this tests optimization and inductive bias, not correction of an inherently misaligned loss. No assumption is made about missed trackers being near rank ten.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_de4b02b79e03/attempt_061ffa23e4b5/plan.py",
+      "source_sha256": "b4069961a15ed4d231585da5c96709d893e60c08c3219ef28cd3951e8e86fc94"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": 0.8047299763045119,
+      "std": 0.0057392048459481435,
+      "fold_scores": [
+        0.7966303972536751,
+        0.8092328914141413,
+        0.8083266402457192
+      ],
+      "mean_fit_time": 279.7305791378021,
+      "mean_score_time": 104.60326488812764,
+      "id": "expansion_452b67ac77ec_variant_1",
+      "parent_id": "expansion_00a937188bb8_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_c685e6991c33",
+        "finding_bcfa4cbfd56f",
+        "finding_d3be83e371d9",
+        "finding_d86fa0fac7d6",
+        "finding_a23c377ddeb5",
+        "finding_c5026b48fc4b",
+        "finding_88b72b72884e",
+        "finding_89d1f7d589d9",
+        "finding_73683f3eb493",
+        "finding_d32172a4ae32",
+        "finding_0dba513f20e0",
+        "finding_857921d32508",
+        "finding_e83cd997a2ba",
+        "finding_a67c09a3b7ff",
+        "finding_39ca2725c6ce",
+        "finding_7ee4fcb8a6c3",
+        "finding_ac16c4f8dd08",
+        "finding_5eb360ae10c4",
+        "finding_bc59e05d694f",
+        "finding_3f45fcefa7c4",
+        "finding_1d6e3956bcc0",
+        "finding_ff8e14259cc6",
+        "finding_edca7cc48d68",
+        "finding_27a71df1b55c",
+        "finding_30517f4bae6b",
+        "finding_b8a824505097",
+        "finding_ef0363c61acf",
+        "finding_ac1707c23b2f",
+        "finding_517e0d8bc208",
+        "finding_c3a7d0c30796",
+        "finding_7e41d4c57c68",
+        "finding_73c2cff6994a",
+        "finding_f594649c80c6",
+        "finding_880d1c994aff",
+        "finding_71d3da9ee8d5",
+        "finding_4deac4a0794b",
+        "finding_5d63b69a3931",
+        "finding_e2a80d0d99b1",
+        "finding_8e81923dc7d9",
+        "finding_85ab739ae421",
+        "finding_f9e99b0ca494",
+        "finding_4c390ec78121",
+        "finding_e3206f213180",
+        "finding_d5074f266685",
+        "finding_09427e9e877f",
+        "finding_e2131a51fff7",
+        "finding_4239ae483a29",
+        "finding_8a6cc7c46683",
+        "finding_276d57a9da66"
+      ],
+      "batch_id": "expansion_452b67ac77ec",
+      "description": "Test one content-centric alternative by replacing the parent's costly relational tracker-profile block with audited content-category features, while retaining its hostname branch and learned residual MLP. Hypothesis: semantic neighbourhood composition provides useful tracker-ranking evidence through a different signal source. This is a feature-representation substitution, not an additive test of complementarity to the full parent. The parent scores 0.883867 \u00b1 0.000961, but its measured three-fold cost is approximately 3,148 seconds, exceeding the actual 2,148 seconds remaining. A full-parent augmentation is therefore not justified. Category audits establish comparable training/target coverage and leakage-safe availability, but the incomplete lightweight comparison establishes no learned semantic improvement.",
+      "contract_id": "c2cb4a57329ed350cdebac2f03f8e06590ddf5e0c407344e80cb72eda40f94da",
+      "source_path": "artifacts/expansion_452b67ac77ec/attempt_b8ec06932e46/plan.py",
+      "source_sha256": "0a1cc1abeebfe586a17c1197aead56f0578836ac4774a55d25ea43c77553290f"
+    }
+  ],
+  "primary_edges": [
+    [
+      "root",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "root",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "root",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "root",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "expansion_4eb94a5a4098_variant_1",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "expansion_03b365ebffa6_variant_1",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "expansion_03b365ebffa6_variant_1",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "expansion_728623f58d1d_variant_2",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "expansion_728623f58d1d_variant_2",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "expansion_728623f58d1d_variant_2",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "expansion_728623f58d1d_variant_2",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "expansion_728623f58d1d_variant_2",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "expansion_00a937188bb8_variant_2",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "expansion_00a937188bb8_variant_2",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "expansion_00a937188bb8_variant_2",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "expansion_00a937188bb8_variant_2",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "expansion_00a937188bb8_variant_2",
+      "expansion_452b67ac77ec_variant_1"
+    ]
+  ],
+  "reference_edges": [],
+  "evidence_links": [
+    [
+      "finding_c685e6991c33",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_9a85b3316807_variant_1"
+    ],
+    [
+      "finding_c685e6991c33",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_2e8d84fc50df_variant_1"
+    ],
+    [
+      "finding_c685e6991c33",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_4eb94a5a4098_variant_1"
+    ],
+    [
+      "finding_c685e6991c33",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_4eb94a5a4098_variant_2"
+    ],
+    [
+      "finding_c685e6991c33",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_03b365ebffa6_variant_1"
+    ],
+    [
+      "finding_c685e6991c33",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_1d6e3956bcc0",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_ff8e14259cc6",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_edca7cc48d68",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_27a71df1b55c",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_30517f4bae6b",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_b8a824505097",
+      "expansion_728623f58d1d_variant_1"
+    ],
+    [
+      "finding_c685e6991c33",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_1d6e3956bcc0",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_ff8e14259cc6",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_edca7cc48d68",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_27a71df1b55c",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_30517f4bae6b",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_b8a824505097",
+      "expansion_728623f58d1d_variant_2"
+    ],
+    [
+      "finding_c685e6991c33",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_1d6e3956bcc0",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_ff8e14259cc6",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_edca7cc48d68",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_27a71df1b55c",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_30517f4bae6b",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_b8a824505097",
+      "expansion_77b388a6fe82_variant_1"
+    ],
+    [
+      "finding_c685e6991c33",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_1d6e3956bcc0",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_ff8e14259cc6",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_edca7cc48d68",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_27a71df1b55c",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_30517f4bae6b",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_b8a824505097",
+      "expansion_77b388a6fe82_variant_2"
+    ],
+    [
+      "finding_c685e6991c33",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_1d6e3956bcc0",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_ff8e14259cc6",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_edca7cc48d68",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_27a71df1b55c",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_30517f4bae6b",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_b8a824505097",
+      "expansion_5ab9f9b22745_variant_1"
+    ],
+    [
+      "finding_c685e6991c33",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_1d6e3956bcc0",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_ff8e14259cc6",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_edca7cc48d68",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_27a71df1b55c",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_30517f4bae6b",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_b8a824505097",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_ef0363c61acf",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_ac1707c23b2f",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_517e0d8bc208",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_c3a7d0c30796",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_7e41d4c57c68",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_73c2cff6994a",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_f594649c80c6",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_880d1c994aff",
+      "expansion_00a937188bb8_variant_1"
+    ],
+    [
+      "finding_c685e6991c33",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_1d6e3956bcc0",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_ff8e14259cc6",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_edca7cc48d68",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_27a71df1b55c",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_30517f4bae6b",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_b8a824505097",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_ef0363c61acf",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_ac1707c23b2f",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_517e0d8bc208",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_c3a7d0c30796",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_7e41d4c57c68",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_73c2cff6994a",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_f594649c80c6",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_880d1c994aff",
+      "expansion_00a937188bb8_variant_2"
+    ],
+    [
+      "finding_c685e6991c33",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_1d6e3956bcc0",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_ff8e14259cc6",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_edca7cc48d68",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_27a71df1b55c",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_30517f4bae6b",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_b8a824505097",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_ef0363c61acf",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_ac1707c23b2f",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_517e0d8bc208",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_c3a7d0c30796",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_7e41d4c57c68",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_73c2cff6994a",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_f594649c80c6",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_880d1c994aff",
+      "expansion_0536ffa28893_variant_1"
+    ],
+    [
+      "finding_c685e6991c33",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_1d6e3956bcc0",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_ff8e14259cc6",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_edca7cc48d68",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_27a71df1b55c",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_30517f4bae6b",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_b8a824505097",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_ef0363c61acf",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_ac1707c23b2f",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_517e0d8bc208",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_c3a7d0c30796",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_7e41d4c57c68",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_73c2cff6994a",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_f594649c80c6",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_880d1c994aff",
+      "expansion_ea3b76dfad30_variant_1"
+    ],
+    [
+      "finding_c685e6991c33",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_1d6e3956bcc0",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_ff8e14259cc6",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_edca7cc48d68",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_27a71df1b55c",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_30517f4bae6b",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_b8a824505097",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_ef0363c61acf",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_ac1707c23b2f",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_517e0d8bc208",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_c3a7d0c30796",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_7e41d4c57c68",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_73c2cff6994a",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_f594649c80c6",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_880d1c994aff",
+      "expansion_4365594765e3_variant_1"
+    ],
+    [
+      "finding_c685e6991c33",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_1d6e3956bcc0",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_ff8e14259cc6",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_edca7cc48d68",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_27a71df1b55c",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_30517f4bae6b",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_b8a824505097",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_ef0363c61acf",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_ac1707c23b2f",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_517e0d8bc208",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_c3a7d0c30796",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_7e41d4c57c68",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_73c2cff6994a",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_f594649c80c6",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_880d1c994aff",
+      "expansion_de4b02b79e03_variant_1"
+    ],
+    [
+      "finding_c685e6991c33",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_bcfa4cbfd56f",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_d3be83e371d9",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_d86fa0fac7d6",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_a23c377ddeb5",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_c5026b48fc4b",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_88b72b72884e",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_89d1f7d589d9",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_73683f3eb493",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_d32172a4ae32",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_0dba513f20e0",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_857921d32508",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_e83cd997a2ba",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_a67c09a3b7ff",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_39ca2725c6ce",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_7ee4fcb8a6c3",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_ac16c4f8dd08",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_5eb360ae10c4",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_bc59e05d694f",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_3f45fcefa7c4",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_1d6e3956bcc0",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_ff8e14259cc6",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_edca7cc48d68",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_27a71df1b55c",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_30517f4bae6b",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_b8a824505097",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_ef0363c61acf",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_ac1707c23b2f",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_517e0d8bc208",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_c3a7d0c30796",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_7e41d4c57c68",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_73c2cff6994a",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_f594649c80c6",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_880d1c994aff",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_71d3da9ee8d5",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_4deac4a0794b",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_5d63b69a3931",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_e2a80d0d99b1",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_8e81923dc7d9",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_85ab739ae421",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_f9e99b0ca494",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_4c390ec78121",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_e3206f213180",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_d5074f266685",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_09427e9e877f",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_e2131a51fff7",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_4239ae483a29",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_8a6cc7c46683",
+      "expansion_452b67ac77ec_variant_1"
+    ],
+    [
+      "finding_276d57a9da66",
+      "expansion_452b67ac77ec_variant_1"
+    ]
+  ],
+  "search_stats": {
+    "expansion_9a85b3316807_variant_1": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "root": {
+      "visits": 17,
+      "reward_sum": 20
+    },
+    "expansion_2e8d84fc50df_variant_1": {
+      "visits": 1,
+      "reward_sum": -1
+    },
+    "expansion_4eb94a5a4098_variant_1": {
+      "visits": 14,
+      "reward_sum": 17
+    },
+    "expansion_4eb94a5a4098_variant_2": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_03b365ebffa6_variant_1": {
+      "visits": 13,
+      "reward_sum": 15
+    },
+    "expansion_728623f58d1d_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_728623f58d1d_variant_2": {
+      "visits": 11,
+      "reward_sum": 12
+    },
+    "expansion_77b388a6fe82_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_77b388a6fe82_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_5ab9f9b22745_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_00a937188bb8_variant_1": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_00a937188bb8_variant_2": {
+      "visits": 6,
+      "reward_sum": 5
+    },
+    "expansion_0536ffa28893_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_ea3b76dfad30_variant_1": {
+      "visits": 1,
+      "reward_sum": -1
+    },
+    "expansion_4365594765e3_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_de4b02b79e03_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_452b67ac77ec_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    }
+  }
+}

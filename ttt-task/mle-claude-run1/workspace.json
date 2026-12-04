@@ -1,0 +1,7 @@
+{
+  "id": "mle-claude-run1",
+  "note": "Normalised copy of the original mle-claude workspace for the trajectory collection: feature computation inlined into pipelines/features.py (see README.md). Metric and CV are the ones locked during the original run; results.json carries over because verify_inline_features.py shows the inlined blocks are identical to the original store.",
+  "source_workspace": "mle-claude/workspaces/trackthetrackers-task_20260921_173740_290f",
+  "scoring": "plan:recall_at_10",
+  "cv": "KFold(n_splits=3, random_state=42, shuffle=True)"
+}

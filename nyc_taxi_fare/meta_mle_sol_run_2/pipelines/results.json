@@ -1,0 +1,213 @@
+[
+ {
+  "pipeline": "pipeline_10",
+  "parent": "pipeline_08",
+  "description": "Hypothesis: the Fourier neural regressor contributes complementary errors to route-augmented XGBoost despite weaker standalone RMSE. Retry the cross-family blend with sharply reduced neural-training overhead, rather than repeating the timed-out combination.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed timestamp-disjoint holdouts: uniformly sample across the entire source with seed 1971. Reserve three fixed disjoint 20,000-row validation subsets; exclude all their exact pickup timestamps from the common training pool. Retain 8,300,000 training rows plus 60,000 validation rows. Each split fits the entire common training pool and scores one validation subset. No input-validity or fare filtering; never include validation rows in training.",
+  "score": 3.7450967376457744,
+  "duration_s": 1707.520352249965,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_8e1aa38eee57",
+   "parent_candidate": "expansion_24982fb3665b_variant_1",
+   "direction": "Test cross-family error complementarity with a runtime-bounded ensemble experiment. The alternative learned family scores 3.883 RMSE versus this parent's 3.763, a difference smaller than fold spread, so standalone ranking does not establish whether combining their errors helps. The previous combination timed out at 1800 seconds; substantially reduce combination-training overhead while retaining the entire locked training pool and all folds.",
+   "fold_scores": [
+    3.687365661306264,
+    3.5642318190318223,
+    3.983692732599238
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_08",
+  "parent": "pipeline_07",
+  "description": "Hypothesis: explicit route and pricing-regime features improve the strongest ensemble component. Route augmentation improved LightGBM RMSE from 3.896 to 3.836, but the selected ensemble still restricts XGBoost to BASIC features. Giving XGBoost the existing route block tests a new signal direction rather than another objective or capacity adjustment.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed timestamp-disjoint holdouts: uniformly sample across the entire source with seed 1971. Reserve three fixed disjoint 20,000-row validation subsets; exclude all their exact pickup timestamps from the common training pool. Retain 8,300,000 training rows plus 60,000 validation rows. Each split fits the entire common training pool and scores one validation subset. No input-validity or fare filtering; never include validation rows in training.",
+  "score": 3.7629798395513157,
+  "duration_s": 1458.7137364884838,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_24982fb3665b",
+   "parent_candidate": "expansion_3e75d0c37db2_variant_1",
+   "direction": "Seek a different direction through richer route-specific pricing signal. Recent capacity and objective changes remain within fold noise (RMSE 3.804 versus 3.785; fold spread about 0.19), so they do not establish a trend. Aim to distinguish trips with similar endpoints but different geographic pricing regimes, retaining all locked rows and legitimate high fares rather than continuing small tuning adjustments.",
+   "fold_scores": [
+    3.7014574565081095,
+    3.576332994965118,
+    4.01114906718072
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_07",
+  "parent": "pipeline_06",
+  "description": "Hypothesis: a pseudo-Huber objective will reduce the influence of anomalous fares on XGBoost's partitions, improving held-out USD RMSE. Unlike squared error, this loss does not directly estimate the conditional mean, so any robustness benefit must outweigh its potential tail underprediction. Previous upper-fare filtering worsened validation RMSE; retain all rows and legitimate expensive trips.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed timestamp-disjoint holdouts: uniformly sample across the entire source with seed 1971. Reserve three fixed disjoint 20,000-row validation subsets; exclude all their exact pickup timestamps from the common training pool. Retain 8,300,000 training rows plus 60,000 validation rows. Each split fits the entire common training pool and scores one validation subset. No input-validity or fare filtering; never include validation rows in training.",
+  "score": 3.7850616793490452,
+  "duration_s": 1361.9872814584523,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_3e75d0c37db2",
+   "parent_candidate": "expansion_eb14f5dd4390_variant_1",
+   "direction": "Change learning objective to reduce sensitivity to anomalous training fares while preserving accurate USD conditional-mean predictions. The last two expansions changed RMSE by only 0.0044 and 0.0015 versus approximately 0.19 fold spread, so they are ties rather than evidence for further capacity tuning. Severe input anomalies and rare extreme fares motivate testing a different treatment of noisy observations, retaining every locked training row and evaluating the tradeoff on unchanged RMSE folds.",
+   "fold_scores": [
+    3.7254509661467736,
+    3.5823260199961053,
+    4.047408051904257
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_06",
+  "parent": "pipeline_05",
+  "description": "Test whether the strongest ensemble component underfits the 8.3-million-row pool. Doubling XGBoost's boosting rounds increases learned capacity and training substantially, while retaining its RMSE-aligned squared-error objective. The ensemble's 0.0044 RMSE advantage over baseline is inconclusive, motivating increased capacity rather than blend tuning.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed timestamp-disjoint holdouts: uniformly sample across the entire source with seed 1971. Reserve three fixed disjoint 20,000-row validation subsets; exclude all their exact pickup timestamps from the common training pool. Retain 8,300,000 training rows plus 60,000 validation rows. Each split fits the entire common training pool and scores one validation subset. No input-validity or fare filtering; never include validation rows in training.",
+  "score": 3.8040879621735804,
+  "duration_s": 1296.0761348223314,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_eb14f5dd4390",
+   "parent_candidate": "expansion_47e92d568194_variant_1",
+   "direction": "Test whether substantially greater learned capacity and training can reduce underfitting on the 8.3-million-row pool. Several model families have been compared, and the ensemble's RMSE of 3.806 is tied with the 3.810 baseline relative to fold noise; this warrants a capacity direction rather than another small ensemble adjustment.",
+   "fold_scores": [
+    3.7331299106940965,
+    3.6190934454544483,
+    4.060040530372197
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_05",
+  "parent": null,
+  "description": "Draft a learned convex ensemble from root. Hypothesis: XGBoost and route-augmented LightGBM have complementary errors, so combining them can reduce USD RMSE despite similar individual scores. Their relative ranking alone does not establish complementarity.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed timestamp-disjoint holdouts: uniformly sample across the entire source with seed 1971. Reserve three fixed disjoint 20,000-row validation subsets; exclude all their exact pickup timestamps from the common training pool. Retain 8,300,000 training rows plus 60,000 validation rows. Each split fits the entire common training pool and scores one validation subset. No input-validity or fare filtering; never include validation rows in training.",
+  "score": 3.805607332312004,
+  "duration_s": 994.8952610343695,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_47e92d568194",
+   "parent_candidate": "root",
+   "direction": "Test whether combining complementary model families reduces prediction variance and large errors. Three learned families score within the roughly $0.20 fold spread (RMSE 3.810, 3.836 and 3.926), so their ranking is unresolved; an ensemble offers a different direction from further individual-model adjustments.",
+   "fold_scores": [
+    3.7327831085864007,
+    3.6213296673837014,
+    4.06270922096591
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_01",
+  "parent": null,
+  "description": "Establish a CUDA XGBoost squared-error baseline on the full locked population. Hypothesis: the consistent learning-curve improvements will extend to 8.3 million training rows. Squared error directly targets the conditional mean required by USD RMSE.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed timestamp-disjoint holdouts: uniformly sample across the entire source with seed 1971. Reserve three fixed disjoint 20,000-row validation subsets; exclude all their exact pickup timestamps from the common training pool. Retain 8,300,000 training rows plus 60,000 validation rows. Each split fits the entire common training pool and scores one validation subset. No input-validity or fare filtering; never include validation rows in training.",
+  "score": 3.8100183329199617,
+  "duration_s": 836.9054232407361,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_5973910a700b",
+   "parent_candidate": "root",
+   "direction": "Establish a learned fare-prediction baseline on the full locked population. The standalone curve improved all three holdouts through one million training rows without saturation; no candidate has yet measured how well that signal generalizes at the locked training size. Keep the experiment within the runtime and hardware budgets.",
+   "fold_scores": [
+    3.717906663766413,
+    3.6306987985402883,
+    4.081449536453185
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_04",
+  "parent": null,
+  "description": "Draft a leaf-wise LightGBM regression family from root, with a controlled feature-block comparison. Hypothesis: explicit route geometry and fare-regime indicators capture heterogeneous pricing that the shared basic representation misses; near-zero overall bias does not rule out these conditional errors.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed timestamp-disjoint holdouts: uniformly sample across the entire source with seed 1971. Reserve three fixed disjoint 20,000-row validation subsets; exclude all their exact pickup timestamps from the common training pool. Retain 8,300,000 training rows plus 60,000 validation rows. Each split fits the entire common training pool and scores one validation subset. No input-validity or fare filtering; never include validation rows in training.",
+  "score": 3.836474918226321,
+  "duration_s": 840.8882709918544,
+  "extra": {
+   "grid": [
+    {
+     "route_regime_features": "augmented",
+     "mean_test_score": 3.836474918226321
+    },
+    {
+     "route_regime_features": "basic",
+     "mean_test_score": 3.896224405307279
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_bbcf99bb7215",
+   "parent_candidate": "root",
+   "direction": "Test a different predictive signal direction: better represent route-dependent pricing and temporal fare regimes. Three model families have been compared, but they share the same basic geographic/calendar representation; the baseline still has a 99th-percentile absolute error of $13.47 despite near-zero overall bias, suggesting heterogeneous errors that changing model family alone may not resolve.",
+   "fold_scores": [
+    3.7734255554052445,
+    3.64869618990961,
+    4.087303009364111
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_09",
+  "parent": "pipeline_08",
+  "description": "Test a GPU Fourier-feature neural regressor as a standalone replacement for the tree ensemble. Hypothesis: continuous multiscale spatial representations learn smooth local fare relationships with errors complementary to tree partitions. Keep the locked population, folds and USD RMSE unchanged; this is a representation/model-family change, not another tree adjustment.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed timestamp-disjoint holdouts: uniformly sample across the entire source with seed 1971. Reserve three fixed disjoint 20,000-row validation subsets; exclude all their exact pickup timestamps from the common training pool. Retain 8,300,000 training rows plus 60,000 validation rows. Each split fits the entire common training pool and scores one validation subset. No input-validity or fare filtering; never include validation rows in training.",
+  "score": 3.8834076197382363,
+  "duration_s": 822.8017658255994,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_6141edcc2283",
+   "parent_candidate": "expansion_24982fb3665b_variant_1",
+   "direction": "Seek a different learned representation that captures smooth local pricing relationships and provides complementary errors to the current ensemble. The last two expansions changed RMSE by only 0.019 and 0.022, below the approximately 0.19 fold spread, so they are ties rather than an improving trend. Test a genuinely different modeling direction rather than another small adjustment.",
+   "fold_scores": [
+    3.8423713092439167,
+    3.6963153916830565,
+    4.111536158287736
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_03",
+  "parent": null,
+  "description": "Compare GPU CatBoost symmetric-tree regression with the existing XGBoost and MLP families. Hypothesis: shared tree partitions and ordered boosting capture heterogeneous geographic/calendar pricing with complementary errors. Keep features and evaluation unchanged so the model-family effect is attributable.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed timestamp-disjoint holdouts: uniformly sample across the entire source with seed 1971. Reserve three fixed disjoint 20,000-row validation subsets; exclude all their exact pickup timestamps from the common training pool. Retain 8,300,000 training rows plus 60,000 validation rows. Each split fits the entire common training pool and scores one validation subset. No input-validity or fare filtering; never include validation rows in training.",
+  "score": 3.925783810585461,
+  "duration_s": 484.08521960582584,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_1976545741a1",
+   "parent_candidate": "root",
+   "direction": "Compare another learned model family before tuning: the existing families score RMSE 3.810 and 4.284, a difference exceeding their fold-score spreads. Seek a distinct inductive bias that captures heterogeneous trip pricing and provides complementary errors under the same locked evaluation.",
+   "fold_scores": [
+    3.881685789404781,
+    3.6892184362557163,
+    4.206447206095887
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_02",
+  "parent": null,
+  "description": "Compare a CUDA-trained multilayer perceptron against the XGBoost baseline (RMSE 3.810). Hypothesis: a smooth learned geographic/calendar response generalizes differently from tree partitions and provides complementary errors. Change only the model family, retaining the baseline feature blocks and locked evaluation.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed timestamp-disjoint holdouts: uniformly sample across the entire source with seed 1971. Reserve three fixed disjoint 20,000-row validation subsets; exclude all their exact pickup timestamps from the common training pool. Retain 8,300,000 training rows plus 60,000 validation rows. Each split fits the entire common training pool and scores one validation subset. No input-validity or fare filtering; never include validation rows in training.",
+  "score": 4.284099376461287,
+  "duration_s": 620.8254780648276,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_603f447a707d",
+   "parent_candidate": "root",
+   "direction": "Establish a different learned model family before tuning: only one family has been evaluated, with mean RMSE 3.810 and fold spread 0.195. Seek complementary generalization on the full locked population while keeping complete three-fold runtime within the attempt budget.",
+   "fold_scores": [
+    4.325888252641545,
+    4.0773719041752114,
+    4.4490379725671065
+   ]
+  }
+ }
+]

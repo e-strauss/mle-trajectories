@@ -1,0 +1,344 @@
+[
+ {
+  "pipeline": "pipeline_16",
+  "parent": "pipeline_15",
+  "description": "Hypothesis: the parent's negligible global bias hides predictable route-dependent residuals. Test a sequential, leakage-safe learned residual correction rather than another parallel blend. Recent small gains remain within fold noise, so improvement is not established.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+  "score": 3.9879203224413105,
+  "duration_s": 3138.850126587786,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_563dce85752f",
+   "parent_candidate": "expansion_ead10ec30182_variant_2",
+   "direction": "Seek complementary learned error correction rather than another global adjustment or parallel blend. Recent robustness, specialization and replication experiments remain tied within fold noise, while the earlier ensemble probe shows negligible overall bias but substantial residual dispersion. Test whether learning what the parent misses improves locked-fold RMSE, with complete evaluation constrained to the remaining 5,448 seconds.",
+   "fold_scores": [
+    3.950612456019286,
+    3.862155565968497,
+    4.1509929453361485
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_15",
+  "parent": "pipeline_09",
+  "description": "Hypothesis: extreme residuals destabilize neural squared-error training, worsening generalization despite negligible overall bias. Test robust neural objectives while retaining the parent's forest and equal-weight blend. Robust losses do not directly optimize RMSE, so accept them only on locked-fold RMSE evidence, not improved training loss or MAE.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+  "score": 4.05279455937931,
+  "duration_s": 5933.139296736568,
+  "extra": {
+   "grid": [
+    {
+     "objective_delta": 25,
+     "mean_test_score": 4.05279455937931
+    },
+    {
+     "objective_delta": 10,
+     "mean_test_score": 4.076702757955406
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_ead10ec30182",
+   "parent_candidate": "expansion_96322339ac3b_variant_1",
+   "direction": "Test a different training objective to improve rare large errors while preserving ordinary-trip accuracy and all locked training rows. The parent has nearly zero mean bias but a 99th-percentile absolute error of $13.78; recent capacity, temporal and ensemble changes remain tied within fold noise. This calls for an objective-level change rather than another small adjustment, judged by locked-fold RMSE within the execution timeout.",
+   "fold_scores": [
+    4.009664653763753,
+    3.9413251825707794,
+    4.207393841803398
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_09",
+  "parent": "pipeline_06",
+  "description": "Hypothesis: river-crossing detours and toll exposure explain fare variation missing from straight-line geometry and airport proximity. Test one new label-free route-cost feature block in the existing equal-weight neural\u2013forest ensemble; learn its effects from fares rather than assigning toll charges manually.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+  "score": 4.05626531683786,
+  "duration_s": 3075.343414604664,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_96322339ac3b",
+   "parent_candidate": "expansion_c42110b389c6_variant_1",
+   "direction": "Seek a different source of predictive signal in route-dependent travel costs, including geographic barriers and toll exposure. Robustness and capacity changes remain within fold noise of the parent's RMSE, while its 99th-percentile absolute error is $13.85; these results motivate a new direction rather than another small adjustment. Whether route-cost structure explains those errors remains a hypothesis.",
+   "fold_scores": [
+    4.016510950271789,
+    3.9398475966555146,
+    4.212437403586277
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_14",
+  "parent": "pipeline_09",
+  "description": "Hypothesis: averaging independently seeded replicas of the parent reduces residual dispersion through variance reduction. Recent feature and family additions remain tied within fold noise; test independent learned solutions without changing features, loss or blend weights.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+  "score": 4.058046487839249,
+  "duration_s": 5097.061500815675,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_7590e192fc19",
+   "parent_candidate": "expansion_96322339ac3b_variant_1",
+   "direction": "Reduce training variability through a different ensemble direction. Recent temporal, regime-specialization and third-family experiments remain tied within fold noise; seek complementary independently learned solutions rather than further local adjustments. The parent's near-zero mean error but 99th-percentile absolute error of $13.78 suggests residual dispersion, not global bias, is the remaining opportunity.",
+   "fold_scores": [
+    4.015477325564481,
+    3.9476483781415124,
+    4.211013759811755
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_11",
+  "parent": "pipeline_09",
+  "description": "Hypothesis: route-specific rush-hour and weekend effects explain fare variation that global clock features and route-year effects miss. Add learned spatial\u2013clock interactions to the parent, without treating timestamp matching as a correction for the unresolved population shift.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+  "score": 4.062799905562255,
+  "duration_s": 3154.3785017440096,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_aaea24a5d87f",
+   "parent_candidate": "expansion_96322339ac3b_variant_1",
+   "direction": "Target time-dependent fare variation across routes. Recent route-cost and longer-training experiments differ by less than fold noise, so neither establishes progress. Test a different signal direction: whether localized temporal behavior improves fare prediction, given the substantial timestamp shift between training and prediction rows. Preserve the locked population and ordinary RMSE objective.",
+   "fold_scores": [
+    4.021419391946201,
+    3.9504355611941713,
+    4.21654476354639
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_13",
+  "parent": "pipeline_09",
+  "description": "Hypothesis: airport, long-distance and unreliable-coordinate trips require different learned fare relationships. Test a regime-specialized neural residual architecture rather than another global feature or training adjustment; recent global changes have not established gains beyond fold noise.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+  "score": 4.064013001008999,
+  "duration_s": 3187.7296159174293,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_dfcc28a60a5a",
+   "parent_candidate": "expansion_96322339ac3b_variant_1",
+   "direction": "Test whether distinct trip-pricing regimes need specialized learned behavior rather than one shared fare relationship. The parent has median absolute error $0.98 but 99th-percentile error $13.78; recent temporal, longer-training and additional-family experiments remain within fold noise. Seek a materially different treatment of heterogeneous trips while preserving all locked rows and RMSE evaluation.",
+   "fold_scores": [
+    4.021931225315706,
+    3.9517735092489334,
+    4.2183342684623595
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_12",
+  "parent": "pipeline_09",
+  "description": "Hypothesis: GPU CatBoost's symmetric boosted trees provide errors complementary to the parent's neural network and randomized forest. Recent temporal-feature and longer-training changes did not establish progress; test a third learned family rather than another adjustment of those components.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+  "score": 4.072032568456261,
+  "duration_s": 3260.0279067810625,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_7e85057f11f8",
+   "parent_candidate": "expansion_96322339ac3b_variant_1",
+   "direction": "Seek complementary errors from a different learned model family to improve the parent. Recent localized-time and longer-training experiments changed RMSE by less than fold noise, so neither establishes progress. Earlier cross-family blending was promising; test a genuinely different error structure rather than another small adjustment, keeping complete evaluation within the timeout.",
+   "fold_scores": [
+    4.011612727952173,
+    3.945691212129366,
+    4.258793765287243
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_06",
+  "parent": "pipeline_05",
+  "description": "Test whether a predetermined equal-weight blend of the parent and randomized forest reduces RMSE through complementary errors. The forest is the strongest distinct alternative family, but complementarity remains unmeasured because OOF artifacts were inaccessible.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+  "score": 4.074917733356847,
+  "duration_s": 6652.068533184938,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_c42110b389c6",
+   "parent_candidate": "expansion_378c44d400f7_variant_1",
+   "direction": "Seek complementary error cancellation across the learned families rather than another small adjustment to the parent. The parent's RMSE of 4.116 versus 4.215 for its predecessor is within fold-score spread, so this is not a reliable trend. Distinct families may make complementary errors; test whether combining their strengths improves locked-fold RMSE.",
+   "fold_scores": [
+    4.039537413367159,
+    3.954383677436965,
+    4.230832109266417
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_08",
+  "parent": "pipeline_06",
+  "description": "Hypothesis: the current small neural interaction branch underfits geographic\u2013temporal fare relationships. Replace the two-family blend with a substantially higher-capacity route network, retaining squared-error training aligned with RMSE. This is a capacity experiment, not another blend-weight or robustness adjustment.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+  "score": 4.075904448749134,
+  "duration_s": 5342.081450759433,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_af42d6d6dc5d",
+   "parent_candidate": "expansion_c42110b389c6_variant_1",
+   "direction": "Change direction toward substantially greater learned interaction capacity while retaining RMSE-aligned training. The blend's RMSE 4.075 and robust alternatives' 4.099\u20134.114 differ by less than fold spread, so neither blending nor robustness establishes a trend. Test whether remaining error reflects underfitting rather than continue small adjustments; keep complete locked-fold runtime below 7,200 seconds.",
+   "fold_scores": [
+    4.0702548970253565,
+    3.908110748813829,
+    4.249347700408219
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_10",
+  "parent": "pipeline_09",
+  "description": "Hypothesis: four neural-training epochs leave the parent's route effects and nonlinear interactions underfit. Test substantially longer squared-error training while preserving its features, forest and equal-weight blend; recent small score changes do not establish convergence.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+  "score": 4.098753515108967,
+  "duration_s": 3349.3506399020553,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_b311e0bd10ff",
+   "parent_candidate": "expansion_96322339ac3b_variant_1",
+   "direction": "Test substantially more thorough training of the parent's learned components to reduce underfitting. Recent capacity and route-cost experiments differ by less than fold noise, so they do not establish a trend; training convergence remains untested. Preserve the locked population and keep the complete experiment within the 7,200-second timeout.",
+   "fold_scores": [
+    4.033017237576059,
+    3.9427520498575004,
+    4.320491257893343
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_07",
+  "parent": "pipeline_06",
+  "description": "Hypothesis: limiting extreme residuals' influence during neural training improves ordinary-trip accuracy enough to lower locked-fold RMSE. Extreme fares motivate this test but do not establish that robustness helps: squared error remains better aligned with RMSE.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+  "score": 4.099189708102672,
+  "duration_s": 4917.2677984768525,
+  "extra": {
+   "grid": [
+    {
+     "robust_delta_usd": 10,
+     "mean_test_score": 4.099189708102672
+    },
+    {
+     "robust_delta_usd": 5,
+     "mean_test_score": 4.1138812145274715
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_afd6ca1cec8c",
+   "parent_candidate": "expansion_c42110b389c6_variant_1",
+   "direction": "Test a different training-objective direction that reduces sensitivity to anomalous fares while preserving ordinary-trip accuracy on all locked rows. The last two expansions changed mean RMSE by less than fold spread, so further small adjustments are not justified. Observed extreme fares and invalid coordinates motivate testing robustness, but improvement must be established by locked-fold RMSE rather than assumed.",
+   "fold_scores": [
+    4.053092249733767,
+    4.00214828175022,
+    4.242328592824027
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_05",
+  "parent": "pipeline_04",
+  "description": "Hypothesis: the parent's additive route effects miss distance-dependent geographic and temporal interactions. A jointly trained nonlinear residual branch can learn these interactions while retaining the additive model's useful pricing structure.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+  "score": 4.1159388050578345,
+  "duration_s": 5368.42994510103,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_378c44d400f7",
+   "parent_candidate": "expansion_6cd5a5131664_variant_1",
+   "direction": "Improve the parent's ability to learn non-additive geographic and temporal fare interactions while preserving its generalization. Its RMSE of 4.215 is effectively tied with the forest's 4.313 relative to fold spread, so neither family establishes a decisive advantage; test a substantially more expressive learned correction rather than a small tuning adjustment.",
+   "fold_scores": [
+    4.107417833577887,
+    3.9393424456814388,
+    4.3010561359141795
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_04",
+  "parent": null,
+  "description": "Test a new learned family: a GPU linear additive spline regressor with hashed route effects. Hypothesis: distance extrapolation, explicit airport-route structure and pricing-regime interactions will generalize better to expensive rides than tree partitions, while regularized route effects preserve ordinary-trip accuracy. The forest's $14.46 99th-percentile absolute error motivates this comparison, but does not establish which routes cause it.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+  "score": 4.214992910669326,
+  "duration_s": 5339.98131832201,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_6cd5a5131664",
+   "parent_candidate": "root",
+   "direction": "Improve route-dependent fare structure and temporal pricing regimes in a new learned pipeline. Three distinct families have been tested; the best RMSE is 4.313, but its 99th-percentile absolute error is $14.46 despite median error of $1.14, leaving substantial tail error. Seek stronger generalization for expensive and geographically unusual rides while preserving performance on ordinary trips and all locked training rows.",
+   "fold_scores": [
+    4.192094825379151,
+    4.110573583807015,
+    4.342310322821813
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_03",
+  "parent": null,
+  "description": "Test a randomized regression forest, a bagged-tree family distinct from sequential boosting and neural networks. Hypothesis: averaging independently randomized trees reduces variance and provides complementary geographic generalization on the unrestricted locked population.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+  "score": 4.312825457373585,
+  "duration_s": 2187.151039533317,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_c17b312b660b",
+   "parent_candidate": "root",
+   "direction": "Test a different learned family for complementary generalization: existing families achieve RMSE 4.654 and 4.924, leaving substantial unexplained fare variation. Seek a materially different inductive bias on the same unrestricted locked rows rather than tuning either existing family; preserve all folds and compare ordinary RMSE with the timestamp-weighted diagnostic.",
+   "fold_scores": [
+    4.2570360400841,
+    4.243724375508718,
+    4.437715956527937
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_01",
+  "parent": null,
+  "description": "Establish a CUDA XGBoost squared-error baseline on the locked population. Hypothesis: nonlinear geographic and calendar interactions learned from 25 million rides will capture useful fare signal, consistent with the improving learning curve. Squared-error training directly aligns with RMSE.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+  "score": 4.654114242806983,
+  "duration_s": 2173.592995303683,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_bdd46429c253",
+   "parent_candidate": "root",
+   "direction": "Establish a learned fare-prediction baseline on the locked population. Learning curves show useful signal and continued gains with more rows, but no scored candidate is available yet; prioritize capturing nonlinear trip and time effects while keeping the full experiment affordable.",
+   "fold_scores": [
+    4.732506193792867,
+    4.337155777996736,
+    4.892680756631347
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_02",
+  "parent": null,
+  "description": "Establish a GPU neural-network regressor as a genuinely different learned family from XGBoost. Hypothesis: smooth geographic and temporal interactions provide complementary generalization to tree partitions. Compare against baseline RMSE 4.654 on every locked fold without changing the unrestricted training population.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+  "score": 4.924339422005201,
+  "duration_s": 1368.873990079388,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_dc4e7add9cb1",
+   "parent_candidate": "root",
+   "direction": "Establish a different learned model family before tuning. The existing baseline has RMSE 4.654 with fold spread 0.233; an alternative inductive bias may capture fare relationships it misses and provide complementary errors for later ensembling. Evaluate on all locked folds and retain the unrestricted training pool.",
+   "fold_scores": [
+    4.897694064501437,
+    4.875391054144351,
+    4.999933147369817
+   ]
+  }
+ }
+]

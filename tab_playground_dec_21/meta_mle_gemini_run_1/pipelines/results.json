@@ -1,0 +1,348 @@
+[
+ {
+  "pipeline": "pipeline_10",
+  "parent": "pipeline_09",
+  "description": "Parent candidate expansion_6bd179b8a8bd_variant_2 reached the best cross-validation accuracy so far (0.962464, std=0.000197) using 1,000 estimators at learning_rate=0.025, reg_lambda=15.0, and num_leaves=90. Out-of-fold error analysis (probe_1f9e765b8628) confirms that over 55% of all classification errors (>119,000 misclassifications) consist of mutual confusion between Spruce/Fir (Cover_Type 1) and Lodgepole Pine (Cover_Type 2), whose ecological distributions are primarily governed by microclimatic solar exposure and drainage gradients. While diurnal hillshade features (Noon - 9am, 3pm - Noon) and cyclic aspect trigonometry contributed meaningful gains, the direct east-west solar radiation contrast (Hillshade_9am - Hillshade_3pm) explicitly captures morning direct insolation versus afternoon heat load across slope faces, which is critical for separating cold-adapted Spruce/Fir from drought-tolerant Lodgepole Pine. Additionally, the hydrology drainage gradient ratio (Horizontal_Distance_To_Hydrology / (abs(Vertical_Distance_To_Hydrology) + 1.0)) provides an explicit measure of terrain steepness relative to water flow paths. Finally, while parent candidate fixed colsample_bytree=0.7, testing feature subsampling fractions [0.7, 0.85, 1.0] via choose_from will determine whether decorrelating trees across the 40+ sparse soil indicators or granting unrestricted access to top continuous geometric features yields superior generalization under locked 3-fold StratifiedKFold cross-validation.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9624754999490578,
+  "duration_s": 2265.045291583985,
+  "extra": {
+   "grid": [
+    {
+     "colsample_bytree": 0.85,
+     "mean_test_score": 0.9624754999490578
+    },
+    {
+     "colsample_bytree": 0.7,
+     "mean_test_score": 0.9624482499358703
+    },
+    {
+     "colsample_bytree": 1.0,
+     "mean_test_score": 0.9624464999504329
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_674c0e08f0ab",
+   "parent_candidate": "expansion_6bd179b8a8bd_variant_2",
+   "direction": "Top candidate expansion_6bd179b8a8bd_variant_2 reached the best CV accuracy so far (0.962464) using num_leaves=90, 1000 estimators at lr=0.025, reg_lambda=15.0, indicator counts, diurnal hillshades, and aspect cyclic features. Out-of-fold error analysis demonstrates that the primary error mode remains mutual confusion between Spruce/Fir (Cover_Type 1) and Lodgepole Pine (Cover_Type 2), which separate along microclimatic solar exposure and moisture gradients. We expand expansion_6bd179b8a8bd_variant_2 by: (1) dropping zero-variance constant features Soil_Type7 and Soil_Type15; (2) engineering the east-west solar radiation contrast (Hillshade_9am - Hillshade_3pm) to capture morning-vs-afternoon slope insolation and the hydrology gradient ratio (Horizontal_Distance_To_Hydrology / (abs(Vertical_Distance_To_Hydrology) + 1.0)); and (3) testing feature subsampling via choose_from over colsample_bytree in [0.7, 0.85, 1.0] to prevent trees from greedily over-indexing on correlated binary soil indicators and improve ensemble diversity across the 1,000 boosting stages.",
+   "fold_scores": [
+    0.9626792686603657,
+    0.9625607406401852,
+    0.9621864905466226
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_09",
+  "parent": "pipeline_08",
+  "description": "Parent candidate expansion_6f62aa67c818_variant_1 achieved the top cross-validation accuracy so far (0.962017, std=0.000129) using 1,000 estimators at learning_rate=0.025, reg_lambda=15.0, and pairwise infrastructure distances. Out-of-fold error analysis (probe_1f9e765b8628) showed that over 55% of all prediction errors (>119,000 misclassifications) consist of mutual confusion between Spruce/Fir (Cover_Type 1) and Lodgepole Pine (Cover_Type 2), whose ecological distributions are governed by microclimate insolation, moisture, and soil conditions. In synthetic tabular datasets generated with CTGAN (such as TPS Dec 2021), indicator sum counts (Soil_Type_Count across the active soil indicators and Wilderness_Area_Count across the 4 wilderness areas) contain strong structural signal where rows have 0 or multiple simultaneous flags, which orthogonal decision tree splits cannot efficiently aggregate across 40 separate binary dimensions. Furthermore, diurnal hillshade differences (Noon - 9am, 3pm - Noon, and mean hillshade) and continuous cyclic aspect trigonometry (sin and cos of 2*pi*(Aspect%360)/360) directly quantify microclimatic insolation contrasts between sun-adapted Lodgepole Pine and shade-adapted Spruce/Fir while removing step discontinuities at azimuth 0/360. Following the controller's direction, we expand parent candidate expansion_6f62aa67c818_variant_1 by adding these structural indicator sums and solar/aspect features, and evaluate model capacity scaling across num_leaves in [63, 90, 120] via choose_from under locked 3-fold StratifiedKFold cross-validation.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9624639999321203,
+  "duration_s": 2875.802593697794,
+  "extra": {
+   "grid": [
+    {
+     "num_leaves": 90,
+     "mean_test_score": 0.9624639999321203
+    },
+    {
+     "num_leaves": 63,
+     "mean_test_score": 0.9624484999233704
+    },
+    {
+     "num_leaves": 120,
+     "mean_test_score": 0.9624217499314954
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_6bd179b8a8bd",
+   "parent_candidate": "expansion_6f62aa67c818_variant_1",
+   "direction": "Parent candidate expansion_6f62aa67c818_variant_1 achieved the top cross-validation accuracy so far (0.962017, std=0.000129) using 1,000 trees at learning_rate=0.025, reg_lambda=15.0, and pairwise infrastructure distances. Out-of-fold error analysis (probe_1f9e765b8628) demonstrated that over 55% of all classification errors (>119,000 misclassifications) consist of mutual confusion between Spruce/Fir (Cover_Type 1) and Lodgepole Pine (Cover_Type 2), whose ecological distributions are governed by solar radiation, soil composition, and drainage topography. In synthetic CTGAN datasets like TPS Dec 2021, indicator sum counts (Soil_Type_Count = sum of the 40 Soil_Type indicators; Wilderness_Area_Count = sum of the 4 Wilderness_Area indicators) carry significant structural signals where rows contain 0 or multiple active types, which standard orthogonal tree splits cannot accumulate across 40 distinct binary columns. Furthermore, diurnal solar contrast features (Hillshade_Noon - Hillshade_9am, Hillshade_3pm - Hillshade_Noon, and average Hillshade) and smooth periodic aspect trigonometry (sin and cos of 2*pi*Aspect/360) eliminate step discontinuities at azimuth 0/360 degrees and directly quantify microclimate insolation differences between sun-adapted Lodgepole Pine and shade-adapted Spruce/Fir. We expand expansion_6f62aa67c818_variant_1 to add indicator sum counts and solar contrast/aspect trigonometry features, and evaluate model capacity via choose_from on num_leaves (e.g., 63 vs. 90 vs. 120) with reg_lambda=15.0 under locked 3-fold StratifiedKFold cross-validation.",
+   "fold_scores": [
+    0.9627355186322407,
+    0.9623837405959351,
+    0.9622727405681851
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_08",
+  "parent": "pipeline_07",
+  "description": "Parent candidate expansion_4c23919c0840_variant_3 reached the current top score (0.96187, std=0.00015) by extending the boosting schedule and introducing L2 leaf shrinkage (reg_lambda=10.0). Across the tested regularization values (1.0 -> 5.0 -> 10.0), cross-validation accuracy increased monotonically, indicating that optimal regularization on this 2.67M-sample training fold lies higher than 10.0. Moreover, probe analysis (probe_1f9e765b8628) identified that the predominant error mode (>119,000 errors, ~55% of all misclassifications) is confusion between Spruce/Fir (Cover_Type 1) and Lodgepole Pine (Cover_Type 2), whose ecological distributions separate along subtle elevation, moisture, and infrastructure accessibility gradients. Following the controller's direction, we expand parent expansion_4c23919c0840_variant_3 by: (1) extending the boosting schedule to 1,000 estimators with learning_rate=0.025; (2) engineering pairwise infrastructure distance interactions (sum and absolute difference between Horizontal_Distance_To_Hydrology, Horizontal_Distance_To_Roadways, and Horizontal_Distance_To_Fire_Points) alongside cyclic Aspect normalization (Aspect % 360); and (3) testing stronger L2 shrinkage (reg_lambda in [15.0, 30.0, 50.0]) via choose_from to dampen leaf weight variance on overlapping boundary regions under locked 3-fold StratifiedKFold cross-validation.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9620174999569953,
+  "duration_s": 1882.4709454569966,
+  "extra": {
+   "grid": [
+    {
+     "reg_lambda": 15.0,
+     "mean_test_score": 0.9620174999569953
+    },
+    {
+     "reg_lambda": 30.0,
+     "mean_test_score": 0.9620134999484953
+    },
+    {
+     "reg_lambda": 50.0,
+     "mean_test_score": 0.9619609999355578
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_6f62aa67c818",
+   "parent_candidate": "expansion_4c23919c0840_variant_3",
+   "direction": "Parent candidate expansion_4c23919c0840_variant_3 achieved the highest cross-validation accuracy so far (0.96187, std=0.00015) by extending the boosting schedule to 750 estimators at lr=0.03 and adding L2 regularization (reg_lambda=10.0). In that experiment, cross-validation accuracy increased monotonically across reg_lambda values (1.0 -> 5.0 -> 10.0), indicating that the optimal leaf shrinkage lies higher than 10.0. Furthermore, probe analysis from probe_1f9e765b8628 demonstrated that over 119,000 errors (~55% of all misclassifications) stem from confusion between Spruce/Fir (Cover_Type 1) and Lodgepole Pine (Cover_Type 2), whose ecological distributions separate along elevation, moisture, and infrastructure gradients. We expand parent expansion_4c23919c0840_variant_3 by: (1) extending the boosting schedule to 1,000 estimators with learning_rate=0.025; (2) engineering pairwise infrastructure distance interactions (sum and absolute difference between Hydrology, Roadways, and Fire Points) alongside cyclic Aspect normalization (Aspect % 360) and dropping invariant constant Soil_Type columns; and (3) testing stronger L2 shrinkage (reg_lambda in [15.0, 30.0, 50.0]) via choose_from to regularize leaf weights on dense boundary regions under locked 3-fold StratifiedKFold cross-validation.",
+   "fold_scores": [
+    0.9621895189052405,
+    0.9619824904956227,
+    0.9618804904701226
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_07",
+  "parent": "pipeline_06",
+  "description": "Parent candidate expansion_46ec68da413d_variant_1 achieved the highest cross-validation accuracy so far (0.96103, std=0.00016) by adding explicit hydrology geometry features (Euclidean distance to water, relative hydrology elevation, and distance differences). However, it utilized an unregularized objective (reg_lambda=0.0) with a conservative boosting schedule (n_estimators=500, lr=0.04). In a 2.67-million-sample training fold, unregularized leaf weights risk overconfidence along the dense, overlapping boundary between Spruce/Fir (Cover_Type 1) and Lodgepole Pine (Cover_Type 2), where over 119,000 baseline classification errors occur. Following the controller's direction, we expand expansion_46ec68da413d_variant_1 to extend the boosting schedule to 750 estimators at learning_rate=0.03 and systematically evaluate L2 leaf shrinkage. We hypothesize that L2 regularization (reg_lambda in [1.0, 5.0, 10.0]) will stabilize gradient updates, dampen leaf weight variance on borderline observations, and yield higher generalization accuracy on the locked 3-fold StratifiedKFold evaluation.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9618697499466827,
+  "duration_s": 1258.4856314323843,
+  "extra": {
+   "grid": [
+    {
+     "reg_lambda": 10.0,
+     "mean_test_score": 0.9618697499466827
+    },
+    {
+     "reg_lambda": 5.0,
+     "mean_test_score": 0.9618654999572452
+    },
+    {
+     "reg_lambda": 1.0,
+     "mean_test_score": 0.9618552499509327
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_4c23919c0840",
+   "parent_candidate": "expansion_46ec68da413d_variant_1",
+   "direction": "Parent candidate expansion_46ec68da413d_variant_1 achieved the top cross-validation accuracy of 0.96103 by incorporating explicit hydrology spatial geometry (Euclidean hydrology distance and relative hydrology elevation). However, it retains a conservative boosting schedule (n_estimators=500, lr=0.04) without L2 leaf shrinkage (reg_lambda=0.0). Across 2.67 million training rows per fold, 500 iterations leaves capacity underutilized, while unregularized leaf values risk overconfidence on noisy boundary patches between dominant classes 1 and 2. We hypothesize that extending the boosting schedule to 750-1000 estimators with a lower learning rate (0.025-0.03) and introducing L2 regularization (reg_lambda in [1.0, 5.0, 10.0]) will stabilize leaf updates, reduce prediction variance, and improve generalization. We direct the next expansion to evaluate these regularized learning schedule configurations on the winning hydrology spatial pipeline.",
+   "fold_scores": [
+    0.9620830189584905,
+    0.9617672404418101,
+    0.9617589904397477
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_06",
+  "parent": "pipeline_05",
+  "description": "Probe analysis from probe_1f9e765b8628 demonstrated that over 119,000 errors (~55% of all prediction errors) arise from confusion between Spruce/Fir (Cover_Type 1) and Lodgepole Pine (Cover_Type 2), whose ecological distributions are determined by elevation gradients, moisture availability, and solar radiation exposure. Because decision trees split along orthogonal feature axes, they struggle to efficiently delineate radial and diagonal spatial boundaries without substantial tree depth. Following the controller's direction, we expand parent candidate expansion_93b422d43300_variant_1 to engineer domain-specific terrain, hydrology, and solar exposure features. We hypothesize that explicit Euclidean hydrology distance and relative hydrology elevation will capture true drainage geometry, diurnal hillshade contrasts will capture slope illumination differences regardless of latitude, periodic trigonometric aspect encodings will eliminate azimuth boundary discontinuities across the 0/360-degree boundary, and indicator sums will capture multi-category designations. We evaluate three nested feature sets via choose_from ('hydrology_spatial', 'hydro_solar_aspect', and 'full_terrain_indicators') to identify the optimal feature representation under locked 3-fold StratifiedKFold cross-validation.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9610299999428076,
+  "duration_s": 919.2635774696246,
+  "extra": {
+   "grid": [
+    {
+     "feature_set": "hydrology_spatial",
+     "mean_test_score": 0.9610299999428076
+    },
+    {
+     "feature_set": "full_terrain_indicators",
+     "mean_test_score": 0.9605044997375577
+    },
+    {
+     "feature_set": "hydro_solar_aspect",
+     "mean_test_score": 0.9602734997407452
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_46ec68da413d",
+   "parent_candidate": "expansion_93b422d43300_variant_1",
+   "direction": "Expand next_expansion_parent (LightGBM with num_leaves=63, colsample_bytree=0.7, subsample=0.8, n_estimators=500) by engineering domain-specific geospatial and terrain features. Decision trees struggle to capture radial and diagonal spatial boundaries through axis-parallel splits alone. We hypothesize that adding (1) Euclidean distance to hydrology sqrt(H^2 + V^2) and absolute hydrology elevation (Elevation - Vertical_Distance_To_Hydrology), (2) diurnal hillshade contrasts (Hillshade_3pm - Hillshade_9am, Hillshade_3pm - Hillshade_Noon), (3) continuous cyclical aspect encodings (sin and cos of azimuth), and (4) aggregate soil and wilderness indicator counts will provide more direct separation between Spruce/Fir (class 1) and Lodgepole Pine (class 2), boosting multiclass classification accuracy.",
+   "fold_scores": [
+    0.9612587693706153,
+    0.9609324902331225,
+    0.960898740224685
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_05",
+  "parent": "pipeline_04",
+  "description": "In candidate expansion_cd8aa00c1878_variant_3, introducing feature subsampling (colsample_bytree=0.7), min_child_samples=100, and a lower learning rate with 350 estimators achieved a marked accuracy improvement from 0.94764 to 0.95758. With 2.67 million training rows per fold, 63 leaves still aggregate over 40,000 samples per leaf on average, indicating that capacity remains underutilized once adequate regularization prevents overfitting. Following the controller's direction, we expand parent candidate expansion_cd8aa00c1878_variant_3 to combine feature subsampling with row bagging (subsample=0.8, subsample_freq=1) and a longer schedule (n_estimators=500, learning_rate=0.04). We hypothesize that row bagging will further decorrelate tree ensembles and curb variance, enabling higher leaf capacities (num_leaves=95 and 127) to partition overlapping feature boundaries between Spruce/Fir (class 1) and Lodgepole Pine (class 2) with greater precision. We evaluate three variants (num_leaves=63, 95, and 127) via choose_from under locked 3-fold StratifiedKFold cross-validation.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.96062174991987,
+  "duration_s": 977.2716482300311,
+  "extra": {
+   "grid": [
+    {
+     "num_leaves": 63,
+     "mean_test_score": 0.96062174991987
+    },
+    {
+     "num_leaves": 127,
+     "mean_test_score": 0.960460749904745
+    },
+    {
+     "num_leaves": 95,
+     "mean_test_score": 0.9600489998456826
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_93b422d43300",
+   "parent_candidate": "expansion_cd8aa00c1878_variant_3",
+   "direction": "Candidate expansion_cd8aa00c1878_variant_3 achieved a significant score jump from 0.94764 to 0.95758 by introducing feature subsampling (colsample_bytree), higher min_child_samples, and a slower learning rate with 350 estimators on num_leaves=63. Because each training fold contains ~2.67M samples, an average leaf in a 63-leaf tree still aggregates over 40,000 observations, suggesting that model capacity is still underutilized once effective regularization is in place. Expanding on expansion_cd8aa00c1878_variant_3, we hypothesize that combining feature subsampling with row bagging (subsample=0.8, subsample_freq=1) and scaling leaf capacity (num_leaves=95, 127) while extending the boosting schedule (500 to 600 estimators with learning_rate in [0.035, 0.04]) will allow the trees to partition the subtle Spruce/Fir vs Lodgepole Pine boundary with higher fidelity without overfitting.",
+   "fold_scores": [
+    0.9609422695288652,
+    0.9601929900482475,
+    0.9607299901824975
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_04",
+  "parent": "pipeline_03",
+  "description": "In candidate expansion_bdc8175b1f27_variant_1, scaling tree capacity to num_leaves=63 improved classification accuracy from 0.94585 to 0.94764, whereas higher capacities (127 and 255 leaves) suffered from overfitting (0.94332 and 0.94197). Probe probe_1f9e765b8628 demonstrated that ~55% of all prediction errors (>119,000 errors) stem from confusion between the two dominant classes (Cover_Type 1 and 2), whose physical ranges in elevation and water proximity substantially overlap. Following the controller's direction, we expand parent candidate expansion_bdc8175b1f27_variant_1 to investigate regularization and learning schedule optimization for num_leaves=63. We hypothesize that feature subsampling (colsample_bytree in [0.7, 0.85]) will decorrelate trees and force splits across alternative landscape dimensions, while increasing min_child_samples (50, 100) prevents fitting spurious micro-clusters in a 2.67M-sample training fold, and lowering the learning rate to 0.05 with 350 estimators provides smoother gradient optimization to enhance generalization on the locked 3-fold StratifiedKFold evaluation.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9575839992238073,
+  "duration_s": 493.89995373319834,
+  "extra": {
+   "grid": [
+    {
+     "reg_schedule": "SubsampledClassifier(...)",
+     "mean_test_score": 0.9575839992238073
+    },
+    {
+     "reg_schedule": "SubsampledClassifier(...)",
+     "mean_test_score": 0.9575822493004323
+    },
+    {
+     "reg_schedule": "SubsampledClassifier(...)",
+     "mean_test_score": 0.953011248798182
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_cd8aa00c1878",
+   "parent_candidate": "expansion_bdc8175b1f27_variant_1",
+   "direction": "Candidate expansion_bdc8175b1f27_variant_1 established that num_leaves=63 achieves 0.94764 accuracy, outperforming the baseline (0.94585), but scaling to 127 and 255 leaves suffered from overfitting (0.94332 and 0.94197) due to lack of regularization. Expand parent candidate expansion_bdc8175b1f27_variant_1 to investigate regularization and learning schedule optimization for num_leaves=63: evaluate feature subsampling (colsample_bytree in [0.7, 0.85, 1.0]), increased leaf sample threshold (min_child_samples in [50, 100]), and learning rate reduction (lr=0.05 with n_estimators=350) via choose_from variants to improve tree de-correlation and generalization across the dominant overlapping forest classes.",
+   "fold_scores": [
+    0.9606887696556152,
+    0.95982923995731,
+    0.952233988058497
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_03",
+  "parent": "pipeline_01",
+  "description": "Probe analysis from probe_1f9e765b8628 revealed that over 119,000 errors (~55% of all prediction errors) stem from confusion between the two dominant classes (Cover_Type 1 and Cover_Type 2), while minority classes 6 and 7 suffer from low recall (39.9% and 61.7%). With 2.67 million training rows per fold, the baseline LightGBM model with default num_leaves=31 and 100 estimators fit in just 11.3s, indicating severe underfitting on such a large sample size. Following the controller's direction, we expand parent candidate expansion_811f3f25422f_variant_2 to evaluate model capacity scaling. We hypothesize that deeper trees with greater leaf capacity will permit finer non-linear partitions in the overlapping feature space of Spruce/Fir and Lodgepole Pine, improving overall accuracy. We evaluate three capacity levels via choose_from: num_leaves=63, num_leaves=127, and num_leaves=255, holding n_estimators=200 and learning_rate=0.1 constant to isolate the impact of tree capacity under locked 3-fold StratifiedKFold CV.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9476392482708063,
+  "duration_s": 415.9950859583914,
+  "extra": {
+   "grid": [
+    {
+     "num_leaves": 63,
+     "mean_test_score": 0.9476392482708063
+    },
+    {
+     "num_leaves": 127,
+     "mean_test_score": 0.9433217472563061
+    },
+    {
+     "num_leaves": 255,
+     "mean_test_score": 0.941968247222431
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_bdc8175b1f27",
+   "parent_candidate": "expansion_811f3f25422f_variant_2",
+   "direction": "The baseline LightGBM model achieved 0.94585 accuracy in just 11.3s total fit time using default shallow trees (num_leaves=31, n_estimators=100), demonstrating substantial underfitting on 2.67M training rows per fold. Error analysis from probe_1f9e765b8628 confirms that over half of all classification errors occur at the boundary between the two major classes (Cover_Type 1 and 2), while minority classes 6 and 7 suffer from low recall (39.9% and 61.7%). We expand parent candidate expansion_811f3f25422f_variant_2 to investigate model capacity and depth scaling by evaluating higher tree capacities (e.g., num_leaves=63, 127, 255) with increased boosting rounds (200 to 300 estimators) and tuned learning rates, testing the hypothesis that deeper partitions will resolve fine-grained distinctions between classes 1 and 2 and improve overall accuracy while remaining well within execution budget.",
+   "fold_scores": [
+    0.9545560227219886,
+    0.9451194862798715,
+    0.943242235810559
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_01",
+  "parent": null,
+  "description": "Establish the initial multiclass baseline model on the locked 3-fold StratifiedKFold evaluation. Invariant columns Soil_Type7 and Soil_Type15 are dropped based on finding_2836d9fa92dd. An efficient tabular pipeline with LightGBM evaluates multiclass classification accuracy and measures the learning curve across training fractions (25% and 100%) to benchmark both predictive performance and throughput.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9458507476384314,
+  "duration_s": 98.30193845741451,
+  "extra": {
+   "grid": [
+    {
+     "train_fraction": 1.0,
+     "mean_test_score": 0.9458507476384314
+    },
+    {
+     "train_fraction": 0.25,
+     "mean_test_score": 0.9346222463800552
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_811f3f25422f",
+   "parent_candidate": "root",
+   "direction": "Establish the initial baseline LightGBM multiclass classification pipeline on the locked 3-fold StratifiedKFold evaluation. Drop strictly constant columns Soil_Type7 and Soil_Type15, use standard numeric tabular preprocessing, and configure LightGBM with multiclass objective to establish the first CV benchmark and measure training scaling across data fractions.",
+   "fold_scores": [
+    0.9552970223514888,
+    0.9384467346116837,
+    0.9438084859521215
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_02",
+  "parent": "pipeline_01",
+  "description": "Evaluate domain-specific physical and spatial feature engineering to improve forest cover classification performance. Tree-based models cannot naturally compute Euclidean distances or circular trigonometric representations from raw Cartesian or angle columns. By introducing: (1) physical hydrology geometry (Euclidean distance to water, absolute elevation of water source) and cyclic aspect/solar exposure (modulo 360 degrees, sine/cosine transforms, diurnal hillshade shifts), and (2) pairwise distance arithmetic (hydrology, roadways, fire points sums and absolute differences) plus active soil and wilderness indicator counts, we hypothesize LightGBM will achieve higher classification accuracy with more separable decision boundaries. The experiment compares three feature set variants ('baseline', 'physical', and 'all_domain') in a choose_from ablation under the locked 3-fold CV.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9413777476952432,
+  "duration_s": 188.55258935783058,
+  "extra": {
+   "grid": [
+    {
+     "feature_set": "baseline",
+     "mean_test_score": 0.9413777476952432
+    },
+    {
+     "feature_set": "physical",
+     "mean_test_score": 0.9396659959908059
+    },
+    {
+     "feature_set": "all_domain",
+     "mean_test_score": 0.9391987454389935
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_6aa8d579e8bf",
+   "parent_candidate": "expansion_811f3f25422f_variant_2",
+   "direction": "Expand on the full-dataset LightGBM baseline (score 0.94585) by introducing domain-specific spatial and physical feature engineering. Specifically: (1) Hydrology geometry: Euclidean distance to hydrology sqrt(Horizontal_Distance_To_Hydrology^2 + Vertical_Distance_To_Hydrology^2) and absolute elevation of water source (Elevation - Vertical_Distance_To_Hydrology); (2) Cyclic Aspect and solar exposure: Aspect normalized modulo 360 with sine/cosine transformations, Hillshade diurnal differences (Hillshade_9am - Hillshade_3pm, Hillshade_Noon - Hillshade_3pm) and average Hillshade; (3) Pairwise distance sums and differences between Hydrology, Roadways, and Fire Points; and (4) Wilderness and Soil type count indicators. Compare baseline features against domain-engineered feature blocks to evaluate accuracy gains.",
+   "fold_scores": [
+    0.9505967747016126,
+    0.9383372345843086,
+    0.9351992337998084
+   ]
+  }
+ }
+]

@@ -1,0 +1,2196 @@
+{
+  "root": "root",
+  "candidates": [
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -3.8100183329199617,
+      "std": 0.19520498051696822,
+      "fold_scores": [
+        -3.717906663766413,
+        -3.6306987985402883,
+        -4.081449536453185
+      ],
+      "mean_fit_time": 199.3515246709188,
+      "mean_score_time": 0.5669262409210205,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_5973910a700b_variant_1",
+      "parent_id": "root",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "geography",
+        "calendar",
+        "finite_features",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_34cc2b734c52",
+        "finding_dce0839bc5f2",
+        "finding_f90b7e960ee1",
+        "finding_cb721f9d208d",
+        "finding_f86da86d76ce",
+        "finding_b8623254f6ef",
+        "finding_8a7ee0c91251",
+        "finding_411a92e282d9",
+        "finding_f2c13f43f9de",
+        "finding_01a1450526a6",
+        "finding_16dbdb713462",
+        "finding_ad5a05ea4b46",
+        "finding_8f9ad824933c",
+        "finding_fc6282818eec",
+        "finding_d23b5c385652",
+        "finding_8dc46b45013b",
+        "finding_84351478215b",
+        "finding_d35d26f0d41b",
+        "finding_1ec9fdceb8bb"
+      ],
+      "batch_id": "expansion_5973910a700b",
+      "description": "Establish a CUDA XGBoost squared-error baseline on the full locked population. Hypothesis: the consistent learning-curve improvements will extend to 8.3 million training rows. Squared error directly targets the conditional mean required by USD RMSE.",
+      "contract_id": "a6a9874745774ea59bb29291035f57926428eb06dcce648cd6d1c9ff09da5b77",
+      "source_path": "artifacts/expansion_5973910a700b/attempt_5f7e4a9ee55b/plan.py",
+      "source_sha256": "9631f9530068e05037ef0bfa117eaab971bfe31b32de1f84650053f9e9e41479"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -4.284099376461287,
+      "std": 0.15458255448740837,
+      "fold_scores": [
+        -4.325888252641545,
+        -4.0773719041752114,
+        -4.4490379725671065
+      ],
+      "mean_fit_time": 125.61923789978027,
+      "mean_score_time": 0.33998656272888184,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_603f447a707d_variant_1",
+      "parent_id": "root",
+      "reference_ids": [
+        "expansion_5973910a700b_variant_1"
+      ],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "geography",
+        "calendar",
+        "finite_features",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_34cc2b734c52",
+        "finding_dce0839bc5f2",
+        "finding_f90b7e960ee1",
+        "finding_cb721f9d208d",
+        "finding_f86da86d76ce",
+        "finding_b8623254f6ef",
+        "finding_8a7ee0c91251",
+        "finding_411a92e282d9",
+        "finding_f2c13f43f9de",
+        "finding_01a1450526a6",
+        "finding_16dbdb713462",
+        "finding_ad5a05ea4b46",
+        "finding_8f9ad824933c",
+        "finding_fc6282818eec",
+        "finding_d23b5c385652",
+        "finding_8dc46b45013b",
+        "finding_84351478215b",
+        "finding_d35d26f0d41b",
+        "finding_1ec9fdceb8bb"
+      ],
+      "batch_id": "expansion_603f447a707d",
+      "description": "Compare a CUDA-trained multilayer perceptron against the XGBoost baseline (RMSE 3.810). Hypothesis: a smooth learned geographic/calendar response generalizes differently from tree partitions and provides complementary errors. Change only the model family, retaining the baseline feature blocks and locked evaluation.",
+      "contract_id": "a6a9874745774ea59bb29291035f57926428eb06dcce648cd6d1c9ff09da5b77",
+      "source_path": "artifacts/expansion_603f447a707d/attempt_4c2cbdc60a0f/plan.py",
+      "source_sha256": "234e699c415b21b0ecd8d70723a162425ff61dac13bd3abd55033a9cb39c1f22"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -3.925783810585461,
+      "std": 0.21344769334528277,
+      "fold_scores": [
+        -3.881685789404781,
+        -3.6892184362557163,
+        -4.206447206095887
+      ],
+      "mean_fit_time": 74.48104000091553,
+      "mean_score_time": 0.479678471883138,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_1976545741a1_variant_1",
+      "parent_id": "root",
+      "reference_ids": [
+        "expansion_5973910a700b_variant_1"
+      ],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "geography",
+        "calendar",
+        "finite_features",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_34cc2b734c52",
+        "finding_dce0839bc5f2",
+        "finding_f90b7e960ee1",
+        "finding_cb721f9d208d",
+        "finding_f86da86d76ce",
+        "finding_b8623254f6ef",
+        "finding_8a7ee0c91251",
+        "finding_411a92e282d9",
+        "finding_f2c13f43f9de",
+        "finding_01a1450526a6",
+        "finding_16dbdb713462",
+        "finding_ad5a05ea4b46",
+        "finding_8f9ad824933c",
+        "finding_fc6282818eec",
+        "finding_d23b5c385652",
+        "finding_8dc46b45013b",
+        "finding_84351478215b",
+        "finding_d35d26f0d41b",
+        "finding_1ec9fdceb8bb"
+      ],
+      "batch_id": "expansion_1976545741a1",
+      "description": "Compare GPU CatBoost symmetric-tree regression with the existing XGBoost and MLP families. Hypothesis: shared tree partitions and ordered boosting capture heterogeneous geographic/calendar pricing with complementary errors. Keep features and evaluation unchanged so the model-family effect is attributable.",
+      "contract_id": "a6a9874745774ea59bb29291035f57926428eb06dcce648cd6d1c9ff09da5b77",
+      "source_path": "artifacts/expansion_1976545741a1/attempt_ad362347481b/plan.py",
+      "source_sha256": "daca5305886630ae12f0be2017d5274c95c504e4a2627359bbde2e2b49a647c8"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "route_regime_features": 0
+      },
+      "configuration_description": {
+        "route_regime_features": "basic"
+      },
+      "score": -3.896224405307279,
+      "std": 0.19684129584390497,
+      "fold_scores": [
+        -3.8640833657169975,
+        -3.6728268503934856,
+        -4.151762999811353
+      ],
+      "mean_fit_time": 90.07266974449158,
+      "mean_score_time": 0.5267088413238525,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_bbcf99bb7215_variant_1",
+      "parent_id": "root",
+      "reference_ids": [
+        "expansion_5973910a700b_variant_1"
+      ],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "geography",
+        "calendar",
+        "route_regime",
+        "finite_features",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_34cc2b734c52",
+        "finding_dce0839bc5f2",
+        "finding_f90b7e960ee1",
+        "finding_cb721f9d208d",
+        "finding_f86da86d76ce",
+        "finding_b8623254f6ef",
+        "finding_8a7ee0c91251",
+        "finding_411a92e282d9",
+        "finding_f2c13f43f9de",
+        "finding_01a1450526a6",
+        "finding_16dbdb713462",
+        "finding_ad5a05ea4b46",
+        "finding_8f9ad824933c",
+        "finding_fc6282818eec",
+        "finding_d23b5c385652",
+        "finding_8dc46b45013b",
+        "finding_84351478215b",
+        "finding_d35d26f0d41b",
+        "finding_1ec9fdceb8bb"
+      ],
+      "batch_id": "expansion_bbcf99bb7215",
+      "description": "Draft a leaf-wise LightGBM regression family from root, with a controlled feature-block comparison. Hypothesis: explicit route geometry and fare-regime indicators capture heterogeneous pricing that the shared basic representation misses; near-zero overall bias does not rule out these conditional errors.",
+      "contract_id": "a6a9874745774ea59bb29291035f57926428eb06dcce648cd6d1c9ff09da5b77",
+      "source_path": "artifacts/expansion_bbcf99bb7215/attempt_1b45089c5037/plan.py",
+      "source_sha256": "041efd93c109bb261cdb772d652d1f5e4340b8fa589efb771660c1835fe198b8"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "route_regime_features": 1
+      },
+      "configuration_description": {
+        "route_regime_features": "augmented"
+      },
+      "score": -3.836474918226321,
+      "std": 0.18452714729294104,
+      "fold_scores": [
+        -3.7734255554052445,
+        -3.64869618990961,
+        -4.087303009364111
+      ],
+      "mean_fit_time": 104.37604022026062,
+      "mean_score_time": 0.508702834447225,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_bbcf99bb7215_variant_2",
+      "parent_id": "root",
+      "reference_ids": [
+        "expansion_5973910a700b_variant_1"
+      ],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "geography",
+        "calendar",
+        "route_regime",
+        "finite_features",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_34cc2b734c52",
+        "finding_dce0839bc5f2",
+        "finding_f90b7e960ee1",
+        "finding_cb721f9d208d",
+        "finding_f86da86d76ce",
+        "finding_b8623254f6ef",
+        "finding_8a7ee0c91251",
+        "finding_411a92e282d9",
+        "finding_f2c13f43f9de",
+        "finding_01a1450526a6",
+        "finding_16dbdb713462",
+        "finding_ad5a05ea4b46",
+        "finding_8f9ad824933c",
+        "finding_fc6282818eec",
+        "finding_d23b5c385652",
+        "finding_8dc46b45013b",
+        "finding_84351478215b",
+        "finding_d35d26f0d41b",
+        "finding_1ec9fdceb8bb"
+      ],
+      "batch_id": "expansion_bbcf99bb7215",
+      "description": "Draft a leaf-wise LightGBM regression family from root, with a controlled feature-block comparison. Hypothesis: explicit route geometry and fare-regime indicators capture heterogeneous pricing that the shared basic representation misses; near-zero overall bias does not rule out these conditional errors.",
+      "contract_id": "a6a9874745774ea59bb29291035f57926428eb06dcce648cd6d1c9ff09da5b77",
+      "source_path": "artifacts/expansion_bbcf99bb7215/attempt_1b45089c5037/plan.py",
+      "source_sha256": "041efd93c109bb261cdb772d652d1f5e4340b8fa589efb771660c1835fe198b8"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -3.805607332312004,
+      "std": 0.18740598220803067,
+      "fold_scores": [
+        -3.7327831085864007,
+        -3.6213296673837014,
+        -4.06270922096591
+      ],
+      "mean_fit_time": 251.64576721191406,
+      "mean_score_time": 0.6024602254231771,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_47e92d568194_variant_1",
+      "parent_id": "root",
+      "reference_ids": [
+        "expansion_5973910a700b_variant_1",
+        "expansion_bbcf99bb7215_variant_2"
+      ],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "geography",
+        "calendar",
+        "route_regime",
+        "finite_features",
+        "calibration_timestamp",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_34cc2b734c52",
+        "finding_dce0839bc5f2",
+        "finding_f90b7e960ee1",
+        "finding_cb721f9d208d",
+        "finding_f86da86d76ce",
+        "finding_b8623254f6ef",
+        "finding_8a7ee0c91251",
+        "finding_411a92e282d9",
+        "finding_f2c13f43f9de",
+        "finding_01a1450526a6",
+        "finding_16dbdb713462",
+        "finding_ad5a05ea4b46",
+        "finding_8f9ad824933c",
+        "finding_fc6282818eec",
+        "finding_d23b5c385652",
+        "finding_8dc46b45013b",
+        "finding_84351478215b",
+        "finding_d35d26f0d41b",
+        "finding_1ec9fdceb8bb"
+      ],
+      "batch_id": "expansion_47e92d568194",
+      "description": "Draft a learned convex ensemble from root. Hypothesis: XGBoost and route-augmented LightGBM have complementary errors, so combining them can reduce USD RMSE despite similar individual scores. Their relative ranking alone does not establish complementarity.",
+      "contract_id": "a6a9874745774ea59bb29291035f57926428eb06dcce648cd6d1c9ff09da5b77",
+      "source_path": "artifacts/expansion_47e92d568194/attempt_e7f2c23322e3/plan.py",
+      "source_sha256": "3a56279b0e1e2bc3b7a1a3173be1a9b25dd4373f84e2ab7aaeb3ff6ae9b98937"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -3.8040879621735804,
+      "std": 0.18687761900361213,
+      "fold_scores": [
+        -3.7331299106940965,
+        -3.6190934454544483,
+        -4.060040530372197
+      ],
+      "mean_fit_time": 354.18598969777423,
+      "mean_score_time": 0.6477321783701578,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_eb14f5dd4390_variant_1",
+      "parent_id": "expansion_47e92d568194_variant_1",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "geography",
+        "calendar",
+        "route_regime",
+        "finite_features",
+        "calibration_timestamp",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_34cc2b734c52",
+        "finding_dce0839bc5f2",
+        "finding_f90b7e960ee1",
+        "finding_cb721f9d208d",
+        "finding_f86da86d76ce",
+        "finding_b8623254f6ef",
+        "finding_8a7ee0c91251",
+        "finding_411a92e282d9",
+        "finding_f2c13f43f9de",
+        "finding_01a1450526a6",
+        "finding_16dbdb713462",
+        "finding_ad5a05ea4b46",
+        "finding_8f9ad824933c",
+        "finding_fc6282818eec",
+        "finding_d23b5c385652",
+        "finding_8dc46b45013b",
+        "finding_84351478215b",
+        "finding_d35d26f0d41b",
+        "finding_1ec9fdceb8bb"
+      ],
+      "batch_id": "expansion_eb14f5dd4390",
+      "description": "Test whether the strongest ensemble component underfits the 8.3-million-row pool. Doubling XGBoost's boosting rounds increases learned capacity and training substantially, while retaining its RMSE-aligned squared-error objective. The ensemble's 0.0044 RMSE advantage over baseline is inconclusive, motivating increased capacity rather than blend tuning.",
+      "contract_id": "a6a9874745774ea59bb29291035f57926428eb06dcce648cd6d1c9ff09da5b77",
+      "source_path": "artifacts/expansion_eb14f5dd4390/attempt_9ec51c3ec7c3/plan.py",
+      "source_sha256": "7346ba4c6fbcb216a465fda9f45a75199b503af6c127481891dbae6b7c54d06e"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -3.7850616793490452,
+      "std": 0.19449147701517464,
+      "fold_scores": [
+        -3.7254509661467736,
+        -3.5823260199961053,
+        -4.047408051904257
+      ],
+      "mean_fit_time": 375.8789300918579,
+      "mean_score_time": 0.658464272816976,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_3e75d0c37db2_variant_1",
+      "parent_id": "expansion_eb14f5dd4390_variant_1",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "geography",
+        "calendar",
+        "route_regime",
+        "finite_features",
+        "calibration_timestamp",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_34cc2b734c52",
+        "finding_dce0839bc5f2",
+        "finding_f90b7e960ee1",
+        "finding_cb721f9d208d",
+        "finding_f86da86d76ce",
+        "finding_b8623254f6ef",
+        "finding_8a7ee0c91251",
+        "finding_411a92e282d9",
+        "finding_f2c13f43f9de",
+        "finding_01a1450526a6",
+        "finding_16dbdb713462",
+        "finding_ad5a05ea4b46",
+        "finding_8f9ad824933c",
+        "finding_fc6282818eec",
+        "finding_d23b5c385652",
+        "finding_8dc46b45013b",
+        "finding_84351478215b",
+        "finding_d35d26f0d41b",
+        "finding_1ec9fdceb8bb"
+      ],
+      "batch_id": "expansion_3e75d0c37db2",
+      "description": "Hypothesis: a pseudo-Huber objective will reduce the influence of anomalous fares on XGBoost's partitions, improving held-out USD RMSE. Unlike squared error, this loss does not directly estimate the conditional mean, so any robustness benefit must outweigh its potential tail underprediction. Previous upper-fare filtering worsened validation RMSE; retain all rows and legitimate expensive trips.",
+      "contract_id": "a6a9874745774ea59bb29291035f57926428eb06dcce648cd6d1c9ff09da5b77",
+      "source_path": "artifacts/expansion_3e75d0c37db2/attempt_6ee7b65e46ac/plan.py",
+      "source_sha256": "d0ad5b5633a53322a6cd21521780663ca7c9231eef17c0f35f696f2bea625cf0"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -3.7629798395513157,
+      "std": 0.1827658007318604,
+      "fold_scores": [
+        -3.7014574565081095,
+        -3.576332994965118,
+        -4.01114906718072
+      ],
+      "mean_fit_time": 407.22573590278625,
+      "mean_score_time": 0.671532392501831,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_24982fb3665b_variant_1",
+      "parent_id": "expansion_3e75d0c37db2_variant_1",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "geography",
+        "calendar",
+        "route_regime",
+        "finite_features",
+        "calibration_timestamp",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_34cc2b734c52",
+        "finding_dce0839bc5f2",
+        "finding_f90b7e960ee1",
+        "finding_cb721f9d208d",
+        "finding_f86da86d76ce",
+        "finding_b8623254f6ef",
+        "finding_8a7ee0c91251",
+        "finding_411a92e282d9",
+        "finding_f2c13f43f9de",
+        "finding_01a1450526a6",
+        "finding_16dbdb713462",
+        "finding_ad5a05ea4b46",
+        "finding_8f9ad824933c",
+        "finding_fc6282818eec",
+        "finding_d23b5c385652",
+        "finding_8dc46b45013b",
+        "finding_84351478215b",
+        "finding_d35d26f0d41b",
+        "finding_1ec9fdceb8bb"
+      ],
+      "batch_id": "expansion_24982fb3665b",
+      "description": "Hypothesis: explicit route and pricing-regime features improve the strongest ensemble component. Route augmentation improved LightGBM RMSE from 3.896 to 3.836, but the selected ensemble still restricts XGBoost to BASIC features. Giving XGBoost the existing route block tests a new signal direction rather than another objective or capacity adjustment.",
+      "contract_id": "a6a9874745774ea59bb29291035f57926428eb06dcce648cd6d1c9ff09da5b77",
+      "source_path": "artifacts/expansion_24982fb3665b/attempt_e8ec4b5297b6/plan.py",
+      "source_sha256": "fc6cdc9bb7cffa59942fbeaf037d617a20099109dcfac40cb7438dc0331a06b0"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -3.8834076197382363,
+      "std": 0.17197878810904574,
+      "fold_scores": [
+        -3.8423713092439167,
+        -3.6963153916830565,
+        -4.111536158287736
+      ],
+      "mean_fit_time": 193.24876475334167,
+      "mean_score_time": 0.6147101720174154,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_6141edcc2283_variant_1",
+      "parent_id": "expansion_24982fb3665b_variant_1",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "geography",
+        "calendar",
+        "route_regime",
+        "spatial_fourier",
+        "cyclic_calendar",
+        "finite_features",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_34cc2b734c52",
+        "finding_dce0839bc5f2",
+        "finding_f90b7e960ee1",
+        "finding_cb721f9d208d",
+        "finding_f86da86d76ce",
+        "finding_b8623254f6ef",
+        "finding_8a7ee0c91251",
+        "finding_411a92e282d9",
+        "finding_f2c13f43f9de",
+        "finding_01a1450526a6",
+        "finding_16dbdb713462",
+        "finding_ad5a05ea4b46",
+        "finding_8f9ad824933c",
+        "finding_fc6282818eec",
+        "finding_d23b5c385652",
+        "finding_8dc46b45013b",
+        "finding_84351478215b",
+        "finding_d35d26f0d41b",
+        "finding_1ec9fdceb8bb"
+      ],
+      "batch_id": "expansion_6141edcc2283",
+      "description": "Test a GPU Fourier-feature neural regressor as a standalone replacement for the tree ensemble. Hypothesis: continuous multiscale spatial representations learn smooth local fare relationships with errors complementary to tree partitions. Keep the locked population, folds and USD RMSE unchanged; this is a representation/model-family change, not another tree adjustment.",
+      "contract_id": "a6a9874745774ea59bb29291035f57926428eb06dcce648cd6d1c9ff09da5b77",
+      "source_path": "artifacts/expansion_6141edcc2283/attempt_3ffb0d0552fe/plan.py",
+      "source_sha256": "596cc1aabd31cce0fb82b6227267ffeeb86825d93abcb5266495fcaa0dff2a09"
+    },
+    {
+      "index": 0,
+      "status": "failed",
+      "score": null,
+      "configuration": {},
+      "configuration_description": {},
+      "error": "Execution timed out after 1800s",
+      "id": "expansion_f87b23d7f09f_variant_1",
+      "parent_id": "expansion_24982fb3665b_variant_1",
+      "reference_ids": [
+        "expansion_6141edcc2283_variant_1"
+      ],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [],
+      "finding_ids": [
+        "finding_34cc2b734c52",
+        "finding_dce0839bc5f2",
+        "finding_f90b7e960ee1",
+        "finding_cb721f9d208d",
+        "finding_f86da86d76ce",
+        "finding_b8623254f6ef",
+        "finding_8a7ee0c91251",
+        "finding_411a92e282d9",
+        "finding_f2c13f43f9de",
+        "finding_01a1450526a6",
+        "finding_16dbdb713462",
+        "finding_ad5a05ea4b46",
+        "finding_8f9ad824933c",
+        "finding_fc6282818eec",
+        "finding_d23b5c385652",
+        "finding_8dc46b45013b",
+        "finding_84351478215b",
+        "finding_d35d26f0d41b",
+        "finding_1ec9fdceb8bb"
+      ],
+      "batch_id": "expansion_f87b23d7f09f",
+      "description": "Hypothesis: the Fourier neural regressor has errors complementary to route-augmented XGBoost, despite its weaker standalone RMSE. Replace LightGBM with that neural regressor in the learned convex ensemble, testing cross-family diversity rather than another local tree adjustment.",
+      "contract_id": "a6a9874745774ea59bb29291035f57926428eb06dcce648cd6d1c9ff09da5b77",
+      "source_path": "artifacts/expansion_f87b23d7f09f/attempt_4622759ecf6b/plan.py",
+      "source_sha256": "36abe356a3efa1fa5ada760c7dac0a709a7a5e003c6a7457d154c4b9e875f8ae"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -3.7450967376457744,
+      "std": 0.17604265086277926,
+      "fold_scores": [
+        -3.687365661306264,
+        -3.5642318190318223,
+        -3.983692732599238
+      ],
+      "mean_fit_time": 485.2063663005829,
+      "mean_score_time": 0.8652541637420654,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_8e1aa38eee57_variant_1",
+      "parent_id": "expansion_24982fb3665b_variant_1",
+      "reference_ids": [
+        "expansion_6141edcc2283_variant_1"
+      ],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "geography",
+        "calendar",
+        "route_regime",
+        "spatial_fourier",
+        "cyclic_calendar",
+        "finite_features",
+        "calibration_timestamp",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_34cc2b734c52",
+        "finding_dce0839bc5f2",
+        "finding_f90b7e960ee1",
+        "finding_cb721f9d208d",
+        "finding_f86da86d76ce",
+        "finding_b8623254f6ef",
+        "finding_8a7ee0c91251",
+        "finding_411a92e282d9",
+        "finding_f2c13f43f9de",
+        "finding_01a1450526a6",
+        "finding_16dbdb713462",
+        "finding_ad5a05ea4b46",
+        "finding_8f9ad824933c",
+        "finding_fc6282818eec",
+        "finding_d23b5c385652",
+        "finding_8dc46b45013b",
+        "finding_84351478215b",
+        "finding_d35d26f0d41b",
+        "finding_1ec9fdceb8bb"
+      ],
+      "batch_id": "expansion_8e1aa38eee57",
+      "description": "Hypothesis: the Fourier neural regressor contributes complementary errors to route-augmented XGBoost despite weaker standalone RMSE. Retry the cross-family blend with sharply reduced neural-training overhead, rather than repeating the timed-out combination.",
+      "contract_id": "a6a9874745774ea59bb29291035f57926428eb06dcce648cd6d1c9ff09da5b77",
+      "source_path": "artifacts/expansion_8e1aa38eee57/attempt_2e70bbf9ec44/plan.py",
+      "source_sha256": "6444e16e8b942373d7e94d2d23d623cfc6b664ccacd9bf6c6638866beeb8e29e"
+    },
+    {
+      "index": 0,
+      "status": "failed",
+      "score": null,
+      "configuration": {},
+      "error": "PicklingError: The check to verify that the learner can be serialized failed. (caused by TypeError: cannot pickle 'CudnnModule' object)",
+      "id": "expansion_ff11da935d6e_variant_1",
+      "parent_id": "expansion_8e1aa38eee57_variant_1",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [],
+      "finding_ids": [
+        "finding_34cc2b734c52",
+        "finding_dce0839bc5f2",
+        "finding_f90b7e960ee1",
+        "finding_cb721f9d208d",
+        "finding_f86da86d76ce",
+        "finding_b8623254f6ef",
+        "finding_8a7ee0c91251",
+        "finding_411a92e282d9",
+        "finding_f2c13f43f9de",
+        "finding_01a1450526a6",
+        "finding_16dbdb713462",
+        "finding_ad5a05ea4b46",
+        "finding_8f9ad824933c",
+        "finding_fc6282818eec",
+        "finding_d23b5c385652",
+        "finding_8dc46b45013b",
+        "finding_84351478215b",
+        "finding_d35d26f0d41b",
+        "finding_1ec9fdceb8bb",
+        "finding_b982040ab20b",
+        "finding_910d8f10d7f9",
+        "finding_c14fd8490df7",
+        "finding_bfc1f5df2564",
+        "finding_fae722e4a1af",
+        "finding_f06efaa44c25"
+      ],
+      "batch_id": "expansion_ff11da935d6e",
+      "description": "Hypothesis: river-crossing bottlenecks and plausible toll-route detours explain fare differences that endpoint distance and airport proximity miss. Add one label-free gateway-route feature block to the leading ensemble's XGBoost component; leave the neural component and training protocol unchanged.",
+      "contract_id": "a6a9874745774ea59bb29291035f57926428eb06dcce648cd6d1c9ff09da5b77",
+      "source_path": "artifacts/expansion_ff11da935d6e/attempt_d7d8596229e5/plan.py",
+      "source_sha256": "d31fe1a3145f272a378450f569ff7d5e51a6ff37e6f875cab75e3908ed564d5a"
+    },
+    {
+      "index": 0,
+      "status": "failed",
+      "score": null,
+      "configuration": {},
+      "configuration_description": {},
+      "error": "Execution timed out after 1800s",
+      "id": "expansion_f9fd29b02c94_variant_1",
+      "parent_id": "expansion_8e1aa38eee57_variant_1",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [],
+      "finding_ids": [
+        "finding_34cc2b734c52",
+        "finding_dce0839bc5f2",
+        "finding_f90b7e960ee1",
+        "finding_cb721f9d208d",
+        "finding_f86da86d76ce",
+        "finding_b8623254f6ef",
+        "finding_8a7ee0c91251",
+        "finding_411a92e282d9",
+        "finding_f2c13f43f9de",
+        "finding_01a1450526a6",
+        "finding_16dbdb713462",
+        "finding_ad5a05ea4b46",
+        "finding_8f9ad824933c",
+        "finding_fc6282818eec",
+        "finding_d23b5c385652",
+        "finding_8dc46b45013b",
+        "finding_84351478215b",
+        "finding_d35d26f0d41b",
+        "finding_1ec9fdceb8bb",
+        "finding_b982040ab20b",
+        "finding_910d8f10d7f9",
+        "finding_c14fd8490df7",
+        "finding_bfc1f5df2564",
+        "finding_fae722e4a1af",
+        "finding_f06efaa44c25"
+      ],
+      "batch_id": "expansion_f9fd29b02c94",
+      "description": "Hypothesis: crossing-constrained route distances explain fare variation beyond endpoint separation, particularly for airport and cross-river trips. Retry the unscored gateway-feature experiment with serialization-safe code; existing coverage supports testing this signal but does not establish a residual benefit.",
+      "contract_id": "a6a9874745774ea59bb29291035f57926428eb06dcce648cd6d1c9ff09da5b77",
+      "source_path": "artifacts/expansion_f9fd29b02c94/attempt_4f0b7d6c0809/plan.py",
+      "source_sha256": "e3ed45a07c6601cbfdd3e2a68559ea519d4bcdcd5a97b19a730c8ab2c7a099c2"
+    },
+    {
+      "index": 0,
+      "status": "failed",
+      "score": null,
+      "configuration": {},
+      "configuration_description": {},
+      "error": "Execution timed out after 1800s",
+      "id": "expansion_2d9bae9e3f2e_variant_1",
+      "parent_id": "expansion_8e1aa38eee57_variant_1",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [],
+      "finding_ids": [
+        "finding_34cc2b734c52",
+        "finding_dce0839bc5f2",
+        "finding_f90b7e960ee1",
+        "finding_cb721f9d208d",
+        "finding_f86da86d76ce",
+        "finding_b8623254f6ef",
+        "finding_8a7ee0c91251",
+        "finding_411a92e282d9",
+        "finding_f2c13f43f9de",
+        "finding_01a1450526a6",
+        "finding_16dbdb713462",
+        "finding_ad5a05ea4b46",
+        "finding_8f9ad824933c",
+        "finding_fc6282818eec",
+        "finding_d23b5c385652",
+        "finding_8dc46b45013b",
+        "finding_84351478215b",
+        "finding_d35d26f0d41b",
+        "finding_1ec9fdceb8bb",
+        "finding_b982040ab20b",
+        "finding_910d8f10d7f9",
+        "finding_c14fd8490df7",
+        "finding_bfc1f5df2564",
+        "finding_fae722e4a1af",
+        "finding_f06efaa44c25"
+      ],
+      "batch_id": "expansion_2d9bae9e3f2e",
+      "description": "Hypothesis: a compact crossing-detour proxy adds useful geographic signal beyond endpoint separation. Previous gateway attempts produced no score; test only three additional tree features while preserving the leading ensemble.",
+      "contract_id": "a6a9874745774ea59bb29291035f57926428eb06dcce648cd6d1c9ff09da5b77",
+      "source_path": "artifacts/expansion_2d9bae9e3f2e/attempt_e709467af688/plan.py",
+      "source_sha256": "f88a9d36646fe15d052604cef5fd3abd95e49367f756e151f3edc11fccfc9cae"
+    }
+  ],
+  "primary_edges": [
+    [
+      "root",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "root",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "root",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "root",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "root",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "root",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "expansion_47e92d568194_variant_1",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "expansion_eb14f5dd4390_variant_1",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "expansion_3e75d0c37db2_variant_1",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "expansion_24982fb3665b_variant_1",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "expansion_24982fb3665b_variant_1",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "expansion_24982fb3665b_variant_1",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "expansion_8e1aa38eee57_variant_1",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "expansion_8e1aa38eee57_variant_1",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "expansion_8e1aa38eee57_variant_1",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ]
+  ],
+  "reference_edges": [
+    [
+      "expansion_5973910a700b_variant_1",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "expansion_5973910a700b_variant_1",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "expansion_5973910a700b_variant_1",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "expansion_5973910a700b_variant_1",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "expansion_5973910a700b_variant_1",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "expansion_bbcf99bb7215_variant_2",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "expansion_6141edcc2283_variant_1",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "expansion_6141edcc2283_variant_1",
+      "expansion_8e1aa38eee57_variant_1"
+    ]
+  ],
+  "evidence_links": [
+    [
+      "finding_34cc2b734c52",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_dce0839bc5f2",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_f90b7e960ee1",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_cb721f9d208d",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_f86da86d76ce",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_b8623254f6ef",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_8a7ee0c91251",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_411a92e282d9",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_f2c13f43f9de",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_01a1450526a6",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_16dbdb713462",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_ad5a05ea4b46",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_8f9ad824933c",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_fc6282818eec",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_d23b5c385652",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_8dc46b45013b",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_84351478215b",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_d35d26f0d41b",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_1ec9fdceb8bb",
+      "expansion_5973910a700b_variant_1"
+    ],
+    [
+      "finding_34cc2b734c52",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_dce0839bc5f2",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_f90b7e960ee1",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_cb721f9d208d",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_f86da86d76ce",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_b8623254f6ef",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_8a7ee0c91251",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_411a92e282d9",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_f2c13f43f9de",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_01a1450526a6",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_16dbdb713462",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_ad5a05ea4b46",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_8f9ad824933c",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_fc6282818eec",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_d23b5c385652",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_8dc46b45013b",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_84351478215b",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_d35d26f0d41b",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_1ec9fdceb8bb",
+      "expansion_603f447a707d_variant_1"
+    ],
+    [
+      "finding_34cc2b734c52",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_dce0839bc5f2",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_f90b7e960ee1",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_cb721f9d208d",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_f86da86d76ce",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_b8623254f6ef",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_8a7ee0c91251",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_411a92e282d9",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_f2c13f43f9de",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_01a1450526a6",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_16dbdb713462",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_ad5a05ea4b46",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_8f9ad824933c",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_fc6282818eec",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_d23b5c385652",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_8dc46b45013b",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_84351478215b",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_d35d26f0d41b",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_1ec9fdceb8bb",
+      "expansion_1976545741a1_variant_1"
+    ],
+    [
+      "finding_34cc2b734c52",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_dce0839bc5f2",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_f90b7e960ee1",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_cb721f9d208d",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_f86da86d76ce",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_b8623254f6ef",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_8a7ee0c91251",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_411a92e282d9",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_f2c13f43f9de",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_01a1450526a6",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_16dbdb713462",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_ad5a05ea4b46",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_8f9ad824933c",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_fc6282818eec",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_d23b5c385652",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_8dc46b45013b",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_84351478215b",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_d35d26f0d41b",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_1ec9fdceb8bb",
+      "expansion_bbcf99bb7215_variant_1"
+    ],
+    [
+      "finding_34cc2b734c52",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_dce0839bc5f2",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_f90b7e960ee1",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_cb721f9d208d",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_f86da86d76ce",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_b8623254f6ef",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_8a7ee0c91251",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_411a92e282d9",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_f2c13f43f9de",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_01a1450526a6",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_16dbdb713462",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_ad5a05ea4b46",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_8f9ad824933c",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_fc6282818eec",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_d23b5c385652",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_8dc46b45013b",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_84351478215b",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_d35d26f0d41b",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_1ec9fdceb8bb",
+      "expansion_bbcf99bb7215_variant_2"
+    ],
+    [
+      "finding_34cc2b734c52",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_dce0839bc5f2",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_f90b7e960ee1",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_cb721f9d208d",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_f86da86d76ce",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_b8623254f6ef",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_8a7ee0c91251",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_411a92e282d9",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_f2c13f43f9de",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_01a1450526a6",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_16dbdb713462",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_ad5a05ea4b46",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_8f9ad824933c",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_fc6282818eec",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_d23b5c385652",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_8dc46b45013b",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_84351478215b",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_d35d26f0d41b",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_1ec9fdceb8bb",
+      "expansion_47e92d568194_variant_1"
+    ],
+    [
+      "finding_34cc2b734c52",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_dce0839bc5f2",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_f90b7e960ee1",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_cb721f9d208d",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_f86da86d76ce",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_b8623254f6ef",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_8a7ee0c91251",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_411a92e282d9",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_f2c13f43f9de",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_01a1450526a6",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_16dbdb713462",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_ad5a05ea4b46",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_8f9ad824933c",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_fc6282818eec",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_d23b5c385652",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_8dc46b45013b",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_84351478215b",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_d35d26f0d41b",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_1ec9fdceb8bb",
+      "expansion_eb14f5dd4390_variant_1"
+    ],
+    [
+      "finding_34cc2b734c52",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_dce0839bc5f2",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_f90b7e960ee1",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_cb721f9d208d",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_f86da86d76ce",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_b8623254f6ef",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_8a7ee0c91251",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_411a92e282d9",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_f2c13f43f9de",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_01a1450526a6",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_16dbdb713462",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_ad5a05ea4b46",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_8f9ad824933c",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_fc6282818eec",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_d23b5c385652",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_8dc46b45013b",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_84351478215b",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_d35d26f0d41b",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_1ec9fdceb8bb",
+      "expansion_3e75d0c37db2_variant_1"
+    ],
+    [
+      "finding_34cc2b734c52",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_dce0839bc5f2",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_f90b7e960ee1",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_cb721f9d208d",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_f86da86d76ce",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_b8623254f6ef",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_8a7ee0c91251",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_411a92e282d9",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_f2c13f43f9de",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_01a1450526a6",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_16dbdb713462",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_ad5a05ea4b46",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_8f9ad824933c",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_fc6282818eec",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_d23b5c385652",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_8dc46b45013b",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_84351478215b",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_d35d26f0d41b",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_1ec9fdceb8bb",
+      "expansion_24982fb3665b_variant_1"
+    ],
+    [
+      "finding_34cc2b734c52",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_dce0839bc5f2",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_f90b7e960ee1",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_cb721f9d208d",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_f86da86d76ce",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_b8623254f6ef",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_8a7ee0c91251",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_411a92e282d9",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_f2c13f43f9de",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_01a1450526a6",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_16dbdb713462",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_ad5a05ea4b46",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_8f9ad824933c",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_fc6282818eec",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_d23b5c385652",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_8dc46b45013b",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_84351478215b",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_d35d26f0d41b",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_1ec9fdceb8bb",
+      "expansion_6141edcc2283_variant_1"
+    ],
+    [
+      "finding_34cc2b734c52",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_dce0839bc5f2",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_f90b7e960ee1",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_cb721f9d208d",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_f86da86d76ce",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_b8623254f6ef",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_8a7ee0c91251",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_411a92e282d9",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_f2c13f43f9de",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_01a1450526a6",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_16dbdb713462",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_ad5a05ea4b46",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_8f9ad824933c",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_fc6282818eec",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_d23b5c385652",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_8dc46b45013b",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_84351478215b",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_d35d26f0d41b",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_1ec9fdceb8bb",
+      "expansion_f87b23d7f09f_variant_1"
+    ],
+    [
+      "finding_34cc2b734c52",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_dce0839bc5f2",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_f90b7e960ee1",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_cb721f9d208d",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_f86da86d76ce",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_b8623254f6ef",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_8a7ee0c91251",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_411a92e282d9",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_f2c13f43f9de",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_01a1450526a6",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_16dbdb713462",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_ad5a05ea4b46",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_8f9ad824933c",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_fc6282818eec",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_d23b5c385652",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_8dc46b45013b",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_84351478215b",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_d35d26f0d41b",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_1ec9fdceb8bb",
+      "expansion_8e1aa38eee57_variant_1"
+    ],
+    [
+      "finding_34cc2b734c52",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_dce0839bc5f2",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_f90b7e960ee1",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_cb721f9d208d",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_f86da86d76ce",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_b8623254f6ef",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_8a7ee0c91251",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_411a92e282d9",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_f2c13f43f9de",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_01a1450526a6",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_16dbdb713462",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_ad5a05ea4b46",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_8f9ad824933c",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_fc6282818eec",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_d23b5c385652",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_8dc46b45013b",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_84351478215b",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_d35d26f0d41b",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_1ec9fdceb8bb",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_b982040ab20b",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_910d8f10d7f9",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_c14fd8490df7",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_bfc1f5df2564",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_fae722e4a1af",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_f06efaa44c25",
+      "expansion_ff11da935d6e_variant_1"
+    ],
+    [
+      "finding_34cc2b734c52",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_dce0839bc5f2",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_f90b7e960ee1",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_cb721f9d208d",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_f86da86d76ce",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_b8623254f6ef",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_8a7ee0c91251",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_411a92e282d9",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_f2c13f43f9de",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_01a1450526a6",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_16dbdb713462",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_ad5a05ea4b46",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_8f9ad824933c",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_fc6282818eec",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_d23b5c385652",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_8dc46b45013b",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_84351478215b",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_d35d26f0d41b",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_1ec9fdceb8bb",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_b982040ab20b",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_910d8f10d7f9",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_c14fd8490df7",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_bfc1f5df2564",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_fae722e4a1af",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_f06efaa44c25",
+      "expansion_f9fd29b02c94_variant_1"
+    ],
+    [
+      "finding_34cc2b734c52",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_dce0839bc5f2",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_f90b7e960ee1",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_cb721f9d208d",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_f86da86d76ce",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_b8623254f6ef",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_8a7ee0c91251",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_411a92e282d9",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_f2c13f43f9de",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_01a1450526a6",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_16dbdb713462",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_ad5a05ea4b46",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_8f9ad824933c",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_fc6282818eec",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_d23b5c385652",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_8dc46b45013b",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_84351478215b",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_d35d26f0d41b",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_1ec9fdceb8bb",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_b982040ab20b",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_910d8f10d7f9",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_c14fd8490df7",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_bfc1f5df2564",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_fae722e4a1af",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ],
+    [
+      "finding_f06efaa44c25",
+      "expansion_2d9bae9e3f2e_variant_1"
+    ]
+  ],
+  "search_stats": {
+    "expansion_5973910a700b_variant_1": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "root": {
+      "visits": 15,
+      "reward_sum": 13
+    },
+    "expansion_603f447a707d_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_1976545741a1_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_bbcf99bb7215_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_bbcf99bb7215_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_47e92d568194_variant_1": {
+      "visits": 10,
+      "reward_sum": 7
+    },
+    "expansion_eb14f5dd4390_variant_1": {
+      "visits": 9,
+      "reward_sum": 5
+    },
+    "expansion_3e75d0c37db2_variant_1": {
+      "visits": 8,
+      "reward_sum": 3
+    },
+    "expansion_24982fb3665b_variant_1": {
+      "visits": 7,
+      "reward_sum": 1
+    },
+    "expansion_6141edcc2283_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_f87b23d7f09f_variant_1": {
+      "visits": 1,
+      "reward_sum": -1
+    },
+    "expansion_8e1aa38eee57_variant_1": {
+      "visits": 4,
+      "reward_sum": -1
+    },
+    "expansion_ff11da935d6e_variant_1": {
+      "visits": 1,
+      "reward_sum": -1
+    },
+    "expansion_f9fd29b02c94_variant_1": {
+      "visits": 1,
+      "reward_sum": -1
+    },
+    "expansion_2d9bae9e3f2e_variant_1": {
+      "visits": 1,
+      "reward_sum": -1
+    }
+  }
+}

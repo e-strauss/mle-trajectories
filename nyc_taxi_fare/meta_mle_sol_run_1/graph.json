@@ -1,0 +1,2826 @@
+{
+  "root": "root",
+  "candidates": [
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -4.024716244896186,
+      "std": 0.489378661558572,
+      "fold_scores": [
+        -3.7873303067053463,
+        -4.706412898566787,
+        -3.580405529416424
+      ],
+      "mean_fit_time": 437.5861418247223,
+      "mean_score_time": 0.3260987599690755,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_915dc3f137ff_variant_1",
+      "parent_id": "root",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "locations",
+        "ride_geometry",
+        "calendar",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_38d6a9a6e958",
+        "finding_a354f99d6d57",
+        "finding_138e885e1434",
+        "finding_9a77399e8254",
+        "finding_21e55fd61349",
+        "finding_bee71c4288de",
+        "finding_a3ea6d3398a0",
+        "finding_63d56ccb3a0d",
+        "finding_c0c709670143",
+        "finding_88434266740c",
+        "finding_a06ca1e7300e",
+        "finding_5228963931c3",
+        "finding_a71f02b54c66",
+        "finding_27b635f17c84",
+        "finding_e563d9846667",
+        "finding_ee1001105306",
+        "finding_b4a48e559176",
+        "finding_4a5d400ed1a8",
+        "finding_f387fecc7ca3",
+        "finding_477e6112a3fd",
+        "finding_140da3daf2c2",
+        "finding_0729c2364972",
+        "finding_ffefcc7a1806",
+        "finding_3b3b155ea51b",
+        "finding_9f174ac14bf3",
+        "finding_d7675864d068",
+        "finding_5f57f147eb3d",
+        "finding_2bad583113ba",
+        "finding_bf619a7c3c26",
+        "finding_7bc9fe5c7a36",
+        "finding_67690d0cd9f9",
+        "finding_5e5a2d54cf88"
+      ],
+      "batch_id": "expansion_915dc3f137ff",
+      "description": "Establish a CUDA XGBoost baseline on the unchanged locked population and date-hour splits. Hypothesis: squared-error boosting with geographic and calendar features captures nonlinear distance, airport and tariff effects while retaining anomalous rides. The positive learning-curve gains motivate using the entire locked training pool; earlier curve scores are not locked-CV baselines.",
+      "contract_id": "bc5cc746aaa3b84ce201798a8f8d6375070bd079459cbe76d2aadbdfc5df700f",
+      "source_path": "artifacts/expansion_915dc3f137ff/attempt_2afd5071cbe1/plan.py",
+      "source_sha256": "02c08f61daa1edc89972759475300cc623393c7db4d4be5798fa1972b32c00c6"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -4.526562999616703,
+      "std": 0.4633893648420223,
+      "fold_scores": [
+        -4.286160574717966,
+        -5.174731598132811,
+        -4.118796825999334
+      ],
+      "mean_fit_time": 241.69694709777832,
+      "mean_score_time": 0.19408043225606283,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_71a0d6ea49aa_variant_1",
+      "parent_id": "root",
+      "reference_ids": [
+        "expansion_915dc3f137ff_variant_1"
+      ],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "locations",
+        "ride_geometry",
+        "calendar",
+        "cyclic_calendar",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_38d6a9a6e958",
+        "finding_a354f99d6d57",
+        "finding_138e885e1434",
+        "finding_9a77399e8254",
+        "finding_21e55fd61349",
+        "finding_bee71c4288de",
+        "finding_a3ea6d3398a0",
+        "finding_63d56ccb3a0d",
+        "finding_c0c709670143",
+        "finding_88434266740c",
+        "finding_a06ca1e7300e",
+        "finding_5228963931c3",
+        "finding_a71f02b54c66",
+        "finding_27b635f17c84",
+        "finding_e563d9846667",
+        "finding_ee1001105306",
+        "finding_b4a48e559176",
+        "finding_4a5d400ed1a8",
+        "finding_f387fecc7ca3",
+        "finding_477e6112a3fd",
+        "finding_140da3daf2c2",
+        "finding_0729c2364972",
+        "finding_ffefcc7a1806",
+        "finding_3b3b155ea51b",
+        "finding_9f174ac14bf3",
+        "finding_d7675864d068",
+        "finding_5f57f147eb3d",
+        "finding_2bad583113ba",
+        "finding_bf619a7c3c26",
+        "finding_7bc9fe5c7a36",
+        "finding_67690d0cd9f9",
+        "finding_5e5a2d54cf88"
+      ],
+      "batch_id": "expansion_71a0d6ea49aa",
+      "description": "Compare a CUDA-trained neural regressor with the XGBoost baseline on unchanged locked folds. Hypothesis: a smooth geographic model trained with squared error provides complementary generalization across held-out date-hours; the baseline's variable fold RMSE does not establish that minor boosting adjustments will help.",
+      "contract_id": "bc5cc746aaa3b84ce201798a8f8d6375070bd079459cbe76d2aadbdfc5df700f",
+      "source_path": "artifacts/expansion_71a0d6ea49aa/attempt_fcfd0e713941/plan.py",
+      "source_sha256": "a921b8939f3478b8ae0ae4ea21c7867f8488b28dd4ede10d5232d16375c7cae9"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -4.916248549032444,
+      "std": 0.4156862233312112,
+      "fold_scores": [
+        -4.727771750990829,
+        -5.492721255056635,
+        -4.528252641049868
+      ],
+      "mean_fit_time": 127.98805363972981,
+      "mean_score_time": 0.1298666795094808,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_be9081879c99_variant_1",
+      "parent_id": "root",
+      "reference_ids": [
+        "expansion_915dc3f137ff_variant_1"
+      ],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "locations",
+        "ride_geometry",
+        "calendar",
+        "spline_inputs",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_38d6a9a6e958",
+        "finding_a354f99d6d57",
+        "finding_138e885e1434",
+        "finding_9a77399e8254",
+        "finding_21e55fd61349",
+        "finding_bee71c4288de",
+        "finding_a3ea6d3398a0",
+        "finding_63d56ccb3a0d",
+        "finding_c0c709670143",
+        "finding_88434266740c",
+        "finding_a06ca1e7300e",
+        "finding_5228963931c3",
+        "finding_a71f02b54c66",
+        "finding_27b635f17c84",
+        "finding_e563d9846667",
+        "finding_ee1001105306",
+        "finding_b4a48e559176",
+        "finding_4a5d400ed1a8",
+        "finding_f387fecc7ca3",
+        "finding_477e6112a3fd",
+        "finding_140da3daf2c2",
+        "finding_0729c2364972",
+        "finding_ffefcc7a1806",
+        "finding_3b3b155ea51b",
+        "finding_9f174ac14bf3",
+        "finding_d7675864d068",
+        "finding_5f57f147eb3d",
+        "finding_2bad583113ba",
+        "finding_bf619a7c3c26",
+        "finding_7bc9fe5c7a36",
+        "finding_67690d0cd9f9",
+        "finding_5e5a2d54cf88"
+      ],
+      "batch_id": "expansion_be9081879c99",
+      "description": "Test a GPU-trained spline generalized additive regressor as a third learned family. Hypothesis: regularized, smooth distance and spatial effects generalize differently from boosted trees and the neural network, potentially reducing costly extrapolation errors without sacrificing ordinary-ride accuracy. Keep the locked population, labels, scorer and folds unchanged.",
+      "contract_id": "bc5cc746aaa3b84ce201798a8f8d6375070bd079459cbe76d2aadbdfc5df700f",
+      "source_path": "artifacts/expansion_be9081879c99/attempt_7db8aede336e/plan.py",
+      "source_sha256": "824e837a3a13e93513babb2a932b1111bf2df0b874ba46ffdb8f8ed266f3e4c1"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "training_objective": 0
+      },
+      "configuration_description": {
+        "training_objective": "RMSE"
+      },
+      "score": -4.2104272399999125,
+      "std": 0.48147033898211017,
+      "fold_scores": [
+        -3.993730848217744,
+        -4.877794698815598,
+        -3.759756172966397
+      ],
+      "mean_fit_time": 145.14900477727255,
+      "mean_score_time": 0.2529272238413493,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_abb87964f60b_variant_1",
+      "parent_id": "root",
+      "reference_ids": [
+        "expansion_915dc3f137ff_variant_1"
+      ],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "locations",
+        "ride_geometry",
+        "calendar",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_38d6a9a6e958",
+        "finding_a354f99d6d57",
+        "finding_138e885e1434",
+        "finding_9a77399e8254",
+        "finding_21e55fd61349",
+        "finding_bee71c4288de",
+        "finding_a3ea6d3398a0",
+        "finding_63d56ccb3a0d",
+        "finding_c0c709670143",
+        "finding_88434266740c",
+        "finding_a06ca1e7300e",
+        "finding_5228963931c3",
+        "finding_a71f02b54c66",
+        "finding_27b635f17c84",
+        "finding_e563d9846667",
+        "finding_ee1001105306",
+        "finding_b4a48e559176",
+        "finding_4a5d400ed1a8",
+        "finding_f387fecc7ca3",
+        "finding_477e6112a3fd",
+        "finding_140da3daf2c2",
+        "finding_0729c2364972",
+        "finding_ffefcc7a1806",
+        "finding_3b3b155ea51b",
+        "finding_9f174ac14bf3",
+        "finding_d7675864d068",
+        "finding_5f57f147eb3d",
+        "finding_2bad583113ba",
+        "finding_bf619a7c3c26",
+        "finding_7bc9fe5c7a36",
+        "finding_67690d0cd9f9",
+        "finding_5e5a2d54cf88"
+      ],
+      "batch_id": "expansion_abb87964f60b",
+      "description": "Test GPU CatBoost oblivious-tree boosting, a new estimator family, with a controlled objective comparison. Hypothesis: limiting extreme training residuals' influence improves ordinary-ride predictions enough to reduce held-out RMSE. Huber loss does not directly optimize RMSE, so require improvement on the unchanged raw-target scorer rather than assuming robustness helps.",
+      "contract_id": "bc5cc746aaa3b84ce201798a8f8d6375070bd079459cbe76d2aadbdfc5df700f",
+      "source_path": "artifacts/expansion_abb87964f60b/attempt_a1fd42091e41/plan.py",
+      "source_sha256": "ff4a991f4a4d842fef4bda7fdbe0547c93c0b0f06ccf11659eab7feb1b164213"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "training_objective": 1
+      },
+      "configuration_description": {
+        "training_objective": "Huber:delta=10"
+      },
+      "score": -4.379162570200491,
+      "std": 0.48529737157930425,
+      "fold_scores": [
+        -4.156221149157479,
+        -5.052765961127757,
+        -3.928500600316238
+      ],
+      "mean_fit_time": 152.0408931573232,
+      "mean_score_time": 0.1737400690714518,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_abb87964f60b_variant_2",
+      "parent_id": "root",
+      "reference_ids": [
+        "expansion_915dc3f137ff_variant_1"
+      ],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "locations",
+        "ride_geometry",
+        "calendar",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_38d6a9a6e958",
+        "finding_a354f99d6d57",
+        "finding_138e885e1434",
+        "finding_9a77399e8254",
+        "finding_21e55fd61349",
+        "finding_bee71c4288de",
+        "finding_a3ea6d3398a0",
+        "finding_63d56ccb3a0d",
+        "finding_c0c709670143",
+        "finding_88434266740c",
+        "finding_a06ca1e7300e",
+        "finding_5228963931c3",
+        "finding_a71f02b54c66",
+        "finding_27b635f17c84",
+        "finding_e563d9846667",
+        "finding_ee1001105306",
+        "finding_b4a48e559176",
+        "finding_4a5d400ed1a8",
+        "finding_f387fecc7ca3",
+        "finding_477e6112a3fd",
+        "finding_140da3daf2c2",
+        "finding_0729c2364972",
+        "finding_ffefcc7a1806",
+        "finding_3b3b155ea51b",
+        "finding_9f174ac14bf3",
+        "finding_d7675864d068",
+        "finding_5f57f147eb3d",
+        "finding_2bad583113ba",
+        "finding_bf619a7c3c26",
+        "finding_7bc9fe5c7a36",
+        "finding_67690d0cd9f9",
+        "finding_5e5a2d54cf88"
+      ],
+      "batch_id": "expansion_abb87964f60b",
+      "description": "Test GPU CatBoost oblivious-tree boosting, a new estimator family, with a controlled objective comparison. Hypothesis: limiting extreme training residuals' influence improves ordinary-ride predictions enough to reduce held-out RMSE. Huber loss does not directly optimize RMSE, so require improvement on the unchanged raw-target scorer rather than assuming robustness helps.",
+      "contract_id": "bc5cc746aaa3b84ce201798a8f8d6375070bd079459cbe76d2aadbdfc5df700f",
+      "source_path": "artifacts/expansion_abb87964f60b/attempt_a1fd42091e41/plan.py",
+      "source_sha256": "ff4a991f4a4d842fef4bda7fdbe0547c93c0b0f06ccf11659eab7feb1b164213"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -4.085957510543336,
+      "std": 0.49799443856585796,
+      "fold_scores": [
+        -3.826301673203035,
+        -4.782735008863314,
+        -3.6488358495636586
+      ],
+      "mean_fit_time": 324.9539451599121,
+      "mean_score_time": 0.7472582658131918,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_73b6983c5a03_variant_1",
+      "parent_id": "root",
+      "reference_ids": [
+        "expansion_915dc3f137ff_variant_1"
+      ],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "locations",
+        "ride_geometry",
+        "calendar",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_38d6a9a6e958",
+        "finding_a354f99d6d57",
+        "finding_138e885e1434",
+        "finding_9a77399e8254",
+        "finding_21e55fd61349",
+        "finding_bee71c4288de",
+        "finding_a3ea6d3398a0",
+        "finding_63d56ccb3a0d",
+        "finding_c0c709670143",
+        "finding_88434266740c",
+        "finding_a06ca1e7300e",
+        "finding_5228963931c3",
+        "finding_a71f02b54c66",
+        "finding_27b635f17c84",
+        "finding_e563d9846667",
+        "finding_ee1001105306",
+        "finding_b4a48e559176",
+        "finding_4a5d400ed1a8",
+        "finding_f387fecc7ca3",
+        "finding_477e6112a3fd",
+        "finding_140da3daf2c2",
+        "finding_0729c2364972",
+        "finding_ffefcc7a1806",
+        "finding_3b3b155ea51b",
+        "finding_9f174ac14bf3",
+        "finding_d7675864d068",
+        "finding_5f57f147eb3d",
+        "finding_2bad583113ba",
+        "finding_bf619a7c3c26",
+        "finding_7bc9fe5c7a36",
+        "finding_67690d0cd9f9",
+        "finding_5e5a2d54cf88"
+      ],
+      "batch_id": "expansion_73b6983c5a03",
+      "description": "Test leaf-wise LightGBM as a new estimator family from root. Hypothesis: larger, asymmetric trees capture localized route\u2013calendar interactions missed by the existing models, reducing large fare errors while preserving ordinary-ride accuracy. Compare against the leading XGBoost candidate on the unchanged locked evaluation.",
+      "contract_id": "bc5cc746aaa3b84ce201798a8f8d6375070bd079459cbe76d2aadbdfc5df700f",
+      "source_path": "artifacts/expansion_73b6983c5a03/attempt_6c4c08c03976/plan.py",
+      "source_sha256": "698092fee0c0bef19c4fea0c9bfc4bbcda8fb9984a84b9c8958ba1680f25ade8"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -4.021321967308652,
+      "std": 0.4868956380150286,
+      "fold_scores": [
+        -3.755154762661499,
+        -4.704375848697228,
+        -3.6044352905672294
+      ],
+      "mean_fit_time": 359.99519832928974,
+      "mean_score_time": 0.30257582664489746,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_4cbe04701631_variant_1",
+      "parent_id": "expansion_915dc3f137ff_variant_1",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "locations",
+        "ride_geometry",
+        "calendar",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_38d6a9a6e958",
+        "finding_a354f99d6d57",
+        "finding_138e885e1434",
+        "finding_9a77399e8254",
+        "finding_21e55fd61349",
+        "finding_bee71c4288de",
+        "finding_a3ea6d3398a0",
+        "finding_63d56ccb3a0d",
+        "finding_c0c709670143",
+        "finding_88434266740c",
+        "finding_a06ca1e7300e",
+        "finding_5228963931c3",
+        "finding_a71f02b54c66",
+        "finding_27b635f17c84",
+        "finding_e563d9846667",
+        "finding_ee1001105306",
+        "finding_b4a48e559176",
+        "finding_4a5d400ed1a8",
+        "finding_f387fecc7ca3",
+        "finding_477e6112a3fd",
+        "finding_140da3daf2c2",
+        "finding_0729c2364972",
+        "finding_ffefcc7a1806",
+        "finding_3b3b155ea51b",
+        "finding_9f174ac14bf3",
+        "finding_d7675864d068",
+        "finding_5f57f147eb3d",
+        "finding_2bad583113ba",
+        "finding_bf619a7c3c26",
+        "finding_7bc9fe5c7a36",
+        "finding_67690d0cd9f9",
+        "finding_5e5a2d54cf88"
+      ],
+      "batch_id": "expansion_4cbe04701631",
+      "description": "Test substantially higher-capacity CUDA XGBoost. Hypothesis: deeper trees and longer squared-error training reduce large residuals without degrading ordinary rides; the current tail errors motivate this test but do not establish underfitting.",
+      "contract_id": "bc5cc746aaa3b84ce201798a8f8d6375070bd079459cbe76d2aadbdfc5df700f",
+      "source_path": "artifacts/expansion_4cbe04701631/attempt_c71fad6dfc5e/plan.py",
+      "source_sha256": "4b86ec02040e2d6b78267308d0903f44aece19b14141bb12d63f734268755adc"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -4.022979878641709,
+      "std": 0.4737261511729376,
+      "fold_scores": [
+        -3.804153769117864,
+        -4.680764203439436,
+        -3.5840216633678272
+      ],
+      "mean_fit_time": 374.50013573964435,
+      "mean_score_time": 0.47974228858947754,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_2580aa386477_variant_1",
+      "parent_id": "expansion_4cbe04701631_variant_1",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "locations",
+        "ride_geometry",
+        "calendar",
+        "route_tariff",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_38d6a9a6e958",
+        "finding_a354f99d6d57",
+        "finding_138e885e1434",
+        "finding_9a77399e8254",
+        "finding_21e55fd61349",
+        "finding_bee71c4288de",
+        "finding_a3ea6d3398a0",
+        "finding_63d56ccb3a0d",
+        "finding_c0c709670143",
+        "finding_88434266740c",
+        "finding_a06ca1e7300e",
+        "finding_5228963931c3",
+        "finding_a71f02b54c66",
+        "finding_27b635f17c84",
+        "finding_e563d9846667",
+        "finding_ee1001105306",
+        "finding_b4a48e559176",
+        "finding_4a5d400ed1a8",
+        "finding_f387fecc7ca3",
+        "finding_477e6112a3fd",
+        "finding_140da3daf2c2",
+        "finding_0729c2364972",
+        "finding_ffefcc7a1806",
+        "finding_3b3b155ea51b",
+        "finding_9f174ac14bf3",
+        "finding_d7675864d068",
+        "finding_5f57f147eb3d",
+        "finding_2bad583113ba",
+        "finding_bf619a7c3c26",
+        "finding_7bc9fe5c7a36",
+        "finding_67690d0cd9f9",
+        "finding_5e5a2d54cf88",
+        "finding_43d497962450",
+        "finding_23206cdaa0a4",
+        "finding_d58a8248641f",
+        "finding_5d3a7d059676"
+      ],
+      "batch_id": "expansion_2580aa386477",
+      "description": "Add a task-specific route-and-tariff feature block. Hypothesis: Manhattan street orientation, river-crossing proxies and explicit fare-regime interactions explain expensive route-dependent errors more efficiently than additional tree capacity; the last capacity increase improved mean RMSE by only $0.0034.",
+      "contract_id": "bc5cc746aaa3b84ce201798a8f8d6375070bd079459cbe76d2aadbdfc5df700f",
+      "source_path": "artifacts/expansion_2580aa386477/attempt_cdea91ba513d/plan.py",
+      "source_sha256": "f289ff34f04e8e28d4e15eca290e2c9b748975b87bb80720ff61d01a30c99c6f"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -4.022662078840738,
+      "std": 0.4863008981691562,
+      "fold_scores": [
+        -3.7636904644432887,
+        -4.70390247146896,
+        -3.600393300609966
+      ],
+      "mean_fit_time": 404.0498317877452,
+      "mean_score_time": 0.4023176034291585,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_1f868c628b8f_variant_1",
+      "parent_id": "expansion_4cbe04701631_variant_1",
+      "reference_ids": [
+        "expansion_abb87964f60b_variant_1"
+      ],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "locations",
+        "ride_geometry",
+        "calendar",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_38d6a9a6e958",
+        "finding_a354f99d6d57",
+        "finding_138e885e1434",
+        "finding_9a77399e8254",
+        "finding_21e55fd61349",
+        "finding_bee71c4288de",
+        "finding_a3ea6d3398a0",
+        "finding_63d56ccb3a0d",
+        "finding_c0c709670143",
+        "finding_88434266740c",
+        "finding_a06ca1e7300e",
+        "finding_5228963931c3",
+        "finding_a71f02b54c66",
+        "finding_27b635f17c84",
+        "finding_e563d9846667",
+        "finding_ee1001105306",
+        "finding_b4a48e559176",
+        "finding_4a5d400ed1a8",
+        "finding_f387fecc7ca3",
+        "finding_477e6112a3fd",
+        "finding_140da3daf2c2",
+        "finding_0729c2364972",
+        "finding_ffefcc7a1806",
+        "finding_3b3b155ea51b",
+        "finding_9f174ac14bf3",
+        "finding_d7675864d068",
+        "finding_5f57f147eb3d",
+        "finding_2bad583113ba",
+        "finding_bf619a7c3c26",
+        "finding_7bc9fe5c7a36",
+        "finding_67690d0cd9f9",
+        "finding_5e5a2d54cf88",
+        "finding_43d497962450",
+        "finding_23206cdaa0a4",
+        "finding_d58a8248641f",
+        "finding_5d3a7d059676"
+      ],
+      "batch_id": "expansion_1f868c628b8f",
+      "description": "Test a runtime-bounded XGBoost\u2013CatBoost ensemble with weights learned exclusively from internal training holdouts. Hypothesis: distinct tree structures yield complementary errors despite CatBoost's weaker standalone RMSE; aggregate scores cannot establish this. Keep the locked population, folds, features and raw-target RMSE unchanged.",
+      "contract_id": "bc5cc746aaa3b84ce201798a8f8d6375070bd079459cbe76d2aadbdfc5df700f",
+      "source_path": "artifacts/expansion_1f868c628b8f/attempt_2720e7c606fc/plan.py",
+      "source_sha256": "1f8eb0f436cf64265bc5d18067b4dfb5c9ccce60a358137cddf4aaad2063b5aa"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -4.087285473220766,
+      "std": 0.503104496636798,
+      "fold_scores": [
+        -3.8542650730916583,
+        -4.78598749875782,
+        -3.6216038478128207
+      ],
+      "mean_fit_time": 327.4082220395406,
+      "mean_score_time": 0.33858633041381836,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_05dc2cd1de17_variant_1",
+      "parent_id": "expansion_4cbe04701631_variant_1",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "locations",
+        "ride_geometry",
+        "calendar",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_38d6a9a6e958",
+        "finding_a354f99d6d57",
+        "finding_138e885e1434",
+        "finding_9a77399e8254",
+        "finding_21e55fd61349",
+        "finding_bee71c4288de",
+        "finding_a3ea6d3398a0",
+        "finding_63d56ccb3a0d",
+        "finding_c0c709670143",
+        "finding_88434266740c",
+        "finding_a06ca1e7300e",
+        "finding_5228963931c3",
+        "finding_a71f02b54c66",
+        "finding_27b635f17c84",
+        "finding_e563d9846667",
+        "finding_ee1001105306",
+        "finding_b4a48e559176",
+        "finding_4a5d400ed1a8",
+        "finding_f387fecc7ca3",
+        "finding_477e6112a3fd",
+        "finding_140da3daf2c2",
+        "finding_0729c2364972",
+        "finding_ffefcc7a1806",
+        "finding_3b3b155ea51b",
+        "finding_9f174ac14bf3",
+        "finding_d7675864d068",
+        "finding_5f57f147eb3d",
+        "finding_2bad583113ba",
+        "finding_bf619a7c3c26",
+        "finding_7bc9fe5c7a36",
+        "finding_67690d0cd9f9",
+        "finding_5e5a2d54cf88",
+        "finding_43d497962450",
+        "finding_23206cdaa0a4",
+        "finding_d58a8248641f",
+        "finding_5d3a7d059676"
+      ],
+      "batch_id": "expansion_05dc2cd1de17",
+      "description": "Test a learned two-regime mixture for ordinary and expensive rides. Hypothesis: separate conditional fare models can capture heterogeneous ride behavior better than a single regressor. Capacity, route-context and ensemble changes remain tied; large tail errors motivate this test but do not establish its benefit. Probability-weighted conditional means remain aligned with squared-error prediction.",
+      "contract_id": "bc5cc746aaa3b84ce201798a8f8d6375070bd079459cbe76d2aadbdfc5df700f",
+      "source_path": "artifacts/expansion_05dc2cd1de17/attempt_81bb5d4e1c9c/plan.py",
+      "source_sha256": "f03f556351a9ef9fe857c5e634265a05aa0e4c32e4e0c46d29b3dff93a66d877"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -6.379132444010704,
+      "std": 0.44426933772327276,
+      "fold_scores": [
+        -6.107352813517196,
+        -7.005598187120029,
+        -6.024446331394887
+      ],
+      "mean_fit_time": 372.1889009475708,
+      "mean_score_time": 0.591957171758016,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_a9e6b46cc092_variant_1",
+      "parent_id": "expansion_4cbe04701631_variant_1",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "locations",
+        "ride_geometry",
+        "calendar",
+        "local_journey_statistics",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_38d6a9a6e958",
+        "finding_a354f99d6d57",
+        "finding_138e885e1434",
+        "finding_9a77399e8254",
+        "finding_21e55fd61349",
+        "finding_bee71c4288de",
+        "finding_a3ea6d3398a0",
+        "finding_63d56ccb3a0d",
+        "finding_c0c709670143",
+        "finding_88434266740c",
+        "finding_a06ca1e7300e",
+        "finding_5228963931c3",
+        "finding_a71f02b54c66",
+        "finding_27b635f17c84",
+        "finding_e563d9846667",
+        "finding_ee1001105306",
+        "finding_b4a48e559176",
+        "finding_4a5d400ed1a8",
+        "finding_f387fecc7ca3",
+        "finding_477e6112a3fd",
+        "finding_140da3daf2c2",
+        "finding_0729c2364972",
+        "finding_ffefcc7a1806",
+        "finding_3b3b155ea51b",
+        "finding_9f174ac14bf3",
+        "finding_d7675864d068",
+        "finding_5f57f147eb3d",
+        "finding_2bad583113ba",
+        "finding_bf619a7c3c26",
+        "finding_7bc9fe5c7a36",
+        "finding_67690d0cd9f9",
+        "finding_5e5a2d54cf88",
+        "finding_43d497962450",
+        "finding_23206cdaa0a4",
+        "finding_d58a8248641f",
+        "finding_5d3a7d059676"
+      ],
+      "batch_id": "expansion_a9e6b46cc092",
+      "description": "Add cross-fitted local journey fare statistics. Hypothesis: recurring origin\u2013destination patterns provide signal beyond geometric distances, reducing large errors where capacity, route-context and ensemble changes have remained tied.",
+      "contract_id": "bc5cc746aaa3b84ce201798a8f8d6375070bd079459cbe76d2aadbdfc5df700f",
+      "source_path": "artifacts/expansion_a9e6b46cc092/attempt_847bdc656d79/plan.py",
+      "source_sha256": "85ab6f553598e8884458d7a1594f0b496a38b6b7e02e475104c02a6a5a97d938"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -4.705854266839018,
+      "std": 0.6701759594219739,
+      "fold_scores": [
+        -4.396795005416998,
+        -5.63631269877969,
+        -4.084455096320364
+      ],
+      "mean_fit_time": 432.37589565912884,
+      "mean_score_time": 0.5466347535451254,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_9dc44d9ec695_variant_1",
+      "parent_id": "expansion_4cbe04701631_variant_1",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "locations",
+        "ride_geometry",
+        "calendar",
+        "cross_fitted_route_locality",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_38d6a9a6e958",
+        "finding_a354f99d6d57",
+        "finding_138e885e1434",
+        "finding_9a77399e8254",
+        "finding_21e55fd61349",
+        "finding_bee71c4288de",
+        "finding_a3ea6d3398a0",
+        "finding_63d56ccb3a0d",
+        "finding_c0c709670143",
+        "finding_88434266740c",
+        "finding_a06ca1e7300e",
+        "finding_5228963931c3",
+        "finding_a71f02b54c66",
+        "finding_27b635f17c84",
+        "finding_e563d9846667",
+        "finding_ee1001105306",
+        "finding_b4a48e559176",
+        "finding_4a5d400ed1a8",
+        "finding_f387fecc7ca3",
+        "finding_477e6112a3fd",
+        "finding_140da3daf2c2",
+        "finding_0729c2364972",
+        "finding_ffefcc7a1806",
+        "finding_3b3b155ea51b",
+        "finding_9f174ac14bf3",
+        "finding_d7675864d068",
+        "finding_5f57f147eb3d",
+        "finding_2bad583113ba",
+        "finding_bf619a7c3c26",
+        "finding_7bc9fe5c7a36",
+        "finding_67690d0cd9f9",
+        "finding_5e5a2d54cf88",
+        "finding_43d497962450",
+        "finding_23206cdaa0a4",
+        "finding_d58a8248641f",
+        "finding_5d3a7d059676"
+      ],
+      "batch_id": "expansion_9dc44d9ec695",
+      "description": "Add cross-fitted local route fare statistics to the parent. Hypothesis: repeated pickup\u2013dropoff neighborhoods provide locality-sensitive fare information that axis-aligned trees miss. Capacity, route-context and ensemble experiments remain tied, motivating a new signal source rather than another parameter adjustment.",
+      "contract_id": "bc5cc746aaa3b84ce201798a8f8d6375070bd079459cbe76d2aadbdfc5df700f",
+      "source_path": "artifacts/expansion_9dc44d9ec695/attempt_bb83f45cc72a/plan.py",
+      "source_sha256": "1281d0cccf4cb6ff75dd9ed1926fe24b99239c7dd2255749a83c544034f4b2eb"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {},
+      "configuration_description": {},
+      "score": -4.12699429045594,
+      "std": 0.4801700112859984,
+      "fold_scores": [
+        -3.933817470188058,
+        -4.787370689723195,
+        -3.6597947114565654
+      ],
+      "mean_fit_time": 377.80718930562335,
+      "mean_score_time": 0.3347625732421875,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_9e4598dda11b_variant_1",
+      "parent_id": "expansion_4cbe04701631_variant_1",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "free",
+      "selectable": true,
+      "blocks": [
+        "locations",
+        "ride_geometry",
+        "calendar",
+        "spatial_statistics",
+        "model"
+      ],
+      "finding_ids": [
+        "finding_38d6a9a6e958",
+        "finding_a354f99d6d57",
+        "finding_138e885e1434",
+        "finding_9a77399e8254",
+        "finding_21e55fd61349",
+        "finding_bee71c4288de",
+        "finding_a3ea6d3398a0",
+        "finding_63d56ccb3a0d",
+        "finding_c0c709670143",
+        "finding_88434266740c",
+        "finding_a06ca1e7300e",
+        "finding_5228963931c3",
+        "finding_a71f02b54c66",
+        "finding_27b635f17c84",
+        "finding_e563d9846667",
+        "finding_ee1001105306",
+        "finding_b4a48e559176",
+        "finding_4a5d400ed1a8",
+        "finding_f387fecc7ca3",
+        "finding_477e6112a3fd",
+        "finding_140da3daf2c2",
+        "finding_0729c2364972",
+        "finding_ffefcc7a1806",
+        "finding_3b3b155ea51b",
+        "finding_9f174ac14bf3",
+        "finding_d7675864d068",
+        "finding_5f57f147eb3d",
+        "finding_2bad583113ba",
+        "finding_bf619a7c3c26",
+        "finding_7bc9fe5c7a36",
+        "finding_67690d0cd9f9",
+        "finding_5e5a2d54cf88",
+        "finding_43d497962450",
+        "finding_23206cdaa0a4",
+        "finding_d58a8248641f",
+        "finding_5d3a7d059676"
+      ],
+      "batch_id": "expansion_9e4598dda11b",
+      "description": "Add cross-fitted spatial fare statistics to the selected CUDA XGBoost pipeline. Hypothesis: fares from geographically similar rides provide localized signal beyond continuous coordinates and distance features, while date-hour cross-fitting preserves temporal generalization. Spatial benefit is unproven; prior capacity, route-context and ensemble changes remain tied.",
+      "contract_id": "bc5cc746aaa3b84ce201798a8f8d6375070bd079459cbe76d2aadbdfc5df700f",
+      "source_path": "artifacts/expansion_9e4598dda11b/attempt_6e14e447b1ce/plan.py",
+      "source_sha256": "aa921beb25b2948677bc6b307880037cd0663bac08ad9dcbacf4fa5f96a06fc7"
+    }
+  ],
+  "primary_edges": [
+    [
+      "root",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "root",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "root",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "root",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "root",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "root",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "expansion_915dc3f137ff_variant_1",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "expansion_4cbe04701631_variant_1",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "expansion_4cbe04701631_variant_1",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "expansion_4cbe04701631_variant_1",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "expansion_4cbe04701631_variant_1",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "expansion_4cbe04701631_variant_1",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "expansion_4cbe04701631_variant_1",
+      "expansion_9e4598dda11b_variant_1"
+    ]
+  ],
+  "reference_edges": [
+    [
+      "expansion_915dc3f137ff_variant_1",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "expansion_915dc3f137ff_variant_1",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "expansion_915dc3f137ff_variant_1",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "expansion_915dc3f137ff_variant_1",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "expansion_915dc3f137ff_variant_1",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "expansion_abb87964f60b_variant_1",
+      "expansion_1f868c628b8f_variant_1"
+    ]
+  ],
+  "evidence_links": [
+    [
+      "finding_38d6a9a6e958",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_a354f99d6d57",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_138e885e1434",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_9a77399e8254",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_21e55fd61349",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_bee71c4288de",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_a3ea6d3398a0",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_63d56ccb3a0d",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_c0c709670143",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_88434266740c",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_a06ca1e7300e",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_5228963931c3",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_a71f02b54c66",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_27b635f17c84",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_e563d9846667",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_ee1001105306",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_b4a48e559176",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_4a5d400ed1a8",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_f387fecc7ca3",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_477e6112a3fd",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_140da3daf2c2",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_0729c2364972",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_ffefcc7a1806",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_3b3b155ea51b",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_9f174ac14bf3",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_d7675864d068",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_5f57f147eb3d",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_2bad583113ba",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_bf619a7c3c26",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_7bc9fe5c7a36",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_67690d0cd9f9",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_5e5a2d54cf88",
+      "expansion_915dc3f137ff_variant_1"
+    ],
+    [
+      "finding_38d6a9a6e958",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_a354f99d6d57",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_138e885e1434",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_9a77399e8254",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_21e55fd61349",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_bee71c4288de",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_a3ea6d3398a0",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_63d56ccb3a0d",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_c0c709670143",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_88434266740c",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_a06ca1e7300e",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_5228963931c3",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_a71f02b54c66",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_27b635f17c84",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_e563d9846667",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_ee1001105306",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_b4a48e559176",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_4a5d400ed1a8",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_f387fecc7ca3",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_477e6112a3fd",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_140da3daf2c2",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_0729c2364972",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_ffefcc7a1806",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_3b3b155ea51b",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_9f174ac14bf3",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_d7675864d068",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_5f57f147eb3d",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_2bad583113ba",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_bf619a7c3c26",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_7bc9fe5c7a36",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_67690d0cd9f9",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_5e5a2d54cf88",
+      "expansion_71a0d6ea49aa_variant_1"
+    ],
+    [
+      "finding_38d6a9a6e958",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_a354f99d6d57",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_138e885e1434",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_9a77399e8254",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_21e55fd61349",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_bee71c4288de",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_a3ea6d3398a0",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_63d56ccb3a0d",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_c0c709670143",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_88434266740c",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_a06ca1e7300e",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_5228963931c3",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_a71f02b54c66",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_27b635f17c84",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_e563d9846667",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_ee1001105306",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_b4a48e559176",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_4a5d400ed1a8",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_f387fecc7ca3",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_477e6112a3fd",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_140da3daf2c2",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_0729c2364972",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_ffefcc7a1806",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_3b3b155ea51b",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_9f174ac14bf3",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_d7675864d068",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_5f57f147eb3d",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_2bad583113ba",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_bf619a7c3c26",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_7bc9fe5c7a36",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_67690d0cd9f9",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_5e5a2d54cf88",
+      "expansion_be9081879c99_variant_1"
+    ],
+    [
+      "finding_38d6a9a6e958",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_a354f99d6d57",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_138e885e1434",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_9a77399e8254",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_21e55fd61349",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_bee71c4288de",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_a3ea6d3398a0",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_63d56ccb3a0d",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_c0c709670143",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_88434266740c",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_a06ca1e7300e",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_5228963931c3",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_a71f02b54c66",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_27b635f17c84",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_e563d9846667",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_ee1001105306",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_b4a48e559176",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_4a5d400ed1a8",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_f387fecc7ca3",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_477e6112a3fd",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_140da3daf2c2",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_0729c2364972",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_ffefcc7a1806",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_3b3b155ea51b",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_9f174ac14bf3",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_d7675864d068",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_5f57f147eb3d",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_2bad583113ba",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_bf619a7c3c26",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_7bc9fe5c7a36",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_67690d0cd9f9",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_5e5a2d54cf88",
+      "expansion_abb87964f60b_variant_1"
+    ],
+    [
+      "finding_38d6a9a6e958",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_a354f99d6d57",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_138e885e1434",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_9a77399e8254",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_21e55fd61349",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_bee71c4288de",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_a3ea6d3398a0",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_63d56ccb3a0d",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_c0c709670143",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_88434266740c",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_a06ca1e7300e",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_5228963931c3",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_a71f02b54c66",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_27b635f17c84",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_e563d9846667",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_ee1001105306",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_b4a48e559176",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_4a5d400ed1a8",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_f387fecc7ca3",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_477e6112a3fd",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_140da3daf2c2",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_0729c2364972",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_ffefcc7a1806",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_3b3b155ea51b",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_9f174ac14bf3",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_d7675864d068",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_5f57f147eb3d",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_2bad583113ba",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_bf619a7c3c26",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_7bc9fe5c7a36",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_67690d0cd9f9",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_5e5a2d54cf88",
+      "expansion_abb87964f60b_variant_2"
+    ],
+    [
+      "finding_38d6a9a6e958",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_a354f99d6d57",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_138e885e1434",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_9a77399e8254",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_21e55fd61349",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_bee71c4288de",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_a3ea6d3398a0",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_63d56ccb3a0d",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_c0c709670143",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_88434266740c",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_a06ca1e7300e",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_5228963931c3",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_a71f02b54c66",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_27b635f17c84",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_e563d9846667",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_ee1001105306",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_b4a48e559176",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_4a5d400ed1a8",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_f387fecc7ca3",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_477e6112a3fd",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_140da3daf2c2",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_0729c2364972",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_ffefcc7a1806",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_3b3b155ea51b",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_9f174ac14bf3",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_d7675864d068",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_5f57f147eb3d",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_2bad583113ba",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_bf619a7c3c26",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_7bc9fe5c7a36",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_67690d0cd9f9",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_5e5a2d54cf88",
+      "expansion_73b6983c5a03_variant_1"
+    ],
+    [
+      "finding_38d6a9a6e958",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_a354f99d6d57",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_138e885e1434",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_9a77399e8254",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_21e55fd61349",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_bee71c4288de",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_a3ea6d3398a0",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_63d56ccb3a0d",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_c0c709670143",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_88434266740c",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_a06ca1e7300e",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_5228963931c3",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_a71f02b54c66",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_27b635f17c84",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_e563d9846667",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_ee1001105306",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_b4a48e559176",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_4a5d400ed1a8",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_f387fecc7ca3",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_477e6112a3fd",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_140da3daf2c2",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_0729c2364972",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_ffefcc7a1806",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_3b3b155ea51b",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_9f174ac14bf3",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_d7675864d068",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_5f57f147eb3d",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_2bad583113ba",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_bf619a7c3c26",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_7bc9fe5c7a36",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_67690d0cd9f9",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_5e5a2d54cf88",
+      "expansion_4cbe04701631_variant_1"
+    ],
+    [
+      "finding_38d6a9a6e958",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_a354f99d6d57",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_138e885e1434",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_9a77399e8254",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_21e55fd61349",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_bee71c4288de",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_a3ea6d3398a0",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_63d56ccb3a0d",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_c0c709670143",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_88434266740c",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_a06ca1e7300e",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_5228963931c3",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_a71f02b54c66",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_27b635f17c84",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_e563d9846667",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_ee1001105306",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_b4a48e559176",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_4a5d400ed1a8",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_f387fecc7ca3",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_477e6112a3fd",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_140da3daf2c2",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_0729c2364972",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_ffefcc7a1806",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_3b3b155ea51b",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_9f174ac14bf3",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_d7675864d068",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_5f57f147eb3d",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_2bad583113ba",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_bf619a7c3c26",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_7bc9fe5c7a36",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_67690d0cd9f9",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_5e5a2d54cf88",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_43d497962450",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_23206cdaa0a4",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_d58a8248641f",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_5d3a7d059676",
+      "expansion_2580aa386477_variant_1"
+    ],
+    [
+      "finding_38d6a9a6e958",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_a354f99d6d57",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_138e885e1434",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_9a77399e8254",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_21e55fd61349",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_bee71c4288de",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_a3ea6d3398a0",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_63d56ccb3a0d",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_c0c709670143",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_88434266740c",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_a06ca1e7300e",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_5228963931c3",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_a71f02b54c66",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_27b635f17c84",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_e563d9846667",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_ee1001105306",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_b4a48e559176",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_4a5d400ed1a8",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_f387fecc7ca3",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_477e6112a3fd",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_140da3daf2c2",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_0729c2364972",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_ffefcc7a1806",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_3b3b155ea51b",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_9f174ac14bf3",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_d7675864d068",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_5f57f147eb3d",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_2bad583113ba",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_bf619a7c3c26",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_7bc9fe5c7a36",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_67690d0cd9f9",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_5e5a2d54cf88",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_43d497962450",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_23206cdaa0a4",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_d58a8248641f",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_5d3a7d059676",
+      "expansion_1f868c628b8f_variant_1"
+    ],
+    [
+      "finding_38d6a9a6e958",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_a354f99d6d57",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_138e885e1434",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_9a77399e8254",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_21e55fd61349",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_bee71c4288de",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_a3ea6d3398a0",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_63d56ccb3a0d",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_c0c709670143",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_88434266740c",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_a06ca1e7300e",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_5228963931c3",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_a71f02b54c66",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_27b635f17c84",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_e563d9846667",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_ee1001105306",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_b4a48e559176",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_4a5d400ed1a8",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_f387fecc7ca3",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_477e6112a3fd",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_140da3daf2c2",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_0729c2364972",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_ffefcc7a1806",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_3b3b155ea51b",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_9f174ac14bf3",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_d7675864d068",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_5f57f147eb3d",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_2bad583113ba",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_bf619a7c3c26",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_7bc9fe5c7a36",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_67690d0cd9f9",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_5e5a2d54cf88",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_43d497962450",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_23206cdaa0a4",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_d58a8248641f",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_5d3a7d059676",
+      "expansion_05dc2cd1de17_variant_1"
+    ],
+    [
+      "finding_38d6a9a6e958",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_a354f99d6d57",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_138e885e1434",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_9a77399e8254",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_21e55fd61349",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_bee71c4288de",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_a3ea6d3398a0",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_63d56ccb3a0d",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_c0c709670143",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_88434266740c",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_a06ca1e7300e",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_5228963931c3",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_a71f02b54c66",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_27b635f17c84",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_e563d9846667",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_ee1001105306",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_b4a48e559176",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_4a5d400ed1a8",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_f387fecc7ca3",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_477e6112a3fd",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_140da3daf2c2",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_0729c2364972",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_ffefcc7a1806",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_3b3b155ea51b",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_9f174ac14bf3",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_d7675864d068",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_5f57f147eb3d",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_2bad583113ba",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_bf619a7c3c26",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_7bc9fe5c7a36",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_67690d0cd9f9",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_5e5a2d54cf88",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_43d497962450",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_23206cdaa0a4",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_d58a8248641f",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_5d3a7d059676",
+      "expansion_a9e6b46cc092_variant_1"
+    ],
+    [
+      "finding_38d6a9a6e958",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_a354f99d6d57",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_138e885e1434",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_9a77399e8254",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_21e55fd61349",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_bee71c4288de",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_a3ea6d3398a0",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_63d56ccb3a0d",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_c0c709670143",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_88434266740c",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_a06ca1e7300e",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_5228963931c3",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_a71f02b54c66",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_27b635f17c84",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_e563d9846667",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_ee1001105306",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_b4a48e559176",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_4a5d400ed1a8",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_f387fecc7ca3",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_477e6112a3fd",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_140da3daf2c2",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_0729c2364972",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_ffefcc7a1806",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_3b3b155ea51b",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_9f174ac14bf3",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_d7675864d068",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_5f57f147eb3d",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_2bad583113ba",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_bf619a7c3c26",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_7bc9fe5c7a36",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_67690d0cd9f9",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_5e5a2d54cf88",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_43d497962450",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_23206cdaa0a4",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_d58a8248641f",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_5d3a7d059676",
+      "expansion_9dc44d9ec695_variant_1"
+    ],
+    [
+      "finding_38d6a9a6e958",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_a354f99d6d57",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_138e885e1434",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_9a77399e8254",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_21e55fd61349",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_bee71c4288de",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_a3ea6d3398a0",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_63d56ccb3a0d",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_c0c709670143",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_88434266740c",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_a06ca1e7300e",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_5228963931c3",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_a71f02b54c66",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_27b635f17c84",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_e563d9846667",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_ee1001105306",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_b4a48e559176",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_4a5d400ed1a8",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_f387fecc7ca3",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_477e6112a3fd",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_140da3daf2c2",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_0729c2364972",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_ffefcc7a1806",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_3b3b155ea51b",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_9f174ac14bf3",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_d7675864d068",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_5f57f147eb3d",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_2bad583113ba",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_bf619a7c3c26",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_7bc9fe5c7a36",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_67690d0cd9f9",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_5e5a2d54cf88",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_43d497962450",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_23206cdaa0a4",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_d58a8248641f",
+      "expansion_9e4598dda11b_variant_1"
+    ],
+    [
+      "finding_5d3a7d059676",
+      "expansion_9e4598dda11b_variant_1"
+    ]
+  ],
+  "search_stats": {
+    "expansion_915dc3f137ff_variant_1": {
+      "visits": 8,
+      "reward_sum": 10
+    },
+    "root": {
+      "visits": 13,
+      "reward_sum": 15
+    },
+    "expansion_71a0d6ea49aa_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_be9081879c99_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_abb87964f60b_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_abb87964f60b_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_73b6983c5a03_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_4cbe04701631_variant_1": {
+      "visits": 7,
+      "reward_sum": 8
+    },
+    "expansion_2580aa386477_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_1f868c628b8f_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_05dc2cd1de17_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_a9e6b46cc092_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_9dc44d9ec695_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_9e4598dda11b_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    }
+  }
+}

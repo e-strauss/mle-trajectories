@@ -1,0 +1,528 @@
+[
+  {
+    "pipeline": "pipeline_16",
+    "parent": "pipeline_15",
+    "description": "FINAL: 15-MLP ensemble (pipeline_15's 10 members + 5 on the +log-count feature set)",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.89197,
+    "std": 5e-05,
+    "fold_scores": [
+      0.89203,
+      0.89197,
+      0.89191
+    ],
+    "duration_s": 6432.8,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_15",
+    "parent": "pipeline_11",
+    "description": "10-member mixed-config MLP ensemble (5x 2048/0.3 + 5x 1024/0.1), pipeline_11 blocks",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.89176,
+    "std": 4e-05,
+    "fold_scores": [
+      0.89179,
+      0.8918,
+      0.8917
+    ],
+    "duration_s": 4747.6,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_11",
+    "parent": "pipeline_10",
+    "description": "5-seed ensemble of the ablation-2 winner MLP (softmax, 16 ep, 2x2048, dropout 0.3)",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.89144,
+    "std": 3e-05,
+    "fold_scores": [
+      0.89141,
+      0.89147,
+      0.89143
+    ],
+    "duration_s": 3921.5,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_14",
+    "parent": "pipeline_11",
+    "description": "pipeline_11 + 1-hop per-tracker log-count channels (outc, inc)",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.89128,
+    "std": 3e-05,
+    "fold_scores": [
+      0.89131,
+      0.89125,
+      0.89128
+    ],
+    "duration_s": 4228.1,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_12",
+    "parent": "pipeline_11",
+    "description": "capacity push: 5-seed MLP ensemble, 24 ep, 2x3072, dropout 0.4",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.89116,
+    "std": 6e-05,
+    "fold_scores": [
+      0.8911,
+      0.89116,
+      0.89123
+    ],
+    "duration_s": 5361.0,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_13",
+    "parent": "pipeline_11",
+    "description": "pipeline_11 + wide linear skip path (wide & deep), 5 seeds",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.89008,
+    "std": 8e-05,
+    "fold_scores": [
+      0.89018,
+      0.8901,
+      0.88997
+    ],
+    "duration_s": 4024.9,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_10",
+    "parent": "pipeline_06",
+    "description": "ABLATION: MLP epochs x width x dropout x loss (16 variants), pipeline_06 blocks",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.88985,
+    "std": 5e-05,
+    "fold_scores": [
+      0.88982,
+      0.88981,
+      0.88993
+    ],
+    "duration_s": 6447.8,
+    "extra": {
+      "grid": [
+        {
+          "dropout": 0.3,
+          "epochs": 16,
+          "hidden": 2048,
+          "loss": "softmax",
+          "std_score_time": 11.506678414595923,
+          "mean_score_time": 415.7225645383199,
+          "std_fit_time": 15.344082239627893,
+          "mean_fit_time": 639.0414133866628,
+          "std_test_score": 5.462563432315237e-05,
+          "mean_test_score": 0.8898506503554081
+        },
+        {
+          "dropout": 0.1,
+          "epochs": 16,
+          "hidden": 1024,
+          "loss": "softmax",
+          "std_score_time": 3.103539549694829,
+          "mean_score_time": 405.08116404215497,
+          "std_fit_time": 12.520580409444499,
+          "mean_fit_time": 629.9801215330759,
+          "std_test_score": 3.5488452931203065e-05,
+          "mean_test_score": 0.8894537338280616
+        },
+        {
+          "dropout": 0.1,
+          "epochs": 8,
+          "hidden": 2048,
+          "loss": "softmax",
+          "std_score_time": 8.123771823543242,
+          "mean_score_time": 408.8369795481364,
+          "std_fit_time": 39.948760051351954,
+          "mean_fit_time": 640.8270239830017,
+          "std_test_score": 5.2852240364778064e-05,
+          "mean_test_score": 0.8892024134350632
+        },
+        {
+          "dropout": 0.3,
+          "epochs": 16,
+          "hidden": 1024,
+          "loss": "softmax",
+          "std_score_time": 10.895066979565724,
+          "mean_score_time": 400.90325538317364,
+          "std_fit_time": 20.86231084302754,
+          "mean_fit_time": 604.9737567106882,
+          "std_test_score": 5.306799566552412e-05,
+          "mean_test_score": 0.889072825256204
+        },
+        {
+          "dropout": 0.1,
+          "epochs": 16,
+          "hidden": 2048,
+          "loss": "softmax",
+          "std_score_time": 2.341911344899164,
+          "mean_score_time": 404.8319636185964,
+          "std_fit_time": 9.010452025105716,
+          "mean_fit_time": 645.0659911632538,
+          "std_test_score": 2.4553292222201112e-05,
+          "mean_test_score": 0.8886401231314944
+        },
+        {
+          "dropout": 0.3,
+          "epochs": 8,
+          "hidden": 2048,
+          "loss": "softmax",
+          "std_score_time": 8.988211796620455,
+          "mean_score_time": 401.6198004086812,
+          "std_fit_time": 7.448075943734377,
+          "mean_fit_time": 609.453795115153,
+          "std_test_score": 4.8828845228528756e-05,
+          "mean_test_score": 0.8885220020878369
+        },
+        {
+          "dropout": 0.1,
+          "epochs": 16,
+          "hidden": 2048,
+          "loss": "bce",
+          "std_score_time": 3.2895332205299455,
+          "mean_score_time": 409.67113010088605,
+          "std_fit_time": 17.24324149775057,
+          "mean_fit_time": 678.8903204600016,
+          "std_test_score": 6.0131520261160776e-05,
+          "mean_test_score": 0.8878425754839075
+        },
+        {
+          "dropout": 0.1,
+          "epochs": 8,
+          "hidden": 1024,
+          "loss": "softmax",
+          "std_score_time": 12.483529918934835,
+          "mean_score_time": 413.9213532606761,
+          "std_fit_time": 36.819586621336946,
+          "mean_fit_time": 645.5988338788351,
+          "std_test_score": 6.219198764296081e-05,
+          "mean_test_score": 0.8877553179859751
+        },
+        {
+          "dropout": 0.3,
+          "epochs": 16,
+          "hidden": 2048,
+          "loss": "bce",
+          "std_score_time": 11.842275767369905,
+          "mean_score_time": 412.1272832552592,
+          "std_fit_time": 4.769608418481581,
+          "mean_fit_time": 671.7556290626526,
+          "std_test_score": 8.100625776571753e-05,
+          "mean_test_score": 0.8872887822251264
+        },
+        {
+          "dropout": 0.3,
+          "epochs": 8,
+          "hidden": 1024,
+          "loss": "softmax",
+          "std_score_time": 2.6407474145477,
+          "mean_score_time": 404.3026852607727,
+          "std_fit_time": 6.413566434035531,
+          "mean_fit_time": 596.0087161064148,
+          "std_test_score": 7.814032984649901e-05,
+          "mean_test_score": 0.8863419994740829
+        },
+        {
+          "dropout": 0.1,
+          "epochs": 16,
+          "hidden": 1024,
+          "loss": "bce",
+          "std_score_time": 2.996355340060243,
+          "mean_score_time": 409.47978178660077,
+          "std_fit_time": 4.506453796883174,
+          "mean_fit_time": 623.4881687959036,
+          "std_test_score": 4.674495624422913e-05,
+          "mean_test_score": 0.8851528602571944
+        },
+        {
+          "dropout": 0.3,
+          "epochs": 16,
+          "hidden": 1024,
+          "loss": "bce",
+          "std_score_time": 11.372784416071461,
+          "mean_score_time": 423.96031459172565,
+          "std_fit_time": 16.833984668294715,
+          "mean_fit_time": 617.0822383562723,
+          "std_test_score": 0.00010471014719431536,
+          "mean_test_score": 0.8836875872819462
+        },
+        {
+          "dropout": 0.1,
+          "epochs": 8,
+          "hidden": 2048,
+          "loss": "bce",
+          "std_score_time": 4.317412583021736,
+          "mean_score_time": 405.60184049606323,
+          "std_fit_time": 16.49904650659868,
+          "mean_fit_time": 630.6667606830597,
+          "std_test_score": 0.00010814794425284382,
+          "mean_test_score": 0.8825240377743048
+        },
+        {
+          "dropout": 0.3,
+          "epochs": 8,
+          "hidden": 2048,
+          "loss": "bce",
+          "std_score_time": 4.6257589533372325,
+          "mean_score_time": 419.08460052808124,
+          "std_fit_time": 1.7102908289450647,
+          "mean_fit_time": 636.0383028189341,
+          "std_test_score": 0.00012886337889270438,
+          "mean_test_score": 0.8812026077405734
+        },
+        {
+          "dropout": 0.1,
+          "epochs": 8,
+          "hidden": 1024,
+          "loss": "bce",
+          "std_score_time": 1.4664090502265803,
+          "mean_score_time": 421.6172318458557,
+          "std_fit_time": 6.5189347007631415,
+          "mean_fit_time": 678.1308817068735,
+          "std_test_score": 0.00022364785978812115,
+          "mean_test_score": 0.8781698447386374
+        },
+        {
+          "dropout": 0.3,
+          "epochs": 8,
+          "hidden": 1024,
+          "loss": "bce",
+          "std_score_time": 4.626091451918237,
+          "mean_score_time": 411.83190361658734,
+          "std_fit_time": 6.270867260126777,
+          "mean_fit_time": 608.0457612673441,
+          "std_test_score": 0.00027588055356986957,
+          "mean_test_score": 0.8761724341671506
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_09",
+    "parent": "pipeline_06",
+    "description": "5-seed MLP ensemble (softmax average), pipeline_06 blocks",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.8888,
+    "std": 6e-05,
+    "fold_scores": [
+      0.88888,
+      0.88877,
+      0.88875
+    ],
+    "duration_s": 3266.9,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_05",
+    "parent": "pipeline_04",
+    "description": "ABLATION: drop-one-block over pipeline_04's feature set, plus +outout+inin",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.88776,
+    "std": 6e-05,
+    "fold_scores": [
+      0.8878,
+      0.88767,
+      0.8878
+    ],
+    "duration_s": 2337.2,
+    "extra": {
+      "grid": [
+        {
+          "featureset": "+outout+inin",
+          "std_score_time": 9.944055740604995,
+          "mean_score_time": 414.67318717638653,
+          "std_fit_time": 7.699272756844834,
+          "mean_fit_time": 651.665539820989,
+          "std_test_score": 6.219198764296081e-05,
+          "mean_test_score": 0.8877553179859751
+        },
+        {
+          "featureset": "full",
+          "std_score_time": 4.903648260744736,
+          "mean_score_time": 275.98041526476544,
+          "std_fit_time": 2.600832938642149,
+          "mean_fit_time": 437.7647426923116,
+          "std_test_score": 0.00011039267696563452,
+          "mean_test_score": 0.8873403300673061
+        },
+        {
+          "featureset": "-in",
+          "std_score_time": 5.503259817040459,
+          "mean_score_time": 263.79021946589154,
+          "std_fit_time": 7.687303977631651,
+          "mean_fit_time": 369.0619130929311,
+          "std_test_score": 0.0001227360981699236,
+          "mean_test_score": 0.8858416767168512
+        },
+        {
+          "featureset": "-direct",
+          "std_score_time": 5.807698981834096,
+          "mean_score_time": 250.01330542564392,
+          "std_fit_time": 2.9653502275347376,
+          "mean_fit_time": 364.4011441071828,
+          "std_test_score": 0.00012228516236180035,
+          "mean_test_score": 0.8846571197030838
+        },
+        {
+          "featureset": "-out",
+          "std_score_time": 5.134470069948002,
+          "mean_score_time": 262.8423758347829,
+          "std_fit_time": 20.72930109643577,
+          "mean_fit_time": 379.6778306166331,
+          "std_test_score": 0.00011161450359925745,
+          "mean_test_score": 0.8845695235008425
+        },
+        {
+          "featureset": "-host",
+          "std_score_time": 1.8995268315769416,
+          "mean_score_time": 264.19336128234863,
+          "std_fit_time": 7.355735043677024,
+          "mean_fit_time": 375.8500341574351,
+          "std_test_score": 8.302775970783488e-05,
+          "mean_test_score": 0.88256413117664
+        },
+        {
+          "featureset": "-inout",
+          "std_score_time": 0.9302512667739288,
+          "mean_score_time": 185.74793028831482,
+          "std_fit_time": 1.47071253470462,
+          "mean_fit_time": 257.6808024247487,
+          "std_test_score": 0.00018537954822535322,
+          "mean_test_score": 0.880522625165396
+        },
+        {
+          "featureset": "-outin",
+          "std_score_time": 3.354944694305298,
+          "mean_score_time": 170.28233170509338,
+          "std_fit_time": 5.242311141076608,
+          "mean_fit_time": 240.79744132359824,
+          "std_test_score": 0.00010746032359050781,
+          "mean_test_score": 0.8757719152305844
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_06",
+    "parent": "pipeline_05",
+    "description": "promoted ablation winner: all 1-hop + all four 2-hop walks + direct links + host (MLP 2x1024)",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.88776,
+    "std": 6e-05,
+    "fold_scores": [
+      0.8878,
+      0.88767,
+      0.8878
+    ],
+    "duration_s": 2870.5,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_04",
+    "parent": "pipeline_03",
+    "description": "pipeline_03 + direct-link block (domain links to tracker t's own domain, 355 binary)",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.88734,
+    "std": 0.00011,
+    "fold_scores": [
+      0.88744,
+      0.88719,
+      0.8874
+    ],
+    "duration_s": 1902.7,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_03",
+    "parent": "pipeline_02",
+    "description": "pipeline_02 + 2-hop co-citation (in>out) and coupling (out>in) tracker mixes",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.88466,
+    "std": 0.00012,
+    "fold_scores": [
+      0.88466,
+      0.88451,
+      0.88481
+    ],
+    "duration_s": 1820.4,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_08",
+    "parent": "pipeline_06",
+    "description": "RRF blend MLP (w1.0) + pairwise GBM (w0.5), pipeline_06 feature blocks",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.88457,
+    "std": 0.00014,
+    "fold_scores": [
+      0.88474,
+      0.88441,
+      0.88454
+    ],
+    "duration_s": 5114.1,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_07",
+    "parent": "pipeline_06",
+    "description": "pairwise XGBoost rank:ndcg over top-40 candidates, pipeline_06 feature blocks",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.86346,
+    "std": 0.00014,
+    "fold_scores": [
+      0.86349,
+      0.86327,
+      0.86361
+    ],
+    "duration_s": 4962.9,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_02",
+    "parent": "pipeline_01",
+    "description": "MLP (2x1024, softmax loss) on out/in labelled-neighbour tracker shares + host/TLD",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.85866,
+    "std": 0.00013,
+    "fold_scores": [
+      0.85884,
+      0.85859,
+      0.85855
+    ],
+    "duration_s": 545.3,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_01",
+    "parent": null,
+    "description": "global popularity top-10 (training-fold tracker frequency), no features",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.68905,
+    "std": 0.00033,
+    "fold_scores": [
+      0.68886,
+      0.68878,
+      0.68952
+    ],
+    "duration_s": 21.1,
+    "extra": {}
+  }
+]

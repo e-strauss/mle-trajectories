@@ -1,0 +1,367 @@
+{
+  "task": {
+    "description": "# Task\n\nPredict the fare amount (`fare_amount`, in USD, inclusive of tolls) for a taxi ride in New York City given the pickup and dropoff locations, the pickup timestamp and the passenger count.\n\n# Metric\n\nSubmissions are evaluated on the root mean squared error (RMSE) between the predicted and the observed fare amounts. Lower is better.\n\n# Submission format\n\nA CSV with a header row and columns `key`, `fare_amount`: one row per test `key` with the predicted fare, e.g.\n\n```\nkey,fare_amount\n2015-01-27 13:08:24.0000002,11.00\n2015-02-27 13:08:24.0000003,12.05\netc.\n```\n\n# Data files\n\nThe dataset is stored in Google Cloud Storage at:\ngs://mle-trajectories-data/nyc_taxi_fare/input\n\n- `train.csv.gz` - the training set (55,423,856 rows, gzip-compressed CSV), with `fare_amount` as target and `key` as identifier\n- `test.csv` - the test set (9,914 rows); predict `fare_amount` for each `key`\n- `sample_submission.csv` - a sample submission file in the correct format\n\nColumns:\n- `key` - unique string identifying each row (the pickup datetime plus a unique integer)\n- `pickup_datetime` - timestamp of the start of the ride\n- `pickup_longitude`, `pickup_latitude` - pickup coordinates\n- `dropoff_longitude`, `dropoff_latitude` - dropoff coordinates\n- `passenger_count` - number of passengers in the taxi\n- `fare_amount` - (train only) the target, the fare in USD\n\nRead the data directly from GCS using the agent reader's Application Default Credentials (ADC), e.g.\n\n```python\nimport pandas as pd\nroot = \"gs://mle-trajectories-data/nyc_taxi_fare/input\"\ntrain = pd.read_csv(f\"{root}/train.csv.gz\")\ntest = pd.read_csv(f\"{root}/test.csv\")\n```\n",
+    "sources": {
+      "train": "gs://mle-trajectories-data/nyc_taxi_fare/input/train.csv.gz",
+      "test": "gs://mle-trajectories-data/nyc_taxi_fare/input/test.csv",
+      "sample_submission": "gs://mle-trajectories-data/nyc_taxi_fare/input/sample_submission.csv"
+    },
+    "train_source": "train",
+    "target": "fare_amount",
+    "drop_columns": []
+  },
+  "sources": {
+    "train": {
+      "path": "gs://mle-trajectories-data/nyc_taxi_fare/input/train.csv.gz"
+    },
+    "test": {
+      "path": "gs://mle-trajectories-data/nyc_taxi_fare/input/test.csv"
+    },
+    "sample_submission": {
+      "path": "gs://mle-trajectories-data/nyc_taxi_fare/input/sample_submission.csv"
+    }
+  },
+  "budget": {
+    "max_actions": 2000,
+    "max_expansions": 100,
+    "max_explorations": 8,
+    "max_evaluation_setups": 3,
+    "max_requested_explorations": 2,
+    "max_evaluations": 1000,
+    "max_probes": 4,
+    "max_repairs": 2,
+    "execution_timeout": 7200,
+    "max_model_calls": 2000,
+    "max_wall_seconds": 86400
+  },
+  "policy": "draft-greedy",
+  "memory": {
+    "name": "window",
+    "params": {}
+  },
+  "model": "openai/gpt-6.1-sol (reasoning medium)",
+  "config": {
+    "execution": {
+      "cpu_threads": 16,
+      "grid_n_jobs": 1
+    },
+    "hardware": {
+      "memory_gb": 120,
+      "gpus": [
+        "NVIDIA A100-SXM4-80GB"
+      ]
+    },
+    "plans": {
+      "restrict_primitives": false
+    },
+    "prompts": {
+      "default": {
+        "data_volume_study": true
+      }
+    },
+    "memory": {
+      "window": {},
+      "full": {},
+      "aide": {
+        "explorations": 4
+      }
+    },
+    "policy": {
+      "greedy": {},
+      "draft-greedy": {
+        "num_drafts": 5
+      },
+      "mcts": {
+        "exploration": 1.414
+      },
+      "mcgs": {
+        "seed": 42,
+        "exploration": 1.414
+      }
+    },
+    "controller": {
+      "llm": {},
+      "auto": {
+        "time_margin": 1.0
+      }
+    },
+    "models": {
+      "controller": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      },
+      "planner": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      },
+      "writer": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      },
+      "repairer": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      },
+      "interpreter": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      },
+      "summarizer": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      }
+    }
+  },
+  "policy_params": {
+    "num_drafts": 5
+  },
+  "controller": "llm",
+  "controller_params": {},
+  "prompts": {
+    "name": "default",
+    "params": {
+      "data_volume_study": true
+    }
+  },
+  "elapsed_s": 84186.73199089337,
+  "state": "complete",
+  "evaluation": {
+    "components": {
+      "X": "726b88a8ea29976620142a8dc7d66243e6eb745c70f556f494c87e2f31385a11",
+      "y": "e1e9a5fe3f9259f68f5a6542d3252daf161d34bd61cc6bd93d35fb0209700db6",
+      "cv": "45b1656d57414ec2d1fafad22fdd7e02cb03ba5fab1836fb3c31c94a0f17fa54",
+      "scoring": "e79ecd06f9ebfe5de5e6fea08c8427184b38b5ba64e97b3efcce502447a3b4ba",
+      "row_keys": "029d3f08fa3279125196628970f6411955308f988b40fb676740e3d9c4bf099b"
+    },
+    "boundary_graph": {
+      "roots": {
+        "X": {
+          "node": "bad4df0382f39011dbb26849ec9902ff26e22ced983492fc3f5e20845f7f0075"
+        },
+        "y": {
+          "node": "04222862bebe0cc89c0c6c95690e479af41b424a5b2d60e1b60e05ef3fe30544"
+        },
+        "cv": {
+          "splitter": "generated_plan.FixedPoolCV",
+          "state": {
+            "mapping": []
+          },
+          "methods": {
+            "get_n_splits": "Module(body=[FunctionDef(name='get_n_splits', args=arguments(args=[arg(arg='self'), arg(arg='X'), arg(arg='y'), arg(arg='groups')], defaults=[Constant(value=None), Constant(value=None), Constant(value=None)]), body=[Return(value=Constant(value=3))])])",
+            "split": "Module(body=[FunctionDef(name='split', args=arguments(args=[arg(arg='self'), arg(arg='X'), arg(arg='y'), arg(arg='groups')], defaults=[Constant(value=None), Constant(value=None)]), body=[If(test=Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='X', ctx=Load())]), ops=[NotEq()], comparators=[Name(id='N_TOTAL', ctx=Load())]), body=[Raise(exc=Call(func=Name(id='ValueError', ctx=Load()), args=[Constant(value='Unexpected locked population size')]))]), Assign(targets=[Name(id='train', ctx=Store())], value=Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='arange', ctx=Load()), args=[Name(id='N_TRAIN', ctx=Load())], keywords=[keyword(arg='dtype', value=Attribute(value=Name(id='np', ctx=Load()), attr='int64', ctx=Load()))])), Assign(targets=[Name(id='boundaries', ctx=Store())], value=List(elts=[Name(id='N_TRAIN', ctx=Load()), Constant(value=25333333), Constant(value=25666666), Name(id='N_TOTAL', ctx=Load())], ctx=Load())), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=3)]), body=[Expr(value=Yield(value=Tuple(elts=[Name(id='train', ctx=Load()), Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='arange', ctx=Load()), args=[Subscript(value=Name(id='boundaries', ctx=Load()), slice=Name(id='i', ctx=Load()), ctx=Load()), Subscript(value=Name(id='boundaries', ctx=Load()), slice=BinOp(left=Name(id='i', ctx=Load()), op=Add(), right=Constant(value=1)), ctx=Load())], keywords=[keyword(arg='dtype', value=Attribute(value=Name(id='np', ctx=Load()), attr='int64', ctx=Load()))])], ctx=Load())))])])])"
+          }
+        },
+        "split_kwargs": {
+          "mapping": []
+        },
+        "scoring": "neg_root_mean_squared_error",
+        "row_keys": {
+          "node": "40ef18e1f30b46d550f8c1e1f73d194e8fc9adf937d92298f65aa7f49ceea398"
+        }
+      },
+      "nodes": {
+        "ed664795f157330e52884e02e901cddb1b5985532ed6ee8c6d5ae3d31e51eacd": {
+          "op": "Value",
+          "fields": {
+            "value": "gs://mle-trajectories-data/nyc_taxi_fare/input/train.csv.gz"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "121e1edfb6ff6240a91d3ea02466dc3889edd5ae5cee5c0c74914178307a9860": {
+          "op": "Call",
+          "fields": {
+            "func": {
+              "callable": "pandas.read_csv"
+            },
+            "args": {
+              "tuple": [
+                {
+                  "node": "ed664795f157330e52884e02e901cddb1b5985532ed6ee8c6d5ae3d31e51eacd"
+                }
+              ]
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "usecols",
+                  {
+                    "list": [
+                      "pickup_datetime",
+                      "pickup_longitude",
+                      "pickup_latitude",
+                      "dropoff_longitude",
+                      "dropoff_latitude",
+                      "passenger_count",
+                      "key",
+                      "fare_amount"
+                    ]
+                  }
+                ]
+              ]
+            },
+            "globals": {
+              "mapping": []
+            },
+            "closure": {
+              "tuple": []
+            },
+            "defaults": {
+              "tuple": []
+            },
+            "kwdefaults": {
+              "mapping": []
+            },
+            "no_cache": false
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "a12e90d4952c776a0d4606640044d13643f19cbba18685909120499d533825ca": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "121e1edfb6ff6240a91d3ea02466dc3889edd5ae5cee5c0c74914178307a9860"
+            },
+            "method_name": "sample",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "n",
+                  26000000
+                ],
+                [
+                  "random_state",
+                  714
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "ccf8e1247d2f7df19ddde10ce2b84fde08e1b6c4034583a365b96e7482978364": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "a12e90d4952c776a0d4606640044d13643f19cbba18685909120499d533825ca"
+            },
+            "method_name": "reset_index",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "drop",
+                  true
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "5923264bafe319c7b66adacc38c1c887052ee0c14240203bbf1356f5190a176c": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "ccf8e1247d2f7df19ddde10ce2b84fde08e1b6c4034583a365b96e7482978364"
+            },
+            "key": {
+              "list": [
+                "pickup_datetime",
+                "pickup_longitude",
+                "pickup_latitude",
+                "dropoff_longitude",
+                "dropoff_latitude",
+                "passenger_count"
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "bad4df0382f39011dbb26849ec9902ff26e22ced983492fc3f5e20845f7f0075": {
+          "op": "SplitX",
+          "fields": {
+            "X": {
+              "node": "5923264bafe319c7b66adacc38c1c887052ee0c14240203bbf1356f5190a176c"
+            },
+            "cv": {
+              "splitter": "generated_plan.FixedPoolCV",
+              "state": {
+                "mapping": []
+              },
+              "methods": {
+                "get_n_splits": "Module(body=[FunctionDef(name='get_n_splits', args=arguments(args=[arg(arg='self'), arg(arg='X'), arg(arg='y'), arg(arg='groups')], defaults=[Constant(value=None), Constant(value=None), Constant(value=None)]), body=[Return(value=Constant(value=3))])])",
+                "split": "Module(body=[FunctionDef(name='split', args=arguments(args=[arg(arg='self'), arg(arg='X'), arg(arg='y'), arg(arg='groups')], defaults=[Constant(value=None), Constant(value=None)]), body=[If(test=Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='X', ctx=Load())]), ops=[NotEq()], comparators=[Name(id='N_TOTAL', ctx=Load())]), body=[Raise(exc=Call(func=Name(id='ValueError', ctx=Load()), args=[Constant(value='Unexpected locked population size')]))]), Assign(targets=[Name(id='train', ctx=Store())], value=Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='arange', ctx=Load()), args=[Name(id='N_TRAIN', ctx=Load())], keywords=[keyword(arg='dtype', value=Attribute(value=Name(id='np', ctx=Load()), attr='int64', ctx=Load()))])), Assign(targets=[Name(id='boundaries', ctx=Store())], value=List(elts=[Name(id='N_TRAIN', ctx=Load()), Constant(value=25333333), Constant(value=25666666), Name(id='N_TOTAL', ctx=Load())], ctx=Load())), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=3)]), body=[Expr(value=Yield(value=Tuple(elts=[Name(id='train', ctx=Load()), Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='arange', ctx=Load()), args=[Subscript(value=Name(id='boundaries', ctx=Load()), slice=Name(id='i', ctx=Load()), ctx=Load()), Subscript(value=Name(id='boundaries', ctx=Load()), slice=BinOp(left=Name(id='i', ctx=Load()), op=Add(), right=Constant(value=1)), ctx=Load())], keywords=[keyword(arg='dtype', value=Attribute(value=Name(id='np', ctx=Load()), attr='int64', ctx=Load()))])], ctx=Load())))])])])"
+              }
+            },
+            "split_kwargs": {
+              "mapping": []
+            }
+          },
+          "is_X": true,
+          "is_y": false
+        },
+        "04222862bebe0cc89c0c6c95690e479af41b424a5b2d60e1b60e05ef3fe30544": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "ccf8e1247d2f7df19ddde10ce2b84fde08e1b6c4034583a365b96e7482978364"
+            },
+            "key": "fare_amount"
+          },
+          "is_X": false,
+          "is_y": true
+        },
+        "40ef18e1f30b46d550f8c1e1f73d194e8fc9adf937d92298f65aa7f49ceea398": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "ccf8e1247d2f7df19ddde10ce2b84fde08e1b6c4034583a365b96e7482978364"
+            },
+            "key": "key"
+          },
+          "is_X": false,
+          "is_y": false
+        }
+      }
+    },
+    "scoring": "neg_root_mean_squared_error",
+    "rows": 26000000,
+    "fold_fingerprint": "563035bba0a898d619339f16998c8d1de38d12014315c9c77ddadf31d7c2abd1",
+    "audit": {
+      "rows": 26000000,
+      "folds": 3,
+      "labels_missing": 0,
+      "row_keys": "unique, nonmissing, aligned",
+      "fold_sizes": [
+        {
+          "train": 25000000,
+          "test": 333333
+        },
+        {
+          "train": 25000000,
+          "test": 333333
+        },
+        {
+          "train": 25000000,
+          "test": 333334
+        }
+      ]
+    },
+    "version": 3,
+    "spec": {
+      "scoring": "neg_root_mean_squared_error",
+      "cv": "Custom fixed splits: uniformly sample 26,000,000 rows across the complete source with seed 714 and reset their index. Use the first 25,000,000 as the common training pool for every split. Partition the final 1,000,000 into three disjoint validation subsets. Never include any validation row in training. Preserve all input and fare values; exclude key from predictors. Report ordinary RMSE as primary and exact test-date-hour-weighted RMSE as a diagnostic, with covered test mass, effective sample size and weight concentration.",
+      "folds": 3,
+      "seed": 714,
+      "group_column": null,
+      "time_column": null,
+      "rationale": "Choose unrestricted rows as the least restrictive population within adversarial fold noise of the best plausible rules. Unrestricted AUCs were [0.874318,0.871166,0.881768] on 300,000 study rows; timestamp support and fare, fare/distance and cross-fitted residual restrictions did not resolve separation. The setup must reproduce the counts and fold AUCs of every compared population from the exploration tables, clearly identifying sample rather than full-source counts. Timestamp shift remains unresolved; weighting is diagnostic, not a proven correction. A separate CUDA XGBoost learning curve used nested full-source random samples and fixed validation subsets. Mean RMSE / three-split seconds: 300k 4.211269/12.22; 1m 4.154456/34.33; 3m 4.065719/111.89; 10m 4.032211/438.60. Adjacent paired gains (SE): 0.056812 (0.063337), 0.088738 (0.052033), 0.033508 (0.017003). The final step improved every fold; saturation is not established. Select 25 million by extrapolation rather than measuring beyond the affordable limit: 180 seconds overhead plus 1.35 times linear scaling predicts approximately 1,660 seconds per experiment, below the 1,800-second timeout and leaving time for more than twelve experiments. Report feature-building costs explicitly because earlier per-size timings excluded shared geographic and timestamp construction."
+    },
+    "folds_file": "evaluation/folds.npz",
+    "setup_source": "import numpy as np\nimport pandas as pd\nimport skrub\nTRAIN = 'gs://mle-trajectories-data/nyc_taxi_fare/input/train.csv.gz'\nTEST = 'gs://mle-trajectories-data/nyc_taxi_fare/input/test.csv'\nSEED = 714\nN_TRAIN = 25000000\nN_TOTAL = 26000000\nFEATURE_COLUMNS = ['pickup_datetime', 'pickup_longitude', 'pickup_latitude', 'dropoff_longitude', 'dropoff_latitude', 'passenger_count']\n\nclass FixedPoolCV:\n\n    def get_n_splits(self, X=None, y=None, groups=None):\n        return 3\n\n    def split(self, X, y=None, groups=None):\n        if len(X) != N_TOTAL:\n            raise ValueError('Unexpected locked population size')\n        train = np.arange(N_TRAIN, dtype=np.int64)\n        boundaries = [N_TRAIN, 25333333, 25666666, N_TOTAL]\n        for i in range(3):\n            yield (train, np.arange(boundaries[i], boundaries[i + 1], dtype=np.int64))\n\ndef cell_weights(cells, test_cells):\n    counts = cells.value_counts()\n    count_table = counts.rename_axis('cell').reset_index(name='validation_count')\n    test_table = test_cells.rename_axis('cell').reset_index(name='test_count')\n    weighted = cells.rename('cell').to_frame().merge(count_table, on='cell', how='left', sort=False).merge(test_table, on='cell', how='left', sort=False)\n    return weighted['test_count'].fillna(0) / weighted['validation_count']\n\ndef locked_setup_entry():\n    rows = skrub.as_data_op(TRAIN).skb.apply_func(pd.read_csv, usecols=FEATURE_COLUMNS + ['key', 'fare_amount'])\n    rows = rows.sample(n=N_TOTAL, random_state=SEED).reset_index(drop=True)\n    X = rows[FEATURE_COLUMNS].skb.mark_as_X(cv=FixedPoolCV(), split_kwargs={})\n    y = rows['fare_amount'].skb.mark_as_y()\n    keys = rows['key']\n    test = skrub.as_data_op(TEST).skb.apply_func(pd.read_csv, usecols=['pickup_datetime'])\n    test_cells = test['pickup_datetime'].str.slice(0, 13).value_counts()\n    validation = rows.iloc[N_TRAIN:]\n    cells = validation['pickup_datetime'].str.slice(0, 13)\n    counts = cells.value_counts()\n    weights = cell_weights(cells, test_cells)\n    covered = test_cells.index.isin(counts.index)\n    audit = {'validation_test_mass_covered': test_cells[covered].sum() / test_cells.sum(), 'validation_effective_sample_size': weights.sum() ** 2 / (weights ** 2).sum(), 'validation_maximum_normalized_weight': weights.max() / weights.sum(), 'validation_supported_rows': (weights > 0).sum(), 'validation_weight_quantiles': weights.quantile([0, 0.5, 0.9, 0.99, 1]), 'population_selection': skrub.as_data_op({'rule': 'Uniform full-source sample, no input or target exclusions.', 'unresolved_shift': 'Timestamp selection remains distinguishable; exact-hour weighting is diagnostic only.', 'primary_metric': 'Ordinary RMSE, reported with negative sign by sklearn.', 'weighted_metric_recipe': 'For each validation fold, weight squared errors by test-cell count / fold-cell count, then take sqrt of their weighted mean. Report coverage and ESS; do not treat absent cells as represented.'}), 'population_study_300k': skrub.as_data_op({'counts_are': 'Retained counts within the 300000-row study sample, not full-source counts.', 'all': [300000, 0.8743176, 0.87116574, 0.8817684], 'fare_positive': [299983, 0.87612955, 0.88029482, 0.8899328], 'fare_ge_2_5': [299977, 0.88111956, 0.87774595, 0.8792034], 'fare_ge_5': [258762, 0.88192904, 0.88055756, 0.89113851], 'fare_le_100': [299887, 0.87791102, 0.87760236, 0.88243453], 'fare_le_200': [299990, 0.87836666, 0.87501584, 0.88449612], 'fare_band_2_5_100': [299864, 0.8713849, 0.881328, 0.8817727], 'test_date_supported': [153180, 0.87285784, 0.87397543, 0.87730244], 'test_hour_supported': [9984, 0.86912279, 0.87250598, 0.86433572], 'ratio_ge_2': [293219, 0.87362594, 0.88998399, 0.887195], 'ratio_le_2': [18464, 0.98700772, 0.98567711, 0.98552142], 'ratio_ge_4': [140906, 0.91497749, 0.91643778, 0.91932394], 'ratio_le_4': [170777, 0.89605325, 0.90081916, 0.90706868], 'ratio_ge_8': [26364, 0.97768347, 0.97443543, 0.97351983], 'ratio_le_8': [285319, 0.87976696, 0.88739968, 0.88188864], 'ratio_band_2_8': [278538, 0.88039046, 0.87720665, 0.88595642], 'ratio_band_2_4': [163996, 0.90843965, 0.90772795, 0.90373361], 'residual_ge_minus_3': [283944, 0.87698975, 0.87855824, 0.88138826], 'residual_le_3': [278506, 0.8735484, 0.87722918, 0.88245972], 'residual_abs_le_3': [262450, 0.87618759, 0.88518387, 0.88710315], 'residual_ge_minus_5': [292449, 0.87526615, 0.88277831, 0.88409254], 'residual_le_5': [289380, 0.87154575, 0.88013209, 0.8847258], 'residual_abs_le_5': [281829, 0.87138055, 0.87847491, 0.87746545], 'residual_ge_minus_10': [297963, 0.87130007, 0.8787076, 0.88305712], 'residual_le_10': [296255, 0.87741573, 0.88216191, 0.88130859], 'residual_abs_le_10': [294218, 0.87410662, 0.88570851, 0.89113063], 'ratio_definition': 'fare / sqrt((84.3*delta_lon)^2+(111.2*delta_lat)^2); retain distance<0.25 and missing distance in every ratio rule.', 'adversary': '9914 candidate rows seed 714 versus all test rows; identical 180-tree LightGBM, three shuffled stratified folds seed 714; no labels or identifiers.'}), 'learning_curve': skrub.as_data_op({'model': 'CUDA XGBoost squared error, 700 trees, depth 8, learning rate .06, child weight 20, lambda 10, seed 714; fold-fitted median imputation.', 'sizes': [300000, 1000000, 3000000, 10000000], 'mean_rmse': [4.211269, 4.154456, 4.065719, 4.032211], 'three_split_seconds': [12.223692, 34.326595, 111.889997, 438.602508], 'paired_gain': [0.056812, 0.088738, 0.033508], 'paired_gain_se': [0.063337, 0.052033, 0.017003], 'chosen_training_rows': N_TRAIN, 'projected_experiment_seconds': 180 + 1.35 * 438.602508 * 2.5, 'justification': 'Extrapolated affordable pool; final measured gain positive in every fold, not established saturation. Twelve projected experiments fit remaining budget.', 'timing_limitations': 'Measured curve times exclude shared geographic/timestamp graph construction and source reads. The 180-second reserve is an assumption, not a separately measured feature-building cost; 25-million-row runtime is unmeasured.'})}\n    boundaries = [N_TRAIN, 25333333, 25666666, N_TOTAL]\n    for i in range(3):\n        fold = rows.iloc[boundaries[i]:boundaries[i + 1]]\n        fc = fold['pickup_datetime'].str.slice(0, 13)\n        fw = cell_weights(fc, test_cells)\n        supported = test_cells.index.isin(fc.value_counts().index)\n        audit['fold_%d_coverage' % i] = test_cells[supported].sum() / test_cells.sum()\n        audit['fold_%d_ess' % i] = fw.sum() ** 2 / (fw ** 2).sum()\n        audit['fold_%d_max_weight' % i] = fw.max() / fw.sum()\n    return {'X': X, 'y': y, 'row_keys': keys, 'scoring': 'neg_root_mean_squared_error', 'audit': audit}\n\ndef build_evaluation():\n    return locked_setup_entry()\n",
+    "input_assumption": "static/frozen; content checks out of scope",
+    "id": "8f8d1182dbc14c83c927132417d37a65401585e39723f4ceb4049ce5839bfc53"
+  }
+}

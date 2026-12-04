@@ -1,0 +1,402 @@
+[
+  {
+    "pipeline": "pipeline_13",
+    "parent": "pipeline_12",
+    "description": "8-seed GPU ranker (4x A100) + LightGBM blend -- tests seed averaging",
+    "metric": "plan:recall@10",
+    "cv": "GroupKFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.88078,
+    "std": 0.00123,
+    "fold_scores": [
+      0.87904,
+      0.88161,
+      0.88169
+    ],
+    "duration_s": 559.5,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_12",
+    "parent": "pipeline_11",
+    "description": "FINAL: rank-blend of GPU listwise ranker (2/3) + LightGBM (1/3)",
+    "metric": "plan:recall@10",
+    "cv": "GroupKFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.88068,
+    "std": 0.00061,
+    "fold_scores": [
+      0.88019,
+      0.88029,
+      0.88154
+    ],
+    "duration_s": 521.9,
+    "extra": {}
+  },
+  {
+    "pipeline": "ablation_03",
+    "parent": "pipeline_09",
+    "description": "ABLATION: GPU listwise-ranker architecture / schedule sweep",
+    "metric": "plan:recall@10",
+    "cv": "GroupKFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.87882,
+    "std": 0.00123,
+    "fold_scores": [
+      0.87894,
+      0.87726,
+      0.88027
+    ],
+    "duration_s": 1720.3,
+    "extra": {
+      "grid": [
+        {
+          "arch": "e40",
+          "std_score_time": 1.0104053844114957,
+          "mean_score_time": 42.53966577847799,
+          "std_fit_time": 13.30728897625684,
+          "mean_fit_time": 67.43156218528748,
+          "std_test_score": 0.0012282468445846235,
+          "mean_test_score": 0.8788220989138287
+        },
+        {
+          "arch": "e80_drop02",
+          "std_score_time": 1.8686716820771994,
+          "mean_score_time": 43.681057373682656,
+          "std_fit_time": 1.2876890054985515,
+          "mean_fit_time": 67.05473550160725,
+          "std_test_score": 0.001280087699901465,
+          "mean_test_score": 0.8777178206723023
+        },
+        {
+          "arch": "e80",
+          "std_score_time": 0.6738059611251902,
+          "mean_score_time": 42.63792745272318,
+          "std_fit_time": 1.3118968027579712,
+          "mean_fit_time": 67.00230709711711,
+          "std_test_score": 0.0011713445589456657,
+          "mean_test_score": 0.8770153169367223
+        },
+        {
+          "arch": "e80_emb64",
+          "std_score_time": 0.7731965486099683,
+          "mean_score_time": 42.02882766723633,
+          "std_fit_time": 2.352184564807221,
+          "mean_fit_time": 72.60140641530354,
+          "std_test_score": 0.0017170681170770741,
+          "mean_test_score": 0.8745822917690464
+        },
+        {
+          "arch": "e120",
+          "std_score_time": 0.6174774146587451,
+          "mean_score_time": 43.231974363327026,
+          "std_fit_time": 1.4162395093897842,
+          "mean_fit_time": 76.98674289385478,
+          "std_test_score": 0.001134276698115143,
+          "mean_test_score": 0.8724162646329864
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_11",
+    "parent": "pipeline_09",
+    "description": "GPU listwise ranker: tracker/company embeddings + 355-way softmax",
+    "metric": "plan:recall@10",
+    "cv": "GroupKFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.87882,
+    "std": 0.00123,
+    "fold_scores": [
+      0.87894,
+      0.87726,
+      0.88027
+    ],
+    "duration_s": 346.3,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_10",
+    "parent": "pipeline_09",
+    "description": "FINAL: full features, 800x63, rank-blend of log-loss + lambdarank",
+    "metric": "plan:recall@10",
+    "cv": "GroupKFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.87658,
+    "std": 0.00079,
+    "fold_scores": [
+      0.87687,
+      0.87549,
+      0.87737
+    ],
+    "duration_s": 396.8,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_09",
+    "parent": "pipeline_08",
+    "description": "ablation_02 winner: full feature set, LightGBM 800 trees x 63 leaves",
+    "metric": "plan:recall@10",
+    "cv": "GroupKFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.87634,
+    "std": 0.00228,
+    "fold_scores": [
+      0.8735,
+      0.87645,
+      0.87908
+    ],
+    "duration_s": 447.3,
+    "extra": {}
+  },
+  {
+    "pipeline": "ablation_02",
+    "parent": "pipeline_08",
+    "description": "ABLATION: LightGBM capacity sweep on pipeline_08's features",
+    "metric": "plan:recall@10",
+    "cv": "GroupKFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.87604,
+    "std": 0.00133,
+    "fold_scores": [
+      0.87418,
+      0.87674,
+      0.87721
+    ],
+    "duration_s": 1822.0,
+    "extra": {
+      "grid": [
+        {
+          "model": "n800_l63",
+          "std_score_time": 0.9825528676128981,
+          "mean_score_time": 50.298024574915566,
+          "std_fit_time": 11.883968646192983,
+          "mean_fit_time": 96.13921062151591,
+          "std_test_score": 0.0013288469990241044,
+          "mean_test_score": 0.8760422162976965
+        },
+        {
+          "model": "n300_l63",
+          "std_score_time": 3.6754323537653555,
+          "mean_score_time": 43.09427269299825,
+          "std_fit_time": 1.6089187384179637,
+          "mean_fit_time": 66.28260771433513,
+          "std_test_score": 0.0014968376319094436,
+          "mean_test_score": 0.8748305190276936
+        },
+        {
+          "model": "n1500_l127_lr03",
+          "std_score_time": 0.15125750224399315,
+          "mean_score_time": 62.51045608520508,
+          "std_fit_time": 5.370119389719007,
+          "mean_fit_time": 138.2167477607727,
+          "std_test_score": 0.002858551871426834,
+          "mean_test_score": 0.8747698872364639
+        },
+        {
+          "model": "n800_l255",
+          "std_score_time": 0.5963418681546665,
+          "mean_score_time": 49.53996833165487,
+          "std_fit_time": 1.9616076234397333,
+          "mean_fit_time": 92.95207929611206,
+          "std_test_score": 0.0022813259673889635,
+          "mean_test_score": 0.8743564985753426
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "ablation_01",
+    "parent": "pipeline_07",
+    "description": "ABLATION: feature-block subsets around pipeline_07 (fused choice)",
+    "metric": "plan:recall@10",
+    "cv": "GroupKFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.87549,
+    "std": 0.00182,
+    "fold_scores": [
+      0.8749,
+      0.87361,
+      0.87795
+    ],
+    "duration_s": 1736.2,
+    "extra": {
+      "grid": [
+        {
+          "featureset": "meta_all",
+          "std_score_time": 0.5169792059751417,
+          "mean_score_time": 40.17118787765503,
+          "std_fit_time": 1.186355304990311,
+          "mean_fit_time": 61.97130115826925,
+          "std_test_score": 0.0018206944856641425,
+          "mean_test_score": 0.8754853627247168
+        },
+        {
+          "featureset": "meta_host",
+          "std_score_time": 0.29635016117352037,
+          "mean_score_time": 37.977188189824425,
+          "std_fit_time": 0.2527100123895725,
+          "mean_fit_time": 58.5828951994578,
+          "std_test_score": 0.0018636925778723061,
+          "mean_test_score": 0.8754369095959844
+        },
+        {
+          "featureset": "meta_cont",
+          "std_score_time": 0.8319660254774797,
+          "mean_score_time": 36.743717670440674,
+          "std_fit_time": 3.994081064309396,
+          "mean_fit_time": 58.31194710731506,
+          "std_test_score": 0.0013692621045581542,
+          "mean_test_score": 0.8750936633120544
+        },
+        {
+          "featureset": "meta_graph",
+          "std_score_time": 1.202186488728901,
+          "mean_score_time": 40.51035483678182,
+          "std_fit_time": 2.035399485559354,
+          "mean_fit_time": 63.96609393755595,
+          "std_test_score": 0.0012439618677394708,
+          "mean_test_score": 0.8746495182360611
+        },
+        {
+          "featureset": "meta",
+          "std_score_time": 1.6734008663100113,
+          "mean_score_time": 35.00647513071696,
+          "std_fit_time": 1.4785146939141833,
+          "mean_fit_time": 55.62596329053243,
+          "std_test_score": 0.0011750264989403914,
+          "mean_test_score": 0.8740112565235937
+        },
+        {
+          "featureset": "base",
+          "std_score_time": 0.09033271635709453,
+          "mean_score_time": 32.01632579167684,
+          "std_fit_time": 3.297038126351557,
+          "mean_fit_time": 49.07113226254781,
+          "std_test_score": 0.0009807324062666338,
+          "mean_test_score": 0.8729006627987798
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_08",
+    "parent": "pipeline_07",
+    "description": "ablation winner: + hostname-token and url-category/press-freedom priors",
+    "metric": "plan:recall@10",
+    "cv": "GroupKFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.87503,
+    "std": 0.00193,
+    "fold_scores": [
+      0.8735,
+      0.87384,
+      0.87775
+    ],
+    "duration_s": 360.6,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_07",
+    "parent": "pipeline_04",
+    "description": "+ tracker company/brand/category/country pooling (trackers.tsv)",
+    "metric": "plan:recall@10",
+    "cv": "GroupKFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.87489,
+    "std": 0.00151,
+    "fold_scores": [
+      0.87416,
+      0.87352,
+      0.877
+    ],
+    "duration_s": 291.3,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_04",
+    "parent": "pipeline_03",
+    "description": "+ degree/specificity/reciprocity/same-tld weighted 1-hop profiles",
+    "metric": "plan:recall@10",
+    "cv": "GroupKFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.8729,
+    "std": 0.00098,
+    "fold_scores": [
+      0.87179,
+      0.87274,
+      0.87418
+    ],
+    "duration_s": 274.9,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_06",
+    "parent": "pipeline_04",
+    "description": "pipeline_04 features, LGBMRanker lambdarank@10 instead of log-loss",
+    "metric": "plan:recall@10",
+    "cv": "GroupKFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.87253,
+    "std": 0.00099,
+    "fold_scores": [
+      0.87393,
+      0.87199,
+      0.87168
+    ],
+    "duration_s": 273.6,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_05",
+    "parent": "pipeline_04",
+    "description": "+ within-domain rank / share-of-mass / share-of-max features",
+    "metric": "plan:recall@10",
+    "cv": "GroupKFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.87202,
+    "std": 0.00193,
+    "fold_scores": [
+      0.8698,
+      0.87177,
+      0.8745
+    ],
+    "duration_s": 316.4,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_03",
+    "parent": "pipeline_02",
+    "description": "prior + tld + out/in link-neighbour tracker profiles",
+    "metric": "plan:recall@10",
+    "cv": "GroupKFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.859,
+    "std": 0.0019,
+    "fold_scores": [
+      0.8566,
+      0.85913,
+      0.86125
+    ],
+    "duration_s": 96.9,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_02",
+    "parent": "pipeline_01",
+    "description": "prior + P(tracker | tld) shrunk toward the global prior",
+    "metric": "plan:recall@10",
+    "cv": "GroupKFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.79487,
+    "std": 0.00145,
+    "fold_scores": [
+      0.79284,
+      0.79608,
+      0.7957
+    ],
+    "duration_s": 71.5,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_01",
+    "parent": null,
+    "description": "Baseline: global tracker prior only (tracker_id + POOL frequency)",
+    "metric": "plan:recall@10",
+    "cv": "GroupKFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.75478,
+    "std": 0.0031,
+    "fold_scores": [
+      0.7504,
+      0.75716,
+      0.75678
+    ],
+    "duration_s": 46.4,
+    "extra": {}
+  }
+]

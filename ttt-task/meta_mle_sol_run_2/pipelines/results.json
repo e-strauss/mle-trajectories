@@ -1,0 +1,301 @@
+[
+ {
+  "pipeline": "pipeline_12",
+  "parent": "pipeline_10",
+  "description": "Add a sequence-based hostname CNN expert to the strongest ensemble. Hypothesis: ordered hostname motifs and suffix structure recover errors missed by character-hash linear predictions and graph trees. This differs from the unsuccessful graph-only neural expert and joint residual models; preserve the parent's graph/context signals and measure complementarity on locked folds.",
+  "metric": "custom:mean_domain_recall_at_10",
+  "cv": "Custom domain-disjoint splitter: deterministically sample 169000 domains with at least two distinct recorded trackers; reserve three disjoint random 3000-domain test sets and fit each fold on the remaining shared 160000 domains, excluding all 9000 test domains. Use this identical locked pool and split for every experiment.",
+  "score": 0.8576233621345878,
+  "duration_s": 6867.282480602153,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_2ad7be9bce45",
+   "parent_candidate": "expansion_a81bf9547289_variant_1",
+   "direction": "Seek a complementary learned family and ensemble direction on the strongest parent. Its Recall@10 is 0.8574, while the alternative ranking objective fell to 0.8415 and the additional neural expert tied its parent. Target different errors rather than another small training sweep, preserving the locked population and held-out-label safeguards.",
+   "fold_scores": [
+    0.8555380294129582,
+    0.8562912404200973,
+    0.861040816570708
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_10",
+  "parent": "pipeline_08",
+  "description": "Add a domain-context feature block to the parent. Hypothesis: content category and geographic hostname context recover trackers absent from local hyperlink evidence. Direct connections gained 0.0101 Recall@10, while the additional graph-only expert tied the parent; this tests a genuinely different signal source.",
+  "metric": "custom:mean_domain_recall_at_10",
+  "cv": "Custom domain-disjoint splitter: deterministically sample 169000 domains with at least two distinct recorded trackers; reserve three disjoint random 3000-domain test sets and fit each fold on the remaining shared 160000 domains, excluding all 9000 test domains. Use this identical locked pool and split for every experiment.",
+  "score": 0.8574187846133436,
+  "duration_s": 5538.535520430654,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_a81bf9547289",
+   "parent_candidate": "expansion_c0fa0d55285c_variant_1",
+   "direction": "Seek complementary domain-context signal that recovers trackers unsupported by local hyperlink evidence. Direct tracker connections improved Recall@10 from 0.8438 to 0.8539, but a further graph-only expert scored 0.8531, a tie within fold spread. Test a different information direction rather than further refining the same graph evidence, retaining the parent's strengths under the locked evaluation.",
+   "fold_scores": [
+    0.8549241525490816,
+    0.8563891360429928,
+    0.8609430652479565
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_08",
+  "parent": "pipeline_07",
+  "description": "Add direct hyperlink-to-tracker evidence to the strongest parent. Hypothesis: links involving a candidate tracker's own domain provide tracker-specific signal even when labelled-neighbor evidence is absent. This is a new label-free information source, rather than another training sweep; the last training increase gained only 0.0015 Recall@10, below fold spread.",
+  "metric": "custom:mean_domain_recall_at_10",
+  "cv": "Custom domain-disjoint splitter: deterministically sample 169000 domains with at least two distinct recorded trackers; reserve three disjoint random 3000-domain test sets and fit each fold on the remaining shared 160000 domains, excluding all 9000 test domains. Use this identical locked pool and split for every experiment.",
+  "score": 0.8539052923827676,
+  "duration_s": 4513.238313633949,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_c0fa0d55285c",
+   "parent_candidate": "expansion_691701a593e6_variant_1",
+   "direction": "Seek complementary signal that improves rankings when neighborhood evidence is weak, rather than extending the current training sweep. Longer training changed Recall@10 from 0.8423 to 0.8438, below fold spread; earlier combining independent information improved recall from 0.8142 to 0.8284. Test a genuinely different information direction while preserving the strongest parent's gains.",
+   "fold_scores": [
+    0.8514404704903993,
+    0.8529241727267782,
+    0.8573512339311252
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_09",
+  "parent": "pipeline_08",
+  "description": "Add a complementary neural listwise tracker expert to the parent\u2019s boosted graph expert. Hypothesis: shared neural candidate scoring learns smooth tracker-specific evidence interactions that complement tree partitions. Unlike the unsuccessful joint hostname residual models, this expert uses graph features only and directly learns normalized per-domain recall contributions.",
+  "metric": "custom:mean_domain_recall_at_10",
+  "cv": "Custom domain-disjoint splitter: deterministically sample 169000 domains with at least two distinct recorded trackers; reserve three disjoint random 3000-domain test sets and fit each fold on the remaining shared 160000 domains, excluding all 9000 test domains. Use this identical locked pool and split for every experiment.",
+  "score": 0.8531087994913485,
+  "duration_s": 4828.70138930995,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_ee9dccce2b12",
+   "parent_candidate": "expansion_c0fa0d55285c_variant_1",
+   "direction": "Seek a complementary learned ranking family and combine its strengths with the parent. The parent reaches Recall@10 0.8539, while previous learned families span 0.7302\u20130.8438; their differing inductive biases may yield complementary errors. Aim for improved generalization rather than another small training sweep, and assess the combination on the unchanged locked folds.",
+   "fold_scores": [
+    0.8500397900161895,
+    0.8514906451820019,
+    0.8577959632758545
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_07",
+  "parent": "pipeline_06",
+  "description": "Test longer boosted-graph training while preserving the hostname expert and learned mixture gate. Hypothesis: the consistent gain from 0.8322 to 0.8423 exceeds fold spread and suggests the graph scorer has not saturated; doubling boosting rounds may improve neighborhood rankings further.",
+  "metric": "custom:mean_domain_recall_at_10",
+  "cv": "Custom domain-disjoint splitter: deterministically sample 169000 domains with at least two distinct recorded trackers; reserve three disjoint random 3000-domain test sets and fit each fold on the remaining shared 160000 domains, excluding all 9000 test domains. Use this identical locked pool and split for every experiment.",
+  "score": 0.8438334075633632,
+  "duration_s": 4441.9773170705885,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_691701a593e6",
+   "parent_candidate": "expansion_a40066de017c_variant_2",
+   "direction": "Test whether additional capacity and training improve the parent's learned neighborhood ranking. The higher-capacity variant improved Recall@10 from 0.8322 to 0.8423, exceeding fold spread and improving every fold; further gains remain plausible. Preserve the complementary hostname signal and leakage safeguards.",
+   "fold_scores": [
+    0.8408251758146801,
+    0.8412476440151746,
+    0.8494274028602353
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_06",
+  "parent": "pipeline_04",
+  "description": "Replace only the graph-attention expert with a shared GPU-boosted tracker scorer, retaining the hostname expert and learned domain mixture gate. Hypothesis: trees capture nonlinear, tracker-specific relationships between incoming and outgoing evidence without the poorly generalizing joint residual corrections (0.8098 and 0.7946 versus the parent's 0.8284).",
+  "metric": "custom:mean_domain_recall_at_10",
+  "cv": "Custom domain-disjoint splitter: deterministically sample 169000 domains with at least two distinct recorded trackers; reserve three disjoint random 3000-domain test sets and fit each fold on the remaining shared 160000 domains, excluding all 9000 test domains. Use this identical locked pool and split for every experiment.",
+  "score": 0.8423420193537154,
+  "duration_s": 5383.432440373115,
+  "extra": {
+   "grid": [
+    {
+     "graph_tree_capacity": "trees300_depth6",
+     "mean_test_score": 0.8423420193537154
+    },
+    {
+     "graph_tree_capacity": "trees200_depth4",
+     "mean_test_score": 0.8322104990048506
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_a40066de017c",
+   "parent_candidate": "expansion_f734fb1fba7e_variant_2",
+   "direction": "Seek a different learned ranking family that captures complementary domain relationships while preserving the parent's generalization. The current mixture scores 0.8284 \u00b1 0.0037, whereas both joint corrections degrade recall to 0.8098 and 0.7946; this supports changing direction rather than increasing the same correction's capacity.",
+   "fold_scores": [
+    0.8395800395647645,
+    0.8416758907684216,
+    0.8457701277279602
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_11",
+  "parent": "pipeline_10",
+  "description": "Replace the graph expert's squared-error regression with top-ten-focused pairwise ranking. Hypothesis: learning positive-versus-negative tracker ordering near the cutoff improves Recall@10 more than accurately regressing sparse recall contributions. Preserve all features, hostname expert, learned mixture gate, and locked folds.",
+  "metric": "custom:mean_domain_recall_at_10",
+  "cv": "Custom domain-disjoint splitter: deterministically sample 169000 domains with at least two distinct recorded trackers; reserve three disjoint random 3000-domain test sets and fit each fold on the remaining shared 160000 domains, excluding all 9000 test domains. Use this identical locked pool and split for every experiment.",
+  "score": 0.8415400673721191,
+  "duration_s": 7156.012815727852,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_5c91999d1a3a",
+   "parent_candidate": "expansion_a81bf9547289_variant_1",
+   "direction": "Improve the parent's top-ten ranking through a different learning objective aligned more directly with per-domain recall. The additional expert tied its parent, and the latest context gain of 0.0035 is smaller than the fold-score spread; these results support changing direction rather than another small training adjustment. Preserve the locked population and label-leakage safeguards.",
+   "fold_scores": [
+    0.841448847744602,
+    0.8380097974054662,
+    0.8451615569662885
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_04",
+  "parent": "pipeline_03",
+  "description": "Test a learned graph\u2013hostname mixture. Hypothesis: hostname predictions recover trackers missed by graph evidence, especially with sparse labelled-neighbor coverage. The graph parent's 0.8142 Recall@10 versus the linear model's 0.7409 does not establish complementarity; measure the combination on the unchanged locked folds.",
+  "metric": "custom:mean_domain_recall_at_10",
+  "cv": "Custom domain-disjoint splitter: deterministically sample 169000 domains with at least two distinct recorded trackers; reserve three disjoint random 3000-domain test sets and fit each fold on the remaining shared 160000 domains, excluding all 9000 test domains. Use this identical locked pool and split for every experiment.",
+  "score": 0.828368750921675,
+  "duration_s": 3533.914822523482,
+  "extra": {
+   "grid": [
+    {
+     "mixture_gate": "domain",
+     "mean_test_score": 0.828368750921675
+    },
+    {
+     "mixture_gate": "global",
+     "mean_test_score": 0.8235522590129367
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_f734fb1fba7e",
+   "parent_candidate": "expansion_4c259dfc830d_variant_3",
+   "direction": "Improve the parent's Recall@10 by combining complementary predictions across the established families. The parent scores 0.8142 versus 0.7409 and 0.7302 for the other families, but these aggregate differences do not establish that their errors overlap. Test whether their independent predictive strengths recover missed trackers without sacrificing the parent's gains.",
+   "fold_scores": [
+    0.8271028083431784,
+    0.824631065679295,
+    0.8333723787425513
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_03",
+  "parent": null,
+  "description": "Draft a graph-neighborhood attention ranker, distinct from the hostname-only linear and MLP families. Hypothesis: linked domains share tracker usage, providing complementary signal beyond the current 0.7409 Recall@10 baseline. Learn neighborhood weighting from locked training rows using normalized-positive cross-entropy, which targets each tracker's expected contribution to domain recall.",
+  "metric": "custom:mean_domain_recall_at_10",
+  "cv": "Custom domain-disjoint splitter: deterministically sample 169000 domains with at least two distinct recorded trackers; reserve three disjoint random 3000-domain test sets and fit each fold on the remaining shared 160000 domains, excluding all 9000 test domains. Use this identical locked pool and split for every experiment.",
+  "score": 0.8142373967918246,
+  "duration_s": 3732.9538078168407,
+  "extra": {
+   "grid": [
+    {
+     "neighborhood_direction": "both",
+     "mean_test_score": 0.8142373967918246
+    },
+    {
+     "neighborhood_direction": "outgoing",
+     "mean_test_score": 0.7805197224810826
+    },
+    {
+     "neighborhood_direction": "incoming",
+     "mean_test_score": 0.7709865186520549
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_4c259dfc830d",
+   "parent_candidate": "root",
+   "direction": "Develop a distinct model family that captures relationships between domains rather than relying solely on hostname patterns. Existing families reach Recall@10 of 0.7302 and 0.7409; the substantial hyperlink connectivity provides an untested source of complementary signal. Evaluate whether relational information improves unseen-domain rankings under the locked folds, keeping every held-out tracker label unavailable.",
+   "fold_scores": [
+    0.8118626460544867,
+    0.810462647688918,
+    0.8203868966320692
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_05",
+  "parent": "pipeline_04",
+  "description": "Test a joint residual ranker on the unchanged features and locked folds. Hypothesis: the mixture's improvement from 0.8142 to 0.8284 demonstrates complementary signal, but its scalar gate cannot express tracker-specific hostname\u2013neighborhood interactions; a learned joint correction can recover additional trackers.",
+  "metric": "custom:mean_domain_recall_at_10",
+  "cv": "Custom domain-disjoint splitter: deterministically sample 169000 domains with at least two distinct recorded trackers; reserve three disjoint random 3000-domain test sets and fit each fold on the remaining shared 160000 domains, excluding all 9000 test domains. Use this identical locked pool and split for every experiment.",
+  "score": 0.8097937539141681,
+  "duration_s": 3716.5403338829055,
+  "extra": {
+   "grid": [
+    {
+     "joint_residual_width": 128,
+     "mean_test_score": 0.8097937539141681
+    },
+    {
+     "joint_residual_width": 256,
+     "mean_test_score": 0.7946347422242303
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_3a1f01247caf",
+   "parent_candidate": "expansion_f734fb1fba7e_variant_2",
+   "direction": "Seek richer joint dependence rather than only combining separate predictions. The current combination improves Recall@10 from 0.8142 to 0.8284, exceeding fold variability and supporting complementary information; test whether learning their interactions recovers additional missed trackers under the unchanged evaluation.",
+   "fold_scores": [
+    0.8096783748351585,
+    0.8050123305292257,
+    0.8146905563781203
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_02",
+  "parent": null,
+  "description": "Test a CUDA linear softmax ranker against the hostname MLP (Recall@10 0.7302 \u00b1 0.0045). Hypothesis: additive character-pattern effects generalize better than nonlinear interactions on unseen domains and produce complementary errors. Keep the features and locked evaluation unchanged so the comparison isolates model family.",
+  "metric": "custom:mean_domain_recall_at_10",
+  "cv": "Custom domain-disjoint splitter: deterministically sample 169000 domains with at least two distinct recorded trackers; reserve three disjoint random 3000-domain test sets and fit each fold on the remaining shared 160000 domains, excluding all 9000 test domains. Use this identical locked pool and split for every experiment.",
+  "score": 0.7408683359473671,
+  "duration_s": 515.9658046364784,
+  "extra": {
+   "grid": [
+    {
+     "linear_regularization": "weak_l2",
+     "mean_test_score": 0.7408683359473671
+    },
+    {
+     "linear_regularization": "moderate_l2",
+     "mean_test_score": 0.7252463958058524
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_b9b332d6c99a",
+   "parent_candidate": "root",
+   "direction": "Establish a different learned model family from the root before tuning. The hostname-only baseline achieves Recall@10 0.7302 \u00b1 0.0045, leaving substantial missed tracker mass; test whether a contrasting inductive bias can improve unseen-domain ranking and provide complementary errors while preserving the locked population and label safeguards.",
+   "fold_scores": [
+    0.7400857946576755,
+    0.7352509805136677,
+    0.7472682326707583
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_01",
+  "parent": null,
+  "description": "Establish a CUDA hostname MLP baseline on the locked folds. Hypothesis: hostname character patterns generalize tracker rankings to unseen domains, as supported by the pre-lock Recall@10 of 0.7497. Normalized-positive softmax targets estimate each tracker's expected contribution to domain recall, aligning top-ten predictions with the scoring metric.",
+  "metric": "custom:mean_domain_recall_at_10",
+  "cv": "Custom domain-disjoint splitter: deterministically sample 169000 domains with at least two distinct recorded trackers; reserve three disjoint random 3000-domain test sets and fit each fold on the remaining shared 160000 domains, excluding all 9000 test domains. Use this identical locked pool and split for every experiment.",
+  "score": 0.7301858113866864,
+  "duration_s": 301.5711390860379,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_f3512dc1d68b",
+   "parent_candidate": "root",
+   "direction": "Establish a learned baseline under the locked evaluation that generalizes tracker rankings to unseen domains. The pre-lock learned-model curve reached Recall@10 0.7497 with fold spread 0.0052, demonstrating useful predictive signal but leaving substantial missed-tracker recall; no candidate has yet been scored under the locked contract.",
+   "fold_scores": [
+    0.731990351667273,
+    0.7239845327937404,
+    0.7345825496990459
+   ]
+  }
+ }
+]

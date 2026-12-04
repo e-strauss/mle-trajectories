@@ -1,0 +1,3301 @@
+{
+  "root": "root",
+  "candidates": [
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "hgb_default"
+      },
+      "score": 0.8031747145132547,
+      "std": 0.012797375301669535,
+      "fold_scores": [
+        0.8096607245543416,
+        0.7918343875790684,
+        0.8102357676825762,
+        0.8193325661680092,
+        0.7848101265822784
+      ],
+      "mean_fit_time": 0.5271718025207519,
+      "mean_score_time": 0.19816040992736816,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_b9f719586264_variant_1",
+      "parent_id": "root",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "draft",
+      "selectable": true,
+      "blocks": [
+        "features",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_b9f719586264",
+      "description": "Baseline gradient boosting pipeline for Spaceship Titanic passenger transport prediction.\nFeatures are engineered by extracting deck and side from the Cabin column and computing total luxury amenity spending.\nHigh-cardinality identifier columns (PassengerId, Name, Cabin) are removed, and categoricals are one-hot encoded via TableVectorizer.\nTwo HistGradientBoostingClassifier configurations are evaluated to establish a competitive tabular baseline.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_b9f719586264/attempt_f073d9241cdd/plan.py",
+      "source_sha256": "92d4f5b71870aca75f37725990f0434e426bf53f30c2d0f3a369b2b2887c7ca9"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "hgb_lr005_maxiter200"
+      },
+      "score": 0.8042098583170493,
+      "std": 0.010680856045624937,
+      "fold_scores": [
+        0.81196089706728,
+        0.7941345600920069,
+        0.8102357676825762,
+        0.8158803222094362,
+        0.7888377445339471
+      ],
+      "mean_fit_time": 0.7987789630889892,
+      "mean_score_time": 0.20952086448669432,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_b9f719586264_variant_2",
+      "parent_id": "root",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "draft",
+      "selectable": true,
+      "blocks": [
+        "features",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_b9f719586264",
+      "description": "Baseline gradient boosting pipeline for Spaceship Titanic passenger transport prediction.\nFeatures are engineered by extracting deck and side from the Cabin column and computing total luxury amenity spending.\nHigh-cardinality identifier columns (PassengerId, Name, Cabin) are removed, and categoricals are one-hot encoded via TableVectorizer.\nTwo HistGradientBoostingClassifier configurations are evaluated to establish a competitive tabular baseline.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_b9f719586264/attempt_f073d9241cdd/plan.py",
+      "source_sha256": "92d4f5b71870aca75f37725990f0434e426bf53f30c2d0f3a369b2b2887c7ca9"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "lr_c01"
+      },
+      "score": 0.7893699737491818,
+      "std": 0.006309809437740279,
+      "fold_scores": [
+        0.7958596894767107,
+        0.7832087406555491,
+        0.7958596894767107,
+        0.7911392405063291,
+        0.7807825086306099
+      ],
+      "mean_fit_time": 0.18674778938293457,
+      "mean_score_time": 0.16992759704589844,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_b4466d6ad31c_variant_1",
+      "parent_id": "root",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "draft",
+      "selectable": true,
+      "blocks": [
+        "tabular_features",
+        "encoded_features",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_b4466d6ad31c",
+      "description": "Regularized linear model baseline for Spaceship Titanic passenger transport prediction.\nFeatures are engineered by extracting cabin deck and side and calculating total luxury amenity spend and zero-spend indicator.\nCategorical features are one-hot encoded with TableVectorizer, missing numeric values are median-imputed, and all features are standardized.\nA logistic regression classifier is evaluated across multiple regularization strengths to explore a linear model family distinct from gradient boosting.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_b4466d6ad31c/attempt_29d1fc5383b1/plan.py",
+      "source_sha256": "d3de9a36679a914bd8c52c7563a0b79ba6fef99bb08ed9f4c616a4049a982796"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "lr_c1"
+      },
+      "score": 0.7906353994961589,
+      "std": 0.006376648660849836,
+      "fold_scores": [
+        0.7964347326049454,
+        0.7832087406555491,
+        0.7987349051178838,
+        0.7911392405063291,
+        0.7836593785960875
+      ],
+      "mean_fit_time": 0.19181313514709472,
+      "mean_score_time": 0.17405142784118652,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_b4466d6ad31c_variant_2",
+      "parent_id": "root",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "draft",
+      "selectable": true,
+      "blocks": [
+        "tabular_features",
+        "encoded_features",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_b4466d6ad31c",
+      "description": "Regularized linear model baseline for Spaceship Titanic passenger transport prediction.\nFeatures are engineered by extracting cabin deck and side and calculating total luxury amenity spend and zero-spend indicator.\nCategorical features are one-hot encoded with TableVectorizer, missing numeric values are median-imputed, and all features are standardized.\nA logistic regression classifier is evaluated across multiple regularization strengths to explore a linear model family distinct from gradient boosting.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_b4466d6ad31c/attempt_29d1fc5383b1/plan.py",
+      "source_sha256": "d3de9a36679a914bd8c52c7563a0b79ba6fef99bb08ed9f4c616a4049a982796"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "lr_c10"
+      },
+      "score": 0.790175232647627,
+      "std": 0.006605664297859364,
+      "fold_scores": [
+        0.7975848188614146,
+        0.78205865439908,
+        0.7975848188614146,
+        0.7899884925201381,
+        0.7836593785960875
+      ],
+      "mean_fit_time": 0.17137808799743653,
+      "mean_score_time": 0.1361255645751953,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_b4466d6ad31c_variant_3",
+      "parent_id": "root",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "draft",
+      "selectable": true,
+      "blocks": [
+        "tabular_features",
+        "encoded_features",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_b4466d6ad31c",
+      "description": "Regularized linear model baseline for Spaceship Titanic passenger transport prediction.\nFeatures are engineered by extracting cabin deck and side and calculating total luxury amenity spend and zero-spend indicator.\nCategorical features are one-hot encoded with TableVectorizer, missing numeric values are median-imputed, and all features are standardized.\nA logistic regression classifier is evaluated across multiple regularization strengths to explore a linear model family distinct from gradient boosting.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_b4466d6ad31c/attempt_29d1fc5383b1/plan.py",
+      "source_sha256": "d3de9a36679a914bd8c52c7563a0b79ba6fef99bb08ed9f4c616a4049a982796"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "mlp_h128_d02"
+      },
+      "score": 0.8030592426768026,
+      "std": 0.011927666289963309,
+      "fold_scores": [
+        0.8142610695802185,
+        0.7975848188614146,
+        0.8033352501437608,
+        0.8164556962025317,
+        0.7836593785960875
+      ],
+      "mean_fit_time": 8.710930967330933,
+      "mean_score_time": 0.2141939640045166,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_99c4056400c8_variant_1",
+      "parent_id": "root",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "draft",
+      "selectable": true,
+      "blocks": [
+        "features",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_99c4056400c8",
+      "description": "Deep learning tabular baseline for Spaceship Titanic passenger transport prediction.\nFeatures are engineered by extracting cabin deck and side and computing total luxury amenity spend and zero-spend indicator.\nCategoricals and numerics are preprocessed using TableVectorizer, median imputation, and standard scaling.\nA PyTorch multi-layer perceptron with batch normalization and dropout is trained on GPU across multiple capacity configurations.\nThis explores a neural network model family distinct from previous gradient boosting and linear model drafts.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_99c4056400c8/attempt_c07f401a5fed/plan.py",
+      "source_sha256": "c9f2e496e16afd571e5ec259dc77ea1b613cae06907ccf87ee60a8b444876323"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "mlp_h256_d03"
+      },
+      "score": 0.8017940154487422,
+      "std": 0.013175411398787008,
+      "fold_scores": [
+        0.8125359401955147,
+        0.7952846463484762,
+        0.8021851638872916,
+        0.8181818181818182,
+        0.7807825086306099
+      ],
+      "mean_fit_time": 8.104154109954834,
+      "mean_score_time": 0.21328091621398926,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_99c4056400c8_variant_2",
+      "parent_id": "root",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "draft",
+      "selectable": true,
+      "blocks": [
+        "features",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_99c4056400c8",
+      "description": "Deep learning tabular baseline for Spaceship Titanic passenger transport prediction.\nFeatures are engineered by extracting cabin deck and side and computing total luxury amenity spend and zero-spend indicator.\nCategoricals and numerics are preprocessed using TableVectorizer, median imputation, and standard scaling.\nA PyTorch multi-layer perceptron with batch normalization and dropout is trained on GPU across multiple capacity configurations.\nThis explores a neural network model family distinct from previous gradient boosting and linear model drafts.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_99c4056400c8/attempt_c07f401a5fed/plan.py",
+      "source_sha256": "c9f2e496e16afd571e5ec259dc77ea1b613cae06907ccf87ee60a8b444876323"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_depth6_lr004"
+      },
+      "score": 0.8118018172421619,
+      "std": 0.011860657434984193,
+      "fold_scores": [
+        0.8234617596319724,
+        0.8067855089131685,
+        0.81196089706728,
+        0.8245109321058688,
+        0.7922899884925202
+      ],
+      "mean_fit_time": 1.378042507171631,
+      "mean_score_time": 0.16821937561035155,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_f64ef3fe026c_variant_1",
+      "parent_id": "root",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "draft",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_f64ef3fe026c",
+      "description": "CatBoost gradient boosting pipeline for Spaceship Titanic passenger transport prediction.\nFeatures are engineered by extracting cabin deck and side from the Cabin identifier, computing total luxury amenity expenditure across all five facilities, and adding a zero-spending binary indicator.\nHigh-cardinality identifiers (PassengerId, Name, Cabin) are removed, and low-cardinality categoricals are one-hot encoded via TableVectorizer.\nMultiple CatBoostClassifier configurations varying tree depth, learning rate, and iteration count are evaluated to test an oblivious tree gradient boosting family distinct from previous drafts.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_f64ef3fe026c/attempt_91ef60f5bcf3/plan.py",
+      "source_sha256": "96049ab74b6012cd990d37f1fc5f20a1c81156cde04b7f6965d24478c6dcc5fa"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_depth7_lr003"
+      },
+      "score": 0.8130678385458887,
+      "std": 0.009228370418855705,
+      "fold_scores": [
+        0.8234617596319724,
+        0.8062104657849338,
+        0.8108108108108109,
+        0.8239355581127733,
+        0.8009205983889528
+      ],
+      "mean_fit_time": 1.7269234657287598,
+      "mean_score_time": 0.16659269332885743,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_f64ef3fe026c_variant_2",
+      "parent_id": "root",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "draft",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_f64ef3fe026c",
+      "description": "CatBoost gradient boosting pipeline for Spaceship Titanic passenger transport prediction.\nFeatures are engineered by extracting cabin deck and side from the Cabin identifier, computing total luxury amenity expenditure across all five facilities, and adding a zero-spending binary indicator.\nHigh-cardinality identifiers (PassengerId, Name, Cabin) are removed, and low-cardinality categoricals are one-hot encoded via TableVectorizer.\nMultiple CatBoostClassifier configurations varying tree depth, learning rate, and iteration count are evaluated to test an oblivious tree gradient boosting family distinct from previous drafts.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_f64ef3fe026c/attempt_91ef60f5bcf3/plan.py",
+      "source_sha256": "96049ab74b6012cd990d37f1fc5f20a1c81156cde04b7f6965d24478c6dcc5fa"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_depth5_lr006"
+      },
+      "score": 0.8108820129288752,
+      "std": 0.008779666605468977,
+      "fold_scores": [
+        0.8182863714778609,
+        0.8050603795284647,
+        0.81196089706728,
+        0.8216340621403913,
+        0.7974683544303798
+      ],
+      "mean_fit_time": 0.8609858989715576,
+      "mean_score_time": 0.17548770904541017,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_f64ef3fe026c_variant_3",
+      "parent_id": "root",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "draft",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_f64ef3fe026c",
+      "description": "CatBoost gradient boosting pipeline for Spaceship Titanic passenger transport prediction.\nFeatures are engineered by extracting cabin deck and side from the Cabin identifier, computing total luxury amenity expenditure across all five facilities, and adding a zero-spending binary indicator.\nHigh-cardinality identifiers (PassengerId, Name, Cabin) are removed, and low-cardinality categoricals are one-hot encoded via TableVectorizer.\nMultiple CatBoostClassifier configurations varying tree depth, learning rate, and iteration count are evaluated to test an oblivious tree gradient boosting family distinct from previous drafts.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_f64ef3fe026c/attempt_91ef60f5bcf3/plan.py",
+      "source_sha256": "96049ab74b6012cd990d37f1fc5f20a1c81156cde04b7f6965d24478c6dcc5fa"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "lgb_leaves31_lr005"
+      },
+      "score": 0.8034046655915764,
+      "std": 0.011913676172061224,
+      "fold_scores": [
+        0.8136860264519838,
+        0.7889591719378953,
+        0.8108108108108109,
+        0.8147295742232451,
+        0.7888377445339471
+      ],
+      "mean_fit_time": 0.5606038093566894,
+      "mean_score_time": 0.19572019577026367,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_eb490ed622ae_variant_1",
+      "parent_id": "root",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "draft",
+      "selectable": true,
+      "blocks": [
+        "features",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_eb490ed622ae",
+      "description": "LightGBM gradient boosting pipeline for Spaceship Titanic passenger transport prediction.\nFeatures are engineered by extracting cabin deck and side from Cabin, computing total luxury amenity expenditure across all five facilities, and adding a zero-spending binary indicator.\nHigh-cardinality identifiers (PassengerId, Name, Cabin) are removed, and categoricals are one-hot encoded via TableVectorizer.\nThree LightGBMClassifier configurations varying tree complexity (num_leaves) and learning rate are evaluated to explore leaf-wise gradient boosting as a distinct model family.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_eb490ed622ae/attempt_d23173a16310/plan.py",
+      "source_sha256": "62e134a98ce01a36ffa61b1278ac312f8ff37584a36a338c6de046e1608533d1"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "lgb_leaves15_lr003"
+      },
+      "score": 0.805244737428955,
+      "std": 0.011114514883792543,
+      "fold_scores": [
+        0.8148361127084531,
+        0.7993099482461185,
+        0.8090856814261069,
+        0.8164556962025317,
+        0.786536248561565
+      ],
+      "mean_fit_time": 0.41336884498596194,
+      "mean_score_time": 0.18264851570129395,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_eb490ed622ae_variant_2",
+      "parent_id": "root",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "draft",
+      "selectable": true,
+      "blocks": [
+        "features",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_eb490ed622ae",
+      "description": "LightGBM gradient boosting pipeline for Spaceship Titanic passenger transport prediction.\nFeatures are engineered by extracting cabin deck and side from Cabin, computing total luxury amenity expenditure across all five facilities, and adding a zero-spending binary indicator.\nHigh-cardinality identifiers (PassengerId, Name, Cabin) are removed, and categoricals are one-hot encoded via TableVectorizer.\nThree LightGBMClassifier configurations varying tree complexity (num_leaves) and learning rate are evaluated to explore leaf-wise gradient boosting as a distinct model family.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_eb490ed622ae/attempt_d23173a16310/plan.py",
+      "source_sha256": "62e134a98ce01a36ffa61b1278ac312f8ff37584a36a338c6de046e1608533d1"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "lgb_leaves63_lr003"
+      },
+      "score": 0.8022542484702463,
+      "std": 0.009033826034909048,
+      "fold_scores": [
+        0.8102357676825762,
+        0.7912593444508338,
+        0.8090856814261069,
+        0.8095512082853855,
+        0.7911392405063291
+      ],
+      "mean_fit_time": 0.6954129695892334,
+      "mean_score_time": 0.1974081039428711,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_eb490ed622ae_variant_3",
+      "parent_id": "root",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "draft",
+      "selectable": true,
+      "blocks": [
+        "features",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_eb490ed622ae",
+      "description": "LightGBM gradient boosting pipeline for Spaceship Titanic passenger transport prediction.\nFeatures are engineered by extracting cabin deck and side from Cabin, computing total luxury amenity expenditure across all five facilities, and adding a zero-spending binary indicator.\nHigh-cardinality identifiers (PassengerId, Name, Cabin) are removed, and categoricals are one-hot encoded via TableVectorizer.\nThree LightGBMClassifier configurations varying tree complexity (num_leaves) and learning rate are evaluated to explore leaf-wise gradient boosting as a distinct model family.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_eb490ed622ae/attempt_d23173a16310/plan.py",
+      "source_sha256": "62e134a98ce01a36ffa61b1278ac312f8ff37584a36a338c6de046e1608533d1"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_d7_lr003_iter800"
+      },
+      "score": 0.8155978297912043,
+      "std": 0.00788102198519515,
+      "fold_scores": [
+        0.8234617596319724,
+        0.8131109833237493,
+        0.8182863714778609,
+        0.8216340621403913,
+        0.8014959723820483
+      ],
+      "mean_fit_time": 2.0101067066192626,
+      "mean_score_time": 0.20037684440612794,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_b762dac7326b_variant_1",
+      "parent_id": "expansion_f64ef3fe026c_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_b762dac7326b",
+      "description": "CatBoost gradient boosting pipeline with enriched cabin location and group structure features.\nIn addition to cabin deck and side, the numerical cabin number is extracted to capture spatial positions along the ship decks, and passenger group identifier and group sequence number are parsed from PassengerId.\nCategorical features are one-hot encoded using TableVectorizer while continuous luxury amenity expenditures and spatial features are retained.\nMultiple CatBoostClassifier configurations with depths 7 and 8 and adjusted iteration counts are compared to evaluate the expanded feature representation.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_b762dac7326b/attempt_f9ed63f2d714/plan.py",
+      "source_sha256": "ebd5dbc0afa65884370ab85f729ecf19d276f7e44b93f65ec18d41bfd0f5e171"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_d7_lr0025_iter1000"
+      },
+      "score": 0.8153686066155768,
+      "std": 0.005811435134360426,
+      "fold_scores": [
+        0.8159861989649224,
+        0.8085106382978723,
+        0.8223116733755031,
+        0.8210586881472958,
+        0.80897583429229
+      ],
+      "mean_fit_time": 1.92773756980896,
+      "mean_score_time": 0.14702787399291992,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_b762dac7326b_variant_2",
+      "parent_id": "expansion_f64ef3fe026c_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_b762dac7326b",
+      "description": "CatBoost gradient boosting pipeline with enriched cabin location and group structure features.\nIn addition to cabin deck and side, the numerical cabin number is extracted to capture spatial positions along the ship decks, and passenger group identifier and group sequence number are parsed from PassengerId.\nCategorical features are one-hot encoded using TableVectorizer while continuous luxury amenity expenditures and spatial features are retained.\nMultiple CatBoostClassifier configurations with depths 7 and 8 and adjusted iteration counts are compared to evaluate the expanded feature representation.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_b762dac7326b/attempt_f9ed63f2d714/plan.py",
+      "source_sha256": "ebd5dbc0afa65884370ab85f729ecf19d276f7e44b93f65ec18d41bfd0f5e171"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_d8_lr0025_iter800"
+      },
+      "score": 0.8169789258935503,
+      "std": 0.009674020824079385,
+      "fold_scores": [
+        0.8200115008625647,
+        0.8067855089131685,
+        0.8263369752731455,
+        0.8273878020713463,
+        0.8043728423475259
+      ],
+      "mean_fit_time": 1.9836626052856445,
+      "mean_score_time": 0.16686339378356935,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_b762dac7326b_variant_3",
+      "parent_id": "expansion_f64ef3fe026c_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_b762dac7326b",
+      "description": "CatBoost gradient boosting pipeline with enriched cabin location and group structure features.\nIn addition to cabin deck and side, the numerical cabin number is extracted to capture spatial positions along the ship decks, and passenger group identifier and group sequence number are parsed from PassengerId.\nCategorical features are one-hot encoded using TableVectorizer while continuous luxury amenity expenditures and spatial features are retained.\nMultiple CatBoostClassifier configurations with depths 7 and 8 and adjusted iteration counts are compared to evaluate the expanded feature representation.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_b762dac7326b/attempt_f9ed63f2d714/plan.py",
+      "source_sha256": "ebd5dbc0afa65884370ab85f729ecf19d276f7e44b93f65ec18d41bfd0f5e171"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_d8_lr0025_iter800"
+      },
+      "score": 0.8173241502894074,
+      "std": 0.007657047599918698,
+      "fold_scores": [
+        0.8217366302472685,
+        0.8090856814261069,
+        0.8223116733755031,
+        0.8262370540851554,
+        0.8072497123130035
+      ],
+      "mean_fit_time": 2.3681357383728026,
+      "mean_score_time": 0.2066120147705078,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_b2b84b85472b_variant_1",
+      "parent_id": "expansion_b762dac7326b_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_b2b84b85472b",
+      "description": "CatBoost gradient boosting pipeline with expanded passenger domain features and amenity spending breakdowns.\nBuilds upon the high-performing CatBoost model by engineering deck-side interaction, cabin deck regions, child indicators, and granular amenity spending counts and service totals.\nEvaluates CatBoost classifiers at depth 8 with adjusted regularization and iteration schedules to capture multi-way spatial and behavioral patterns without overfitting.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_b2b84b85472b/attempt_e73b8a2eb766/plan.py",
+      "source_sha256": "e0f261e796528be38872aa41d63ede16543f44197486f0fd7e2e3211d1896588"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_d8_lr002_iter1000"
+      },
+      "score": 0.8192797601362104,
+      "std": 0.0070803141046114106,
+      "fold_scores": [
+        0.8200115008625647,
+        0.8131109833237493,
+        0.8257619321449109,
+        0.8279631760644419,
+        0.8095512082853855
+      ],
+      "mean_fit_time": 2.506605529785156,
+      "mean_score_time": 0.17683043479919433,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_b2b84b85472b_variant_2",
+      "parent_id": "expansion_b762dac7326b_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_b2b84b85472b",
+      "description": "CatBoost gradient boosting pipeline with expanded passenger domain features and amenity spending breakdowns.\nBuilds upon the high-performing CatBoost model by engineering deck-side interaction, cabin deck regions, child indicators, and granular amenity spending counts and service totals.\nEvaluates CatBoost classifiers at depth 8 with adjusted regularization and iteration schedules to capture multi-way spatial and behavioral patterns without overfitting.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_b2b84b85472b/attempt_e73b8a2eb766/plan.py",
+      "source_sha256": "e0f261e796528be38872aa41d63ede16543f44197486f0fd7e2e3211d1896588"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_d8_lr0025_l2reg5_iter800"
+      },
+      "score": 0.8172089431448442,
+      "std": 0.007821060755063053,
+      "fold_scores": [
+        0.8188614146060954,
+        0.8085106382978723,
+        0.8269120184013801,
+        0.8239355581127733,
+        0.807825086306099
+      ],
+      "mean_fit_time": 2.0617455005645753,
+      "mean_score_time": 0.17469496726989747,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_b2b84b85472b_variant_3",
+      "parent_id": "expansion_b762dac7326b_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_b2b84b85472b",
+      "description": "CatBoost gradient boosting pipeline with expanded passenger domain features and amenity spending breakdowns.\nBuilds upon the high-performing CatBoost model by engineering deck-side interaction, cabin deck regions, child indicators, and granular amenity spending counts and service totals.\nEvaluates CatBoost classifiers at depth 8 with adjusted regularization and iteration schedules to capture multi-way spatial and behavioral patterns without overfitting.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_b2b84b85472b/attempt_e73b8a2eb766/plan.py",
+      "source_sha256": "e0f261e796528be38872aa41d63ede16543f44197486f0fd7e2e3211d1896588"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_d8_lr002_iter1000"
+      },
+      "score": 0.8189348004322419,
+      "std": 0.005936472769713028,
+      "fold_scores": [
+        0.8246118458884416,
+        0.8108108108108109,
+        0.821161587119034,
+        0.8250863060989643,
+        0.8130034522439585
+      ],
+      "mean_fit_time": 2.988273096084595,
+      "mean_score_time": 0.2571579933166504,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_36eaa4a13968_variant_1",
+      "parent_id": "expansion_b2b84b85472b_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_36eaa4a13968",
+      "description": "CatBoost gradient boosting pipeline with enriched route, deck-planet interaction, and expenditure ratio features.\nExpands upon the top-performing CatBoost model by introducing travel route (HomePlanet to Destination), deck-planet interactions, expenditure relative proportions, and senior age indicators.\nEvaluates depth-8 CatBoost configurations alongside a multi-depth soft-voting ensemble to capture both fine-grained interactions and diverse tree depths.\nThis improves model generalization on passenger survival patterns across distinct cabins and passenger segments.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_36eaa4a13968/attempt_a64bc6856e23/plan.py",
+      "source_sha256": "e468505c3ceb1ce7fd98b77cb198b5a5add768fa9127aa8be721ce8d6421bddb"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_d8_lr0018_iter1200"
+      },
+      "score": 0.8183598896499517,
+      "std": 0.006583060060836906,
+      "fold_scores": [
+        0.8251868890166763,
+        0.8067855089131685,
+        0.8205865439907993,
+        0.8233601841196778,
+        0.8158803222094362
+      ],
+      "mean_fit_time": 3.3643677711486815,
+      "mean_score_time": 0.25818986892700196,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_36eaa4a13968_variant_2",
+      "parent_id": "expansion_b2b84b85472b_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_36eaa4a13968",
+      "description": "CatBoost gradient boosting pipeline with enriched route, deck-planet interaction, and expenditure ratio features.\nExpands upon the top-performing CatBoost model by introducing travel route (HomePlanet to Destination), deck-planet interactions, expenditure relative proportions, and senior age indicators.\nEvaluates depth-8 CatBoost configurations alongside a multi-depth soft-voting ensemble to capture both fine-grained interactions and diverse tree depths.\nThis improves model generalization on passenger survival patterns across distinct cabins and passenger segments.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_36eaa4a13968/attempt_a64bc6856e23/plan.py",
+      "source_sha256": "e468505c3ceb1ce7fd98b77cb198b5a5add768fa9127aa8be721ce8d6421bddb"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_ensemble_d7_d8"
+      },
+      "score": 0.8180143343892334,
+      "std": 0.006435848458373903,
+      "fold_scores": [
+        0.8234617596319724,
+        0.8090856814261069,
+        0.8228867165037378,
+        0.8233601841196778,
+        0.8112773302646721
+      ],
+      "mean_fit_time": 4.784308528900146,
+      "mean_score_time": 0.2605557918548584,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_36eaa4a13968_variant_3",
+      "parent_id": "expansion_b2b84b85472b_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_36eaa4a13968",
+      "description": "CatBoost gradient boosting pipeline with enriched route, deck-planet interaction, and expenditure ratio features.\nExpands upon the top-performing CatBoost model by introducing travel route (HomePlanet to Destination), deck-planet interactions, expenditure relative proportions, and senior age indicators.\nEvaluates depth-8 CatBoost configurations alongside a multi-depth soft-voting ensemble to capture both fine-grained interactions and diverse tree depths.\nThis improves model generalization on passenger survival patterns across distinct cabins and passenger segments.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_36eaa4a13968/attempt_a64bc6856e23/plan.py",
+      "source_sha256": "e468505c3ceb1ce7fd98b77cb198b5a5add768fa9127aa8be721ce8d6421bddb"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_d8_rsm"
+      },
+      "score": 0.817783787754162,
+      "std": 0.010945120539575734,
+      "fold_scores": [
+        0.8228867165037378,
+        0.8067855089131685,
+        0.8292121909143185,
+        0.8273878020713463,
+        0.8026467203682394
+      ],
+      "mean_fit_time": 3.099503993988037,
+      "mean_score_time": 0.21323952674865723,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_30c7f59ebc60_variant_1",
+      "parent_id": "expansion_b2b84b85472b_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_30c7f59ebc60",
+      "description": "CatBoost and LightGBM soft-voting ensemble on engineered passenger spatial and amenity features.\nBuilds directly on the top-performing CatBoost pipeline by introducing feature subsampling (rsm) to alleviate tree correlation at depth 8.\nCombines CatBoost's symmetric oblivious trees with LightGBM's asymmetric leaf-wise gradient boosting in a soft-voting ensemble.\nThis blends distinct model families to cancel out individual tree error modes and enhance generalization on passenger transportation prediction.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_30c7f59ebc60/attempt_ccb08be6571d/plan.py",
+      "source_sha256": "f7375f55b3460e2c25797d2eea54aac07062fc2e80117932b308e39eb6605f01"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "ensemble_cb_lgb"
+      },
+      "score": 0.8170940668651415,
+      "std": 0.008944794862073583,
+      "fold_scores": [
+        0.8217366302472685,
+        0.8090856814261069,
+        0.8217366302472685,
+        0.8285385500575374,
+        0.8043728423475259
+      ],
+      "mean_fit_time": 3.48368763923645,
+      "mean_score_time": 0.23904972076416015,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_30c7f59ebc60_variant_2",
+      "parent_id": "expansion_b2b84b85472b_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_30c7f59ebc60",
+      "description": "CatBoost and LightGBM soft-voting ensemble on engineered passenger spatial and amenity features.\nBuilds directly on the top-performing CatBoost pipeline by introducing feature subsampling (rsm) to alleviate tree correlation at depth 8.\nCombines CatBoost's symmetric oblivious trees with LightGBM's asymmetric leaf-wise gradient boosting in a soft-voting ensemble.\nThis blends distinct model families to cancel out individual tree error modes and enhance generalization on passenger transportation prediction.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_30c7f59ebc60/attempt_ccb08be6571d/plan.py",
+      "source_sha256": "f7375f55b3460e2c25797d2eea54aac07062fc2e80117932b308e39eb6605f01"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "ensemble_cb_d8_d7_lgb"
+      },
+      "score": 0.8177846480028006,
+      "std": 0.009288167147891555,
+      "fold_scores": [
+        0.8188614146060954,
+        0.8073605520414031,
+        0.8251868890166763,
+        0.830264672036824,
+        0.8072497123130035
+      ],
+      "mean_fit_time": 5.234179449081421,
+      "mean_score_time": 0.24863476753234864,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_30c7f59ebc60_variant_3",
+      "parent_id": "expansion_b2b84b85472b_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_30c7f59ebc60",
+      "description": "CatBoost and LightGBM soft-voting ensemble on engineered passenger spatial and amenity features.\nBuilds directly on the top-performing CatBoost pipeline by introducing feature subsampling (rsm) to alleviate tree correlation at depth 8.\nCombines CatBoost's symmetric oblivious trees with LightGBM's asymmetric leaf-wise gradient boosting in a soft-voting ensemble.\nThis blends distinct model families to cancel out individual tree error modes and enhance generalization on passenger transportation prediction.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_30c7f59ebc60/attempt_ccb08be6571d/plan.py",
+      "source_sha256": "f7375f55b3460e2c25797d2eea54aac07062fc2e80117932b308e39eb6605f01"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_d8_lr0018_iter1200"
+      },
+      "score": 0.8180140035243724,
+      "std": 0.007647611941823876,
+      "fold_scores": [
+        0.8257619321449109,
+        0.8096607245543416,
+        0.8228867165037378,
+        0.8239355581127733,
+        0.807825086306099
+      ],
+      "mean_fit_time": 3.1496582984924317,
+      "mean_score_time": 0.19891910552978515,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_c9664c763d2b_variant_1",
+      "parent_id": "expansion_b2b84b85472b_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_c9664c763d2b",
+      "description": "CatBoost multi-seed ensemble and schedule refinement on top passenger domain features.\nBuilds directly on the top-performing depth-8 CatBoost model by testing schedule and regularization adjustments alongside a multi-seed soft-voting ensemble.\nAveraging predictions across differently seeded CatBoost models smooths out variance from oblivious tree permutations at depth 8.\nCompares a seed ensemble against extended iteration schedules and relaxed leaf regularization to improve generalization.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_c9664c763d2b/attempt_eb68d5bf13a8/plan.py",
+      "source_sha256": "5ce9a0210abe9192d21e3533e963160115fa53e1449a4cb3ddcfbabb4b922324"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_d8_l2reg2_iter1000"
+      },
+      "score": 0.8160589892343191,
+      "std": 0.008192774108445412,
+      "fold_scores": [
+        0.8223116733755031,
+        0.8062104657849338,
+        0.8188614146060954,
+        0.8262370540851554,
+        0.806674338319908
+      ],
+      "mean_fit_time": 2.508933973312378,
+      "mean_score_time": 0.17719345092773436,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_c9664c763d2b_variant_2",
+      "parent_id": "expansion_b2b84b85472b_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_c9664c763d2b",
+      "description": "CatBoost multi-seed ensemble and schedule refinement on top passenger domain features.\nBuilds directly on the top-performing depth-8 CatBoost model by testing schedule and regularization adjustments alongside a multi-seed soft-voting ensemble.\nAveraging predictions across differently seeded CatBoost models smooths out variance from oblivious tree permutations at depth 8.\nCompares a seed ensemble against extended iteration schedules and relaxed leaf regularization to improve generalization.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_c9664c763d2b/attempt_eb68d5bf13a8/plan.py",
+      "source_sha256": "5ce9a0210abe9192d21e3533e963160115fa53e1449a4cb3ddcfbabb4b922324"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_d8_seed_ensemble"
+      },
+      "score": 0.8192800248280993,
+      "std": 0.008919270541502454,
+      "fold_scores": [
+        0.8200115008625647,
+        0.8102357676825762,
+        0.8263369752731455,
+        0.8314154200230149,
+        0.8084004602991944
+      ],
+      "mean_fit_time": 7.447575378417969,
+      "mean_score_time": 0.20696802139282228,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_c9664c763d2b_variant_3",
+      "parent_id": "expansion_b2b84b85472b_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_c9664c763d2b",
+      "description": "CatBoost multi-seed ensemble and schedule refinement on top passenger domain features.\nBuilds directly on the top-performing depth-8 CatBoost model by testing schedule and regularization adjustments alongside a multi-seed soft-voting ensemble.\nAveraging predictions across differently seeded CatBoost models smooths out variance from oblivious tree permutations at depth 8.\nCompares a seed ensemble against extended iteration schedules and relaxed leaf regularization to improve generalization.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_c9664c763d2b/attempt_eb68d5bf13a8/plan.py",
+      "source_sha256": "5ce9a0210abe9192d21e3533e963160115fa53e1449a4cb3ddcfbabb4b922324"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_d8_5seed_ensemble"
+      },
+      "score": 0.8188198579795671,
+      "std": 0.007840835084224772,
+      "fold_scores": [
+        0.824036802760207,
+        0.8062104657849338,
+        0.8251868890166763,
+        0.8256616800920599,
+        0.8130034522439585
+      ],
+      "mean_fit_time": 15.66457986831665,
+      "mean_score_time": 0.2391343593597412,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_ed13226282ca_variant_1",
+      "parent_id": "expansion_c9664c763d2b_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_ed13226282ca",
+      "description": "Ensemble diversity and domain-aligned feature refinement on top of CatBoost.\nBuilds directly on the top-performing depth-8 CatBoost seed ensemble by introducing spending proportion ratios, infant indicators, and rule-based CryoSleep consistency.\nTo reduce variance and decorrelate predictions, tests three distinct ensembling strategies: an expanded five-seed depth-8 ensemble, a multi-depth hybrid combining depth 8 with depth 7, and a regularization diversity ensemble blending standard and higher leaf penalization.\nThese complementary ensembling variants explore variance reduction and depth complementarity on the refined feature representation.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_ed13226282ca/attempt_9c0d1f2c4d7d/plan.py",
+      "source_sha256": "bde27d5a54f2b51db9c138f80f2977ae3c8cdfe22baff93803fd3f9bcf0b3f2d"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_multi_depth_ensemble"
+      },
+      "score": 0.8193950334537462,
+      "std": 0.008520876211262473,
+      "fold_scores": [
+        0.8228867165037378,
+        0.8073605520414031,
+        0.8269120184013801,
+        0.8285385500575374,
+        0.8112773302646721
+      ],
+      "mean_fit_time": 13.679237937927246,
+      "mean_score_time": 0.22988595962524414,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_ed13226282ca_variant_2",
+      "parent_id": "expansion_c9664c763d2b_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_ed13226282ca",
+      "description": "Ensemble diversity and domain-aligned feature refinement on top of CatBoost.\nBuilds directly on the top-performing depth-8 CatBoost seed ensemble by introducing spending proportion ratios, infant indicators, and rule-based CryoSleep consistency.\nTo reduce variance and decorrelate predictions, tests three distinct ensembling strategies: an expanded five-seed depth-8 ensemble, a multi-depth hybrid combining depth 8 with depth 7, and a regularization diversity ensemble blending standard and higher leaf penalization.\nThese complementary ensembling variants explore variance reduction and depth complementarity on the refined feature representation.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_ed13226282ca/attempt_9c0d1f2c4d7d/plan.py",
+      "source_sha256": "bde27d5a54f2b51db9c138f80f2977ae3c8cdfe22baff93803fd3f9bcf0b3f2d"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_multi_reg_ensemble"
+      },
+      "score": 0.8198553326482225,
+      "std": 0.008259073133817829,
+      "fold_scores": [
+        0.8263369752731455,
+        0.8050603795284647,
+        0.8257619321449109,
+        0.8256616800920599,
+        0.8164556962025317
+      ],
+      "mean_fit_time": 12.46977128982544,
+      "mean_score_time": 0.24780626296997071,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_ed13226282ca_variant_3",
+      "parent_id": "expansion_c9664c763d2b_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_ed13226282ca",
+      "description": "Ensemble diversity and domain-aligned feature refinement on top of CatBoost.\nBuilds directly on the top-performing depth-8 CatBoost seed ensemble by introducing spending proportion ratios, infant indicators, and rule-based CryoSleep consistency.\nTo reduce variance and decorrelate predictions, tests three distinct ensembling strategies: an expanded five-seed depth-8 ensemble, a multi-depth hybrid combining depth 8 with depth 7, and a regularization diversity ensemble blending standard and higher leaf penalization.\nThese complementary ensembling variants explore variance reduction and depth complementarity on the refined feature representation.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_ed13226282ca/attempt_9c0d1f2c4d7d/plan.py",
+      "source_sha256": "bde27d5a54f2b51db9c138f80f2977ae3c8cdfe22baff93803fd3f9bcf0b3f2d"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_reg_blend_6seeds"
+      },
+      "score": 0.8187045184890593,
+      "std": 0.006706547353826771,
+      "fold_scores": [
+        0.8263369752731455,
+        0.8102357676825762,
+        0.821161587119034,
+        0.8245109321058688,
+        0.8112773302646721
+      ],
+      "mean_fit_time": 18.981936550140382,
+      "mean_score_time": 0.2711314678192139,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_0c80806f1aac_variant_1",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_0c80806f1aac",
+      "description": "Ensemble regularization scaling and physical domain imputation for CatBoost.\nBuilds directly on the top-performing multi-regularization ensemble by incorporating exact physical domain consistency rules: imputing HomePlanet from exclusive cabin decks (A/B/C/T for Europa, G for Earth) and enforcing VIP non-eligibility for Earth passengers and minors.\nTo build on the regularization diversity breakthrough, compares three 6-model soft-voting ensemble architectures:\n1. An expanded two-tier regularization ensemble (l2=3.0 and l2=5.0) across three distinct seeds to minimize random permutation variance.\n2. A tri-tier regularization ensemble spanning l2=3.0, 5.0, and 8.0 across two seeds to provide progressive leaf-penalty smoothing.\n3. A regularization-depth hybrid blending depth-8 models at l2=3.0 and l2=5.0 with shallower depth-7 models to balance multi-way interactions and tree structure diversity.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_0c80806f1aac/attempt_7a73bed490c3/plan.py",
+      "source_sha256": "900be148124598facf23ccc745fa9807d2b1919fc190cce2133f152666501f9d"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_tri_reg_ensemble"
+      },
+      "score": 0.8187045184890593,
+      "std": 0.006064408243657442,
+      "fold_scores": [
+        0.824036802760207,
+        0.8113858539390454,
+        0.8223116733755031,
+        0.8245109321058688,
+        0.8112773302646721
+      ],
+      "mean_fit_time": 18.815629959106445,
+      "mean_score_time": 0.2730575084686279,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_0c80806f1aac_variant_2",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_0c80806f1aac",
+      "description": "Ensemble regularization scaling and physical domain imputation for CatBoost.\nBuilds directly on the top-performing multi-regularization ensemble by incorporating exact physical domain consistency rules: imputing HomePlanet from exclusive cabin decks (A/B/C/T for Europa, G for Earth) and enforcing VIP non-eligibility for Earth passengers and minors.\nTo build on the regularization diversity breakthrough, compares three 6-model soft-voting ensemble architectures:\n1. An expanded two-tier regularization ensemble (l2=3.0 and l2=5.0) across three distinct seeds to minimize random permutation variance.\n2. A tri-tier regularization ensemble spanning l2=3.0, 5.0, and 8.0 across two seeds to provide progressive leaf-penalty smoothing.\n3. A regularization-depth hybrid blending depth-8 models at l2=3.0 and l2=5.0 with shallower depth-7 models to balance multi-way interactions and tree structure diversity.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_0c80806f1aac/attempt_7a73bed490c3/plan.py",
+      "source_sha256": "900be148124598facf23ccc745fa9807d2b1919fc190cce2133f152666501f9d"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_reg_depth_hybrid"
+      },
+      "score": 0.8189347342592697,
+      "std": 0.007030760690729521,
+      "fold_scores": [
+        0.824036802760207,
+        0.8102357676825762,
+        0.8228867165037378,
+        0.8268124280782508,
+        0.8107019562715765
+      ],
+      "mean_fit_time": 16.919075679779052,
+      "mean_score_time": 0.2661102771759033,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_0c80806f1aac_variant_3",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_0c80806f1aac",
+      "description": "Ensemble regularization scaling and physical domain imputation for CatBoost.\nBuilds directly on the top-performing multi-regularization ensemble by incorporating exact physical domain consistency rules: imputing HomePlanet from exclusive cabin decks (A/B/C/T for Europa, G for Earth) and enforcing VIP non-eligibility for Earth passengers and minors.\nTo build on the regularization diversity breakthrough, compares three 6-model soft-voting ensemble architectures:\n1. An expanded two-tier regularization ensemble (l2=3.0 and l2=5.0) across three distinct seeds to minimize random permutation variance.\n2. A tri-tier regularization ensemble spanning l2=3.0, 5.0, and 8.0 across two seeds to provide progressive leaf-penalty smoothing.\n3. A regularization-depth hybrid blending depth-8 models at l2=3.0 and l2=5.0 with shallower depth-7 models to balance multi-way interactions and tree structure diversity.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_0c80806f1aac/attempt_7a73bed490c3/plan.py",
+      "source_sha256": "900be148124598facf23ccc745fa9807d2b1919fc190cce2133f152666501f9d"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_multi_reg_tri"
+      },
+      "score": 0.8197400593306868,
+      "std": 0.009796781904564154,
+      "fold_scores": [
+        0.828637147786084,
+        0.8033352501437608,
+        0.8269120184013801,
+        0.8262370540851554,
+        0.8135788262370541
+      ],
+      "mean_fit_time": 18.54023857116699,
+      "mean_score_time": 0.24719390869140626,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_c7848daa5e84_variant_1",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_c7848daa5e84",
+      "description": "Regularization spectrum refinement and seed scaling for depth-8 CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble on the verified feature representation.\nAt depth 8, oblivious trees partition into 256 leaves where leaf regularization and permutation randomness strongly influence generalization.\nTo systematically identify the optimal trade-off between regularization diversity and seed variance reduction, this experiment evaluates three ensemble architectures:\na tri-tier regularization ensemble spanning l2=3.0, 4.0, and 5.0 across two seeds, an expanded 6-seed ensemble at l2=3.0 and 5.0, and a comprehensive 8-seed ensemble across four distinct seeds.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_c7848daa5e84/attempt_f7bfab72549a/plan.py",
+      "source_sha256": "0d07e6727ce0ae7aa52d9aa7ebe67eba075c8d9f3c039d571583bb669b18a5fe"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_multi_reg_6seed"
+      },
+      "score": 0.8189348666052141,
+      "std": 0.008303317120648307,
+      "fold_scores": [
+        0.8251868890166763,
+        0.8050603795284647,
+        0.8257619321449109,
+        0.8250863060989643,
+        0.8135788262370541
+      ],
+      "mean_fit_time": 18.607344722747804,
+      "mean_score_time": 0.2461876392364502,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_c7848daa5e84_variant_2",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_c7848daa5e84",
+      "description": "Regularization spectrum refinement and seed scaling for depth-8 CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble on the verified feature representation.\nAt depth 8, oblivious trees partition into 256 leaves where leaf regularization and permutation randomness strongly influence generalization.\nTo systematically identify the optimal trade-off between regularization diversity and seed variance reduction, this experiment evaluates three ensemble architectures:\na tri-tier regularization ensemble spanning l2=3.0, 4.0, and 5.0 across two seeds, an expanded 6-seed ensemble at l2=3.0 and 5.0, and a comprehensive 8-seed ensemble across four distinct seeds.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_c7848daa5e84/attempt_f7bfab72549a/plan.py",
+      "source_sha256": "0d07e6727ce0ae7aa52d9aa7ebe67eba075c8d9f3c039d571583bb669b18a5fe"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_multi_reg_8seed"
+      },
+      "score": 0.819625513915845,
+      "std": 0.00842992569957873,
+      "fold_scores": [
+        0.8246118458884416,
+        0.80448533640023,
+        0.8251868890166763,
+        0.8273878020713463,
+        0.8164556962025317
+      ],
+      "mean_fit_time": 24.64340772628784,
+      "mean_score_time": 0.2730739116668701,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_c7848daa5e84_variant_3",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_c7848daa5e84",
+      "description": "Regularization spectrum refinement and seed scaling for depth-8 CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble on the verified feature representation.\nAt depth 8, oblivious trees partition into 256 leaves where leaf regularization and permutation randomness strongly influence generalization.\nTo systematically identify the optimal trade-off between regularization diversity and seed variance reduction, this experiment evaluates three ensemble architectures:\na tri-tier regularization ensemble spanning l2=3.0, 4.0, and 5.0 across two seeds, an expanded 6-seed ensemble at l2=3.0 and 5.0, and a comprehensive 8-seed ensemble across four distinct seeds.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_c7848daa5e84/attempt_f7bfab72549a/plan.py",
+      "source_sha256": "0d07e6727ce0ae7aa52d9aa7ebe67eba075c8d9f3c039d571583bb669b18a5fe"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_multi_reg_spend_diff"
+      },
+      "score": 0.8184748982755986,
+      "std": 0.007681007433115841,
+      "fold_scores": [
+        0.8251868890166763,
+        0.8067855089131685,
+        0.821161587119034,
+        0.8268124280782508,
+        0.812428078250863
+      ],
+      "mean_fit_time": 12.884392976760864,
+      "mean_score_time": 0.23136506080627442,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_cc3fd37348fd_variant_1",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_cc3fd37348fd",
+      "description": "Differential expenditure contrast and schedule refinement on multi-regularization CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble (parent score 0.819855).\nAmenities strongly diverge in their transport association: FoodCourt and ShoppingMall spending indicate higher survival, whereas RoomService, Spa, and VRDeck spending correlate heavily with non-transport.\nWe engineer SpendDiff (basic_spend - service_spend) to provide oblivious trees with an explicit linear contrast across spending classes that cannot be captured by orthogonal axis-aligned splits.\nTo evaluate optimal ensemble synergy on this enriched representation, we compare the standard 4-model multi-regularization ensemble against an extended schedule (1200 iterations at learning rate 0.018) and a regularization-weighted soft vote prioritizing lower-variance penalized trees.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_cc3fd37348fd/attempt_5cb8f4187467/plan.py",
+      "source_sha256": "03cdadde890e3d4b54adac2fdd65fcb49683164b28e014136f77f6e713bb3ea2"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_multi_reg_iter1200"
+      },
+      "score": 0.8191646191646192,
+      "std": 0.007938063181406463,
+      "fold_scores": [
+        0.8274870615296147,
+        0.8085106382978723,
+        0.8234617596319724,
+        0.8256616800920599,
+        0.8107019562715765
+      ],
+      "mean_fit_time": 15.08185567855835,
+      "mean_score_time": 0.23865466117858886,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_cc3fd37348fd_variant_2",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_cc3fd37348fd",
+      "description": "Differential expenditure contrast and schedule refinement on multi-regularization CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble (parent score 0.819855).\nAmenities strongly diverge in their transport association: FoodCourt and ShoppingMall spending indicate higher survival, whereas RoomService, Spa, and VRDeck spending correlate heavily with non-transport.\nWe engineer SpendDiff (basic_spend - service_spend) to provide oblivious trees with an explicit linear contrast across spending classes that cannot be captured by orthogonal axis-aligned splits.\nTo evaluate optimal ensemble synergy on this enriched representation, we compare the standard 4-model multi-regularization ensemble against an extended schedule (1200 iterations at learning rate 0.018) and a regularization-weighted soft vote prioritizing lower-variance penalized trees.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_cc3fd37348fd/attempt_5cb8f4187467/plan.py",
+      "source_sha256": "03cdadde890e3d4b54adac2fdd65fcb49683164b28e014136f77f6e713bb3ea2"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_multi_reg_weighted"
+      },
+      "score": 0.8180146652540943,
+      "std": 0.007777151520626358,
+      "fold_scores": [
+        0.8257619321449109,
+        0.8062104657849338,
+        0.8205865439907993,
+        0.8256616800920599,
+        0.8118527042577676
+      ],
+      "mean_fit_time": 12.7545401096344,
+      "mean_score_time": 0.2552173614501953,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_cc3fd37348fd_variant_3",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_cc3fd37348fd",
+      "description": "Differential expenditure contrast and schedule refinement on multi-regularization CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble (parent score 0.819855).\nAmenities strongly diverge in their transport association: FoodCourt and ShoppingMall spending indicate higher survival, whereas RoomService, Spa, and VRDeck spending correlate heavily with non-transport.\nWe engineer SpendDiff (basic_spend - service_spend) to provide oblivious trees with an explicit linear contrast across spending classes that cannot be captured by orthogonal axis-aligned splits.\nTo evaluate optimal ensemble synergy on this enriched representation, we compare the standard 4-model multi-regularization ensemble against an extended schedule (1200 iterations at learning rate 0.018) and a regularization-weighted soft vote prioritizing lower-variance penalized trees.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_cc3fd37348fd/attempt_5cb8f4187467/plan.py",
+      "source_sha256": "03cdadde890e3d4b54adac2fdd65fcb49683164b28e014136f77f6e713bb3ea2"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_multi_reg"
+      },
+      "score": 0.8187050478728366,
+      "std": 0.007634254120652634,
+      "fold_scores": [
+        0.824036802760207,
+        0.8067855089131685,
+        0.8223116733755031,
+        0.8273878020713463,
+        0.8130034522439585
+      ],
+      "mean_fit_time": 12.585368156433105,
+      "mean_score_time": 0.23600754737854004,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_a28c4c22d722_variant_1",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_a28c4c22d722",
+      "description": "Ordinal deck level representation and split/sample diversity for multi-regularization CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble (parent score 0.819855).\nIn oblivious trees of depth 8, orthogonal one-hot encoding of cabin decks requires multiple partition levels to isolate deck tiers.\nWe introduce DeckLevel, an ordinal mapping of spaceship decks (T/A/B/C/D/E/F/G), allowing a single tree level to partition upper luxury decks from lower quarters.\nOn this enriched representation, we evaluate three ensembling strategies: the verified dual-tier regularization baseline, split-scoring diversity via random_strength perturbation, and sample-weighting diversity via bagging_temperature adjustments.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_a28c4c22d722/attempt_7fa7c3721034/plan.py",
+      "source_sha256": "a3062529a29a2be955567a9106061348c48e31da5bc950810b19c7599431ead5"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_reg_random_strength"
+      },
+      "score": 0.8190504707876105,
+      "std": 0.00809167550931103,
+      "fold_scores": [
+        0.8228867165037378,
+        0.8062104657849338,
+        0.8223116733755031,
+        0.8296892980437284,
+        0.8141542002301496
+      ],
+      "mean_fit_time": 12.528207731246948,
+      "mean_score_time": 0.23342738151550294,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_a28c4c22d722_variant_2",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_a28c4c22d722",
+      "description": "Ordinal deck level representation and split/sample diversity for multi-regularization CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble (parent score 0.819855).\nIn oblivious trees of depth 8, orthogonal one-hot encoding of cabin decks requires multiple partition levels to isolate deck tiers.\nWe introduce DeckLevel, an ordinal mapping of spaceship decks (T/A/B/C/D/E/F/G), allowing a single tree level to partition upper luxury decks from lower quarters.\nOn this enriched representation, we evaluate three ensembling strategies: the verified dual-tier regularization baseline, split-scoring diversity via random_strength perturbation, and sample-weighting diversity via bagging_temperature adjustments.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_a28c4c22d722/attempt_7fa7c3721034/plan.py",
+      "source_sha256": "a3062529a29a2be955567a9106061348c48e31da5bc950810b19c7599431ead5"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_reg_bagging_temp"
+      },
+      "score": 0.8187050478728366,
+      "std": 0.007634254120652634,
+      "fold_scores": [
+        0.824036802760207,
+        0.8067855089131685,
+        0.8223116733755031,
+        0.8273878020713463,
+        0.8130034522439585
+      ],
+      "mean_fit_time": 12.387903356552124,
+      "mean_score_time": 0.2494020938873291,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_a28c4c22d722_variant_3",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_a28c4c22d722",
+      "description": "Ordinal deck level representation and split/sample diversity for multi-regularization CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble (parent score 0.819855).\nIn oblivious trees of depth 8, orthogonal one-hot encoding of cabin decks requires multiple partition levels to isolate deck tiers.\nWe introduce DeckLevel, an ordinal mapping of spaceship decks (T/A/B/C/D/E/F/G), allowing a single tree level to partition upper luxury decks from lower quarters.\nOn this enriched representation, we evaluate three ensembling strategies: the verified dual-tier regularization baseline, split-scoring diversity via random_strength perturbation, and sample-weighting diversity via bagging_temperature adjustments.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_a28c4c22d722/attempt_7fa7c3721034/plan.py",
+      "source_sha256": "a3062529a29a2be955567a9106061348c48e31da5bc950810b19c7599431ead5"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_multi_reg_iter1200"
+      },
+      "score": 0.8193952319726627,
+      "std": 0.008655495035601478,
+      "fold_scores": [
+        0.8257619321449109,
+        0.8067855089131685,
+        0.8228867165037378,
+        0.8296892980437284,
+        0.8118527042577676
+      ],
+      "mean_fit_time": 15.165907001495361,
+      "mean_score_time": 0.2336493968963623,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_ffc6e3cfa60c_variant_1",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_ffc6e3cfa60c",
+      "description": "Extended iteration schedules and regularization spectrum diversity for depth-8 CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble (parent score 0.819855) on the verified feature representation.\nAt tree depth 8, oblivious trees partition into 256 leaves where finer learning rates and longer training schedules improve split discovery and leaf weight convergence.\nWe evaluate three schedule and regularization refinements: an extended 1200-iteration schedule at learning rate 0.018, a gradual 1400-iteration schedule at learning rate 0.015, and a 4-tier regularization spectrum (l2 from 2.5 to 6.0) at 1200 iterations.\nThese configurations systematically test whether smoother shrinkage and wider regularization diversity improve generalization on passenger survival prediction.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_ffc6e3cfa60c/attempt_d14de5a4243c/plan.py",
+      "source_sha256": "2ae32d2a232c07eb1d45bfc4f8788cb5288464a495b5a18fffef2f389cc4a537"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_multi_reg_iter1400"
+      },
+      "score": 0.817669771723098,
+      "std": 0.008294427441292327,
+      "fold_scores": [
+        0.824036802760207,
+        0.80448533640023,
+        0.821161587119034,
+        0.8268124280782508,
+        0.8118527042577676
+      ],
+      "mean_fit_time": 17.251688957214355,
+      "mean_score_time": 0.25604543685913084,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_ffc6e3cfa60c_variant_2",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_ffc6e3cfa60c",
+      "description": "Extended iteration schedules and regularization spectrum diversity for depth-8 CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble (parent score 0.819855) on the verified feature representation.\nAt tree depth 8, oblivious trees partition into 256 leaves where finer learning rates and longer training schedules improve split discovery and leaf weight convergence.\nWe evaluate three schedule and regularization refinements: an extended 1200-iteration schedule at learning rate 0.018, a gradual 1400-iteration schedule at learning rate 0.015, and a 4-tier regularization spectrum (l2 from 2.5 to 6.0) at 1200 iterations.\nThese configurations systematically test whether smoother shrinkage and wider regularization diversity improve generalization on passenger survival prediction.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_ffc6e3cfa60c/attempt_d14de5a4243c/plan.py",
+      "source_sha256": "2ae32d2a232c07eb1d45bfc4f8788cb5288464a495b5a18fffef2f389cc4a537"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_reg_spectrum_iter1200"
+      },
+      "score": 0.8183599558229238,
+      "std": 0.0076085828142233615,
+      "fold_scores": [
+        0.8223116733755031,
+        0.8079355951696378,
+        0.8217366302472685,
+        0.8285385500575374,
+        0.8112773302646721
+      ],
+      "mean_fit_time": 14.972373151779175,
+      "mean_score_time": 0.23214664459228515,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_ffc6e3cfa60c_variant_3",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_ffc6e3cfa60c",
+      "description": "Extended iteration schedules and regularization spectrum diversity for depth-8 CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble (parent score 0.819855) on the verified feature representation.\nAt tree depth 8, oblivious trees partition into 256 leaves where finer learning rates and longer training schedules improve split discovery and leaf weight convergence.\nWe evaluate three schedule and regularization refinements: an extended 1200-iteration schedule at learning rate 0.018, a gradual 1400-iteration schedule at learning rate 0.015, and a 4-tier regularization spectrum (l2 from 2.5 to 6.0) at 1200 iterations.\nThese configurations systematically test whether smoother shrinkage and wider regularization diversity improve generalization on passenger survival prediction.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_ffc6e3cfa60c/attempt_d14de5a4243c/plan.py",
+      "source_sha256": "2ae32d2a232c07eb1d45bfc4f8788cb5288464a495b5a18fffef2f389cc4a537"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_hybrid_rsm_reg"
+      },
+      "score": 0.8193952981456348,
+      "std": 0.008781875747427675,
+      "fold_scores": [
+        0.8257619321449109,
+        0.8039102932719954,
+        0.8251868890166763,
+        0.8268124280782508,
+        0.8153049482163406
+      ],
+      "mean_fit_time": 13.568706178665161,
+      "mean_score_time": 0.23314085006713867,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_15afd390a61d_variant_1",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_15afd390a61d",
+      "description": "Feature subspace randomization and regularization diversity for depth-8 CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble (parent score 0.819855).\nAt depth 8, oblivious trees partition into 256 leaves and can repeatedly split on the same dominant features at upper levels across seeds.\nIntroducing random subspace feature sampling (rsm) decorrelates individual trees by forcing split discovery across diverse spatial and amenity signals.\nWe evaluate three complementary ensembling configurations combining dual L2 leaf regularization (l2=3.0 and l2=5.0) with subspace randomization: a hybrid full-and-subspace ensemble, an rsm=0.85 ensemble, and an rsm=0.80 ensemble.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_15afd390a61d/attempt_5cc77721db21/plan.py",
+      "source_sha256": "45b9e1992c6c14165f531f93921cbd703a4bf266736b1eef2d0e737851ad47ca"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_multi_reg_rsm85"
+      },
+      "score": 0.8198553988211946,
+      "std": 0.007616300728842153,
+      "fold_scores": [
+        0.8263369752731455,
+        0.8067855089131685,
+        0.8234617596319724,
+        0.8268124280782508,
+        0.8158803222094362
+      ],
+      "mean_fit_time": 14.415309190750122,
+      "mean_score_time": 0.250048303604126,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_15afd390a61d_variant_2",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_15afd390a61d",
+      "description": "Feature subspace randomization and regularization diversity for depth-8 CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble (parent score 0.819855).\nAt depth 8, oblivious trees partition into 256 leaves and can repeatedly split on the same dominant features at upper levels across seeds.\nIntroducing random subspace feature sampling (rsm) decorrelates individual trees by forcing split discovery across diverse spatial and amenity signals.\nWe evaluate three complementary ensembling configurations combining dual L2 leaf regularization (l2=3.0 and l2=5.0) with subspace randomization: a hybrid full-and-subspace ensemble, an rsm=0.85 ensemble, and an rsm=0.80 ensemble.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_15afd390a61d/attempt_5cc77721db21/plan.py",
+      "source_sha256": "45b9e1992c6c14165f531f93921cbd703a4bf266736b1eef2d0e737851ad47ca"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_multi_reg_rsm80"
+      },
+      "score": 0.8189350651241305,
+      "std": 0.007225399698759524,
+      "fold_scores": [
+        0.8251868890166763,
+        0.8067855089131685,
+        0.8223116733755031,
+        0.8256616800920599,
+        0.8147295742232451
+      ],
+      "mean_fit_time": 14.387454319000245,
+      "mean_score_time": 0.2267672061920166,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_15afd390a61d_variant_3",
+      "parent_id": "expansion_ed13226282ca_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_15afd390a61d",
+      "description": "Feature subspace randomization and regularization diversity for depth-8 CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble (parent score 0.819855).\nAt depth 8, oblivious trees partition into 256 leaves and can repeatedly split on the same dominant features at upper levels across seeds.\nIntroducing random subspace feature sampling (rsm) decorrelates individual trees by forcing split discovery across diverse spatial and amenity signals.\nWe evaluate three complementary ensembling configurations combining dual L2 leaf regularization (l2=3.0 and l2=5.0) with subspace randomization: a hybrid full-and-subspace ensemble, an rsm=0.85 ensemble, and an rsm=0.80 ensemble.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_15afd390a61d/attempt_5cc77721db21/plan.py",
+      "source_sha256": "45b9e1992c6c14165f531f93921cbd703a4bf266736b1eef2d0e737851ad47ca"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_multi_reg_rsm88"
+      },
+      "score": 0.8190501399227497,
+      "std": 0.009906408295130453,
+      "fold_scores": [
+        0.8274870615296147,
+        0.8033352501437608,
+        0.8234617596319724,
+        0.8291139240506329,
+        0.8118527042577676
+      ],
+      "mean_fit_time": 15.394758796691894,
+      "mean_score_time": 0.23849544525146485,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_a46ce4f161ae_variant_1",
+      "parent_id": "expansion_15afd390a61d_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_a46ce4f161ae",
+      "description": "Fine-grained subspace sampling and schedule refinement for depth-8 CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble with feature subspace randomization (parent score 0.819855).\nIn oblivious trees of depth 8, feature subspace randomization (rsm) breaks split correlation across seeds by forcing partition diversity.\nParent demonstrated that rsm=0.85 outperforms both full features (rsm=1.0) and aggressive sampling (rsm=0.80).\nThis experiment evaluates fine-grained subspace sampling rates (rsm=0.88 and rsm=0.90) to pinpoint the optimal balance between feature retention and tree decorrelation, alongside an extended schedule (1150 iterations at learning rate 0.018) to refine convergence under subspace sampling.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_a46ce4f161ae/attempt_6c8151ddeb87/plan.py",
+      "source_sha256": "3d59a39d5fd0d14f8a7ff30d9e0b9c972faad58907e40b373a8848d0f5d11bce"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_multi_reg_rsm90"
+      },
+      "score": 0.8191649500294801,
+      "std": 0.008159930665889952,
+      "fold_scores": [
+        0.8292121909143185,
+        0.8062104657849338,
+        0.821161587119034,
+        0.8250863060989643,
+        0.8141542002301496
+      ],
+      "mean_fit_time": 16.001433277130126,
+      "mean_score_time": 0.2521329879760742,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_a46ce4f161ae_variant_2",
+      "parent_id": "expansion_15afd390a61d_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_a46ce4f161ae",
+      "description": "Fine-grained subspace sampling and schedule refinement for depth-8 CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble with feature subspace randomization (parent score 0.819855).\nIn oblivious trees of depth 8, feature subspace randomization (rsm) breaks split correlation across seeds by forcing partition diversity.\nParent demonstrated that rsm=0.85 outperforms both full features (rsm=1.0) and aggressive sampling (rsm=0.80).\nThis experiment evaluates fine-grained subspace sampling rates (rsm=0.88 and rsm=0.90) to pinpoint the optimal balance between feature retention and tree decorrelation, alongside an extended schedule (1150 iterations at learning rate 0.018) to refine convergence under subspace sampling.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_a46ce4f161ae/attempt_6c8151ddeb87/plan.py",
+      "source_sha256": "3d59a39d5fd0d14f8a7ff30d9e0b9c972faad58907e40b373a8848d0f5d11bce"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_multi_reg_rsm85_sched1150"
+      },
+      "score": 0.8189344695673808,
+      "std": 0.00848637017466717,
+      "fold_scores": [
+        0.8280621046578494,
+        0.8085106382978723,
+        0.8228867165037378,
+        0.8262370540851554,
+        0.80897583429229
+      ],
+      "mean_fit_time": 18.36295156478882,
+      "mean_score_time": 0.23181672096252443,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_a46ce4f161ae_variant_3",
+      "parent_id": "expansion_15afd390a61d_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_a46ce4f161ae",
+      "description": "Fine-grained subspace sampling and schedule refinement for depth-8 CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble with feature subspace randomization (parent score 0.819855).\nIn oblivious trees of depth 8, feature subspace randomization (rsm) breaks split correlation across seeds by forcing partition diversity.\nParent demonstrated that rsm=0.85 outperforms both full features (rsm=1.0) and aggressive sampling (rsm=0.80).\nThis experiment evaluates fine-grained subspace sampling rates (rsm=0.88 and rsm=0.90) to pinpoint the optimal balance between feature retention and tree decorrelation, alongside an extended schedule (1150 iterations at learning rate 0.018) to refine convergence under subspace sampling.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_a46ce4f161ae/attempt_6c8151ddeb87/plan.py",
+      "source_sha256": "3d59a39d5fd0d14f8a7ff30d9e0b9c972faad58907e40b373a8848d0f5d11bce"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_depth_reg_rsm85_4m"
+      },
+      "score": 0.8203152348048658,
+      "std": 0.00702979349361841,
+      "fold_scores": [
+        0.8251868890166763,
+        0.8096607245543416,
+        0.8257619321449109,
+        0.8268124280782508,
+        0.8141542002301496
+      ],
+      "mean_fit_time": 12.190814065933228,
+      "mean_score_time": 0.22627720832824708,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_94a7310ede85_variant_1",
+      "parent_id": "expansion_15afd390a61d_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_94a7310ede85",
+      "description": "Structural depth diversity and leaf regularization synergy for subspace-randomized CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble with feature subspace randomization (parent score 0.819855).\nWhile depth-8 oblivious trees partition into 256 leaves and capture high-order feature interactions, shallower depth-7 trees (128 leaves) offer lower variance and smoother decision boundaries.\nCombining depth-8 and depth-7 models under feature subspace randomization (rsm=0.85) pairs multi-way spatial/amenity interactions with structural regularization.\nWe evaluate three complementary depth-and-regularization ensembling architectures:\n1. A balanced 4-model ensemble pairing depth 8 and depth 7 across dual regularization (l2=3.0, 5.0) and seeds.\n2. A 6-model ensemble anchoring the full depth-8 backbone with depth-7 intermediate regularization smoothing.\n3. An 8-model full-factorial ensemble blending complete depth-8 and depth-7 multi-regularization suites.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_94a7310ede85/attempt_4171f93c7e3a/plan.py",
+      "source_sha256": "5b1e9c3eb2a975819026ac1675346a93739f7ecc3b20e2ed3e496e170738eadd"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_depth_reg_rsm85_6m"
+      },
+      "score": 0.8206605253736953,
+      "std": 0.007910018404068056,
+      "fold_scores": [
+        0.8251868890166763,
+        0.8096607245543416,
+        0.8251868890166763,
+        0.830264672036824,
+        0.8130034522439585
+      ],
+      "mean_fit_time": 18.877427196502687,
+      "mean_score_time": 0.24608306884765624,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_94a7310ede85_variant_2",
+      "parent_id": "expansion_15afd390a61d_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_94a7310ede85",
+      "description": "Structural depth diversity and leaf regularization synergy for subspace-randomized CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble with feature subspace randomization (parent score 0.819855).\nWhile depth-8 oblivious trees partition into 256 leaves and capture high-order feature interactions, shallower depth-7 trees (128 leaves) offer lower variance and smoother decision boundaries.\nCombining depth-8 and depth-7 models under feature subspace randomization (rsm=0.85) pairs multi-way spatial/amenity interactions with structural regularization.\nWe evaluate three complementary depth-and-regularization ensembling architectures:\n1. A balanced 4-model ensemble pairing depth 8 and depth 7 across dual regularization (l2=3.0, 5.0) and seeds.\n2. A 6-model ensemble anchoring the full depth-8 backbone with depth-7 intermediate regularization smoothing.\n3. An 8-model full-factorial ensemble blending complete depth-8 and depth-7 multi-regularization suites.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_94a7310ede85/attempt_4171f93c7e3a/plan.py",
+      "source_sha256": "5b1e9c3eb2a975819026ac1675346a93739f7ecc3b20e2ed3e496e170738eadd"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_depth_reg_rsm85_8m"
+      },
+      "score": 0.8208904764520171,
+      "std": 0.008233959968773661,
+      "fold_scores": [
+        0.8263369752731455,
+        0.8096607245543416,
+        0.8257619321449109,
+        0.830264672036824,
+        0.812428078250863
+      ],
+      "mean_fit_time": 23.766326808929442,
+      "mean_score_time": 0.2548780918121338,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_94a7310ede85_variant_3",
+      "parent_id": "expansion_15afd390a61d_variant_2",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_94a7310ede85",
+      "description": "Structural depth diversity and leaf regularization synergy for subspace-randomized CatBoost ensemble.\nBuilds directly on the top-performing multi-regularization CatBoost ensemble with feature subspace randomization (parent score 0.819855).\nWhile depth-8 oblivious trees partition into 256 leaves and capture high-order feature interactions, shallower depth-7 trees (128 leaves) offer lower variance and smoother decision boundaries.\nCombining depth-8 and depth-7 models under feature subspace randomization (rsm=0.85) pairs multi-way spatial/amenity interactions with structural regularization.\nWe evaluate three complementary depth-and-regularization ensembling architectures:\n1. A balanced 4-model ensemble pairing depth 8 and depth 7 across dual regularization (l2=3.0, 5.0) and seeds.\n2. A 6-model ensemble anchoring the full depth-8 backbone with depth-7 intermediate regularization smoothing.\n3. An 8-model full-factorial ensemble blending complete depth-8 and depth-7 multi-regularization suites.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_94a7310ede85/attempt_4171f93c7e3a/plan.py",
+      "source_sha256": "5b1e9c3eb2a975819026ac1675346a93739f7ecc3b20e2ed3e496e170738eadd"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_depth_reg_spectrum_12m"
+      },
+      "score": 0.8208902779331005,
+      "std": 0.007918578710896964,
+      "fold_scores": [
+        0.8251868890166763,
+        0.8102357676825762,
+        0.8280621046578494,
+        0.8285385500575374,
+        0.812428078250863
+      ],
+      "mean_fit_time": 36.235264730453494,
+      "mean_score_time": 0.31693296432495116,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_22e5af36b981_variant_1",
+      "parent_id": "expansion_94a7310ede85_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_22e5af36b981",
+      "description": "Ensemble scaling axes for structural depth diversity CatBoost ensemble.\nBuilds directly on the top-performing 8-model depth-diversity CatBoost ensemble (parent score 0.820890).\nThe parent demonstrated that blending depth-8 (256 leaves) and depth-7 (128 leaves) oblivious trees under feature subspace randomization (rsm=0.85) significantly improves out-of-fold generalization.\nTo systematically identify the next performance driver beyond the 8-model configuration, this experiment evaluates three orthogonal 12-model scaling directions:\n1. Regularization spectrum completion: Adding intermediate L2 leaf regularization (l2=4.0) alongside l2=3.0 and l2=5.0 for both depths across dual seeds.\n2. Stochastic seed expansion: Scaling the dual-depth, dual-regularization ensemble across three distinct random seeds (42, 123, 789) to minimize subspace permutation noise.\n3. Multi-scale depth hierarchy: Adding depth-6 oblivious trees (64 leaves) to form a tri-tier depth hierarchy spanning coarse, intermediate, and fine partition granularities.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_22e5af36b981/attempt_2022ad3f3ee9/plan.py",
+      "source_sha256": "89c685cb27fb718653abb821a263714ea271b4504149e3ca59b4350b7e077fc8"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_depth_reg_seed_scaled_12m"
+      },
+      "score": 0.820660393027751,
+      "std": 0.007794823761609149,
+      "fold_scores": [
+        0.8251868890166763,
+        0.8096607245543416,
+        0.8263369752731455,
+        0.8291139240506329,
+        0.8130034522439585
+      ],
+      "mean_fit_time": 35.205276823043825,
+      "mean_score_time": 0.31607890129089355,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_22e5af36b981_variant_2",
+      "parent_id": "expansion_94a7310ede85_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_22e5af36b981",
+      "description": "Ensemble scaling axes for structural depth diversity CatBoost ensemble.\nBuilds directly on the top-performing 8-model depth-diversity CatBoost ensemble (parent score 0.820890).\nThe parent demonstrated that blending depth-8 (256 leaves) and depth-7 (128 leaves) oblivious trees under feature subspace randomization (rsm=0.85) significantly improves out-of-fold generalization.\nTo systematically identify the next performance driver beyond the 8-model configuration, this experiment evaluates three orthogonal 12-model scaling directions:\n1. Regularization spectrum completion: Adding intermediate L2 leaf regularization (l2=4.0) alongside l2=3.0 and l2=5.0 for both depths across dual seeds.\n2. Stochastic seed expansion: Scaling the dual-depth, dual-regularization ensemble across three distinct random seeds (42, 123, 789) to minimize subspace permutation noise.\n3. Multi-scale depth hierarchy: Adding depth-6 oblivious trees (64 leaves) to form a tri-tier depth hierarchy spanning coarse, intermediate, and fine partition granularities.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_22e5af36b981/attempt_2022ad3f3ee9/plan.py",
+      "source_sha256": "89c685cb27fb718653abb821a263714ea271b4504149e3ca59b4350b7e077fc8"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_depth_tri_hierarchy_12m"
+      },
+      "score": 0.8207751369615093,
+      "std": 0.008143864598503863,
+      "fold_scores": [
+        0.824036802760207,
+        0.8113858539390454,
+        0.828637147786084,
+        0.8291139240506329,
+        0.8107019562715765
+      ],
+      "mean_fit_time": 30.180717611312865,
+      "mean_score_time": 0.30419435501098635,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_22e5af36b981_variant_3",
+      "parent_id": "expansion_94a7310ede85_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_22e5af36b981",
+      "description": "Ensemble scaling axes for structural depth diversity CatBoost ensemble.\nBuilds directly on the top-performing 8-model depth-diversity CatBoost ensemble (parent score 0.820890).\nThe parent demonstrated that blending depth-8 (256 leaves) and depth-7 (128 leaves) oblivious trees under feature subspace randomization (rsm=0.85) significantly improves out-of-fold generalization.\nTo systematically identify the next performance driver beyond the 8-model configuration, this experiment evaluates three orthogonal 12-model scaling directions:\n1. Regularization spectrum completion: Adding intermediate L2 leaf regularization (l2=4.0) alongside l2=3.0 and l2=5.0 for both depths across dual seeds.\n2. Stochastic seed expansion: Scaling the dual-depth, dual-regularization ensemble across three distinct random seeds (42, 123, 789) to minimize subspace permutation noise.\n3. Multi-scale depth hierarchy: Adding depth-6 oblivious trees (64 leaves) to form a tri-tier depth hierarchy spanning coarse, intermediate, and fine partition granularities.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_22e5af36b981/attempt_2022ad3f3ee9/plan.py",
+      "source_sha256": "89c685cb27fb718653abb821a263714ea271b4504149e3ca59b4350b7e077fc8"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_xgb_10m"
+      },
+      "score": 0.8193949011078017,
+      "std": 0.009583987820909365,
+      "fold_scores": [
+        0.8263369752731455,
+        0.8073605520414031,
+        0.8246118458884416,
+        0.830264672036824,
+        0.8084004602991944
+      ],
+      "mean_fit_time": 25.850549030303956,
+      "mean_score_time": 0.43047275543212893,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_43930cfd32f9_variant_1",
+      "parent_id": "expansion_94a7310ede85_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_43930cfd32f9",
+      "description": "Cross-family gradient boosting ensemble combining oblivious, depth-wise, and leaf-wise tree architectures.\nThe CatBoost-only model family plateaued across depth and regularization variations around 0.82089 accuracy.\nOblivious trees split on identical features across branches; by contrast, XGBoost builds asymmetric depth-wise trees with Hessian shrinkage and row subsampling, and LightGBM grows leaf-wise best-first partitions.\nThis expansion anchors on the top-performing 8-model depth-7/8 CatBoost backbone and blends it into multi-family soft-voting ensembles.\nWe evaluate three complementary cross-family architectures: an 8-CatBoost + 2-XGBoost ensemble, an 8-CatBoost + 4-XGBoost multi-depth ensemble, and a 12-model tri-family ensemble incorporating CatBoost, XGBoost, and LightGBM.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_43930cfd32f9/attempt_1af49a17ad94/plan.py",
+      "source_sha256": "37a1937a2f2fa50091a2a2c17ec33a4f140b7dc44c76571f65563ae8080d2f98"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_xgb_12m"
+      },
+      "score": 0.8188193285957898,
+      "std": 0.00846303183940818,
+      "fold_scores": [
+        0.8228867165037378,
+        0.8108108108108109,
+        0.8263369752731455,
+        0.8273878020713463,
+        0.806674338319908
+      ],
+      "mean_fit_time": 26.753067016601562,
+      "mean_score_time": 0.4572256088256836,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_43930cfd32f9_variant_2",
+      "parent_id": "expansion_94a7310ede85_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_43930cfd32f9",
+      "description": "Cross-family gradient boosting ensemble combining oblivious, depth-wise, and leaf-wise tree architectures.\nThe CatBoost-only model family plateaued across depth and regularization variations around 0.82089 accuracy.\nOblivious trees split on identical features across branches; by contrast, XGBoost builds asymmetric depth-wise trees with Hessian shrinkage and row subsampling, and LightGBM grows leaf-wise best-first partitions.\nThis expansion anchors on the top-performing 8-model depth-7/8 CatBoost backbone and blends it into multi-family soft-voting ensembles.\nWe evaluate three complementary cross-family architectures: an 8-CatBoost + 2-XGBoost ensemble, an 8-CatBoost + 4-XGBoost multi-depth ensemble, and a 12-model tri-family ensemble incorporating CatBoost, XGBoost, and LightGBM.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_43930cfd32f9/attempt_1af49a17ad94/plan.py",
+      "source_sha256": "37a1937a2f2fa50091a2a2c17ec33a4f140b7dc44c76571f65563ae8080d2f98"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_xgb_lgb_tri_family_12m"
+      },
+      "score": 0.8200848205157388,
+      "std": 0.006250620226982388,
+      "fold_scores": [
+        0.824036802760207,
+        0.8131109833237493,
+        0.8257619321449109,
+        0.8256616800920599,
+        0.8118527042577676
+      ],
+      "mean_fit_time": 27.27756824493408,
+      "mean_score_time": 0.5106002807617187,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_43930cfd32f9_variant_3",
+      "parent_id": "expansion_94a7310ede85_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_43930cfd32f9",
+      "description": "Cross-family gradient boosting ensemble combining oblivious, depth-wise, and leaf-wise tree architectures.\nThe CatBoost-only model family plateaued across depth and regularization variations around 0.82089 accuracy.\nOblivious trees split on identical features across branches; by contrast, XGBoost builds asymmetric depth-wise trees with Hessian shrinkage and row subsampling, and LightGBM grows leaf-wise best-first partitions.\nThis expansion anchors on the top-performing 8-model depth-7/8 CatBoost backbone and blends it into multi-family soft-voting ensembles.\nWe evaluate three complementary cross-family architectures: an 8-CatBoost + 2-XGBoost ensemble, an 8-CatBoost + 4-XGBoost multi-depth ensemble, and a 12-model tri-family ensemble incorporating CatBoost, XGBoost, and LightGBM.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_43930cfd32f9/attempt_1af49a17ad94/plan.py",
+      "source_sha256": "37a1937a2f2fa50091a2a2c17ec33a4f140b7dc44c76571f65563ae8080d2f98"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_depth_weighted_8m"
+      },
+      "score": 0.8202002923521912,
+      "std": 0.007946979394886164,
+      "fold_scores": [
+        0.8263369752731455,
+        0.8090856814261069,
+        0.824036802760207,
+        0.8291139240506329,
+        0.812428078250863
+      ],
+      "mean_fit_time": 24.011791944503784,
+      "mean_score_time": 0.27198038101196287,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_15aa3cececbd_variant_1",
+      "parent_id": "expansion_94a7310ede85_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_15aa3cececbd",
+      "description": "Subspace diversity and depth-weighted voting for structural CatBoost ensemble.\nBuilds directly on the top-performing 8-model depth-diversity CatBoost ensemble (parent score 0.820890).\nWhile the parent paired depth-8 (256 leaves) and depth-7 (128 leaves) oblivious trees with uniform rsm=0.85 and equal weights, depth-8 trees have strictly higher capacity and benefit from higher voting weight.\nFurthermore, diversifying feature subspace sampling rates across models (rsm=0.80 for aggressive partition decorrelation, rsm=0.90 for high-order feature preservation) injects orthogonal tree structure variance across random seeds.\nWe evaluate three complementary architectures: depth-weighted soft voting on the parent backbone, multi-subspace rate diversification across dual depths, and their synergistic combination.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_15aa3cececbd/attempt_cbc9a800d494/plan.py",
+      "source_sha256": "28dfea9bbf9b530066bf2357cd252bc0efe2c36bc16ce7b83b2d0788e2cef017"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_subspace_div_8m"
+      },
+      "score": 0.8213504447816324,
+      "std": 0.007800445581721523,
+      "fold_scores": [
+        0.8269120184013801,
+        0.8113858539390454,
+        0.8263369752731455,
+        0.8296892980437284,
+        0.812428078250863
+      ],
+      "mean_fit_time": 23.853274154663087,
+      "mean_score_time": 0.26766266822814944,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_15aa3cececbd_variant_2",
+      "parent_id": "expansion_94a7310ede85_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_15aa3cececbd",
+      "description": "Subspace diversity and depth-weighted voting for structural CatBoost ensemble.\nBuilds directly on the top-performing 8-model depth-diversity CatBoost ensemble (parent score 0.820890).\nWhile the parent paired depth-8 (256 leaves) and depth-7 (128 leaves) oblivious trees with uniform rsm=0.85 and equal weights, depth-8 trees have strictly higher capacity and benefit from higher voting weight.\nFurthermore, diversifying feature subspace sampling rates across models (rsm=0.80 for aggressive partition decorrelation, rsm=0.90 for high-order feature preservation) injects orthogonal tree structure variance across random seeds.\nWe evaluate three complementary architectures: depth-weighted soft voting on the parent backbone, multi-subspace rate diversification across dual depths, and their synergistic combination.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_15aa3cececbd/attempt_cbc9a800d494/plan.py",
+      "source_sha256": "28dfea9bbf9b530066bf2357cd252bc0efe2c36bc16ce7b83b2d0788e2cef017"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_subspace_weighted_8m"
+      },
+      "score": 0.8214653872343073,
+      "std": 0.0076223530981838665,
+      "fold_scores": [
+        0.8263369752731455,
+        0.81196089706728,
+        0.8274870615296147,
+        0.8291139240506329,
+        0.812428078250863
+      ],
+      "mean_fit_time": 24.001129150390625,
+      "mean_score_time": 0.26040802001953123,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_15aa3cececbd_variant_3",
+      "parent_id": "expansion_94a7310ede85_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_15aa3cececbd",
+      "description": "Subspace diversity and depth-weighted voting for structural CatBoost ensemble.\nBuilds directly on the top-performing 8-model depth-diversity CatBoost ensemble (parent score 0.820890).\nWhile the parent paired depth-8 (256 leaves) and depth-7 (128 leaves) oblivious trees with uniform rsm=0.85 and equal weights, depth-8 trees have strictly higher capacity and benefit from higher voting weight.\nFurthermore, diversifying feature subspace sampling rates across models (rsm=0.80 for aggressive partition decorrelation, rsm=0.90 for high-order feature preservation) injects orthogonal tree structure variance across random seeds.\nWe evaluate three complementary architectures: depth-weighted soft voting on the parent backbone, multi-subspace rate diversification across dual depths, and their synergistic combination.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_15aa3cececbd/attempt_cbc9a800d494/plan.py",
+      "source_sha256": "28dfea9bbf9b530066bf2357cd252bc0efe2c36bc16ce7b83b2d0788e2cef017"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "cb_subspace_w20_8m"
+      },
+      "score": 0.8207752693074536,
+      "std": 0.007585531130513413,
+      "fold_scores": [
+        0.8251868890166763,
+        0.8113858539390454,
+        0.8263369752731455,
+        0.8291139240506329,
+        0.8118527042577676
+      ],
+      "mean_fit_time": 24.615986824035645,
+      "mean_score_time": 0.27143082618713377,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_4198225617b8_variant_1",
+      "parent_id": "expansion_15aa3cececbd_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_4198225617b8",
+      "description": "Tri-subspace spectrum scaling and calibrated weighting for structural CatBoost ensemble.\nBuilds directly on the top-performing 8-model subspace-diversified CatBoost ensemble (parent score 0.821465).\nThe parent demonstrated that introducing feature subspace sampling diversity (rsm=0.80 and 0.90) alongside structural depth diversity (depth 8 and 7) and depth-weighted voting yielded the highest cross-validation score.\nTo determine the next performance drivers on this winning architecture, this experiment evaluates three orthogonal directions:\n1. Deeper capacity weighting: scaling the depth-8 to depth-7 weight ratio from 1.5:1 to 2.0:1 to further emphasize higher-order interactions.\n2. Joint capacity and regularization weighting: jointly rewarding depth capacity and L2 leaf regularization stability.\n3. Tri-subspace spectrum expansion: scaling to a 12-model ensemble spanning a full subspace spectrum (rsm=0.80, 0.85, 0.90) across three distinct random seeds (42, 123, 789).",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_4198225617b8/attempt_6a2a4bfd3ad9/plan.py",
+      "source_sha256": "ba0dbee39351b71e48baaa29b2d94fd6287ca297abca7f81740e0828d8e3f0ef"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "cb_subspace_joint_weighted_8m"
+      },
+      "score": 0.8212352376370691,
+      "std": 0.007903923591934729,
+      "fold_scores": [
+        0.8263369752731455,
+        0.81196089706728,
+        0.8274870615296147,
+        0.8291139240506329,
+        0.8112773302646721
+      ],
+      "mean_fit_time": 23.987658977508545,
+      "mean_score_time": 0.26488461494445803,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_4198225617b8_variant_2",
+      "parent_id": "expansion_15aa3cececbd_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_4198225617b8",
+      "description": "Tri-subspace spectrum scaling and calibrated weighting for structural CatBoost ensemble.\nBuilds directly on the top-performing 8-model subspace-diversified CatBoost ensemble (parent score 0.821465).\nThe parent demonstrated that introducing feature subspace sampling diversity (rsm=0.80 and 0.90) alongside structural depth diversity (depth 8 and 7) and depth-weighted voting yielded the highest cross-validation score.\nTo determine the next performance drivers on this winning architecture, this experiment evaluates three orthogonal directions:\n1. Deeper capacity weighting: scaling the depth-8 to depth-7 weight ratio from 1.5:1 to 2.0:1 to further emphasize higher-order interactions.\n2. Joint capacity and regularization weighting: jointly rewarding depth capacity and L2 leaf regularization stability.\n3. Tri-subspace spectrum expansion: scaling to a 12-model ensemble spanning a full subspace spectrum (rsm=0.80, 0.85, 0.90) across three distinct random seeds (42, 123, 789).",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_4198225617b8/attempt_6a2a4bfd3ad9/plan.py",
+      "source_sha256": "ba0dbee39351b71e48baaa29b2d94fd6287ca297abca7f81740e0828d8e3f0ef"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "cb_tri_subspace_weighted_12m"
+      },
+      "score": 0.8199698780630641,
+      "std": 0.00642109484604199,
+      "fold_scores": [
+        0.8234617596319724,
+        0.81196089706728,
+        0.8263369752731455,
+        0.8256616800920599,
+        0.812428078250863
+      ],
+      "mean_fit_time": 35.9082172870636,
+      "mean_score_time": 0.3096884250640869,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_4198225617b8_variant_3",
+      "parent_id": "expansion_15aa3cececbd_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_4198225617b8",
+      "description": "Tri-subspace spectrum scaling and calibrated weighting for structural CatBoost ensemble.\nBuilds directly on the top-performing 8-model subspace-diversified CatBoost ensemble (parent score 0.821465).\nThe parent demonstrated that introducing feature subspace sampling diversity (rsm=0.80 and 0.90) alongside structural depth diversity (depth 8 and 7) and depth-weighted voting yielded the highest cross-validation score.\nTo determine the next performance drivers on this winning architecture, this experiment evaluates three orthogonal directions:\n1. Deeper capacity weighting: scaling the depth-8 to depth-7 weight ratio from 1.5:1 to 2.0:1 to further emphasize higher-order interactions.\n2. Joint capacity and regularization weighting: jointly rewarding depth capacity and L2 leaf regularization stability.\n3. Tri-subspace spectrum expansion: scaling to a 12-model ensemble spanning a full subspace spectrum (rsm=0.80, 0.85, 0.90) across three distinct random seeds (42, 123, 789).",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_4198225617b8/attempt_6a2a4bfd3ad9/plan.py",
+      "source_sha256": "ba0dbee39351b71e48baaa29b2d94fd6287ca297abca7f81740e0828d8e3f0ef"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "schedule_variant": 0
+      },
+      "configuration_description": {
+        "schedule_variant": "cb_subspace_iter1000_lr002"
+      },
+      "score": 0.8214653872343073,
+      "std": 0.0076223530981838665,
+      "fold_scores": [
+        0.8263369752731455,
+        0.81196089706728,
+        0.8274870615296147,
+        0.8291139240506329,
+        0.812428078250863
+      ],
+      "mean_fit_time": 24.24802565574646,
+      "mean_score_time": 0.26416630744934083,
+      "oof_file": "oof_predictions_0.parquet",
+      "id": "expansion_64cdd8140661_variant_1",
+      "parent_id": "expansion_15aa3cececbd_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_64cdd8140661",
+      "description": "Schedule refinement and shrinkage tuning for subspace-diversified CatBoost ensemble.\nBuilds directly on the top-performing 8-model subspace-diversified CatBoost ensemble (parent score 0.821465).\nThe parent established that pairing depth-8 (256 leaves) and depth-7 (128 leaves) oblivious trees under dual feature subspace sampling rates (rsm=0.80 and 0.90) with depth-weighted soft voting yields the highest accuracy.\nAt depth 8 and 7, oblivious trees construct complex multi-way partitions where smaller step sizes with extended iteration schedules can reduce gradient variance and refine split discovery.\nWe evaluate three schedule and shrinkage configurations on the winning 8-model subspace architecture:\nthe 1000-iteration baseline at lr=0.02, an extended 1100-iteration schedule at lr=0.018, and a calibrated 1200-iteration schedule at lr=0.017.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_64cdd8140661/attempt_56b66deb44e5/plan.py",
+      "source_sha256": "94990c88aeceedfa4483e5aab8a349cf07f50ecca193f56b8af42b5f7529f3df"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "schedule_variant": 1
+      },
+      "configuration_description": {
+        "schedule_variant": "cb_subspace_iter1100_lr0018"
+      },
+      "score": 0.8190499414038331,
+      "std": 0.006749375462613717,
+      "fold_scores": [
+        0.824036802760207,
+        0.8096607245543416,
+        0.8223116733755031,
+        0.8268124280782508,
+        0.812428078250863
+      ],
+      "mean_fit_time": 25.781042098999023,
+      "mean_score_time": 0.27175183296203614,
+      "oof_file": "oof_predictions_1.parquet",
+      "id": "expansion_64cdd8140661_variant_2",
+      "parent_id": "expansion_15aa3cececbd_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_64cdd8140661",
+      "description": "Schedule refinement and shrinkage tuning for subspace-diversified CatBoost ensemble.\nBuilds directly on the top-performing 8-model subspace-diversified CatBoost ensemble (parent score 0.821465).\nThe parent established that pairing depth-8 (256 leaves) and depth-7 (128 leaves) oblivious trees under dual feature subspace sampling rates (rsm=0.80 and 0.90) with depth-weighted soft voting yields the highest accuracy.\nAt depth 8 and 7, oblivious trees construct complex multi-way partitions where smaller step sizes with extended iteration schedules can reduce gradient variance and refine split discovery.\nWe evaluate three schedule and shrinkage configurations on the winning 8-model subspace architecture:\nthe 1000-iteration baseline at lr=0.02, an extended 1100-iteration schedule at lr=0.018, and a calibrated 1200-iteration schedule at lr=0.017.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_64cdd8140661/attempt_56b66deb44e5/plan.py",
+      "source_sha256": "94990c88aeceedfa4483e5aab8a349cf07f50ecca193f56b8af42b5f7529f3df"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "schedule_variant": 2
+      },
+      "configuration_description": {
+        "schedule_variant": "cb_subspace_iter1200_lr0017"
+      },
+      "score": 0.8198549356103892,
+      "std": 0.006073439981840662,
+      "fold_scores": [
+        0.824036802760207,
+        0.8125359401955147,
+        0.824036802760207,
+        0.8262370540851554,
+        0.812428078250863
+      ],
+      "mean_fit_time": 27.965132617950438,
+      "mean_score_time": 0.27124800682067873,
+      "oof_file": "oof_predictions_2.parquet",
+      "id": "expansion_64cdd8140661_variant_3",
+      "parent_id": "expansion_15aa3cececbd_variant_3",
+      "reference_ids": [],
+      "contributor_ids": [],
+      "operator": "improve",
+      "selectable": true,
+      "blocks": [
+        "feature_engineering",
+        "vectorizer",
+        "model"
+      ],
+      "finding_ids": [],
+      "batch_id": "expansion_64cdd8140661",
+      "description": "Schedule refinement and shrinkage tuning for subspace-diversified CatBoost ensemble.\nBuilds directly on the top-performing 8-model subspace-diversified CatBoost ensemble (parent score 0.821465).\nThe parent established that pairing depth-8 (256 leaves) and depth-7 (128 leaves) oblivious trees under dual feature subspace sampling rates (rsm=0.80 and 0.90) with depth-weighted soft voting yields the highest accuracy.\nAt depth 8 and 7, oblivious trees construct complex multi-way partitions where smaller step sizes with extended iteration schedules can reduce gradient variance and refine split discovery.\nWe evaluate three schedule and shrinkage configurations on the winning 8-model subspace architecture:\nthe 1000-iteration baseline at lr=0.02, an extended 1100-iteration schedule at lr=0.018, and a calibrated 1200-iteration schedule at lr=0.017.",
+      "contract_id": "9c206001c15f715ba5f905ac1259899e417cd546a9619fc27333e6985a8470a2",
+      "source_path": "artifacts/expansion_64cdd8140661/attempt_56b66deb44e5/plan.py",
+      "source_sha256": "94990c88aeceedfa4483e5aab8a349cf07f50ecca193f56b8af42b5f7529f3df"
+    }
+  ],
+  "primary_edges": [
+    [
+      "root",
+      "expansion_b9f719586264_variant_1"
+    ],
+    [
+      "root",
+      "expansion_b9f719586264_variant_2"
+    ],
+    [
+      "root",
+      "expansion_b4466d6ad31c_variant_1"
+    ],
+    [
+      "root",
+      "expansion_b4466d6ad31c_variant_2"
+    ],
+    [
+      "root",
+      "expansion_b4466d6ad31c_variant_3"
+    ],
+    [
+      "root",
+      "expansion_99c4056400c8_variant_1"
+    ],
+    [
+      "root",
+      "expansion_99c4056400c8_variant_2"
+    ],
+    [
+      "root",
+      "expansion_f64ef3fe026c_variant_1"
+    ],
+    [
+      "root",
+      "expansion_f64ef3fe026c_variant_2"
+    ],
+    [
+      "root",
+      "expansion_f64ef3fe026c_variant_3"
+    ],
+    [
+      "root",
+      "expansion_eb490ed622ae_variant_1"
+    ],
+    [
+      "root",
+      "expansion_eb490ed622ae_variant_2"
+    ],
+    [
+      "root",
+      "expansion_eb490ed622ae_variant_3"
+    ],
+    [
+      "expansion_f64ef3fe026c_variant_2",
+      "expansion_b762dac7326b_variant_1"
+    ],
+    [
+      "expansion_f64ef3fe026c_variant_2",
+      "expansion_b762dac7326b_variant_2"
+    ],
+    [
+      "expansion_f64ef3fe026c_variant_2",
+      "expansion_b762dac7326b_variant_3"
+    ],
+    [
+      "expansion_b762dac7326b_variant_3",
+      "expansion_b2b84b85472b_variant_1"
+    ],
+    [
+      "expansion_b762dac7326b_variant_3",
+      "expansion_b2b84b85472b_variant_2"
+    ],
+    [
+      "expansion_b762dac7326b_variant_3",
+      "expansion_b2b84b85472b_variant_3"
+    ],
+    [
+      "expansion_b2b84b85472b_variant_2",
+      "expansion_36eaa4a13968_variant_1"
+    ],
+    [
+      "expansion_b2b84b85472b_variant_2",
+      "expansion_36eaa4a13968_variant_2"
+    ],
+    [
+      "expansion_b2b84b85472b_variant_2",
+      "expansion_36eaa4a13968_variant_3"
+    ],
+    [
+      "expansion_b2b84b85472b_variant_2",
+      "expansion_30c7f59ebc60_variant_1"
+    ],
+    [
+      "expansion_b2b84b85472b_variant_2",
+      "expansion_30c7f59ebc60_variant_2"
+    ],
+    [
+      "expansion_b2b84b85472b_variant_2",
+      "expansion_30c7f59ebc60_variant_3"
+    ],
+    [
+      "expansion_b2b84b85472b_variant_2",
+      "expansion_c9664c763d2b_variant_1"
+    ],
+    [
+      "expansion_b2b84b85472b_variant_2",
+      "expansion_c9664c763d2b_variant_2"
+    ],
+    [
+      "expansion_b2b84b85472b_variant_2",
+      "expansion_c9664c763d2b_variant_3"
+    ],
+    [
+      "expansion_c9664c763d2b_variant_3",
+      "expansion_ed13226282ca_variant_1"
+    ],
+    [
+      "expansion_c9664c763d2b_variant_3",
+      "expansion_ed13226282ca_variant_2"
+    ],
+    [
+      "expansion_c9664c763d2b_variant_3",
+      "expansion_ed13226282ca_variant_3"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_0c80806f1aac_variant_1"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_0c80806f1aac_variant_2"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_0c80806f1aac_variant_3"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_c7848daa5e84_variant_1"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_c7848daa5e84_variant_2"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_c7848daa5e84_variant_3"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_cc3fd37348fd_variant_1"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_cc3fd37348fd_variant_2"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_cc3fd37348fd_variant_3"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_a28c4c22d722_variant_1"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_a28c4c22d722_variant_2"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_a28c4c22d722_variant_3"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_ffc6e3cfa60c_variant_1"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_ffc6e3cfa60c_variant_2"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_ffc6e3cfa60c_variant_3"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_15afd390a61d_variant_1"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_15afd390a61d_variant_2"
+    ],
+    [
+      "expansion_ed13226282ca_variant_3",
+      "expansion_15afd390a61d_variant_3"
+    ],
+    [
+      "expansion_15afd390a61d_variant_2",
+      "expansion_a46ce4f161ae_variant_1"
+    ],
+    [
+      "expansion_15afd390a61d_variant_2",
+      "expansion_a46ce4f161ae_variant_2"
+    ],
+    [
+      "expansion_15afd390a61d_variant_2",
+      "expansion_a46ce4f161ae_variant_3"
+    ],
+    [
+      "expansion_15afd390a61d_variant_2",
+      "expansion_94a7310ede85_variant_1"
+    ],
+    [
+      "expansion_15afd390a61d_variant_2",
+      "expansion_94a7310ede85_variant_2"
+    ],
+    [
+      "expansion_15afd390a61d_variant_2",
+      "expansion_94a7310ede85_variant_3"
+    ],
+    [
+      "expansion_94a7310ede85_variant_3",
+      "expansion_22e5af36b981_variant_1"
+    ],
+    [
+      "expansion_94a7310ede85_variant_3",
+      "expansion_22e5af36b981_variant_2"
+    ],
+    [
+      "expansion_94a7310ede85_variant_3",
+      "expansion_22e5af36b981_variant_3"
+    ],
+    [
+      "expansion_94a7310ede85_variant_3",
+      "expansion_43930cfd32f9_variant_1"
+    ],
+    [
+      "expansion_94a7310ede85_variant_3",
+      "expansion_43930cfd32f9_variant_2"
+    ],
+    [
+      "expansion_94a7310ede85_variant_3",
+      "expansion_43930cfd32f9_variant_3"
+    ],
+    [
+      "expansion_94a7310ede85_variant_3",
+      "expansion_15aa3cececbd_variant_1"
+    ],
+    [
+      "expansion_94a7310ede85_variant_3",
+      "expansion_15aa3cececbd_variant_2"
+    ],
+    [
+      "expansion_94a7310ede85_variant_3",
+      "expansion_15aa3cececbd_variant_3"
+    ],
+    [
+      "expansion_15aa3cececbd_variant_3",
+      "expansion_4198225617b8_variant_1"
+    ],
+    [
+      "expansion_15aa3cececbd_variant_3",
+      "expansion_4198225617b8_variant_2"
+    ],
+    [
+      "expansion_15aa3cececbd_variant_3",
+      "expansion_4198225617b8_variant_3"
+    ],
+    [
+      "expansion_15aa3cececbd_variant_3",
+      "expansion_64cdd8140661_variant_1"
+    ],
+    [
+      "expansion_15aa3cececbd_variant_3",
+      "expansion_64cdd8140661_variant_2"
+    ],
+    [
+      "expansion_15aa3cececbd_variant_3",
+      "expansion_64cdd8140661_variant_3"
+    ]
+  ],
+  "reference_edges": [],
+  "evidence_links": [],
+  "search_stats": {
+    "expansion_b9f719586264_variant_1": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "root": {
+      "visits": 70,
+      "reward_sum": 90
+    },
+    "expansion_b9f719586264_variant_2": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_b4466d6ad31c_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_b4466d6ad31c_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_b4466d6ad31c_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_99c4056400c8_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_99c4056400c8_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_f64ef3fe026c_variant_1": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_f64ef3fe026c_variant_2": {
+      "visits": 58,
+      "reward_sum": 74
+    },
+    "expansion_f64ef3fe026c_variant_3": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_eb490ed622ae_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_eb490ed622ae_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_eb490ed622ae_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_b762dac7326b_variant_1": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_b762dac7326b_variant_2": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_b762dac7326b_variant_3": {
+      "visits": 55,
+      "reward_sum": 68
+    },
+    "expansion_b2b84b85472b_variant_1": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_b2b84b85472b_variant_2": {
+      "visits": 52,
+      "reward_sum": 62
+    },
+    "expansion_b2b84b85472b_variant_3": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_36eaa4a13968_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_36eaa4a13968_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_36eaa4a13968_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_30c7f59ebc60_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_30c7f59ebc60_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_30c7f59ebc60_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_c9664c763d2b_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_c9664c763d2b_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_c9664c763d2b_variant_3": {
+      "visits": 43,
+      "reward_sum": 52
+    },
+    "expansion_ed13226282ca_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_ed13226282ca_variant_2": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_ed13226282ca_variant_3": {
+      "visits": 40,
+      "reward_sum": 47
+    },
+    "expansion_0c80806f1aac_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_0c80806f1aac_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_0c80806f1aac_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_c7848daa5e84_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_c7848daa5e84_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_c7848daa5e84_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_cc3fd37348fd_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_cc3fd37348fd_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_cc3fd37348fd_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_a28c4c22d722_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_a28c4c22d722_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_a28c4c22d722_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_ffc6e3cfa60c_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_ffc6e3cfa60c_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_ffc6e3cfa60c_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_15afd390a61d_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_15afd390a61d_variant_2": {
+      "visits": 22,
+      "reward_sum": 28
+    },
+    "expansion_15afd390a61d_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_a46ce4f161ae_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_a46ce4f161ae_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_a46ce4f161ae_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_94a7310ede85_variant_1": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_94a7310ede85_variant_2": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_94a7310ede85_variant_3": {
+      "visits": 16,
+      "reward_sum": 19
+    },
+    "expansion_22e5af36b981_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_22e5af36b981_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_22e5af36b981_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_43930cfd32f9_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_43930cfd32f9_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_43930cfd32f9_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_15aa3cececbd_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_15aa3cececbd_variant_2": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_15aa3cececbd_variant_3": {
+      "visits": 7,
+      "reward_sum": 8
+    },
+    "expansion_4198225617b8_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_4198225617b8_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_4198225617b8_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_64cdd8140661_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_64cdd8140661_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_64cdd8140661_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    }
+  }
+}

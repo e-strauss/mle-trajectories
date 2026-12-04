@@ -1,0 +1,602 @@
+[
+  {
+    "pipeline": "pipeline_15",
+    "parent": "pipeline_11",
+    "description": "FINAL fused choice: direct-link block alone vs combined with the marginal nbr_frac / trk_cooc blocks (5-seed ensembles)",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.90019,
+    "std": 0.00041,
+    "fold_scores": [
+      0.90014,
+      0.90072,
+      0.89971
+    ],
+    "duration_s": 1033.9,
+    "extra": {
+      "grid": [
+        {
+          "combo": "direct+frac+cooc",
+          "std_score_time": 0.2646916601678323,
+          "mean_score_time": 7.76072883605957,
+          "std_fit_time": 1.0263939142822696,
+          "mean_fit_time": 80.67217127482097,
+          "std_test_score": 0.00041493590775782194,
+          "mean_test_score": 0.900187898452593
+        },
+        {
+          "combo": "direct+cooc",
+          "std_score_time": 0.47470109827501816,
+          "mean_score_time": 7.679335196812947,
+          "std_fit_time": 1.2107650506704632,
+          "mean_fit_time": 78.26308512687683,
+          "std_test_score": 0.0005087448507279541,
+          "mean_test_score": 0.9000527557187669
+        },
+        {
+          "combo": "direct",
+          "std_score_time": 1.1767467024724054,
+          "mean_score_time": 6.93773357073466,
+          "std_fit_time": 3.738845550545475,
+          "mean_fit_time": 75.31086460749309,
+          "std_test_score": 0.00037779497846003406,
+          "mean_test_score": 0.9000420771889815
+        },
+        {
+          "combo": "direct+frac",
+          "std_score_time": 0.24347150985170796,
+          "mean_score_time": 7.158256769180298,
+          "std_fit_time": 1.3836532941289508,
+          "mean_fit_time": 79.24445192019145,
+          "std_test_score": 0.0003992768244578649,
+          "mean_test_score": 0.8998961038922801
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_11",
+    "parent": "pipeline_10",
+    "description": "pipeline_10 + direct link-graph edges to/from the 355 tracker domains (50.4% precision vs 0.55% base rate)",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.90004,
+    "std": 0.00038,
+    "fold_scores": [
+      0.89983,
+      0.90057,
+      0.89973
+    ],
+    "duration_s": 239.9,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_12",
+    "parent": "pipeline_10",
+    "description": "pipeline_10 + per-neighbour-normalised neighbourhood: fraction of DISTINCT tracked neighbours using each tracker",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.8954,
+    "std": 0.00037,
+    "fold_scores": [
+      0.89503,
+      0.89591,
+      0.89527
+    ],
+    "duration_s": 246.5,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_13",
+    "parent": "pipeline_10",
+    "description": "pipeline_10 + neighbourhood propagated through the tracker co-occurrence matrix P(b|a) fitted out-of-sample",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.89533,
+    "std": 0.00038,
+    "fold_scores": [
+      0.8951,
+      0.89586,
+      0.89503
+    ],
+    "duration_s": 252.5,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_10",
+    "parent": "pipeline_09",
+    "description": "FINAL: ablation-pruned features (nbr_rec/nbr_2h dropped) + 5-seed ensemble of the 1024x512 softmax-CE MLP",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.89517,
+    "std": 0.00034,
+    "fold_scores": [
+      0.89496,
+      0.89566,
+      0.8949
+    ],
+    "duration_s": 246.3,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_14",
+    "parent": "pipeline_10",
+    "description": "pipeline_10 + IDF-weighted P(tracker | hostname token) profiles fitted out-of-sample (the supervised form of pipeline_08)",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.89364,
+    "std": 0.00054,
+    "fold_scores": [
+      0.89337,
+      0.89439,
+      0.89315
+    ],
+    "duration_s": 246.5,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_09",
+    "parent": "pipeline_08",
+    "description": "Fused-choice leave-one-block-out ablation over all evidence groups (fixed 1024x512/e30 net for comparability)",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.89143,
+    "std": 0.00028,
+    "fold_scores": [
+      0.89115,
+      0.89181,
+      0.89134
+    ],
+    "duration_s": 1240.1,
+    "extra": {
+      "grid": [
+        {
+          "ablation": "-nbr_rec",
+          "std_score_time": 0.35649770690759275,
+          "mean_score_time": 7.034053484598796,
+          "std_fit_time": 1.1443832174538016,
+          "mean_fit_time": 31.63236673672994,
+          "std_test_score": 0.00027601693212903614,
+          "mean_test_score": 0.8914323576795126
+        },
+        {
+          "ablation": "-nbr_2h",
+          "std_score_time": 0.9709111846685482,
+          "mean_score_time": 6.374760150909424,
+          "std_fit_time": 1.701010557860868,
+          "mean_fit_time": 31.0874760945638,
+          "std_test_score": 0.0003484836152784544,
+          "mean_test_score": 0.8913301147269439
+        },
+        {
+          "ablation": "-nbr_out_in",
+          "std_score_time": 0.10104246538398969,
+          "mean_score_time": 6.310766299565633,
+          "std_fit_time": 1.2810543356468227,
+          "mean_fit_time": 29.940147797266643,
+          "std_test_score": 0.0002164423234106596,
+          "mean_test_score": 0.8902618988832481
+        },
+        {
+          "ablation": "all",
+          "std_score_time": 0.6610909439243025,
+          "mean_score_time": 8.346105575561523,
+          "std_fit_time": 1.2134225448231597,
+          "mean_fit_time": 35.03067557017008,
+          "std_test_score": 0.00033435276654009615,
+          "mean_test_score": 0.8899804818074245
+        },
+        {
+          "ablation": "-tld_pop",
+          "std_score_time": 0.21262210244926585,
+          "mean_score_time": 7.354924043019612,
+          "std_fit_time": 0.8671287546396557,
+          "mean_fit_time": 31.757110913594563,
+          "std_test_score": 0.0003090798620556031,
+          "mean_test_score": 0.8898469910438417
+        },
+        {
+          "ablation": "-context",
+          "std_score_time": 0.9999526807532684,
+          "mean_score_time": 6.787715355555217,
+          "std_fit_time": 0.2153918719833051,
+          "mean_fit_time": 22.835164467493694,
+          "std_test_score": 0.0003990728933105489,
+          "mean_test_score": 0.8894558883319194
+        },
+        {
+          "ablation": "-counts",
+          "std_score_time": 0.15534903075207532,
+          "mean_score_time": 8.37613026301066,
+          "std_fit_time": 0.4995701161165136,
+          "mean_fit_time": 32.19980104764303,
+          "std_test_score": 0.00045352891120887146,
+          "mean_test_score": 0.8888803039597825
+        },
+        {
+          "ablation": "-nbr_hub",
+          "std_score_time": 0.04059647802349505,
+          "mean_score_time": 7.534636974334717,
+          "std_fit_time": 0.47875811111394656,
+          "mean_fit_time": 31.043253739674885,
+          "std_test_score": 0.0004938861223034272,
+          "mean_test_score": 0.8888269121535496
+        },
+        {
+          "ablation": "+text",
+          "std_score_time": 0.08160497440895595,
+          "mean_score_time": 16.159555912017822,
+          "std_fit_time": 0.5370520225863785,
+          "mean_fit_time": 90.45333822568257,
+          "std_test_score": 0.00026890714533442525,
+          "mean_test_score": 0.8867296448671134
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_07",
+    "parent": "pipeline_06",
+    "description": "MLP + new graph blocks: hub-discounted, reciprocal-only and 2-hop-via-untracked neighbour histograms + their scalars",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.88998,
+    "std": 0.00033,
+    "fold_scores": [
+      0.88967,
+      0.89045,
+      0.88982
+    ],
+    "duration_s": 124.0,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_06",
+    "parent": "pipeline_05",
+    "description": "Fused-choice MLP hyperparameter sweep (width/depth/dropout/lr/epochs) on pipeline_05's features, GPU-side standardisation",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.88954,
+    "std": 0.00031,
+    "fold_scores": [
+      0.88926,
+      0.88997,
+      0.88938
+    ],
+    "duration_s": 748.1,
+    "extra": {
+      "grid": [
+        {
+          "mlp": "e30_1024x512_d20",
+          "std_score_time": 0.6748470839884606,
+          "mean_score_time": 5.065038283665975,
+          "std_fit_time": 1.90679402027691,
+          "mean_fit_time": 27.36900758743286,
+          "std_test_score": 0.000311443506600954,
+          "mean_test_score": 0.8895378864360102
+        },
+        {
+          "mlp": "e30_2048x1024_d30",
+          "std_score_time": 0.4649050383136433,
+          "mean_score_time": 4.067813793818156,
+          "std_fit_time": 0.6837029794175079,
+          "mean_fit_time": 31.995624860127766,
+          "std_test_score": 0.00034211838446509017,
+          "mean_test_score": 0.8894873968620051
+        },
+        {
+          "mlp": "e30_1024x512_d10",
+          "std_score_time": 0.6292607550782103,
+          "mean_score_time": 5.2619946002960205,
+          "std_fit_time": 0.20004647117199303,
+          "mean_fit_time": 25.540537754694622,
+          "std_test_score": 0.0003577343407077876,
+          "mean_test_score": 0.8875516491994354
+        },
+        {
+          "mlp": "e60_1024x512_d20",
+          "std_score_time": 0.6727051737099997,
+          "mean_score_time": 5.037343184153239,
+          "std_fit_time": 0.7459078623759285,
+          "mean_fit_time": 36.55299894014994,
+          "std_test_score": 0.000539497383685373,
+          "mean_test_score": 0.8865234720056682
+        },
+        {
+          "mlp": "e60_2048x1024_d30",
+          "std_score_time": 0.6384370840858338,
+          "mean_score_time": 4.249526262283325,
+          "std_fit_time": 0.45090183920151894,
+          "mean_fit_time": 49.893750508626304,
+          "std_test_score": 0.00024344426366490162,
+          "mean_test_score": 0.8854681917441515
+        },
+        {
+          "mlp": "e60_2048x1024_d30_lr3e3",
+          "std_score_time": 0.45027281341363923,
+          "mean_score_time": 4.038006067276001,
+          "std_fit_time": 0.4456903059833349,
+          "mean_fit_time": 49.561605056126915,
+          "std_test_score": 0.000537557082938549,
+          "mean_test_score": 0.8809579455790674
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_05",
+    "parent": "pipeline_04",
+    "description": "GPU MLP 1024x512, softmax-CE on the row-normalised target (metric-aligned E[y/n]) -- same features as pipeline_04",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.88953,
+    "std": 0.00035,
+    "fold_scores": [
+      0.88917,
+      0.89001,
+      0.88942
+    ],
+    "duration_s": 253.3,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_08",
+    "parent": "pipeline_07",
+    "description": "pipeline_07 + hostname/reg_dom character n-gram embeddings (StringEncoder 128d each)",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.88673,
+    "std": 0.00027,
+    "fold_scores": [
+      0.88688,
+      0.88696,
+      0.88635
+    ],
+    "duration_s": 316.9,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_04",
+    "parent": "pipeline_03",
+    "description": "Ridge on blocks + meta context (log degrees, hostname shape, one-hot TLD/url-category, press freedom)",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.87081,
+    "std": 0.00065,
+    "fold_scores": [
+      0.87019,
+      0.87171,
+      0.87052
+    ],
+    "duration_s": 229.2,
+    "extra": {
+      "grid": [
+        {
+          "alpha": 1.0,
+          "std_score_time": 0.3735967831065136,
+          "mean_score_time": 6.33469820022583,
+          "std_fit_time": 2.271382025340042,
+          "mean_fit_time": 69.61307374636333,
+          "std_test_score": 0.0006542290200220553,
+          "mean_test_score": 0.8708085945189907
+        },
+        {
+          "alpha": 30.0,
+          "std_score_time": 0.18578780870310962,
+          "mean_score_time": 5.729639609654744,
+          "std_fit_time": 0.6707180095354522,
+          "mean_fit_time": 66.30496215820312,
+          "std_test_score": 0.0007204609177374992,
+          "mean_test_score": 0.8676144411754468
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_03",
+    "parent": "pipeline_02",
+    "description": "Multi-output Ridge (alpha sweep) on l1-normalised neighbour blocks + TLD profile -- learns cross-tracker weights",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.86894,
+    "std": 0.00107,
+    "fold_scores": [
+      0.86845,
+      0.87043,
+      0.86795
+    ],
+    "duration_s": 122.1,
+    "extra": {
+      "grid": [
+        {
+          "alpha": 1.0,
+          "std_score_time": 0.11651720221135414,
+          "mean_score_time": 2.264067808787028,
+          "std_fit_time": 3.8466017913751487,
+          "mean_fit_time": 40.73715885480245,
+          "std_test_score": 0.0010721431686334217,
+          "mean_test_score": 0.8689449731146004
+        },
+        {
+          "alpha": 3000.0,
+          "std_score_time": 0.09582916920316834,
+          "mean_score_time": 2.3264017899831138,
+          "std_fit_time": 0.2510470633879314,
+          "mean_fit_time": 8.666482289632162,
+          "std_test_score": 0.0010501589127528657,
+          "mean_test_score": 0.8679768203709495
+        },
+        {
+          "alpha": 30.0,
+          "std_score_time": 0.13942030919978393,
+          "mean_score_time": 2.4539945920308432,
+          "std_fit_time": 0.84325425826222,
+          "mean_fit_time": 9.861373662948608,
+          "std_test_score": 0.0010389084841092543,
+          "mean_test_score": 0.867916076351087
+        },
+        {
+          "alpha": 300.0,
+          "std_score_time": 0.11319832030741185,
+          "mean_score_time": 2.423370599746704,
+          "std_fit_time": 0.08653966958910367,
+          "mean_fit_time": 8.862377564112345,
+          "std_test_score": 0.0010501718392364697,
+          "mean_test_score": 0.8678358081938677
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_02",
+    "parent": "pipeline_01",
+    "description": "Fused-choice blend of link-neighbour / TLD / popularity score blocks (no learned weights) -- measures each block's value",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.84639,
+    "std": 0.00105,
+    "fold_scores": [
+      0.84648,
+      0.84764,
+      0.84506
+    ],
+    "duration_s": 46.2,
+    "extra": {
+      "grid": [
+        {
+          "blend": "out+in+tld",
+          "std_score_time": 0.003115236702861153,
+          "mean_score_time": 1.641619602839152,
+          "std_fit_time": 0.009335944685991946,
+          "mean_fit_time": 1.581329584121704,
+          "std_test_score": 0.0010519555764627747,
+          "mean_test_score": 0.8463939498561963
+        },
+        {
+          "blend": "all_nbrheavy",
+          "std_score_time": 0.018146127749577114,
+          "mean_score_time": 1.6266465187072754,
+          "std_fit_time": 0.008155587441181148,
+          "mean_fit_time": 1.5762964089711506,
+          "std_test_score": 0.0009501923544024603,
+          "mean_test_score": 0.8445018691903372
+        },
+        {
+          "blend": "all_even",
+          "std_score_time": 0.024260679162770492,
+          "mean_score_time": 1.6298824151357014,
+          "std_fit_time": 0.007873761583101413,
+          "mean_fit_time": 1.5825950304667156,
+          "std_test_score": 0.0010042867231879686,
+          "mean_test_score": 0.8434544718901789
+        },
+        {
+          "blend": "log_all",
+          "std_score_time": 0.0036776064529776145,
+          "mean_score_time": 1.6102002461751301,
+          "std_fit_time": 0.005582038214768316,
+          "mean_fit_time": 1.574459473292033,
+          "std_test_score": 0.0008077628346949849,
+          "mean_test_score": 0.8421739424164699
+        },
+        {
+          "blend": "all_tldheavy",
+          "std_score_time": 0.0015078335929675564,
+          "mean_score_time": 1.6516817410786946,
+          "std_fit_time": 0.008178844871555404,
+          "mean_fit_time": 1.5690143903096516,
+          "std_test_score": 0.0010233338834175142,
+          "mean_test_score": 0.8408911619769882
+        },
+        {
+          "blend": "all_popheavy",
+          "std_score_time": 0.008810258932636407,
+          "mean_score_time": 1.6536742846171062,
+          "std_fit_time": 0.003245484625076411,
+          "mean_fit_time": 1.577508767445882,
+          "std_test_score": 0.0009017524381314009,
+          "mean_test_score": 0.8364192705581169
+        },
+        {
+          "blend": "out+in+pop",
+          "std_score_time": 0.005996950120501116,
+          "mean_score_time": 1.4900376796722412,
+          "std_fit_time": 0.006975499769720112,
+          "mean_fit_time": 1.5793420473734539,
+          "std_test_score": 0.0009437526983199796,
+          "mean_test_score": 0.8337210562926926
+        },
+        {
+          "blend": "tld_only",
+          "std_score_time": 0.003037444538363003,
+          "mean_score_time": 1.1032700538635254,
+          "std_fit_time": 0.007583254338637532,
+          "mean_fit_time": 1.5793581008911133,
+          "std_test_score": 0.0010376451296452425,
+          "mean_test_score": 0.7951205647074951
+        },
+        {
+          "blend": "pop_only",
+          "std_score_time": 0.014158199888290252,
+          "mean_score_time": 0.9396830399831136,
+          "std_fit_time": 0.0026827811255007938,
+          "mean_fit_time": 1.5737592379252117,
+          "std_test_score": 0.0010081927359643697,
+          "mean_test_score": 0.7547671924681163
+        },
+        {
+          "blend": "out+in",
+          "std_score_time": 0.004220971268933399,
+          "mean_score_time": 1.3194432258605957,
+          "std_fit_time": 0.00292614087104341,
+          "mean_fit_time": 1.5862309137980144,
+          "std_test_score": 0.0007633441462672656,
+          "mean_test_score": 0.6930213433920235
+        },
+        {
+          "blend": "log_out+in",
+          "std_score_time": 0.002744527636859175,
+          "mean_score_time": 1.27686603864034,
+          "std_fit_time": 0.005008370755493561,
+          "mean_fit_time": 1.5742664337158203,
+          "std_test_score": 0.0006307180824948731,
+          "mean_test_score": 0.6923788369848288
+        },
+        {
+          "blend": "in_only",
+          "std_score_time": 0.0020444804358293713,
+          "mean_score_time": 1.0454724629720051,
+          "std_fit_time": 0.008424809133290344,
+          "mean_fit_time": 1.5796318848927815,
+          "std_test_score": 0.0007416990851422285,
+          "mean_test_score": 0.5836707798284989
+        },
+        {
+          "blend": "out_only",
+          "std_score_time": 0.0020933524197003207,
+          "mean_score_time": 1.363930304845174,
+          "std_fit_time": 0.013191024098908747,
+          "mean_fit_time": 2.0930328369140625,
+          "std_test_score": 0.0013659667394394486,
+          "mean_test_score": 0.517033300094717
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_01",
+    "parent": null,
+    "description": "Baseline: constant global tracker-popularity ranking (no features)",
+    "metric": "plan:recall_at_10",
+    "cv": "KFold(n_splits=3, random_state=42, shuffle=True)",
+    "score": 0.75477,
+    "std": 0.00101,
+    "fold_scores": [
+      0.75357,
+      0.75604,
+      0.75469
+    ],
+    "duration_s": 4.8,
+    "extra": {}
+  }
+]

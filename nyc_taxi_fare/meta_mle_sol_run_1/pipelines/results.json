@@ -1,0 +1,253 @@
+[
+ {
+  "pipeline": "pipeline_06",
+  "parent": "pipeline_01",
+  "description": "Test substantially higher-capacity CUDA XGBoost. Hypothesis: deeper trees and longer squared-error training reduce large residuals without degrading ordinary rides; the current tail errors motivate this test but do not establish underfitting.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed three-split evaluation: sample 16,090,000 rows uniformly without replacement across the entire source using seed 73191, never a source prefix. Select three disjoint approximately 30,000-row validation subsets by whole pickup date-hour groups, distributed across years and seasons. Exclude every validation date-hour from every training split. Use all remaining sampled rows as the common training pool for each split; validation rows never enter training. Persist row identities and split assignments and reuse them unchanged for every candidate. Retain all target values. Exclude key from predictors and normalize timestamp recording resolution consistently across train and prediction data.",
+  "score": 4.021321967308652,
+  "duration_s": 1436.846448409371,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_4cbe04701631",
+   "parent_candidate": "expansion_915dc3f137ff_variant_1",
+   "direction": "Test substantially greater capacity and training effort on the parent to reduce costly residual errors. Several learned families have now been compared; their small score differences are ties relative to fold spread, not evidence of a trend. The parent's 99th-percentile absolute error is $12.76 despite a median of $0.87, motivating a materially stronger fit rather than another minor adjustment. Preserve ordinary-ride accuracy and the unchanged locked evaluation.",
+   "fold_scores": [
+    3.755154762661499,
+    4.704375848697228,
+    3.6044352905672294
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_08",
+  "parent": "pipeline_06",
+  "description": "Test a runtime-bounded XGBoost\u2013CatBoost ensemble with weights learned exclusively from internal training holdouts. Hypothesis: distinct tree structures yield complementary errors despite CatBoost's weaker standalone RMSE; aggregate scores cannot establish this. Keep the locked population, folds, features and raw-target RMSE unchanged.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed three-split evaluation: sample 16,090,000 rows uniformly without replacement across the entire source using seed 73191, never a source prefix. Select three disjoint approximately 30,000-row validation subsets by whole pickup date-hour groups, distributed across years and seasons. Exclude every validation date-hour from every training split. Use all remaining sampled rows as the common training pool for each split; validation rows never enter training. Persist row identities and split assignments and reuse them unchanged for every candidate. Retain all target values. Exclude key from predictors and normalize timestamp recording resolution consistently across train and prediction data.",
+  "score": 4.022662078840738,
+  "duration_s": 1580.5641041928902,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_1f868c628b8f",
+   "parent_candidate": "expansion_4cbe04701631_variant_1",
+   "direction": "Pursue complementary-model ensembling to reduce prediction variance within the attempt runtime limit. The last capacity and route-signal expansions are tied with the parent relative to fold noise, so another small adjustment is unsupported. Several learned families are available, but their aggregate scores do not establish whether their errors complement the parent's; test that direction on the unchanged locked evaluation.",
+   "fold_scores": [
+    3.7636904644432887,
+    4.70390247146896,
+    3.600393300609966
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_07",
+  "parent": "pipeline_06",
+  "description": "Add a task-specific route-and-tariff feature block. Hypothesis: Manhattan street orientation, river-crossing proxies and explicit fare-regime interactions explain expensive route-dependent errors more efficiently than additional tree capacity; the last capacity increase improved mean RMSE by only $0.0034.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed three-split evaluation: sample 16,090,000 rows uniformly without replacement across the entire source using seed 73191, never a source prefix. Select three disjoint approximately 30,000-row validation subsets by whole pickup date-hour groups, distributed across years and seasons. Exclude every validation date-hour from every training split. Use all remaining sampled rows as the common training pool for each split; validation rows never enter training. Persist row identities and split assignments and reuse them unchanged for every candidate. Retain all target values. Exclude key from predictors and normalize timestamp recording resolution consistently across train and prediction data.",
+  "score": 4.022979878641709,
+  "duration_s": 1484.5168674793094,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_2580aa386477",
+   "parent_candidate": "expansion_4cbe04701631_variant_1",
+   "direction": "Seek a different signal direction that better distinguishes route-dependent pricing and changing fare regimes. Increasing capacity changed mean RMSE by only 0.0034, far below the 0.49 fold spread, while baseline errors have a substantial tail (99th-percentile absolute error $12.76). Test whether richer task-specific information reduces these costly errors without degrading ordinary rides; keep the locked population and evaluation unchanged.",
+   "fold_scores": [
+    3.804153769117864,
+    4.680764203439436,
+    3.5840216633678272
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_01",
+  "parent": null,
+  "description": "Establish a CUDA XGBoost baseline on the unchanged locked population and date-hour splits. Hypothesis: squared-error boosting with geographic and calendar features captures nonlinear distance, airport and tariff effects while retaining anomalous rides. The positive learning-curve gains motivate using the entire locked training pool; earlier curve scores are not locked-CV baselines.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed three-split evaluation: sample 16,090,000 rows uniformly without replacement across the entire source using seed 73191, never a source prefix. Select three disjoint approximately 30,000-row validation subsets by whole pickup date-hour groups, distributed across years and seasons. Exclude every validation date-hour from every training split. Use all remaining sampled rows as the common training pool for each split; validation rows never enter training. Persist row identities and split assignments and reuse them unchanged for every candidate. Retain all target values. Exclude key from predictors and normalize timestamp recording resolution consistently across train and prediction data.",
+  "score": 4.024716244896186,
+  "duration_s": 1657.9442725218832,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_915dc3f137ff",
+   "parent_candidate": "root",
+   "direction": "Establish a learned baseline under the locked evaluation that captures nonlinear ride-cost variation while retaining anomalous rows. The learning curve improved on every validation subset as training volume increased, but no candidate has yet been scored on the locked date-hour splits; obtain that reference before tuning and comparing other model families.",
+   "fold_scores": [
+    3.7873303067053463,
+    4.706412898566787,
+    3.580405529416424
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_05",
+  "parent": null,
+  "description": "Test leaf-wise LightGBM as a new estimator family from root. Hypothesis: larger, asymmetric trees capture localized route\u2013calendar interactions missed by the existing models, reducing large fare errors while preserving ordinary-ride accuracy. Compare against the leading XGBoost candidate on the unchanged locked evaluation.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed three-split evaluation: sample 16,090,000 rows uniformly without replacement across the entire source using seed 73191, never a source prefix. Select three disjoint approximately 30,000-row validation subsets by whole pickup date-hour groups, distributed across years and seasons. Exclude every validation date-hour from every training split. Use all remaining sampled rows as the common training pool for each split; validation rows never enter training. Persist row identities and split assignments and reuse them unchanged for every candidate. Retain all target values. Exclude key from predictors and normalize timestamp recording resolution consistently across train and prediction data.",
+  "score": 4.085957510543336,
+  "duration_s": 1316.9269714029506,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_73b6983c5a03",
+   "parent_candidate": "root",
+   "direction": "Test substantially greater nonlinear capacity and training to improve fare prediction across the locked date-hour folds. Several learned families have now been evaluated; the leading candidate has RMSE 4.02, median absolute error $0.87 and 99th-percentile absolute error $12.76. Seek reduced large errors without degrading ordinary rides, rather than treating smaller family differences as trends.",
+   "fold_scores": [
+    3.826301673203035,
+    4.782735008863314,
+    3.6488358495636586
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_09",
+  "parent": "pipeline_06",
+  "description": "Test a learned two-regime mixture for ordinary and expensive rides. Hypothesis: separate conditional fare models can capture heterogeneous ride behavior better than a single regressor. Capacity, route-context and ensemble changes remain tied; large tail errors motivate this test but do not establish its benefit. Probability-weighted conditional means remain aligned with squared-error prediction.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed three-split evaluation: sample 16,090,000 rows uniformly without replacement across the entire source using seed 73191, never a source prefix. Select three disjoint approximately 30,000-row validation subsets by whole pickup date-hour groups, distributed across years and seasons. Exclude every validation date-hour from every training split. Use all remaining sampled rows as the common training pool for each split; validation rows never enter training. Persist row identities and split assignments and reuse them unchanged for every candidate. Retain all target values. Exclude key from predictors and normalize timestamp recording resolution consistently across train and prediction data.",
+  "score": 4.087285473220766,
+  "duration_s": 1354.0842952709645,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_05dc2cd1de17",
+   "parent_candidate": "expansion_4cbe04701631_variant_1",
+   "direction": "Change direction toward learning heterogeneous ride regimes rather than another capacity adjustment. Capacity, route-context and ensemble experiments remain tied within fold noise, while baseline absolute errors reach $12.76 at the 99th percentile despite median error of $0.87. Aim to improve expensive and atypical rides without sacrificing ordinary-ride accuracy, retaining all locked rows and the unchanged RMSE evaluation.",
+   "fold_scores": [
+    3.8542650730916583,
+    4.78598749875782,
+    3.6216038478128207
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_12",
+  "parent": "pipeline_06",
+  "description": "Add cross-fitted spatial fare statistics to the selected CUDA XGBoost pipeline. Hypothesis: fares from geographically similar rides provide localized signal beyond continuous coordinates and distance features, while date-hour cross-fitting preserves temporal generalization. Spatial benefit is unproven; prior capacity, route-context and ensemble changes remain tied.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed three-split evaluation: sample 16,090,000 rows uniformly without replacement across the entire source using seed 73191, never a source prefix. Select three disjoint approximately 30,000-row validation subsets by whole pickup date-hour groups, distributed across years and seasons. Exclude every validation date-hour from every training split. Use all remaining sampled rows as the common training pool for each split; validation rows never enter training. Persist row identities and split assignments and reuse them unchanged for every candidate. Retain all target values. Exclude key from predictors and normalize timestamp recording resolution consistently across train and prediction data.",
+  "score": 4.12699429045594,
+  "duration_s": 1464.1485485695302,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_9e4598dda11b",
+   "parent_candidate": "expansion_4cbe04701631_variant_1",
+   "direction": "Pursue a different spatial generalization direction: learn more effectively from geographically similar rides while preserving generalization to held-out date-hours. Capacity, route-context and ensemble changes remain tied within fold noise; baseline absolute errors reach $12.76 at the 99th percentile. Spatially localized fare behavior is a plausible untested signal, not an established error diagnosis. Keep the locked population and raw-target RMSE unchanged, and bound execution to the remaining time.",
+   "fold_scores": [
+    3.933817470188058,
+    4.787370689723195,
+    3.6597947114565654
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_04",
+  "parent": null,
+  "description": "Test GPU CatBoost oblivious-tree boosting, a new estimator family, with a controlled objective comparison. Hypothesis: limiting extreme training residuals' influence improves ordinary-ride predictions enough to reduce held-out RMSE. Huber loss does not directly optimize RMSE, so require improvement on the unchanged raw-target scorer rather than assuming robustness helps.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed three-split evaluation: sample 16,090,000 rows uniformly without replacement across the entire source using seed 73191, never a source prefix. Select three disjoint approximately 30,000-row validation subsets by whole pickup date-hour groups, distributed across years and seasons. Exclude every validation date-hour from every training split. Use all remaining sampled rows as the common training pool for each split; validation rows never enter training. Persist row identities and split assignments and reuse them unchanged for every candidate. Retain all target values. Exclude key from predictors and normalize timestamp recording resolution consistently across train and prediction data.",
+  "score": 4.2104272399999125,
+  "duration_s": 1266.7685967059806,
+  "extra": {
+   "grid": [
+    {
+     "training_objective": "RMSE",
+     "mean_test_score": 4.2104272399999125
+    },
+    {
+     "training_objective": "Huber:delta=10",
+     "mean_test_score": 4.379162570200491
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_abb87964f60b",
+   "parent_candidate": "root",
+   "direction": "Seek resistance to rare extreme training fares while preserving ordinary-ride accuracy and retaining every locked row. Three learned families have been compared; the strongest candidate has median absolute error $0.87 but 99th-percentile error $12.76, and similar fold MAEs despite markedly different RMSEs. Test a different training objective aimed at reducing costly tail errors rather than another small adjustment.",
+   "fold_scores": [
+    3.993730848217744,
+    4.877794698815598,
+    3.759756172966397
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_02",
+  "parent": null,
+  "description": "Compare a CUDA-trained neural regressor with the XGBoost baseline on unchanged locked folds. Hypothesis: a smooth geographic model trained with squared error provides complementary generalization across held-out date-hours; the baseline's variable fold RMSE does not establish that minor boosting adjustments will help.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed three-split evaluation: sample 16,090,000 rows uniformly without replacement across the entire source using seed 73191, never a source prefix. Select three disjoint approximately 30,000-row validation subsets by whole pickup date-hour groups, distributed across years and seasons. Exclude every validation date-hour from every training split. Use all remaining sampled rows as the common training pool for each split; validation rows never enter training. Persist row identities and split assignments and reuse them unchanged for every candidate. Retain all target values. Exclude key from predictors and normalize timestamp recording resolution consistently across train and prediction data.",
+  "score": 4.526562999616703,
+  "duration_s": 1109.4693836299703,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_71a0d6ea49aa",
+   "parent_candidate": "root",
+   "direction": "Establish a structurally different learned model family before tuning the baseline. Only one family has been evaluated, with fold RMSEs 3.79, 4.71 and 3.58; seek complementary generalization on the unchanged locked population rather than assuming a small adjustment will resolve this variability.",
+   "fold_scores": [
+    4.286160574717966,
+    5.174731598132811,
+    4.118796825999334
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_11",
+  "parent": "pipeline_06",
+  "description": "Add cross-fitted local route fare statistics to the parent. Hypothesis: repeated pickup\u2013dropoff neighborhoods provide locality-sensitive fare information that axis-aligned trees miss. Capacity, route-context and ensemble experiments remain tied, motivating a new signal source rather than another parameter adjustment.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed three-split evaluation: sample 16,090,000 rows uniformly without replacement across the entire source using seed 73191, never a source prefix. Select three disjoint approximately 30,000-row validation subsets by whole pickup date-hour groups, distributed across years and seasons. Exclude every validation date-hour from every training split. Use all remaining sampled rows as the common training pool for each split; validation rows never enter training. Persist row identities and split assignments and reuse them unchanged for every candidate. Retain all target values. Exclude key from predictors and normalize timestamp recording resolution consistently across train and prediction data.",
+  "score": 4.705854266839018,
+  "duration_s": 1776.903547369875,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_9dc44d9ec695",
+   "parent_candidate": "expansion_4cbe04701631_variant_1",
+   "direction": "Seek a different locality-sensitive learning approach that captures repeatable ride-specific fare variation missed by the parent. Increased capacity, route-context changes and blending remain tied within fold noise; another small adjustment is unsupported. Preserve the locked population and raw-target RMSE, and keep the complete three-fold experiment within the attempt limit.",
+   "fold_scores": [
+    4.396795005416998,
+    5.63631269877969,
+    4.084455096320364
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_03",
+  "parent": null,
+  "description": "Test a GPU-trained spline generalized additive regressor as a third learned family. Hypothesis: regularized, smooth distance and spatial effects generalize differently from boosted trees and the neural network, potentially reducing costly extrapolation errors without sacrificing ordinary-ride accuracy. Keep the locked population, labels, scorer and folds unchanged.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed three-split evaluation: sample 16,090,000 rows uniformly without replacement across the entire source using seed 73191, never a source prefix. Select three disjoint approximately 30,000-row validation subsets by whole pickup date-hour groups, distributed across years and seasons. Exclude every validation date-hour from every training split. Use all remaining sampled rows as the common training pool for each split; validation rows never enter training. Persist row identities and split assignments and reuse them unchanged for every candidate. Retain all target values. Exclude key from predictors and normalize timestamp recording resolution consistently across train and prediction data.",
+  "score": 4.916248549032444,
+  "duration_s": 760.5868668435141,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_be9081879c99",
+   "parent_candidate": "root",
+   "direction": "Seek a third learned model family with different generalization behavior before tuning. Current families have mean RMSE 4.02 and 4.53; baseline median absolute error is only $0.87 versus $12.76 at the 99th percentile, motivating better handling of rare, costly errors while preserving accuracy on ordinary rides. Use the unchanged locked population and folds.",
+   "fold_scores": [
+    4.727771750990829,
+    5.492721255056635,
+    4.528252641049868
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_10",
+  "parent": "pipeline_06",
+  "description": "Add cross-fitted local journey fare statistics. Hypothesis: recurring origin\u2013destination patterns provide signal beyond geometric distances, reducing large errors where capacity, route-context and ensemble changes have remained tied.",
+  "metric": "root_mean_squared_error",
+  "cv": "Custom fixed three-split evaluation: sample 16,090,000 rows uniformly without replacement across the entire source using seed 73191, never a source prefix. Select three disjoint approximately 30,000-row validation subsets by whole pickup date-hour groups, distributed across years and seasons. Exclude every validation date-hour from every training split. Use all remaining sampled rows as the common training pool for each split; validation rows never enter training. Persist row identities and split assignments and reuse them unchanged for every candidate. Retain all target values. Exclude key from predictors and normalize timestamp recording resolution consistently across train and prediction data.",
+  "score": 6.379132444010704,
+  "duration_s": 1589.1865544561297,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_a9e6b46cc092",
+   "parent_candidate": "expansion_4cbe04701631_variant_1",
+   "direction": "Seek new signal from recurring local journey patterns rather than further capacity tuning. Capacity, route-context, ensemble and ride-regime experiments remain tied within fold noise, while baseline absolute errors exceed $12.76 for 1% of rides. Test whether learning local fare regularities reduces these large errors without sacrificing ordinary-ride accuracy, preserving the locked population and avoiding validation-label leakage.",
+   "fold_scores": [
+    6.107352813517196,
+    7.005598187120029,
+    6.024446331394887
+   ]
+  }
+ }
+]

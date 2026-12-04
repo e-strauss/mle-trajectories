@@ -1,0 +1,5487 @@
+{
+  "root": "root",
+  "candidates": [
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "training_fraction": 0
+      },
+      "configuration_description": {
+        "training_fraction": 0.25
+      },
+      "score": 0.9551727241363793,
+      "std": 0.00048249111081701744,
+      "fold_scores": [
+        0.9553527232363839,
+        0.9556527217363913,
+        0.9545127274363628
+      ],
+      "mean_fit_time": 11.618326663970947,
+      "mean_score_time": 14.725814501444498,
+      "id": "expansion_f5cb225347b2_variant_1",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d"
+      ],
+      "batch_id": "expansion_f5cb225347b2",
+      "description": "Establish a histogram gradient-boosting baseline and measure the required training-volume learning curve. Hypothesis: nonlinear interactions among elevation, distances and the preserved multi-active indicators provide strong accuracy, and increasing training volume improves generalization. Distribution audits support the locked 400,002-row population, but no modeling scores yet exist. Change only training fraction across variants; keep model settings, features and validation folds fixed.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_f5cb225347b2/attempt_602b9c9f6333/plan.py",
+      "source_sha256": "80c598e67963360265f6449c34facdbfe5a06eb43c0c7d75c28c51ca3e28c40d"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "training_fraction": 1
+      },
+      "configuration_description": {
+        "training_fraction": 0.5
+      },
+      "score": 0.9573152134239328,
+      "std": 0.00025369638621751585,
+      "fold_scores": [
+        0.9570927145364273,
+        0.9576702116489417,
+        0.9571827140864295
+      ],
+      "mean_fit_time": 17.389821132024128,
+      "mean_score_time": 14.746075630187988,
+      "id": "expansion_f5cb225347b2_variant_2",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d"
+      ],
+      "batch_id": "expansion_f5cb225347b2",
+      "description": "Establish a histogram gradient-boosting baseline and measure the required training-volume learning curve. Hypothesis: nonlinear interactions among elevation, distances and the preserved multi-active indicators provide strong accuracy, and increasing training volume improves generalization. Distribution audits support the locked 400,002-row population, but no modeling scores yet exist. Change only training fraction across variants; keep model settings, features and validation folds fixed.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_f5cb225347b2/attempt_602b9c9f6333/plan.py",
+      "source_sha256": "80c598e67963360265f6449c34facdbfe5a06eb43c0c7d75c28c51ca3e28c40d"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "training_fraction": 2
+      },
+      "configuration_description": {
+        "training_fraction": 1.0
+      },
+      "score": 0.9594252028739856,
+      "std": 0.0003151769449570419,
+      "fold_scores": [
+        0.9590127049364753,
+        0.9597777011114944,
+        0.9594852025739872
+      ],
+      "mean_fit_time": 26.745816230773926,
+      "mean_score_time": 14.071143547693888,
+      "id": "expansion_f5cb225347b2_variant_3",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d"
+      ],
+      "batch_id": "expansion_f5cb225347b2",
+      "description": "Establish a histogram gradient-boosting baseline and measure the required training-volume learning curve. Hypothesis: nonlinear interactions among elevation, distances and the preserved multi-active indicators provide strong accuracy, and increasing training volume improves generalization. Distribution audits support the locked 400,002-row population, but no modeling scores yet exist. Change only training fraction across variants; keep model settings, features and validation folds fixed.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_f5cb225347b2/attempt_602b9c9f6333/plan.py",
+      "source_sha256": "80c598e67963360265f6449c34facdbfe5a06eb43c0c7d75c28c51ca3e28c40d"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "num_leaves": 0
+      },
+      "configuration_description": {
+        "num_leaves": 31
+      },
+      "score": 0.9592702036489817,
+      "std": 0.000473719596271675,
+      "fold_scores": [
+        0.958637706811466,
+        0.9597777011114944,
+        0.9593952030239848
+      ],
+      "mean_fit_time": 21.751245498657227,
+      "mean_score_time": 11.321789662043253,
+      "id": "expansion_658dbc3f4daa_variant_1",
+      "parent_id": "expansion_f5cb225347b2_variant_3",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d"
+      ],
+      "batch_id": "expansion_658dbc3f4daa",
+      "description": "Test whether greater tree capacity improves the full-fraction LightGBM baseline. The learning curve rises from 0.95517 to 0.95732 to 0.95943, with the latest gain exceeding fold variability; a larger modeled population is therefore likely to help, but the locked population must remain unchanged. Hypothesis: increasing leaf count captures finer terrain\u2013soil interactions and improves accuracy beyond the current 63-leaf model.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_658dbc3f4daa/attempt_49b3674dd688/plan.py",
+      "source_sha256": "857f8be361f89622ceb4184ecc20ad8de82b482466ee4e8d4fb4c937427d30a9"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "num_leaves": 1
+      },
+      "configuration_description": {
+        "num_leaves": 63
+      },
+      "score": 0.9594252028739856,
+      "std": 0.0003151769449570419,
+      "fold_scores": [
+        0.9590127049364753,
+        0.9597777011114944,
+        0.9594852025739872
+      ],
+      "mean_fit_time": 26.666537682215374,
+      "mean_score_time": 14.306232452392578,
+      "id": "expansion_658dbc3f4daa_variant_2",
+      "parent_id": "expansion_f5cb225347b2_variant_3",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d"
+      ],
+      "batch_id": "expansion_658dbc3f4daa",
+      "description": "Test whether greater tree capacity improves the full-fraction LightGBM baseline. The learning curve rises from 0.95517 to 0.95732 to 0.95943, with the latest gain exceeding fold variability; a larger modeled population is therefore likely to help, but the locked population must remain unchanged. Hypothesis: increasing leaf count captures finer terrain\u2013soil interactions and improves accuracy beyond the current 63-leaf model.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_658dbc3f4daa/attempt_49b3674dd688/plan.py",
+      "source_sha256": "857f8be361f89622ceb4184ecc20ad8de82b482466ee4e8d4fb4c937427d30a9"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "num_leaves": 2
+      },
+      "configuration_description": {
+        "num_leaves": 127
+      },
+      "score": 0.9591127044364778,
+      "std": 8.71058214218041e-05,
+      "fold_scores": [
+        0.9589902050489748,
+        0.9591852040739797,
+        0.9591627041864791
+      ],
+      "mean_fit_time": 36.34127942721049,
+      "mean_score_time": 18.763920148213703,
+      "id": "expansion_658dbc3f4daa_variant_3",
+      "parent_id": "expansion_f5cb225347b2_variant_3",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d"
+      ],
+      "batch_id": "expansion_658dbc3f4daa",
+      "description": "Test whether greater tree capacity improves the full-fraction LightGBM baseline. The learning curve rises from 0.95517 to 0.95732 to 0.95943, with the latest gain exceeding fold variability; a larger modeled population is therefore likely to help, but the locked population must remain unchanged. Hypothesis: increasing leaf count captures finer terrain\u2013soil interactions and improves accuracy beyond the current 63-leaf model.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_658dbc3f4daa/attempt_49b3674dd688/plan.py",
+      "source_sha256": "857f8be361f89622ceb4184ecc20ad8de82b482466ee4e8d4fb4c937427d30a9"
+    },
+    {
+      "index": 3,
+      "status": "ok",
+      "configuration": {
+        "num_leaves": 3
+      },
+      "configuration_description": {
+        "num_leaves": 255
+      },
+      "score": 0.9589152054239728,
+      "std": 0.000281090216622574,
+      "fold_scores": [
+        0.9588627056864716,
+        0.959282703586482,
+        0.958600206998965
+      ],
+      "mean_fit_time": 50.272558291753136,
+      "mean_score_time": 26.15384817123413,
+      "id": "expansion_658dbc3f4daa_variant_4",
+      "parent_id": "expansion_f5cb225347b2_variant_3",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d"
+      ],
+      "batch_id": "expansion_658dbc3f4daa",
+      "description": "Test whether greater tree capacity improves the full-fraction LightGBM baseline. The learning curve rises from 0.95517 to 0.95732 to 0.95943, with the latest gain exceeding fold variability; a larger modeled population is therefore likely to help, but the locked population must remain unchanged. Hypothesis: increasing leaf count captures finer terrain\u2013soil interactions and improves accuracy beyond the current 63-leaf model.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_658dbc3f4daa/attempt_49b3674dd688/plan.py",
+      "source_sha256": "857f8be361f89622ceb4184ecc20ad8de82b482466ee4e8d4fb4c937427d30a9"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "boosting_rounds": 0
+      },
+      "configuration_description": {
+        "boosting_rounds": 350
+      },
+      "score": 0.9595227023864882,
+      "std": 0.00041905935604418995,
+      "fold_scores": [
+        0.9592152039239804,
+        0.9601151994240029,
+        0.959237703811481
+      ],
+      "mean_fit_time": 16.43137327829997,
+      "mean_score_time": 7.764074802398682,
+      "id": "expansion_4954182e3981_variant_1",
+      "parent_id": "expansion_f5cb225347b2_variant_3",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d"
+      ],
+      "batch_id": "expansion_4954182e3981",
+      "description": "Test boosting duration on the selected 63-leaf LightGBM pipeline. Hypothesis: 700 boosting rounds may not be the best bias\u2013variance tradeoff; fewer rounds could reduce overfitting, while additional rounds could resolve remaining terrain interactions. Increasing leaf count did not improve the incumbent's 0.95943 accuracy, and the 31-versus-63-leaf difference is within fold noise, so retain 63 leaves and vary only the number of rounds. The rising training-volume curve suggests a larger population could help, but this experiment preserves the locked population.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_4954182e3981/attempt_f5fc89304b4a/plan.py",
+      "source_sha256": "7096600fecf3746c152965ec45db63efc8cf688caddf3fa10149a3139fd54359"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "boosting_rounds": 1
+      },
+      "configuration_description": {
+        "boosting_rounds": 700
+      },
+      "score": 0.9594252028739856,
+      "std": 0.0003151769449570419,
+      "fold_scores": [
+        0.9590127049364753,
+        0.9597777011114944,
+        0.9594852025739872
+      ],
+      "mean_fit_time": 27.260329008102417,
+      "mean_score_time": 13.443577686945597,
+      "id": "expansion_4954182e3981_variant_2",
+      "parent_id": "expansion_f5cb225347b2_variant_3",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d"
+      ],
+      "batch_id": "expansion_4954182e3981",
+      "description": "Test boosting duration on the selected 63-leaf LightGBM pipeline. Hypothesis: 700 boosting rounds may not be the best bias\u2013variance tradeoff; fewer rounds could reduce overfitting, while additional rounds could resolve remaining terrain interactions. Increasing leaf count did not improve the incumbent's 0.95943 accuracy, and the 31-versus-63-leaf difference is within fold noise, so retain 63 leaves and vary only the number of rounds. The rising training-volume curve suggests a larger population could help, but this experiment preserves the locked population.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_4954182e3981/attempt_f5fc89304b4a/plan.py",
+      "source_sha256": "7096600fecf3746c152965ec45db63efc8cf688caddf3fa10149a3139fd54359"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "boosting_rounds": 2
+      },
+      "configuration_description": {
+        "boosting_rounds": 1100
+      },
+      "score": 0.95920020399898,
+      "std": 0.00023882405580108064,
+      "fold_scores": [
+        0.9588627056864716,
+        0.9593802030989845,
+        0.959357703211484
+      ],
+      "mean_fit_time": 41.481569608052574,
+      "mean_score_time": 23.111127535502117,
+      "id": "expansion_4954182e3981_variant_3",
+      "parent_id": "expansion_f5cb225347b2_variant_3",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d"
+      ],
+      "batch_id": "expansion_4954182e3981",
+      "description": "Test boosting duration on the selected 63-leaf LightGBM pipeline. Hypothesis: 700 boosting rounds may not be the best bias\u2013variance tradeoff; fewer rounds could reduce overfitting, while additional rounds could resolve remaining terrain interactions. Increasing leaf count did not improve the incumbent's 0.95943 accuracy, and the 31-versus-63-leaf difference is within fold noise, so retain 63 leaves and vary only the number of rounds. The rising training-volume curve suggests a larger population could help, but this experiment preserves the locked population.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_4954182e3981/attempt_f5fc89304b4a/plan.py",
+      "source_sha256": "7096600fecf3746c152965ec45db63efc8cf688caddf3fa10149a3139fd54359"
+    },
+    {
+      "index": 3,
+      "status": "ok",
+      "configuration": {
+        "boosting_rounds": 3
+      },
+      "configuration_description": {
+        "boosting_rounds": 1600
+      },
+      "score": 0.959120204398978,
+      "std": 0.0002829075814307449,
+      "fold_scores": [
+        0.958840205798971,
+        0.9595077024614876,
+        0.9590127049364753
+      ],
+      "mean_fit_time": 63.31691233317057,
+      "mean_score_time": 43.64965534210205,
+      "id": "expansion_4954182e3981_variant_4",
+      "parent_id": "expansion_f5cb225347b2_variant_3",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d"
+      ],
+      "batch_id": "expansion_4954182e3981",
+      "description": "Test boosting duration on the selected 63-leaf LightGBM pipeline. Hypothesis: 700 boosting rounds may not be the best bias\u2013variance tradeoff; fewer rounds could reduce overfitting, while additional rounds could resolve remaining terrain interactions. Increasing leaf count did not improve the incumbent's 0.95943 accuracy, and the 31-versus-63-leaf difference is within fold noise, so retain 63 leaves and vary only the number of rounds. The rising training-volume curve suggests a larger population could help, but this experiment preserves the locked population.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_4954182e3981/attempt_f5fc89304b4a/plan.py",
+      "source_sha256": "7096600fecf3746c152965ec45db63efc8cf688caddf3fa10149a3139fd54359"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "leaf_minimum": 0
+      },
+      "configuration_description": {
+        "leaf_minimum": 30
+      },
+      "score": 0.9595227023864882,
+      "std": 0.00041905935604418995,
+      "fold_scores": [
+        0.9592152039239804,
+        0.9601151994240029,
+        0.959237703811481
+      ],
+      "mean_fit_time": 14.118526935577393,
+      "mean_score_time": 6.632625023523967,
+      "id": "expansion_65f5b0124fd9_variant_1",
+      "parent_id": "expansion_4954182e3981_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_65f5b0124fd9",
+      "description": "Test stronger leaf-size regularization on the selected 350-round, 63-leaf LightGBM pipeline. Hypothesis: requiring more observations per leaf improves generalization on the noisy, multi-active terrain indicators. Larger trees and longer boosting runs have not improved accuracy; the incumbent's advantage over 700 rounds is within fold variability, so it is not evidence of a meaningful gain. Existing provenance audits cannot verify the harness fingerprint or independent-execution reproducibility; preserve the locked setup exactly and treat comparisons as conditional on unchanged harness rows and folds, rather than repeating explorations that cannot access the required artifacts.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_65f5b0124fd9/attempt_0868b81c4d48/plan.py",
+      "source_sha256": "aa062846f9c2215e77c25d6635eb6e7a2676dda691e6faf6006c1b46a6ae8d78"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "leaf_minimum": 1
+      },
+      "configuration_description": {
+        "leaf_minimum": 100
+      },
+      "score": 0.9593627031864841,
+      "std": 0.00031382561261374684,
+      "fold_scores": [
+        0.9589302053489732,
+        0.9596652016739916,
+        0.9594927025364873
+      ],
+      "mean_fit_time": 14.101764440536499,
+      "mean_score_time": 7.078197717666626,
+      "id": "expansion_65f5b0124fd9_variant_2",
+      "parent_id": "expansion_4954182e3981_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_65f5b0124fd9",
+      "description": "Test stronger leaf-size regularization on the selected 350-round, 63-leaf LightGBM pipeline. Hypothesis: requiring more observations per leaf improves generalization on the noisy, multi-active terrain indicators. Larger trees and longer boosting runs have not improved accuracy; the incumbent's advantage over 700 rounds is within fold variability, so it is not evidence of a meaningful gain. Existing provenance audits cannot verify the harness fingerprint or independent-execution reproducibility; preserve the locked setup exactly and treat comparisons as conditional on unchanged harness rows and folds, rather than repeating explorations that cannot access the required artifacts.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_65f5b0124fd9/attempt_0868b81c4d48/plan.py",
+      "source_sha256": "aa062846f9c2215e77c25d6635eb6e7a2676dda691e6faf6006c1b46a6ae8d78"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "leaf_minimum": 2
+      },
+      "configuration_description": {
+        "leaf_minimum": 300
+      },
+      "score": 0.9595402022989884,
+      "std": 0.00028600556289372326,
+      "fold_scores": [
+        0.9592302038489807,
+        0.9599202003989981,
+        0.9594702026489867
+      ],
+      "mean_fit_time": 14.304808855056763,
+      "mean_score_time": 7.562353213628133,
+      "id": "expansion_65f5b0124fd9_variant_3",
+      "parent_id": "expansion_4954182e3981_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_65f5b0124fd9",
+      "description": "Test stronger leaf-size regularization on the selected 350-round, 63-leaf LightGBM pipeline. Hypothesis: requiring more observations per leaf improves generalization on the noisy, multi-active terrain indicators. Larger trees and longer boosting runs have not improved accuracy; the incumbent's advantage over 700 rounds is within fold variability, so it is not evidence of a meaningful gain. Existing provenance audits cannot verify the harness fingerprint or independent-execution reproducibility; preserve the locked setup exactly and treat comparisons as conditional on unchanged harness rows and folds, rather than repeating explorations that cannot access the required artifacts.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_65f5b0124fd9/attempt_0868b81c4d48/plan.py",
+      "source_sha256": "aa062846f9c2215e77c25d6635eb6e7a2676dda691e6faf6006c1b46a6ae8d78"
+    },
+    {
+      "index": 3,
+      "status": "ok",
+      "configuration": {
+        "leaf_minimum": 3
+      },
+      "configuration_description": {
+        "leaf_minimum": 1000
+      },
+      "score": 0.9589877050614746,
+      "std": 0.00023885022399878624,
+      "fold_scores": [
+        0.9586977065114675,
+        0.959282703586482,
+        0.9589827050864745
+      ],
+      "mean_fit_time": 15.263233741124472,
+      "mean_score_time": 8.654937267303467,
+      "id": "expansion_65f5b0124fd9_variant_4",
+      "parent_id": "expansion_4954182e3981_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_65f5b0124fd9",
+      "description": "Test stronger leaf-size regularization on the selected 350-round, 63-leaf LightGBM pipeline. Hypothesis: requiring more observations per leaf improves generalization on the noisy, multi-active terrain indicators. Larger trees and longer boosting runs have not improved accuracy; the incumbent's advantage over 700 rounds is within fold variability, so it is not evidence of a meaningful gain. Existing provenance audits cannot verify the harness fingerprint or independent-execution reproducibility; preserve the locked setup exactly and treat comparisons as conditional on unchanged harness rows and folds, rather than repeating explorations that cannot access the required artifacts.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_65f5b0124fd9/attempt_0868b81c4d48/plan.py",
+      "source_sha256": "aa062846f9c2215e77c25d6635eb6e7a2676dda691e6faf6006c1b46a6ae8d78"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "feature_fraction": 0
+      },
+      "configuration_description": {
+        "feature_fraction": 1.0
+      },
+      "score": 0.9595402022989884,
+      "std": 0.00028600556289372326,
+      "fold_scores": [
+        0.9592302038489807,
+        0.9599202003989981,
+        0.9594702026489867
+      ],
+      "mean_fit_time": 14.549290577570597,
+      "mean_score_time": 7.669313430786133,
+      "id": "expansion_08200aee9c74_variant_1",
+      "parent_id": "expansion_65f5b0124fd9_variant_3",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_08200aee9c74",
+      "description": "Test feature subsampling on the selected LightGBM pipeline. Hypothesis: sampling predictors per tree reduces reliance on noisy or redundant terrain and multi-active indicator features, improving generalization. Leaf-count, boosting-duration and minimum-leaf-size changes have produced only small differences; the incumbent's 0.0000175 advantage over the 30-row leaf minimum is well within fold variability and is not convincing evidence of improvement. Preserve the locked evaluation exactly; provenance remains unresolved, so comparisons are conditional on unchanged harness rows and folds.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_08200aee9c74/attempt_cfabefcf34b6/plan.py",
+      "source_sha256": "0f961b3af23e4d6b1cb20e3da7f6475d290ef23dcca3bbeea050ee195215dec3"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "feature_fraction": 1
+      },
+      "configuration_description": {
+        "feature_fraction": 0.8
+      },
+      "score": 0.959435202823986,
+      "std": 0.0004051059847586933,
+      "fold_scores": [
+        0.9590277048614757,
+        0.9599877000614997,
+        0.9592902035489822
+      ],
+      "mean_fit_time": 14.55384103457133,
+      "mean_score_time": 8.814097960789999,
+      "id": "expansion_08200aee9c74_variant_2",
+      "parent_id": "expansion_65f5b0124fd9_variant_3",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_08200aee9c74",
+      "description": "Test feature subsampling on the selected LightGBM pipeline. Hypothesis: sampling predictors per tree reduces reliance on noisy or redundant terrain and multi-active indicator features, improving generalization. Leaf-count, boosting-duration and minimum-leaf-size changes have produced only small differences; the incumbent's 0.0000175 advantage over the 30-row leaf minimum is well within fold variability and is not convincing evidence of improvement. Preserve the locked evaluation exactly; provenance remains unresolved, so comparisons are conditional on unchanged harness rows and folds.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_08200aee9c74/attempt_cfabefcf34b6/plan.py",
+      "source_sha256": "0f961b3af23e4d6b1cb20e3da7f6475d290ef23dcca3bbeea050ee195215dec3"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "feature_fraction": 2
+      },
+      "configuration_description": {
+        "feature_fraction": 0.6
+      },
+      "score": 0.9593402032989835,
+      "std": 0.0003022607920022812,
+      "fold_scores": [
+        0.9590727046364769,
+        0.9597627011864941,
+        0.9591852040739797
+      ],
+      "mean_fit_time": 17.315609614054363,
+      "mean_score_time": 8.99033498764038,
+      "id": "expansion_08200aee9c74_variant_3",
+      "parent_id": "expansion_65f5b0124fd9_variant_3",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_08200aee9c74",
+      "description": "Test feature subsampling on the selected LightGBM pipeline. Hypothesis: sampling predictors per tree reduces reliance on noisy or redundant terrain and multi-active indicator features, improving generalization. Leaf-count, boosting-duration and minimum-leaf-size changes have produced only small differences; the incumbent's 0.0000175 advantage over the 30-row leaf minimum is well within fold variability and is not convincing evidence of improvement. Preserve the locked evaluation exactly; provenance remains unresolved, so comparisons are conditional on unchanged harness rows and folds.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_08200aee9c74/attempt_cfabefcf34b6/plan.py",
+      "source_sha256": "0f961b3af23e4d6b1cb20e3da7f6475d290ef23dcca3bbeea050ee195215dec3"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "histogram_bins": 0
+      },
+      "configuration_description": {
+        "histogram_bins": 255
+      },
+      "score": 0.9595402022989884,
+      "std": 0.00028600556289372326,
+      "fold_scores": [
+        0.9592302038489807,
+        0.9599202003989981,
+        0.9594702026489867
+      ],
+      "mean_fit_time": 14.565735101699829,
+      "mean_score_time": 7.879167874654134,
+      "id": "expansion_03fc1f26c293_variant_1",
+      "parent_id": "expansion_65f5b0124fd9_variant_3",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_03fc1f26c293",
+      "description": "Test numeric histogram resolution on the selected LightGBM pipeline. Hypothesis: finer bins preserve useful thresholds in elevation and distance features that the default histogram discretization loses. Leaf capacity, duration, leaf-size regularization and feature subsampling have yielded differences within fold variability; feature subsampling did not improve the 0.95954 incumbent. Changing histogram resolution tests a distinct source of approximation error without adding label-dependent features. Preserve the locked evaluation exactly and treat comparisons as conditional on unchanged harness rows and folds, since provenance remains unverifiable.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_03fc1f26c293/attempt_64f131750790/plan.py",
+      "source_sha256": "58f597db971b756e20e21c4265641b54782ea380ef524839463c5d538f949b68"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "histogram_bins": 1
+      },
+      "configuration_description": {
+        "histogram_bins": 511
+      },
+      "score": 0.9596702016489917,
+      "std": 0.0005174913738605555,
+      "fold_scores": [
+        0.9593502032489838,
+        0.96040019799901,
+        0.9592602036989815
+      ],
+      "mean_fit_time": 15.490376631418863,
+      "mean_score_time": 8.001280307769775,
+      "id": "expansion_03fc1f26c293_variant_2",
+      "parent_id": "expansion_65f5b0124fd9_variant_3",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_03fc1f26c293",
+      "description": "Test numeric histogram resolution on the selected LightGBM pipeline. Hypothesis: finer bins preserve useful thresholds in elevation and distance features that the default histogram discretization loses. Leaf capacity, duration, leaf-size regularization and feature subsampling have yielded differences within fold variability; feature subsampling did not improve the 0.95954 incumbent. Changing histogram resolution tests a distinct source of approximation error without adding label-dependent features. Preserve the locked evaluation exactly and treat comparisons as conditional on unchanged harness rows and folds, since provenance remains unverifiable.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_03fc1f26c293/attempt_64f131750790/plan.py",
+      "source_sha256": "58f597db971b756e20e21c4265641b54782ea380ef524839463c5d538f949b68"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "histogram_bins": 2
+      },
+      "configuration_description": {
+        "histogram_bins": 1023
+      },
+      "score": 0.9595427022864885,
+      "std": 0.00041303546338395856,
+      "fold_scores": [
+        0.9591927040364798,
+        0.9601226993865031,
+        0.9593127034364828
+      ],
+      "mean_fit_time": 16.898923714955647,
+      "mean_score_time": 8.050287087758383,
+      "id": "expansion_03fc1f26c293_variant_3",
+      "parent_id": "expansion_65f5b0124fd9_variant_3",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_03fc1f26c293",
+      "description": "Test numeric histogram resolution on the selected LightGBM pipeline. Hypothesis: finer bins preserve useful thresholds in elevation and distance features that the default histogram discretization loses. Leaf capacity, duration, leaf-size regularization and feature subsampling have yielded differences within fold variability; feature subsampling did not improve the 0.95954 incumbent. Changing histogram resolution tests a distinct source of approximation error without adding label-dependent features. Preserve the locked evaluation exactly and treat comparisons as conditional on unchanged harness rows and folds, since provenance remains unverifiable.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_03fc1f26c293/attempt_64f131750790/plan.py",
+      "source_sha256": "58f597db971b756e20e21c4265641b54782ea380ef524839463c5d538f949b68"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "terrain_geometry": 0
+      },
+      "configuration_description": {
+        "terrain_geometry": "<X>"
+      },
+      "score": 0.9596702016489917,
+      "std": 0.0005174913738605555,
+      "fold_scores": [
+        0.9593502032489838,
+        0.96040019799901,
+        0.9592602036989815
+      ],
+      "mean_fit_time": 15.674141565958658,
+      "mean_score_time": 8.445562601089478,
+      "id": "expansion_8e44cbc60c65_variant_1",
+      "parent_id": "expansion_03fc1f26c293_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_8e44cbc60c65",
+      "description": "Test a label-free terrain feature block rather than another small hyperparameter adjustment. Hypothesis: explicit hydrology geometry and relative-distance features expose useful oblique boundaries that axis-aligned LightGBM trees approximate inefficiently. The histogram-bin improvement (0.00013 accuracy) is within fold variability, and prior capacity, duration and regularization changes have likewise not established meaningful gains. Preserve the selected model and locked evaluation; comparisons remain conditional on unchanged harness rows and folds because provenance is unresolved.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_8e44cbc60c65/attempt_dbccb4b2b270/plan.py",
+      "source_sha256": "94468d24dc2cf4d8a8bb9eb170da35f38e85c0ce7f5c298cd29ac471ecb2c8e6"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "terrain_geometry": 1
+      },
+      "configuration_description": {
+        "terrain_geometry": "<CallMethod 'assign'>"
+      },
+      "score": 0.9600326998365007,
+      "std": 0.0005248902217566039,
+      "fold_scores": [
+        0.9597552012239938,
+        0.9607676961615192,
+        0.9595752021239894
+      ],
+      "mean_fit_time": 19.481636206309002,
+      "mean_score_time": 8.621336698532104,
+      "id": "expansion_8e44cbc60c65_variant_2",
+      "parent_id": "expansion_03fc1f26c293_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_8e44cbc60c65",
+      "description": "Test a label-free terrain feature block rather than another small hyperparameter adjustment. Hypothesis: explicit hydrology geometry and relative-distance features expose useful oblique boundaries that axis-aligned LightGBM trees approximate inefficiently. The histogram-bin improvement (0.00013 accuracy) is within fold variability, and prior capacity, duration and regularization changes have likewise not established meaningful gains. Preserve the selected model and locked evaluation; comparisons remain conditional on unchanged harness rows and folds because provenance is unresolved.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_8e44cbc60c65/attempt_dbccb4b2b270/plan.py",
+      "source_sha256": "94468d24dc2cf4d8a8bb9eb170da35f38e85c0ce7f5c298cd29ac471ecb2c8e6"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "illumination_features": 0
+      },
+      "configuration_description": {
+        "illumination_features": "<CallMethod 'assign'>"
+      },
+      "score": 0.9600326998365007,
+      "std": 0.0005248902217566039,
+      "fold_scores": [
+        0.9597552012239938,
+        0.9607676961615192,
+        0.9595752021239894
+      ],
+      "mean_fit_time": 21.303210337956745,
+      "mean_score_time": 8.23435084025065,
+      "id": "expansion_8a75bf20ef67_variant_1",
+      "parent_id": "expansion_8e44cbc60c65_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_8a75bf20ef67",
+      "description": "Test a label-free illumination feature block on the selected terrain-geometry pipeline. Hypothesis: circular aspect and slope-oriented exposure features make useful oblique terrain boundaries easier for axis-aligned trees to learn. The geometry block improved accuracy from 0.959670 to 0.960033, with positive paired changes in all three folds, although the mean gain remains smaller than the fold standard deviation and is not decisive evidence. This motivates another physically interpretable feature test rather than more small hyperparameter adjustments. Preserve the locked evaluation unchanged; comparisons remain conditional on identical harness rows and folds because provenance is unresolved.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_8a75bf20ef67/attempt_22b0ebeb9b64/plan.py",
+      "source_sha256": "66ce5a6852826578216a1a444aa798496beed94b992d94f91729d324798b0a98"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "illumination_features": 1
+      },
+      "configuration_description": {
+        "illumination_features": "<CallMethod 'assign'>"
+      },
+      "score": 0.9599302003489982,
+      "std": 0.00018986742612334476,
+      "fold_scores": [
+        0.9599352003239984,
+        0.960160199199004,
+        0.9596952015239923
+      ],
+      "mean_fit_time": 22.119582414627075,
+      "mean_score_time": 8.389280637105307,
+      "id": "expansion_8a75bf20ef67_variant_2",
+      "parent_id": "expansion_8e44cbc60c65_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_8a75bf20ef67",
+      "description": "Test a label-free illumination feature block on the selected terrain-geometry pipeline. Hypothesis: circular aspect and slope-oriented exposure features make useful oblique terrain boundaries easier for axis-aligned trees to learn. The geometry block improved accuracy from 0.959670 to 0.960033, with positive paired changes in all three folds, although the mean gain remains smaller than the fold standard deviation and is not decisive evidence. This motivates another physically interpretable feature test rather than more small hyperparameter adjustments. Preserve the locked evaluation unchanged; comparisons remain conditional on identical harness rows and folds because provenance is unresolved.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_8a75bf20ef67/attempt_22b0ebeb9b64/plan.py",
+      "source_sha256": "66ce5a6852826578216a1a444aa798496beed94b992d94f91729d324798b0a98"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "indicator_counts": 0
+      },
+      "configuration_description": {
+        "indicator_counts": "<CallMethod 'assign'>"
+      },
+      "score": 0.9600326998365007,
+      "std": 0.0005248902217566039,
+      "fold_scores": [
+        0.9597552012239938,
+        0.9607676961615192,
+        0.9595752021239894
+      ],
+      "mean_fit_time": 20.226075331370037,
+      "mean_score_time": 8.740575551986694,
+      "id": "expansion_efa5f2e97e57_variant_1",
+      "parent_id": "expansion_8e44cbc60c65_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_efa5f2e97e57",
+      "description": "Test label-free indicator activation counts on the selected terrain-geometry pipeline. Hypothesis: explicitly distinguishing absent, single-active and multi-active wilderness/soil patterns helps trees model the observed non-one-hot indicators without repeatedly reconstructing counts through many splits. Inspection found 41% of rows have no active soil indicator and substantial multi-activation; preserve every original indicator. The illumination block did not improve accuracy, and previous small hyperparameter gains remain within fold variability, so test this distinct feature representation rather than extend those searches. Keep the locked evaluation unchanged; score comparisons remain conditional on identical harness rows and folds because provenance is unresolved.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_efa5f2e97e57/attempt_8bf59ca26fbb/plan.py",
+      "source_sha256": "4a27edcdea583a001c0d996cda8e2d5aff4ca845cdc96b969800643818593c07"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "indicator_counts": 1
+      },
+      "configuration_description": {
+        "indicator_counts": "<CallMethod 'assign'>"
+      },
+      "score": 0.9606276968615157,
+      "std": 7.992143720850899e-05,
+      "fold_scores": [
+        0.9607376963115184,
+        0.9605951970240149,
+        0.9605501972490138
+      ],
+      "mean_fit_time": 18.637206077575684,
+      "mean_score_time": 8.716586748758951,
+      "id": "expansion_efa5f2e97e57_variant_2",
+      "parent_id": "expansion_8e44cbc60c65_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_efa5f2e97e57",
+      "description": "Test label-free indicator activation counts on the selected terrain-geometry pipeline. Hypothesis: explicitly distinguishing absent, single-active and multi-active wilderness/soil patterns helps trees model the observed non-one-hot indicators without repeatedly reconstructing counts through many splits. Inspection found 41% of rows have no active soil indicator and substantial multi-activation; preserve every original indicator. The illumination block did not improve accuracy, and previous small hyperparameter gains remain within fold variability, so test this distinct feature representation rather than extend those searches. Keep the locked evaluation unchanged; score comparisons remain conditional on identical harness rows and folds because provenance is unresolved.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_efa5f2e97e57/attempt_8bf59ca26fbb/plan.py",
+      "source_sha256": "4a27edcdea583a001c0d996cda8e2d5aff4ca845cdc96b969800643818593c07"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "activation_count_ablation": 0
+      },
+      "configuration_description": {
+        "activation_count_ablation": "<CallMethod 'assign'>"
+      },
+      "score": 0.9600326998365007,
+      "std": 0.0005248902217566039,
+      "fold_scores": [
+        0.9597552012239938,
+        0.9607676961615192,
+        0.9595752021239894
+      ],
+      "mean_fit_time": 19.76790444056193,
+      "mean_score_time": 7.979864279429118,
+      "id": "expansion_6fd894e1f3c0_variant_1",
+      "parent_id": "expansion_efa5f2e97e57_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_6fd894e1f3c0",
+      "description": "Ablate the activation-count block to identify which count drives its apparent gain. Adding both counts increased accuracy from 0.960033 to 0.960628, but paired fold changes were +0.000982, -0.000172 and +0.000975; the unusually small resulting fold standard deviation does not establish a reliable improvement. The indicators are genuinely multi-active, so counts have a plausible label-free interpretation. Hypothesis: Soil_Activation_Count provides most of the benefit by distinguishing the many absent and multi-active soil patterns, while Wilderness_Activation_Count may be redundant. This experiment isolates those contributions without introducing another feature family. Provenance remains unresolved, so comparisons are conditional on identical harness rows and folds.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_6fd894e1f3c0/attempt_8f23792328e6/plan.py",
+      "source_sha256": "5808bfa683d5c7e65b83ccba0b8b8dd70cf0169c7db410579f981741a9382f77"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "activation_count_ablation": 1
+      },
+      "configuration_description": {
+        "activation_count_ablation": "<CallMethod 'assign'>"
+      },
+      "score": 0.9599977000114999,
+      "std": 0.00031715373895409033,
+      "fold_scores": [
+        0.959800200998995,
+        0.9604451977740112,
+        0.9597477012614937
+      ],
+      "mean_fit_time": 19.728134234746296,
+      "mean_score_time": 8.009553988774618,
+      "id": "expansion_6fd894e1f3c0_variant_2",
+      "parent_id": "expansion_efa5f2e97e57_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_6fd894e1f3c0",
+      "description": "Ablate the activation-count block to identify which count drives its apparent gain. Adding both counts increased accuracy from 0.960033 to 0.960628, but paired fold changes were +0.000982, -0.000172 and +0.000975; the unusually small resulting fold standard deviation does not establish a reliable improvement. The indicators are genuinely multi-active, so counts have a plausible label-free interpretation. Hypothesis: Soil_Activation_Count provides most of the benefit by distinguishing the many absent and multi-active soil patterns, while Wilderness_Activation_Count may be redundant. This experiment isolates those contributions without introducing another feature family. Provenance remains unresolved, so comparisons are conditional on identical harness rows and folds.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_6fd894e1f3c0/attempt_8f23792328e6/plan.py",
+      "source_sha256": "5808bfa683d5c7e65b83ccba0b8b8dd70cf0169c7db410579f981741a9382f77"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "activation_count_ablation": 2
+      },
+      "configuration_description": {
+        "activation_count_ablation": "<CallMethod 'assign'>"
+      },
+      "score": 0.9605351973240133,
+      "std": 1.620177073718585e-05,
+      "fold_scores": [
+        0.9605501972490138,
+        0.9605426972865135,
+        0.9605126974365128
+      ],
+      "mean_fit_time": 18.624398072560627,
+      "mean_score_time": 7.835008144378662,
+      "id": "expansion_6fd894e1f3c0_variant_3",
+      "parent_id": "expansion_efa5f2e97e57_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_6fd894e1f3c0",
+      "description": "Ablate the activation-count block to identify which count drives its apparent gain. Adding both counts increased accuracy from 0.960033 to 0.960628, but paired fold changes were +0.000982, -0.000172 and +0.000975; the unusually small resulting fold standard deviation does not establish a reliable improvement. The indicators are genuinely multi-active, so counts have a plausible label-free interpretation. Hypothesis: Soil_Activation_Count provides most of the benefit by distinguishing the many absent and multi-active soil patterns, while Wilderness_Activation_Count may be redundant. This experiment isolates those contributions without introducing another feature family. Provenance remains unresolved, so comparisons are conditional on identical harness rows and folds.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_6fd894e1f3c0/attempt_8f23792328e6/plan.py",
+      "source_sha256": "5808bfa683d5c7e65b83ccba0b8b8dd70cf0169c7db410579f981741a9382f77"
+    },
+    {
+      "index": 3,
+      "status": "ok",
+      "configuration": {
+        "activation_count_ablation": 3
+      },
+      "configuration_description": {
+        "activation_count_ablation": "<CallMethod 'assign'>"
+      },
+      "score": 0.9606276968615157,
+      "std": 7.992143720850899e-05,
+      "fold_scores": [
+        0.9607376963115184,
+        0.9605951970240149,
+        0.9605501972490138
+      ],
+      "mean_fit_time": 20.20755624771118,
+      "mean_score_time": 8.1922767162323,
+      "id": "expansion_6fd894e1f3c0_variant_4",
+      "parent_id": "expansion_efa5f2e97e57_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_6fd894e1f3c0",
+      "description": "Ablate the activation-count block to identify which count drives its apparent gain. Adding both counts increased accuracy from 0.960033 to 0.960628, but paired fold changes were +0.000982, -0.000172 and +0.000975; the unusually small resulting fold standard deviation does not establish a reliable improvement. The indicators are genuinely multi-active, so counts have a plausible label-free interpretation. Hypothesis: Soil_Activation_Count provides most of the benefit by distinguishing the many absent and multi-active soil patterns, while Wilderness_Activation_Count may be redundant. This experiment isolates those contributions without introducing another feature family. Provenance remains unresolved, so comparisons are conditional on identical harness rows and folds.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_6fd894e1f3c0/attempt_8f23792328e6/plan.py",
+      "source_sha256": "5808bfa683d5c7e65b83ccba0b8b8dd70cf0169c7db410579f981741a9382f77"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "boosting_duration_enriched": 0
+      },
+      "configuration_description": {
+        "boosting_duration_enriched": 175
+      },
+      "score": 0.9606101969490153,
+      "std": 0.0001473508835285346,
+      "fold_scores": [
+        0.9605951970240149,
+        0.96079769601152,
+        0.9604376978115109
+      ],
+      "mean_fit_time": 12.773818016052246,
+      "mean_score_time": 4.020420948664348,
+      "id": "expansion_c984601bcc87_variant_1",
+      "parent_id": "expansion_efa5f2e97e57_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_c984601bcc87",
+      "description": "Test whether the new geometry and activation-count features change the optimal boosting duration. The previous duration search used raw predictors; the selected enriched pipeline now scores 0.960628 at 350 rounds. Ablation suggests soil activation count supplies most of the apparent gain, but the paired fold gains are inconsistent and the unusually small fold standard deviation is not decisive evidence. Hypothesis: explicit interaction features let the model converge sooner, making fewer rounds preferable, or allow additional rounds to resolve residual boundaries. Preserve the locked evaluation exactly; comparisons remain conditional on identical harness rows and folds because provenance is unresolved.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_c984601bcc87/attempt_c0d26f595eee/plan.py",
+      "source_sha256": "206c5b23ae59f4546fa93ae16132f79bff267c6bc866995e93f7ca218bd220fd"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "boosting_duration_enriched": 1
+      },
+      "configuration_description": {
+        "boosting_duration_enriched": 350
+      },
+      "score": 0.9606276968615157,
+      "std": 7.992143720850899e-05,
+      "fold_scores": [
+        0.9607376963115184,
+        0.9605951970240149,
+        0.9605501972490138
+      ],
+      "mean_fit_time": 24.459963083267212,
+      "mean_score_time": 8.77758526802063,
+      "id": "expansion_c984601bcc87_variant_2",
+      "parent_id": "expansion_efa5f2e97e57_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_c984601bcc87",
+      "description": "Test whether the new geometry and activation-count features change the optimal boosting duration. The previous duration search used raw predictors; the selected enriched pipeline now scores 0.960628 at 350 rounds. Ablation suggests soil activation count supplies most of the apparent gain, but the paired fold gains are inconsistent and the unusually small fold standard deviation is not decisive evidence. Hypothesis: explicit interaction features let the model converge sooner, making fewer rounds preferable, or allow additional rounds to resolve residual boundaries. Preserve the locked evaluation exactly; comparisons remain conditional on identical harness rows and folds because provenance is unresolved.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_c984601bcc87/attempt_c0d26f595eee/plan.py",
+      "source_sha256": "206c5b23ae59f4546fa93ae16132f79bff267c6bc866995e93f7ca218bd220fd"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "boosting_duration_enriched": 2
+      },
+      "configuration_description": {
+        "boosting_duration_enriched": 700
+      },
+      "score": 0.9603901980490098,
+      "std": 0.00012554816755407298,
+      "fold_scores": [
+        0.9604751976240119,
+        0.9604826975865121,
+        0.9602126989365053
+      ],
+      "mean_fit_time": 47.514382680257164,
+      "mean_score_time": 17.35418136914571,
+      "id": "expansion_c984601bcc87_variant_3",
+      "parent_id": "expansion_efa5f2e97e57_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_c984601bcc87",
+      "description": "Test whether the new geometry and activation-count features change the optimal boosting duration. The previous duration search used raw predictors; the selected enriched pipeline now scores 0.960628 at 350 rounds. Ablation suggests soil activation count supplies most of the apparent gain, but the paired fold gains are inconsistent and the unusually small fold standard deviation is not decisive evidence. Hypothesis: explicit interaction features let the model converge sooner, making fewer rounds preferable, or allow additional rounds to resolve residual boundaries. Preserve the locked evaluation exactly; comparisons remain conditional on identical harness rows and folds because provenance is unresolved.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_c984601bcc87/attempt_c0d26f595eee/plan.py",
+      "source_sha256": "206c5b23ae59f4546fa93ae16132f79bff267c6bc866995e93f7ca218bd220fd"
+    },
+    {
+      "index": 3,
+      "status": "ok",
+      "configuration": {
+        "boosting_duration_enriched": 3
+      },
+      "configuration_description": {
+        "boosting_duration_enriched": 1400
+      },
+      "score": 0.9600251998740007,
+      "std": 9.02076417251349e-05,
+      "fold_scores": [
+        0.9599277003614982,
+        0.9601451992740037,
+        0.9600026999865001
+      ],
+      "mean_fit_time": 93.99639622370402,
+      "mean_score_time": 48.01685897509257,
+      "id": "expansion_c984601bcc87_variant_4",
+      "parent_id": "expansion_efa5f2e97e57_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_c984601bcc87",
+      "description": "Test whether the new geometry and activation-count features change the optimal boosting duration. The previous duration search used raw predictors; the selected enriched pipeline now scores 0.960628 at 350 rounds. Ablation suggests soil activation count supplies most of the apparent gain, but the paired fold gains are inconsistent and the unusually small fold standard deviation is not decisive evidence. Hypothesis: explicit interaction features let the model converge sooner, making fewer rounds preferable, or allow additional rounds to resolve residual boundaries. Preserve the locked evaluation exactly; comparisons remain conditional on identical harness rows and folds because provenance is unresolved.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_c984601bcc87/attempt_c0d26f595eee/plan.py",
+      "source_sha256": "206c5b23ae59f4546fa93ae16132f79bff267c6bc866995e93f7ca218bd220fd"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "enriched_training_fraction": 0
+      },
+      "configuration_description": {
+        "enriched_training_fraction": 0.25
+      },
+      "score": 0.9572727136364318,
+      "std": 0.00024287220946296308,
+      "fold_scores": [
+        0.9576027119864401,
+        0.9570252148739257,
+        0.9571902140489298
+      ],
+      "mean_fit_time": 9.905198176701864,
+      "mean_score_time": 8.949720780054728,
+      "id": "expansion_b93224441326_variant_1",
+      "parent_id": "expansion_efa5f2e97e57_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_b93224441326",
+      "description": "Measure the training-volume learning curve for the selected geometry-plus-activation-count pipeline. Hypothesis: its explicit interactions improve sample efficiency, but accuracy may still increase with training volume. The earlier raw-feature learning curve was rising at the locked population limit; meanwhile, 175 versus 350 boosting rounds is effectively tied and 700 rounds is worse, so further duration tuning has little evidential support. This experiment changes only training fraction, not the modeled population. Comparisons remain conditional on identical harness rows and folds because the provenance audit could not verify the locked fingerprint.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_b93224441326/attempt_4efc5fb47c56/plan.py",
+      "source_sha256": "6797d520d90e3053140c0de60da9fed539565c33415127cea29fe32210d35fa4"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "enriched_training_fraction": 1
+      },
+      "configuration_description": {
+        "enriched_training_fraction": 0.5
+      },
+      "score": 0.9590227048864755,
+      "std": 0.00018547144255268668,
+      "fold_scores": [
+        0.9589227053864731,
+        0.959282703586482,
+        0.9588627056864716
+      ],
+      "mean_fit_time": 14.508049647013346,
+      "mean_score_time": 8.776995182037354,
+      "id": "expansion_b93224441326_variant_2",
+      "parent_id": "expansion_efa5f2e97e57_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_b93224441326",
+      "description": "Measure the training-volume learning curve for the selected geometry-plus-activation-count pipeline. Hypothesis: its explicit interactions improve sample efficiency, but accuracy may still increase with training volume. The earlier raw-feature learning curve was rising at the locked population limit; meanwhile, 175 versus 350 boosting rounds is effectively tied and 700 rounds is worse, so further duration tuning has little evidential support. This experiment changes only training fraction, not the modeled population. Comparisons remain conditional on identical harness rows and folds because the provenance audit could not verify the locked fingerprint.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_b93224441326/attempt_4efc5fb47c56/plan.py",
+      "source_sha256": "6797d520d90e3053140c0de60da9fed539565c33415127cea29fe32210d35fa4"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "enriched_training_fraction": 2
+      },
+      "configuration_description": {
+        "enriched_training_fraction": 1.0
+      },
+      "score": 0.9606276968615157,
+      "std": 7.992143720850899e-05,
+      "fold_scores": [
+        0.9607376963115184,
+        0.9605951970240149,
+        0.9605501972490138
+      ],
+      "mean_fit_time": 24.148218870162964,
+      "mean_score_time": 8.802605311075846,
+      "id": "expansion_b93224441326_variant_3",
+      "parent_id": "expansion_efa5f2e97e57_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_461ba4cc478e",
+        "finding_02c84b5d59fc",
+        "finding_b6b2cd182970",
+        "finding_f0bb5ef05f0c",
+        "finding_4b2256c7a921",
+        "finding_959ed1eaa7a0",
+        "finding_030efa1a9eeb",
+        "finding_3559cbc13519",
+        "finding_4f163579d33e",
+        "finding_f9563f3198e7",
+        "finding_1e79fe2415e1",
+        "finding_99bbe851bf1c",
+        "finding_1da55a0e110f",
+        "finding_9c1b8d169693",
+        "finding_bd38fb425f8d",
+        "finding_24d3943ea9ca",
+        "finding_d326fb5ffe97",
+        "finding_6f6110948420",
+        "finding_5b2c416a2ebe",
+        "finding_6b446dcfc32f",
+        "finding_08f28b024160",
+        "finding_1970afe36373",
+        "finding_cfa2a479bd54",
+        "finding_5eec0c79c1d1"
+      ],
+      "batch_id": "expansion_b93224441326",
+      "description": "Measure the training-volume learning curve for the selected geometry-plus-activation-count pipeline. Hypothesis: its explicit interactions improve sample efficiency, but accuracy may still increase with training volume. The earlier raw-feature learning curve was rising at the locked population limit; meanwhile, 175 versus 350 boosting rounds is effectively tied and 700 rounds is worse, so further duration tuning has little evidential support. This experiment changes only training fraction, not the modeled population. Comparisons remain conditional on identical harness rows and folds because the provenance audit could not verify the locked fingerprint.",
+      "contract_id": "92220c110e224f260b07f88076008334ae4eef1e9479f74fe77701297a75421a",
+      "source_path": "artifacts/expansion_b93224441326/attempt_4efc5fb47c56/plan.py",
+      "source_sha256": "6797d520d90e3053140c0de60da9fed539565c33415127cea29fe32210d35fa4"
+    }
+  ],
+  "primary_edges": [
+    [
+      "root",
+      "expansion_f5cb225347b2_variant_1"
+    ],
+    [
+      "root",
+      "expansion_f5cb225347b2_variant_2"
+    ],
+    [
+      "root",
+      "expansion_f5cb225347b2_variant_3"
+    ],
+    [
+      "expansion_f5cb225347b2_variant_3",
+      "expansion_658dbc3f4daa_variant_1"
+    ],
+    [
+      "expansion_f5cb225347b2_variant_3",
+      "expansion_658dbc3f4daa_variant_2"
+    ],
+    [
+      "expansion_f5cb225347b2_variant_3",
+      "expansion_658dbc3f4daa_variant_3"
+    ],
+    [
+      "expansion_f5cb225347b2_variant_3",
+      "expansion_658dbc3f4daa_variant_4"
+    ],
+    [
+      "expansion_f5cb225347b2_variant_3",
+      "expansion_4954182e3981_variant_1"
+    ],
+    [
+      "expansion_f5cb225347b2_variant_3",
+      "expansion_4954182e3981_variant_2"
+    ],
+    [
+      "expansion_f5cb225347b2_variant_3",
+      "expansion_4954182e3981_variant_3"
+    ],
+    [
+      "expansion_f5cb225347b2_variant_3",
+      "expansion_4954182e3981_variant_4"
+    ],
+    [
+      "expansion_4954182e3981_variant_1",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "expansion_4954182e3981_variant_1",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "expansion_4954182e3981_variant_1",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "expansion_4954182e3981_variant_1",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "expansion_65f5b0124fd9_variant_3",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "expansion_65f5b0124fd9_variant_3",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "expansion_65f5b0124fd9_variant_3",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "expansion_65f5b0124fd9_variant_3",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "expansion_65f5b0124fd9_variant_3",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "expansion_65f5b0124fd9_variant_3",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "expansion_03fc1f26c293_variant_2",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "expansion_03fc1f26c293_variant_2",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "expansion_8e44cbc60c65_variant_2",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "expansion_8e44cbc60c65_variant_2",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "expansion_8e44cbc60c65_variant_2",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "expansion_8e44cbc60c65_variant_2",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "expansion_efa5f2e97e57_variant_2",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "expansion_efa5f2e97e57_variant_2",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "expansion_efa5f2e97e57_variant_2",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "expansion_efa5f2e97e57_variant_2",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "expansion_efa5f2e97e57_variant_2",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "expansion_efa5f2e97e57_variant_2",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "expansion_efa5f2e97e57_variant_2",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "expansion_efa5f2e97e57_variant_2",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "expansion_efa5f2e97e57_variant_2",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "expansion_efa5f2e97e57_variant_2",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "expansion_efa5f2e97e57_variant_2",
+      "expansion_b93224441326_variant_3"
+    ]
+  ],
+  "reference_edges": [],
+  "evidence_links": [
+    [
+      "finding_461ba4cc478e",
+      "expansion_f5cb225347b2_variant_1"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_f5cb225347b2_variant_1"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_f5cb225347b2_variant_1"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_f5cb225347b2_variant_1"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_f5cb225347b2_variant_1"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_f5cb225347b2_variant_1"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_f5cb225347b2_variant_1"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_f5cb225347b2_variant_1"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_f5cb225347b2_variant_1"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_f5cb225347b2_variant_1"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_f5cb225347b2_variant_1"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_f5cb225347b2_variant_1"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_f5cb225347b2_variant_1"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_f5cb225347b2_variant_1"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_f5cb225347b2_variant_1"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_f5cb225347b2_variant_2"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_f5cb225347b2_variant_2"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_f5cb225347b2_variant_2"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_f5cb225347b2_variant_2"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_f5cb225347b2_variant_2"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_f5cb225347b2_variant_2"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_f5cb225347b2_variant_2"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_f5cb225347b2_variant_2"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_f5cb225347b2_variant_2"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_f5cb225347b2_variant_2"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_f5cb225347b2_variant_2"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_f5cb225347b2_variant_2"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_f5cb225347b2_variant_2"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_f5cb225347b2_variant_2"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_f5cb225347b2_variant_2"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_f5cb225347b2_variant_3"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_f5cb225347b2_variant_3"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_f5cb225347b2_variant_3"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_f5cb225347b2_variant_3"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_f5cb225347b2_variant_3"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_f5cb225347b2_variant_3"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_f5cb225347b2_variant_3"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_f5cb225347b2_variant_3"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_f5cb225347b2_variant_3"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_f5cb225347b2_variant_3"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_f5cb225347b2_variant_3"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_f5cb225347b2_variant_3"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_f5cb225347b2_variant_3"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_f5cb225347b2_variant_3"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_f5cb225347b2_variant_3"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_658dbc3f4daa_variant_1"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_658dbc3f4daa_variant_1"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_658dbc3f4daa_variant_1"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_658dbc3f4daa_variant_1"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_658dbc3f4daa_variant_1"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_658dbc3f4daa_variant_1"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_658dbc3f4daa_variant_1"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_658dbc3f4daa_variant_1"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_658dbc3f4daa_variant_1"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_658dbc3f4daa_variant_1"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_658dbc3f4daa_variant_1"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_658dbc3f4daa_variant_1"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_658dbc3f4daa_variant_1"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_658dbc3f4daa_variant_1"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_658dbc3f4daa_variant_1"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_658dbc3f4daa_variant_2"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_658dbc3f4daa_variant_2"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_658dbc3f4daa_variant_2"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_658dbc3f4daa_variant_2"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_658dbc3f4daa_variant_2"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_658dbc3f4daa_variant_2"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_658dbc3f4daa_variant_2"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_658dbc3f4daa_variant_2"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_658dbc3f4daa_variant_2"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_658dbc3f4daa_variant_2"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_658dbc3f4daa_variant_2"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_658dbc3f4daa_variant_2"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_658dbc3f4daa_variant_2"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_658dbc3f4daa_variant_2"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_658dbc3f4daa_variant_2"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_658dbc3f4daa_variant_3"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_658dbc3f4daa_variant_3"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_658dbc3f4daa_variant_3"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_658dbc3f4daa_variant_3"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_658dbc3f4daa_variant_3"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_658dbc3f4daa_variant_3"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_658dbc3f4daa_variant_3"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_658dbc3f4daa_variant_3"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_658dbc3f4daa_variant_3"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_658dbc3f4daa_variant_3"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_658dbc3f4daa_variant_3"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_658dbc3f4daa_variant_3"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_658dbc3f4daa_variant_3"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_658dbc3f4daa_variant_3"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_658dbc3f4daa_variant_3"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_658dbc3f4daa_variant_4"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_658dbc3f4daa_variant_4"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_658dbc3f4daa_variant_4"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_658dbc3f4daa_variant_4"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_658dbc3f4daa_variant_4"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_658dbc3f4daa_variant_4"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_658dbc3f4daa_variant_4"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_658dbc3f4daa_variant_4"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_658dbc3f4daa_variant_4"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_658dbc3f4daa_variant_4"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_658dbc3f4daa_variant_4"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_658dbc3f4daa_variant_4"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_658dbc3f4daa_variant_4"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_658dbc3f4daa_variant_4"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_658dbc3f4daa_variant_4"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_4954182e3981_variant_1"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_4954182e3981_variant_1"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_4954182e3981_variant_1"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_4954182e3981_variant_1"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_4954182e3981_variant_1"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_4954182e3981_variant_1"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_4954182e3981_variant_1"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_4954182e3981_variant_1"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_4954182e3981_variant_1"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_4954182e3981_variant_1"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_4954182e3981_variant_1"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_4954182e3981_variant_1"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_4954182e3981_variant_1"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_4954182e3981_variant_1"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_4954182e3981_variant_1"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_4954182e3981_variant_2"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_4954182e3981_variant_2"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_4954182e3981_variant_2"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_4954182e3981_variant_2"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_4954182e3981_variant_2"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_4954182e3981_variant_2"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_4954182e3981_variant_2"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_4954182e3981_variant_2"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_4954182e3981_variant_2"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_4954182e3981_variant_2"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_4954182e3981_variant_2"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_4954182e3981_variant_2"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_4954182e3981_variant_2"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_4954182e3981_variant_2"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_4954182e3981_variant_2"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_4954182e3981_variant_3"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_4954182e3981_variant_3"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_4954182e3981_variant_3"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_4954182e3981_variant_3"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_4954182e3981_variant_3"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_4954182e3981_variant_3"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_4954182e3981_variant_3"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_4954182e3981_variant_3"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_4954182e3981_variant_3"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_4954182e3981_variant_3"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_4954182e3981_variant_3"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_4954182e3981_variant_3"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_4954182e3981_variant_3"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_4954182e3981_variant_3"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_4954182e3981_variant_3"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_4954182e3981_variant_4"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_4954182e3981_variant_4"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_4954182e3981_variant_4"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_4954182e3981_variant_4"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_4954182e3981_variant_4"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_4954182e3981_variant_4"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_4954182e3981_variant_4"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_4954182e3981_variant_4"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_4954182e3981_variant_4"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_4954182e3981_variant_4"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_4954182e3981_variant_4"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_4954182e3981_variant_4"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_4954182e3981_variant_4"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_4954182e3981_variant_4"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_4954182e3981_variant_4"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_65f5b0124fd9_variant_1"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_65f5b0124fd9_variant_2"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_65f5b0124fd9_variant_3"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_65f5b0124fd9_variant_4"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_08200aee9c74_variant_1"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_08200aee9c74_variant_2"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_08200aee9c74_variant_3"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_03fc1f26c293_variant_1"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_03fc1f26c293_variant_2"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_03fc1f26c293_variant_3"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_8e44cbc60c65_variant_1"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_8e44cbc60c65_variant_2"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_8a75bf20ef67_variant_1"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_8a75bf20ef67_variant_2"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_efa5f2e97e57_variant_1"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_efa5f2e97e57_variant_2"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_6fd894e1f3c0_variant_1"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_6fd894e1f3c0_variant_2"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_6fd894e1f3c0_variant_3"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_6fd894e1f3c0_variant_4"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_c984601bcc87_variant_1"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_c984601bcc87_variant_2"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_c984601bcc87_variant_3"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_c984601bcc87_variant_4"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_b93224441326_variant_1"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_b93224441326_variant_2"
+    ],
+    [
+      "finding_461ba4cc478e",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_02c84b5d59fc",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_b6b2cd182970",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_f0bb5ef05f0c",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_4b2256c7a921",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_959ed1eaa7a0",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_030efa1a9eeb",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_3559cbc13519",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_4f163579d33e",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_f9563f3198e7",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_1e79fe2415e1",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_99bbe851bf1c",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_1da55a0e110f",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_9c1b8d169693",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_bd38fb425f8d",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_24d3943ea9ca",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_d326fb5ffe97",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_6f6110948420",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_5b2c416a2ebe",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_6b446dcfc32f",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_08f28b024160",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_1970afe36373",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_cfa2a479bd54",
+      "expansion_b93224441326_variant_3"
+    ],
+    [
+      "finding_5eec0c79c1d1",
+      "expansion_b93224441326_variant_3"
+    ]
+  ],
+  "search_stats": {
+    "expansion_f5cb225347b2_variant_1": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "root": {
+      "visits": 38,
+      "reward_sum": 47
+    },
+    "expansion_f5cb225347b2_variant_2": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_f5cb225347b2_variant_3": {
+      "visits": 36,
+      "reward_sum": 43
+    },
+    "expansion_658dbc3f4daa_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_658dbc3f4daa_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_658dbc3f4daa_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_658dbc3f4daa_variant_4": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_4954182e3981_variant_1": {
+      "visits": 28,
+      "reward_sum": 34
+    },
+    "expansion_4954182e3981_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_4954182e3981_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_4954182e3981_variant_4": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_65f5b0124fd9_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_65f5b0124fd9_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_65f5b0124fd9_variant_3": {
+      "visits": 24,
+      "reward_sum": 29
+    },
+    "expansion_65f5b0124fd9_variant_4": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_08200aee9c74_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_08200aee9c74_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_08200aee9c74_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_03fc1f26c293_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_03fc1f26c293_variant_2": {
+      "visits": 18,
+      "reward_sum": 21
+    },
+    "expansion_03fc1f26c293_variant_3": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_8e44cbc60c65_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_8e44cbc60c65_variant_2": {
+      "visits": 16,
+      "reward_sum": 18
+    },
+    "expansion_8a75bf20ef67_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_8a75bf20ef67_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_efa5f2e97e57_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_efa5f2e97e57_variant_2": {
+      "visits": 12,
+      "reward_sum": 13
+    },
+    "expansion_6fd894e1f3c0_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_6fd894e1f3c0_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_6fd894e1f3c0_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_6fd894e1f3c0_variant_4": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_c984601bcc87_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_c984601bcc87_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_c984601bcc87_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_c984601bcc87_variant_4": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_b93224441326_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_b93224441326_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_b93224441326_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    }
+  }
+}

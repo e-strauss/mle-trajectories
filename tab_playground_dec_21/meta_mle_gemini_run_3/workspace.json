@@ -1,0 +1,254 @@
+{
+  "task": {
+    "description": "The study area includes four wilderness areas located in the Roosevelt National Forest of northern Colorado. Each observation is a 30m x 30m patch. You are asked to predict an integer classification for the forest cover type. The seven types are:\n\n1 - Spruce/Fir\n2 - Lodgepole Pine\n3 - Ponderosa Pine\n4 - Cottonwood/Willow\n5 - Aspen\n6 - Douglas-fir\n7 - Krummholz\n\nThe training set (4000000 observations) contains both features and the Cover_Type. The test set contains only the features. You must predict the Cover_Type for every row in the test set (1000000 observations).\n\nData Fields\n\nElevation - Elevation in meters\nAspect - Aspect in degrees azimuth\nSlope - Slope in degrees\nHorizontal_Distance_To_Hydrology - Horz Dist to nearest surface water features\nVertical_Distance_To_Hydrology - Vert Dist to nearest surface water features\nHorizontal_Distance_To_Roadways - Horz Dist to nearest roadway\nHillshade_9am (0 to 255 index) - Hillshade index at 9am, summer solstice\nHillshade_Noon (0 to 255 index) - Hillshade index at noon, summer solstice\nHillshade_3pm (0 to 255 index) - Hillshade index at 3pm, summer solstice\nHorizontal_Distance_To_Fire_Points - Horz Dist to nearest wildfire ignition points\nWilderness_Area (4 binary columns, 0 = absence or 1 = presence) - Wilderness area designation\nSoil_Type (40 binary columns, 0 = absence or 1 = presence) - Soil Type designation\nCover_Type (7 types, integers 1 to 7) - Forest Cover Type designation\n\nThe wilderness areas are:\n\n1 - Rawah Wilderness Area\n2 - Neota Wilderness Area\n3 - Comanche Peak Wilderness Area\n4 - Cache la Poudre Wilderness Area\n\nThe soil types are:\n\n1 Cathedral family - Rock outcrop complex, extremely stony.\n2 Vanet - Ratake families complex, very stony.\n3 Haploborolis - Rock outcrop complex, rubbly.\n4 Ratake family - Rock outcrop complex, rubbly.\n5 Vanet family - Rock outcrop complex complex, rubbly.\n6 Vanet - Wetmore families - Rock outcrop complex, stony.\n7 Gothic family.\n8 Supervisor - Limber families complex.\n9 Troutville family, very stony.\n10 Bullwark - Catamount families - Rock outcrop complex, rubbly.\n11 Bullwark - Catamount families - Rock land complex, rubbly.\n12 Legault family - Rock land complex, stony.\n13 Catamount family - Rock land - Bullwark family complex, rubbly.\n14 Pachic Argiborolis - Aquolis complex.\n15 unspecified in the USFS Soil and ELU Survey.\n16 Cryaquolis - Cryoborolis complex.\n17 Gateview family - Cryaquolis complex.\n18 Rogert family, very stony.\n19 Typic Cryaquolis - Borohemists complex.\n20 Typic Cryaquepts - Typic Cryaquolls complex.\n21 Typic Cryaquolls - Leighcan family, till substratum complex.\n22 Leighcan family, till substratum, extremely bouldery.\n23 Leighcan family, till substratum - Typic Cryaquolls complex.\n24 Leighcan family, extremely stony.\n25 Leighcan family, warm, extremely stony.\n26 Granile - Catamount families complex, very stony.\n27 Leighcan family, warm - Rock outcrop complex, extremely stony.\n28 Leighcan family - Rock outcrop complex, extremely stony.\n29 Como - Legault families complex, extremely stony.\n30 Como family - Rock land - Legault family complex, extremely stony.\n31 Leighcan - Catamount families complex, extremely stony.\n32 Catamount family - Rock outcrop - Leighcan family complex, extremely stony.\n33 Leighcan - Catamount families - Rock outcrop complex, extremely stony.\n34 Cryorthents - Rock land complex, extremely stony.\n35 Cryumbrepts - Rock outcrop - Cryaquepts complex.\n36 Bross family - Rock land - Cryumbrepts complex, extremely stony.\n37 Rock outcrop - Cryumbrepts - Cryorthents complex, extremely stony.\n38 Leighcan - Moran families - Cryaquolls complex, extremely stony.\n39 Moran family - Cryorthents - Leighcan family complex, extremely stony.\n40 Moran family - Cryorthents - Rock land complex, extremely stony.\n\nUse 3-Fold CV.\n\nSubmit predictions for the test set in the format of sample_submission.csv (columns Id, Cover_Type).\n\n# Dataset\n\ntrain.csv\n```bash\nhead -2 train.csv\nId,Elevation,Aspect,Slope,Horizontal_Distance_To_Hydrology,Vertical_Distance_To_Hydrology,Horizontal_Distance_To_Roadways,Hillshade_9am,Hillshade_Noon,Hillshade_3pm,Horizontal_Distance_To_Fire_Points,Wilderness_Area1,Wilderness_Area2,Wilderness_Area3,Wilderness_Area4,Soil_Type1,Soil_Type2,Soil_Type3,Soil_Type4,Soil_Type5,Soil_Type6,Soil_Type7,Soil_Type8,Soil_Type9,Soil_Type10,Soil_Type11,Soil_Type12,Soil_Type13,Soil_Type14,Soil_Type15,Soil_Type16,Soil_Type17,Soil_Type18,Soil_Type19,Soil_Type20,Soil_Type21,Soil_Type22,Soil_Type23,Soil_Type24,Soil_Type25,Soil_Type26,Soil_Type27,Soil_Type28,Soil_Type29,Soil_Type30,Soil_Type31,Soil_Type32,Soil_Type33,Soil_Type34,Soil_Type35,Soil_Type36,Soil_Type37,Soil_Type38,Soil_Type39,Soil_Type40,Cover_Type\n0,3189,40,8,30,13,3270,206,234,193,4873,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1\n```\n\ntest.csv\n```bash\nhead -2 test.csv\nId,Elevation,Aspect,Slope,Horizontal_Distance_To_Hydrology,Vertical_Distance_To_Hydrology,Horizontal_Distance_To_Roadways,Hillshade_9am,Hillshade_Noon,Hillshade_3pm,Horizontal_Distance_To_Fire_Points,Wilderness_Area1,Wilderness_Area2,Wilderness_Area3,Wilderness_Area4,Soil_Type1,Soil_Type2,Soil_Type3,Soil_Type4,Soil_Type5,Soil_Type6,Soil_Type7,Soil_Type8,Soil_Type9,Soil_Type10,Soil_Type11,Soil_Type12,Soil_Type13,Soil_Type14,Soil_Type15,Soil_Type16,Soil_Type17,Soil_Type18,Soil_Type19,Soil_Type20,Soil_Type21,Soil_Type22,Soil_Type23,Soil_Type24,Soil_Type25,Soil_Type26,Soil_Type27,Soil_Type28,Soil_Type29,Soil_Type30,Soil_Type31,Soil_Type32,Soil_Type33,Soil_Type34,Soil_Type35,Soil_Type36,Soil_Type37,Soil_Type38,Soil_Type39,Soil_Type40\n4000000,2763,78,20,377,88,3104,218,213,195,1931,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n```\n\nsample_submission.csv\n```bash\nhead -2 sample_submission.csv\nId,Cover_Type\n4000000,2\n```\n\n## Scope of this run\n\nThe `input/` files above are listed in the task sources (absolute paths). The search\nreports cross-validated scores; the submission is produced afterwards from the best\ncandidate with `nano-mle submit`.\n",
+    "sources": {
+      "train": "/home/estrauss-ldap/repos/mle-trajectories/tab_playground_dec_21/input/train.csv",
+      "test": "/home/estrauss-ldap/repos/mle-trajectories/tab_playground_dec_21/input/test.csv",
+      "sample_submission": "/home/estrauss-ldap/repos/mle-trajectories/tab_playground_dec_21/input/sample_submission.csv"
+    },
+    "train_source": null,
+    "target": null,
+    "drop_columns": []
+  },
+  "sources": {
+    "train": {
+      "path": "/home/estrauss-ldap/repos/mle-trajectories/tab_playground_dec_21/input/train.csv"
+    },
+    "test": {
+      "path": "/home/estrauss-ldap/repos/mle-trajectories/tab_playground_dec_21/input/test.csv"
+    },
+    "sample_submission": {
+      "path": "/home/estrauss-ldap/repos/mle-trajectories/tab_playground_dec_21/input/sample_submission.csv"
+    }
+  },
+  "budget": {
+    "max_actions": 50,
+    "max_expansions": 12,
+    "max_explorations": 12,
+    "max_evaluation_setups": 3,
+    "max_requested_explorations": 2,
+    "max_evaluations": 48,
+    "max_probes": 4,
+    "max_repairs": 2,
+    "execution_timeout": 3600,
+    "max_model_calls": 150,
+    "max_wall_seconds": 14400
+  },
+  "policy": "greedy",
+  "memory": {
+    "name": "full",
+    "params": {}
+  },
+  "model": "gemini/gemini-3.8-flash (reasoning high)",
+  "config": {
+    "execution": {
+      "cpu_threads": 16,
+      "grid_n_jobs": 1
+    },
+    "plans": {
+      "restrict_primitives": false
+    },
+    "prompts": {
+      "data_volume_study": true
+    },
+    "memory": {
+      "window": {},
+      "full": {}
+    }
+  },
+  "elapsed_s": 13540.11786254961,
+  "state": "complete",
+  "evaluation": {
+    "components": {
+      "X": "53b0faea7b79accef84f2c334d872ac8498f262403a5088c2753d7d7a617c835",
+      "y": "b95e949a54abb96ce64da00cbd731e4d7b76add0b4d49f8452aafa892ddb9bcd",
+      "cv": "c5d90c89199cce3e7c31f4b3e30215e04512a06ed21ad6f2a4927f7632696a03",
+      "scoring": "24a1e0563e1e94e35ffff848d16e43ecb9e463f468252bdd65c06e7cf18eec29",
+      "row_keys": "ca485433c930abb7bff0ee5f1201755007f64bdd1e8d7587482c881a2e939e38"
+    },
+    "boundary_graph": {
+      "roots": {
+        "X": {
+          "node": "11a5f9d895f3e40e2585f63bd77b6d4e91c65b96004030044162f4489d16c3aa"
+        },
+        "y": {
+          "node": "88a9582b5715607931a327bacd62dda1c51f1d8100f3f48faac8eb42ee85b112"
+        },
+        "cv": {
+          "splitter": "sklearn.model_selection._split.StratifiedKFold",
+          "state": {
+            "mapping": [
+              [
+                "n_splits",
+                3
+              ],
+              [
+                "shuffle",
+                true
+              ],
+              [
+                "random_state",
+                42
+              ]
+            ]
+          }
+        },
+        "split_kwargs": {
+          "mapping": []
+        },
+        "scoring": "accuracy",
+        "row_keys": null
+      },
+      "nodes": {
+        "b6c1519bedd02acadb25aa5439b21ac2320d7b9374fa2961930258a1d43822e0": {
+          "op": "Value",
+          "fields": {
+            "value": "/home/estrauss-ldap/repos/mle-trajectories/tab_playground_dec_21/input/train.csv"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "fc1dc156f03425e1767fb87fa79c4af9e78e0543cfa0e9416a0fee3f51b56e22": {
+          "op": "Call",
+          "fields": {
+            "func": {
+              "callable": "pandas.read_csv"
+            },
+            "args": {
+              "tuple": [
+                {
+                  "node": "b6c1519bedd02acadb25aa5439b21ac2320d7b9374fa2961930258a1d43822e0"
+                }
+              ]
+            },
+            "kwargs": {
+              "mapping": []
+            },
+            "globals": {
+              "mapping": []
+            },
+            "closure": {
+              "tuple": []
+            },
+            "defaults": {
+              "tuple": []
+            },
+            "kwdefaults": {
+              "mapping": []
+            },
+            "no_cache": false
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "d97a0edbdb8dd82a72840a2a1f3363b3f17f7614f65a22b54a3ba460c1b772b5": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "fc1dc156f03425e1767fb87fa79c4af9e78e0543cfa0e9416a0fee3f51b56e22"
+            },
+            "method_name": "drop",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "columns",
+                  {
+                    "list": [
+                      "Cover_Type",
+                      "Id"
+                    ]
+                  }
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "11a5f9d895f3e40e2585f63bd77b6d4e91c65b96004030044162f4489d16c3aa": {
+          "op": "SplitX",
+          "fields": {
+            "X": {
+              "node": "d97a0edbdb8dd82a72840a2a1f3363b3f17f7614f65a22b54a3ba460c1b772b5"
+            },
+            "cv": {
+              "splitter": "sklearn.model_selection._split.StratifiedKFold",
+              "state": {
+                "mapping": [
+                  [
+                    "n_splits",
+                    3
+                  ],
+                  [
+                    "shuffle",
+                    true
+                  ],
+                  [
+                    "random_state",
+                    42
+                  ]
+                ]
+              }
+            },
+            "split_kwargs": {
+              "mapping": []
+            }
+          },
+          "is_X": true,
+          "is_y": false
+        },
+        "88a9582b5715607931a327bacd62dda1c51f1d8100f3f48faac8eb42ee85b112": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "fc1dc156f03425e1767fb87fa79c4af9e78e0543cfa0e9416a0fee3f51b56e22"
+            },
+            "key": "Cover_Type"
+          },
+          "is_X": false,
+          "is_y": true
+        }
+      }
+    },
+    "scoring": "accuracy",
+    "rows": 4000000,
+    "fold_fingerprint": "db753226836d693dfd519d496005204dc7556ffbca933db75c379b7bd1fd889f",
+    "audit": {
+      "rows": 4000000,
+      "folds": 3,
+      "labels_missing": 0,
+      "row_keys": "not declared",
+      "fold_sizes": [
+        {
+          "train": 2666666,
+          "test": 1333334
+        },
+        {
+          "train": 2666667,
+          "test": 1333333
+        },
+        {
+          "train": 2666667,
+          "test": 1333333
+        }
+      ]
+    },
+    "version": 3,
+    "spec": {
+      "scoring": "accuracy",
+      "cv": "stratified",
+      "folds": 3,
+      "seed": 42,
+      "group_column": null,
+      "time_column": null,
+      "rationale": "The task specifies 3-Fold CV for multiclass classification on forest cover types evaluated on accuracy. StratifiedKFold maintains the severe class distribution ratios across all 3 folds, providing low-variance out-of-fold performance estimates aligned with the Kaggle evaluation metric."
+    },
+    "folds_file": "evaluation/folds.npz",
+    "setup_source": "import pandas as pd\nfrom sklearn.model_selection import StratifiedKFold\nimport skrub\nTRAIN_PATH = '/home/estrauss-ldap/repos/mle-trajectories/tab_playground_dec_21/input/train.csv'\n\ndef locked_setup_helper():\n    train_df = skrub.as_data_op(TRAIN_PATH).skb.apply_func(pd.read_csv)\n    y = train_df['Cover_Type'].skb.mark_as_y()\n    cv = StratifiedKFold(n_splits=3, shuffle=True, random_state=42)\n    X = train_df.drop(columns=['Cover_Type', 'Id']).skb.mark_as_X(cv=cv, split_kwargs={})\n    audit = {'target_distribution': train_df.groupby('Cover_Type').size().reset_index(name='count'), 'train_head': train_df.head(5)}\n    return {'X': X, 'y': y, 'scoring': 'accuracy', 'audit': audit}\n\ndef locked_setup_entry():\n    return locked_setup_helper()\n\ndef build_evaluation():\n    return locked_setup_entry()\n",
+    "input_assumption": "static/frozen; content checks out of scope",
+    "id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823"
+  }
+}

@@ -1,0 +1,874 @@
+[
+ {
+  "pipeline": "pipeline_19",
+  "parent": "pipeline_18",
+  "description": "Change: In the model block, break the single-family inductive limitation of the parent by constructing a heterogeneous soft-voting ensemble (`VotingClassifier(voting='soft')`) combining three diverse estimators: (1) the parent's Spline GAM (SplineTransformer + LogisticRegression), (2) LightGBMClassifier (n_estimators=300, learning_rate=0.03, num_leaves=31), and (3) XGBClassifier (n_estimators=300, learning_rate=0.03, max_depth=5). In a named choose_from grid (`ensemble_weights`), evaluate three weighting schemes: equal weights [1, 1, 1], tree-emphasized weights [1, 2, 2], and conservative GAM blend [1, 3, 3].\n\nWhy parent is limited: The parent pipeline (`expansion_51251f25b8c5_variant_1`, score 0.80203, std 0.00905) and its sibling variants (variant 2 at 0.80179, variant 3 at 0.80202) have plateaued below the benchmark leader (`expansion_246ebbac5eda_variant_1` at 0.81468). Root cause: Generalized Additive Models (GAMs) are constrained to univariate additive effects sum(f_i(x_i)). They cannot natively learn the complex multi-way conditional interactions critical to Spaceship Titanic survival (such as how cryogenic sleep state alters the entire expenditure manifold, or how Deck and Side spatially interact) without combinatorial manual cross-product expansion. Conversely, standalone tree ensembles suffer from step-wise boundary instability on continuous inputs. Neither family alone captures the full data geometry.\n\nMechanism: Spline GAMs and tree ensembles possess complementary inductive biases: Spline GAMs yield smooth, well-calibrated monotonic class posterior curves on continuous spending and coordinates, while LightGBM and XGBoost extract high-order categorical splits and conditional interactions. Soft-voting probability averaging smooths decision boundaries, reduces tree prediction variance on borderline validation samples, and directly overcomes the GAM's additive bottleneck without sacrificing its regularizing stability.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8155986900398429,
+  "duration_s": 131.01174650434405,
+  "extra": {
+   "grid": [
+    {
+     "ensemble_weights": "tree_emphasized",
+     "mean_test_score": 0.8155986900398429
+    },
+    {
+     "ensemble_weights": "conservative_gam",
+     "mean_test_score": 0.8149086382859612
+    },
+    {
+     "ensemble_weights": "equal",
+     "mean_test_score": 0.8136432125389842
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_3e685ab931dd",
+   "parent_candidate": "expansion_51251f25b8c5_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8182863714778609,
+    0.8079355951696378,
+    0.821161587119034,
+    0.8204833141542003,
+    0.810126582278481
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_24",
+  "parent": "pipeline_19",
+  "description": "Change: In the features block, enrich the feature representation with domain-grounded behavioral expenditure proportions, family unit structure, and demographic flags: (1) Relative expenditure shares: compute `PctServiceSpend` = `service_spend / (total_spend + 1.0)` and individual amenity budget fractions `PctRoomService`, `PctFoodCourt`, `PctShoppingMall`, `PctSpa`, and `PctVRDeck` normalized by `(total_spend + 1.0)`. (2) Social and family structure: extract passenger surnames from `Name` across train and test to compute `FamilySize` (global surname frequency count) and `IsFamilyAlone` (`FamilySize == 1.0`). (3) Demographic indicator: compute `IsChild` (`(Age <= 12.0).astype('float64')`). In a named choose_from grid (`feature_expansion`), compare three configurations: `full_domain` (expenditure shares + family structure + child flag), `spend_shares_only` (only expenditure budget fractions), and `social_demographic` (family structure + child flag only). Update `cont_cols` and `bin_cols` in the GAM preprocessor and the tree pipelines accordingly.\n\nWhy parent is limited: The parent pipeline (`expansion_3e685ab931dd_variant_2`, score 0.81560, std 0.00549) achieved the benchmark high score by combining smooth GAM posteriors with tree gradient boosters. Sibling experiments attempting to alter the model block (StackingClassifier in `expansion_8bc081c33da1` at 0.81468; MLP neural blend in `expansion_f0d7a2ef7fee` at 0.81226) degraded scores, demonstrating that the ensemble model architecture is sound, but its inputs are constrained. Root cause: The parent represents passenger expenditures solely through absolute dollar amounts and log magnitudes. Absolute spending conflates passenger wealth with behavioral amenities: a passenger spending 100% of their money on solitary luxury services (RoomService, Spa, VRDeck) has a vastly different transport hazard than one spending 100% on communal social amenities (FoodCourt, ShoppingMall), irrespective of whether total spending was $50 or $5,000. Furthermore, the parent ignores `Name`, missing family groups that share transport fates across distinct ticket IDs, and lacks an explicit `IsChild` indicator to disambiguate zero-spending children from zero-spending cryosleep adults.\n\nMechanism: Bounded expenditure shares [0, 1] provide scale-invariant, well-conditioned inputs that fit seamlessly into the SplineTransformer without edge extrapolation distortions and give decision trees sharp orthogonal split thresholds. `FamilySize` captures true familial travel units orthogonal to ticket booking groups (`PassengerId`), and `IsChild` provides an unambiguous structural gate separating non-spending children from cryosleeping adults.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8152541273737072,
+  "duration_s": 232.86035239789635,
+  "extra": {
+   "grid": [
+    {
+     "feature_expansion": "spend_shares_only",
+     "mean_test_score": 0.8152541273737072
+    },
+    {
+     "feature_expansion": "social_demographic",
+     "mean_test_score": 0.8132979881431268
+    },
+    {
+     "feature_expansion": "full_domain",
+     "mean_test_score": 0.811687933557042
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_fb23186268c0",
+   "parent_candidate": "expansion_3e685ab931dd_variant_2",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8188614146060954,
+    0.8090856814261069,
+    0.8136860264519838,
+    0.8250863060989643,
+    0.8095512082853855
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_09",
+  "parent": "pipeline_08",
+  "description": "Change: In the features block, enrich social structure, resolve missing HomePlanet with deterministic deck rules, and add expenditure trade-off ratio:\n1. Compute travel group and family structure: compute `GroupSize` (frequency count of 4-digit `group_id`) and `IsAlone` (`GroupSize == 1`), as well as `FamilySize` (frequency count of passenger surname extracted from `Name`) and `IsFamilyAlone` (`FamilySize == 1`).\n2. Perform deterministic domain imputation on `HomePlanet`: impute missing `HomePlanet` as 'Europa' when Cabin deck is in ['A', 'B', 'C', 'T'] and as 'Earth' when Cabin deck is 'G'.\n3. Add `ServiceToLeisureRatio` ((ServiceSpend + 1.0) / (LeisureSpend + 1.0)) to capture the relative balance between isolation-correlated amenities (RoomService, Spa, VRDeck) and communal amenities (FoodCourt, ShoppingMall).\n\nWhy parent is limited: The parent pipeline (`expansion_383250660a55_variant_1`) advanced to the current benchmark leader (0.81456, std 0.00745), demonstrating that domain features yield substantial gains. However, several high-impact domain structures remain untapped:\n- Social group structure: the parent included `GroupId` as a raw string (>6,000 distinct values), requiring high-cardinality handling while omitting the scalar group size (`GroupSize`) and solo indicator (`IsAlone`), as well as family party size from surnames.\n- `HomePlanet` missingness: 2.3% (~201 rows) of passengers have missing HomePlanet. Due to ship layout rules, Decks A, B, C, and T are exclusively populated by Europa passengers, while Deck G is exclusively Earth passengers. Leaving these rows as missing forces tree estimators to create unnecessary unknown branches.\n- Amenity spending balance: the parent has individual percentage fractions but lacks the explicit ratio contrasting private service expenditure against communal leisure expenditure.\n\nMechanism: `GroupSize` and `FamilySize` provide continuous social unit dimensions that allow gradient boosting trees to split directly on party dynamics without overfitting on unique IDs. Deterministic HomePlanet imputation restores ground-truth planet origins for over 70% of missing planet cases, stabilizing categorical embeddings. `ServiceToLeisureRatio` gives a clean, single-split axis that distinguishes high-risk from low-risk spending profiles.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8146791504184447,
+  "duration_s": 19.57446240633726,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_246ebbac5eda",
+   "parent_candidate": "expansion_383250660a55_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.816561242093157,
+    0.8113858539390454,
+    0.8102357676825762,
+    0.8262370540851554,
+    0.80897583429229
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_11",
+  "parent": "pipeline_10",
+  "description": "Change: In the features block, eliminate the flawed `SocialFeaturesTransformer`, remove fragmented high-cardinality interactions (`DeckRegion` and `Route`), restore `GroupId` as a categorical token, and add continuous numeric group coordinate `GroupIdNum` (`group_id.astype('float64')`). In the model block, remove the custom pipeline transformer and compare unregularized tree defaults against a regularized ensemble with feature subsampling (`colsample_bytree=0.8`), sample bagging (`subsample=0.8`), and leaf shrinkage (`reg_alpha=0.1`, `reg_lambda=1.0`) in a named `choose_from` grid.\n\nWhy parent is limited: Parent `expansion_7e8b3ae46375_variant_1` suffered a steep score drop from 0.81468 down to 0.80916 (std 0.00832). Root cause analysis reveals that `SocialFeaturesTransformer` fit frequency counts on the training fold; during validation inference, fallback `batch_group_counts` on isolated 20% validation folds mapped almost all passengers to size 1.0, creating a catastrophic train-validation distribution shift on `GroupSize` and `IsAlone`. Concurrently, completely dropping `GroupId` discarded spatial/chronological proximity between passengers, while `DeckRegion` introduced fragmented null categories (`<NA>_nan`) when cabin numbers were missing.\n\nMechanism: Removing `SocialFeaturesTransformer` restores distribution alignment across validation folds. Introducing `GroupIdNum` equips tree models with a monotonic coordinate axis to split on contiguous blocks of passenger reservations and cabin allocations. Feature and sample subsampling (`colsample_bytree=0.8`, `subsample=0.8`) with L1/L2 regularization decorrelates trees within both LightGBM and XGBoost, preventing over-reliance on dominant single features (e.g. CryoSleep) and stabilizing ensemble voting predictions across all folds.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8146791504184447,
+  "duration_s": 39.566691409796476,
+  "extra": {
+   "grid": [
+    {
+     "regularization": "default",
+     "mean_test_score": 0.8146791504184447
+    },
+    {
+     "regularization": "regularized",
+     "mean_test_score": 0.8131836412472018
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_2f8f41dbaafe",
+   "parent_candidate": "expansion_7e8b3ae46375_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.816561242093157,
+    0.8113858539390454,
+    0.8102357676825762,
+    0.8262370540851554,
+    0.80897583429229
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_20",
+  "parent": "pipeline_19",
+  "description": "Change: In the model block, replace the static heuristic soft-voting ensemble (`VotingClassifier(voting='soft', weights=[1, 2, 2])`) with stacked generalization (`StackingClassifier`) using internal 5-fold cross-validation. The base models remain unchanged: (1) Spline GAM (SplineTransformer + LogisticRegression), (2) LightGBMClassifier, and (3) XGBClassifier. In a named `choose_from` grid (`meta_regularization`), evaluate three meta-learner L2 regularization strengths for the final `LogisticRegression` estimator: `C=0.1`, `C=1.0`, and `C=10.0`.\n\nWhy parent is limited: The parent pipeline (`expansion_3e685ab931dd_variant_2`) achieved the competition high score (0.81560, std 0.00549), successfully verifying that blending smooth GAM posteriors with non-linear tree ensembles improves accuracy over single-family models. However, it relies on hand-picked voting weights (`[1, 2, 2]`). Static heuristic weighting assumes uniform combination weights across all samples and cannot account for the empirical covariance or differential calibration between the base models' probabilistic predictions. As emphasized in the working conventions ('Prefer weights learned from data over hand-set weights swept in grids'), manually guessing weights in a discrete grid leaves performance on the table.\n\nMechanism: `StackingClassifier` uses internal cross-validation to generate out-of-fold probability estimates for each base model, ensuring that the meta-learner fits without data leakage. The `LogisticRegression` meta-learner trains directly on the 3-dimensional predicted probability vectors, learning optimal, data-driven combination weights and an aligned decision threshold that optimally arbitrates between the smooth continuous spline model and the high-order tree estimators.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8146778269590012,
+  "duration_s": 554.5034155109897,
+  "extra": {
+   "grid": [
+    {
+     "meta_regularization": "C0_1",
+     "mean_test_score": 0.8146778269590012
+    },
+    {
+     "meta_regularization": "C1_0",
+     "mean_test_score": 0.8142177924564136
+    },
+    {
+     "meta_regularization": "C10_0",
+     "mean_test_score": 0.8141027838307664
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_8bc081c33da1",
+   "parent_candidate": "expansion_3e685ab931dd_variant_2",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8205865439907993,
+    0.8073605520414031,
+    0.8217366302472685,
+    0.8204833141542003,
+    0.8032220943613348
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_08",
+  "parent": "pipeline_07",
+  "description": "Change: In the features block, enrich passenger contextual and spatial representations by adding: (1) travel party group structure: GroupSize (frequency of the 4-digit passenger group ID) and IsAlone (indicator if GroupSize == 1); (2) DeckSide spatial quadrant interaction combining Cabin deck and side; (3) NumAmenitiesSpent (count of the 5 luxury amenities with >0 spend); and (4) CryoSleep deterministic inference: imputing missing CryoSleep values to 'False' whenever TotalSpend > 0.\n\nWhy parent is limited: The parent dual-tree ensemble reached 0.81169 (std 0.00715), effectively tying standalone LightGBM (0.81169) without a distinct ensemble synergy gain. An inspection of the feature set reveals critical unaddressed domain constraints: (i) CryoSleep is missing in 2.5% of passengers (~217 passengers), yet any passenger with non-zero spending could not have been in cryogenic suspended animation. Leaving these values missing forces tree splits to treat them as unknown, blurring the most discriminative feature in the dataset (odds ratio > 4); (ii) Cabin spatial localization is treated as independent orthogonal Deck and Side columns, failing to capture quadrant-specific damage patterns (e.g. Deck F Port vs Starboard); (iii) PassengerId is only parsed for within-group sequence number (GroupNum), ignoring whether a passenger is traveling alone or in a family party (GroupSize), which strongly influences passenger placement and transport status.\n\nMechanism: Imputing CryoSleep for spenders eliminates missingness on known awake passengers, providing crisp partitions for both LightGBM and XGBoost. GroupSize and IsAlone capture passenger social grouping dynamics without label leakage, while DeckSide provides direct spatial partitioning of ship quadrants in early tree splits, reducing tree variance and improving ensemble accuracy.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.814564141792798,
+  "duration_s": 19.721899430267513,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_383250660a55",
+   "parent_candidate": "expansion_566808a3af1c_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.81943645773433,
+    0.8108108108108109,
+    0.8073605520414031,
+    0.8268124280782508,
+    0.8084004602991944
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_13",
+  "parent": "pipeline_12",
+  "description": "Change: In the features block, enrich passenger itinerary and demographic representations: (1) Add `Route` (`HomePlanet + '_' + Destination`), capturing migration corridors and wealth-destination patterns; (2) Add `SpendHHI` (`sum of squared percentage amenity expenditures`), measuring whether passenger spending was concentrated in a single luxury service versus spread evenly; (3) Add `IsInfant` (`(Age >= 0) & (Age <= 4)`), isolating very young dependents who cannot enter cryogenic sleep independently and exhibit high transport rates; (4) Add `IsGroupLead` (`GroupNum == 1.0`), marking primary reservation holders from subsequent followers. In the model block, break the gradient-boosting homogeneity by replacing `HistGradientBoostingClassifier` with bagging ensemble estimators: compare a triple ensemble incorporating `RandomForestClassifier(n_estimators=300, min_samples_leaf=5, random_state=42, n_jobs=8)` against a triple ensemble incorporating `ExtraTreesClassifier(n_estimators=300, min_samples_leaf=5, random_state=42, n_jobs=8)` in a named `choose_from` grid.\n\nWhy parent is limited: The parent pipeline (`expansion_11d9504e31b9_variant_2`, score 0.81422) and preceding iterations (0.81456 -> 0.81468 -> 0.81468 -> 0.81422) have reached an algorithmic plateau within the fold variance (fold scores span 0.8056 to 0.8245). Root causes: (1) All three parent models (`LGBMClassifier`, `XGBClassifier`, and `HistGradientBoostingClassifier`) belong to the identical algorithm family: sequential gradient boosted trees using histogram binning. They suffer correlated residual errors on ambiguous validation cases, so averaging them yields virtually zero diversity gain (+0.000001 over dual LGB+XGB); (2) Origin-destination migration corridors (`Route`) are omitted, leaving tree models to reconstruct itinerary interactions via deep multi-level splits; (3) Amenity spending breadth (`SpendHHI`) and extreme youth (`IsInfant`) are conflated into broad aggregate bins, missing sharp non-linear boundaries.\n\nMechanism: Bagging estimators (`RandomForest` and `ExtraTrees`) construct independent, fully grown trees over bootstrap samples with randomized feature selection. Their low-bias, high-variance individual trees produce smooth, well-regularized probability distributions whose error correlations with gradient boosted trees are substantially lower than another boosting model, reducing ensemble variance on fold boundaries. Concurrently, `Route`, `SpendHHI`, `IsInfant`, and `IsGroupLead` provide orthogonal, non-overlapping signals that clarify demographic and itinerary groupings without requiring deep tree splits.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.814333793676643,
+  "duration_s": 81.6232063472271,
+  "extra": {
+   "grid": [
+    {
+     "bagging_diversity": "triple_lgb_xgb_et",
+     "mean_test_score": 0.814333793676643
+    },
+    {
+     "bagging_diversity": "triple_lgb_xgb_rf",
+     "mean_test_score": 0.8136434772308728
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_2ac03900a142",
+   "parent_candidate": "expansion_11d9504e31b9_variant_2",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8200115008625647,
+    0.8073605520414031,
+    0.81196089706728,
+    0.8256616800920599,
+    0.806674338319908
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_26",
+  "parent": "pipeline_25",
+  "description": "Change: Adopt the `NumAmenitiesSpent` feature from reference `expansion_246ebbac5eda_variant_1` into the parent's feature pipeline while removing the noisy `GroupIdNum`. In the features block, compute `num_amenities_spent = has_room_service + has_food_court + has_shopping_mall + has_spa + has_vr_deck` (ranging from 0.0 to 5.0). In the model block, test via a named `choose_from` grid (`amenity_count_routing`) two routing schemes: (1) `gam_and_trees`, adding `NumAmenitiesSpent` to continuous columns for all three models (Spline GAM, LightGBM, and XGBoost), and (2) `trees_only`, feeding `NumAmenitiesSpent` exclusively to the gradient boosting trees.\n\nWhy parent is limited: The parent pipeline (`expansion_aa3a0506c8ca_variant_1`, score 0.81376, std 0.00711) dropped performance from its ancestor (`expansion_fb23186268c0_variant_2`, score 0.81525). Root cause: Injecting `GroupIdNum` treated the arbitrary sequential booking manifest index (0 to 9280) as a continuous spatial coordinate, causing decision tree splits to overfit to localized manifest clusters that do not generalize out-of-fold. Meanwhile, the parent has five separate binary flags (`has_room_service`, etc.) but lacks a unified measure of luxury amenity breadth and mobility.\n\nMechanism: `NumAmenitiesSpent` represents passenger behavioral diversity and physical ship movement across commercial decks. For tree models, it provides an immediate monotonic split axis separating confined or dormant passengers (count 0) from highly mobile passengers frequenting multiple decks (count 3-5), bypassing the need for 5 deep sequential splits. For the spline GAM, it presents a compact ordinal integer scale with smooth basis-spline knot activations.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.814333793676643,
+  "duration_s": 152.3767829257995,
+  "extra": {
+   "grid": [
+    {
+     "amenity_count_routing": "gam_and_trees",
+     "mean_test_score": 0.814333793676643
+    },
+    {
+     "amenity_count_routing": "trees_only",
+     "mean_test_score": 0.8142189835699127
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_8e7654bed66a",
+   "parent_candidate": "expansion_aa3a0506c8ca_variant_1",
+   "direction": "auto: fuse. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8200115008625647,
+    0.8062104657849338,
+    0.8131109833237493,
+    0.8273878020713463,
+    0.8049482163406214
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_12",
+  "parent": "pipeline_11",
+  "description": "Change: In the features block, refine spending trade-offs, add longitudinal cabin partitioning, and eliminate high-cardinality string noise: (1) Replace skewed `ServiceToLeisureRatio` with `LogServiceLeisureDiff` (`log_service_spend - log_leisure_spend`), providing a symmetric, zero-centered representation of amenity preference, and add `AvgSpendPerAmenity` (`total_spend / (num_amenities_spent + 1.0)`) and `SpendPerAge` (`log_total_spend / (age_filled.clip(lower=1.0) + 1.0)`); (2) Introduce numeric longitudinal sector `CabinRegion` (`(cabin_num // 200).astype('float64')`) to partition ship damage zones without string concatenation; (3) Drop the raw `GroupId` string column while retaining continuous monotonic `GroupIdNum` (`group_id.astype('float64')`) and `GroupNum`. In the model block, evaluate ensemble diversity by comparing the dual ensemble (`LGBMClassifier` + `XGBClassifier`) against a triple ensemble incorporating `HistGradientBoostingClassifier(max_iter=500, learning_rate=0.03, max_leaf_nodes=31, random_state=42)` in a named `choose_from` grid.\n\nWhy parent is limited: The pipeline trajectory has plateaued at 0.81468 across multiple expansions (0.81456 -> 0.81468 -> 0.80916 -> 0.81468 -> 0.81318), failing to break past fold variance (fold 4 drops to 0.80898 vs fold 3 at 0.82624). Root causes: (1) `ServiceToLeisureRatio` has extreme positive tail skew (>10,000 for pure service spenders), forcing deep, unstable tree splits; (2) `CabinNum` is an unnormalized continuous coordinate conflating physical positions across decks of vastly different lengths (Deck A has ~107 cabins vs Deck F with ~1,900); (3) Retaining raw `GroupId` strings forces `TableVectorizer` to fit high-cardinality min-hash encoders on over 6,200 arbitrary tokens, injecting noise into tree inputs; (4) Relying exclusively on two correlated tree estimators (LightGBM and XGBoost) limits voting diversity on borderline validation rows.\n\nMechanism: `LogServiceLeisureDiff` provides a well-conditioned, bounded trade-off feature that allows shallow splits on passenger amenity behavior. `CabinRegion` provides discrete longitudinal damage localization across decks without string formatting bugs. Dropping raw `GroupId` strings cleans the vectorized feature space of spurious min-hash dimensions while `GroupIdNum` preserves monotonic reservation order. Adding `HistGradientBoostingClassifier` introduces distinct histogram binning and missing-value split routing, decorrelating ensemble prediction errors and stabilizing accuracy across folds.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8142191820888293,
+  "duration_s": 53.74026893544942,
+  "extra": {
+   "grid": [
+    {
+     "ensemble_diversity": "triple_lgb_xgb_hgb",
+     "mean_test_score": 0.8142191820888293
+    },
+    {
+     "ensemble_diversity": "dual_lgb_xgb",
+     "mean_test_score": 0.8142186527050518
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_11d9504e31b9",
+   "parent_candidate": "expansion_2f8f41dbaafe_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8223116733755031,
+    0.8073605520414031,
+    0.8056354226566993,
+    0.8245109321058688,
+    0.8112773302646721
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_27",
+  "parent": "pipeline_26",
+  "description": "Change: In the model block, expand the ensemble paradigm from dual-family (Spline GAM + Gradient Boosted Trees) to a tri-family heterogeneous ensemble by introducing a Bagged Decision Forest (`RandomForestClassifier(n_estimators=250, max_depth=12, min_samples_split=5, random_state=42, n_jobs=8)`). Wrap the Random Forest in a pipeline with `TableVectorizer` matching the GBDT estimators. In a named `choose_from` grid (`ensemble_composition`), evaluate two weighting schemes: `quad_heterogeneous` (weights [1, 2, 2, 2] for GAM, LightGBM, XGBoost, and RF) and `balanced_diversity` (weights [1, 2, 2, 1]).\n\nWhy parent is limited: The branch has stagnated across 7 attempts since reaching its best score of 0.81560 in `expansion_3e685ab931dd_variant_2`. The trajectory reveals that the only major breakthrough occurred when diversifying model families (jumping from GAM 0.8020 to the GAM+GBDT ensemble 0.81560, +0.0136), whereas subsequent incremental feature routing experiments (`expansion_aa3a0506c8ca` at 0.81376, `expansion_8e7654bed66a` at 0.81433) plateaued below the branch best. Root cause: LightGBM and XGBoost are both gradient boosting algorithms minimizing log-loss sequentially via histogram-based decision trees. Because they share the same iterative residual-fitting inductive bias, their prediction errors and boundary uncertainties on borderline validation samples are highly correlated. Soft-voting between two gradient boosters and a single linear GAM lacks independent variance reduction on complex interactions.\n\nMechanism: Bagged Decision Trees (`RandomForestClassifier`) operate on an orthogonal statistical learning principle to gradient boosting: rather than sequentially minimizing bias on residuals, random forests construct unconstrained deep trees across bootstrap samples and random feature subspaces, reducing variance through decorrelated tree averaging. Adding a bagged forest to the ensemble injects true non-boosting tree diversity, stabilizing class probabilities in dense interaction spaces and smoothing out GBDT edge-case overconfidence without sacrificing the regularizing calibration of the Spline GAM.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8141035117334606,
+  "duration_s": 186.96495314035565,
+  "extra": {
+   "grid": [
+    {
+     "ensemble_composition": "balanced_diversity",
+     "mean_test_score": 0.8141035117334606
+    },
+    {
+     "ensemble_composition": "quad_heterogeneous",
+     "mean_test_score": 0.8129531607851026
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_9e15f90eb4a2",
+   "parent_candidate": "expansion_8e7654bed66a_variant_1",
+   "direction": "auto: evolve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.821161587119034,
+    0.8067855089131685,
+    0.8125359401955147,
+    0.8233601841196778,
+    0.806674338319908
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_25",
+  "parent": "pipeline_24",
+  "description": "Change: Adopt the continuous group coordinate representation `GroupIdNum` (`group_id.astype('float64')`) from reference `expansion_2f8f41dbaafe_variant_1` into the parent's feature pipeline. In the features block, extract `group_id = X['PassengerId'].str.split('_').str[0]` and cast it to float64 (`GroupIdNum`). In the model block, evaluate via a named choose_from grid (`group_coord_routing`) two natural integration variants: (1) `trees_only`, where `GroupIdNum` is fed exclusively to the tree-based learners (LightGBM and XGBoost) to protect the spline GAM from overfitting knot interpolations on manifest indices, and (2) `trees_and_gam`, where `GroupIdNum` is added to `cont_cols_base` across all three constituent models.\n\nWhy parent is limited: The parent pipeline (`expansion_fb23186268c0_variant_2`, score 0.81525, std 0.00605; plateaued from `expansion_3e685ab931dd_variant_2`, score 0.81560) captures party size (`GroupSize`) and individual passenger offset within group (`GroupNum`), but completely discards the macro-level group identifier `gggg`. Root cause: Passenger IDs were assigned sequentially during booking and embarkation; passengers in adjacent group ID blocks shared contiguous cabin clusters, embarkation gates, and common physical decks. Without `GroupIdNum`, neither LightGBM nor XGBoost can partition contiguous clusters of passenger reservations, missing spatial-temporal cohort autocorrelation.\n\nMechanism: `GroupIdNum` provides an explicit monotonic coordinate axis across passenger reservations. For LightGBM and XGBoost, this allows decision trees to isolate contiguous reservation blocks through axis-aligned thresholds without requiring high-cardinality categorical tokenization. Testing `trees_only` versus `trees_and_gam` prevents over-parameterization of the cubic B-spline knots while maximizing the decision trees' spatial partitioning power.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8137586182024641,
+  "duration_s": 159.41343612968922,
+  "extra": {
+   "grid": [
+    {
+     "group_coord_routing": "trees_only",
+     "mean_test_score": 0.8137586182024641
+    },
+    {
+     "group_coord_routing": "trees_and_gam",
+     "mean_test_score": 0.8136440066146502
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_aa3a0506c8ca",
+   "parent_candidate": "expansion_fb23186268c0_variant_2",
+   "direction": "auto: fuse. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8205865439907993,
+    0.8050603795284647,
+    0.81196089706728,
+    0.8233601841196778,
+    0.807825086306099
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_21",
+  "parent": "pipeline_20",
+  "description": "Change: In the features block, resolve missing values and capture party dynamics through global manifest relations:\n1. Extract `Surname` from `Name` across train and test manifests to derive `FamilySize` (surname frequency count) and `IsFamilyAlone` (`FamilySize == 1.0`).\n2. Group companion imputation: passengers travelling under the same 4-digit `group_id` (`gggg`) virtually always share departure planet and cabin location. Impute missing `HomePlanet`, `Deck`, and `Side` using non-null companion values within the same `group_id` before falling back to deck-level heuristics.\n3. In a named `choose_from` grid (`feature_set`), evaluate two feature variations:\n   - `group_and_family`: social group metrics (`GroupSize`, `IsAlone`, `FamilySize`, `IsFamilyAlone`) with group-propagated `HomePlanet`, `Deck`, and `Side`.\n   - `full_with_ratios`: `group_and_family` plus continuous expenditure composition metrics (`SpendPerAge = TotalSpend / (Age + 1)`, `ServiceRatio = ServiceSpend / (TotalSpend + 1)`, and `LeisureRatio = LeisureSpend / (TotalSpend + 1)`).\n\nWhy parent is limited: The parent pipeline (`expansion_8bc081c33da1_variant_1`, score 0.81468, std 0.00779) relies on incomplete feature engineering that leaves over 200 `HomePlanet` and `Cabin` entries as missing unknown categories. In historical experiment `expansion_246ebbac5eda_variant_1`, surname-based family sizing provided a notable signal boost (reaching 0.81468 with just standalone trees). Currently, the stacked ensemble models each passenger in near-isolation, missing known family party sizes and throwing away deterministic group-mate origin and cabin correspondences.\n\nMechanism: Relational companion propagation recovers ground-truth `HomePlanet` for ~90% of missing cases and restores missing `Deck`/`Side` from cabinmates without label leakage. Surnames capture cross-group extended families who share socioeconomic and survival likelihoods. The relative spending ratios provide scale-invariant spending preference signals that help the Spline GAM fit smooth utility curves across age brackets.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8136424846362902,
+  "duration_s": 452.13311564549804,
+  "extra": {
+   "grid": [
+    {
+     "feature_set": "group_and_family",
+     "mean_test_score": 0.8136424846362902
+    },
+    {
+     "feature_set": "full_with_ratios",
+     "mean_test_score": 0.8131828471715355
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_224cdd20eef9",
+   "parent_candidate": "expansion_8bc081c33da1_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8205865439907993,
+    0.80448533640023,
+    0.8217366302472685,
+    0.8153049482163406,
+    0.8060989643268124
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_22",
+  "parent": "pipeline_21",
+  "description": "Change: In the model block, replace StackingClassifier with soft probability averaging via `VotingClassifier(voting='soft')` combining the parent's three diverse base estimators: (1) Spline GAM (SplineTransformer + LogisticRegression), (2) LightGBMClassifier, and (3) XGBClassifier. In a named `choose_from` grid (`ensemble_weights`), evaluate three weighting schemes: tree-emphasized `[1, 2, 2]`, equal weights `[1, 1, 1]`, and tree-dominant `[1, 3, 3]`.\n\nWhy parent is limited: The parent pipeline (`expansion_224cdd20eef9_variant_1`, score 0.81364, std 0.00717) adopted `StackingClassifier` from `expansion_8bc081c33da1_variant_1` (score 0.81468), which performs worse than the global leader `expansion_3e685ab931dd_variant_2` (score 0.81560, std 0.00549) that used soft voting. Root cause: `StackingClassifier` relies on internal 5-fold cross-validation, forcing each base learner to fit on only 64% of the dataset (80% of the 80% training fold) during meta-feature generation. For gradient boosting trees on 8.6k samples, this substantial sample shrinkage impairs partition stability and produces noisy out-of-fold probability vectors. Furthermore, LightGBM and XGBoost probability outputs are highly collinear (Pearson r > 0.95); fitting an unconstrained meta-logistic regression on collinear probabilities leads to erratic coefficients that downweight one tree model rather than synergizing them.\n\nMechanism: Soft probability voting (`VotingClassifier(voting='soft')`) allows all three diverse estimators to be trained on the complete 100% training split of each outer CV fold, maximizing base model accuracy and calibration. Static convex combination acts as regularized variance shrinkage across the smooth continuous posteriors of the Spline GAM and the non-linear high-order partitions of LightGBM and XGBoost, eliminating meta-overfitting while fully leveraging the parent's companion-imputed group and family features.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8134131952876903,
+  "duration_s": 142.71568726096302,
+  "extra": {
+   "grid": [
+    {
+     "ensemble_weights": "tree_emphasized",
+     "mean_test_score": 0.8134131952876903
+    },
+    {
+     "ensemble_weights": "tree_dominant",
+     "mean_test_score": 0.8128380198135113
+    },
+    {
+     "ensemble_weights": "equal",
+     "mean_test_score": 0.8113427753341569
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_9c248db9fb18",
+   "parent_candidate": "expansion_224cdd20eef9_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8200115008625647,
+    0.8016101207590569,
+    0.8177113283496262,
+    0.8199079401611047,
+    0.807825086306099
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_23",
+  "parent": "pipeline_22",
+  "description": "Change: In the model block, introduce a regularized Multi-Layer Perceptron neural network (`MLPClassifier` with hidden layers `(128, 64)`, ReLU activations, L2 regularization `alpha=0.01`, and early stopping) as an independent model family within the soft-voting ensemble (`VotingClassifier(voting='soft')`). In a named `choose_from` grid (`ensemble_architecture`), evaluate three configurations: (1) `quad_blend` with weights [1, 1, 2, 2] across GAM, MLP, LightGBM, and XGBoost; (2) `tripartite` with weights [1, 1, 2] across the three structurally distinct families (GAM, MLP, LightGBM); and (3) `equal_quad` with equal weighting [1, 1, 1, 1].\n\nWhy parent is limited: The parent pipeline (`expansion_9c248db9fb18_variant_1`, score 0.81341, std 0.00741) and the last three consecutive attempts (`expansion_8bc081c33da1` at 0.81468, `expansion_224cdd20eef9` at 0.81364, and `expansion_9c248db9fb18` at 0.81341) have plateaued below the branch best (`expansion_3e685ab931dd_variant_2`, score 0.81560, std 0.00549). Root cause: The existing ensemble's tree component is heavily dominant (combined tree weight of 4 out of 5), yet LightGBM and XGBoost are both gradient boosted decision trees that share identical axis-aligned recursive step-partition inductive biases. Their out-of-fold prediction errors are highly correlated, providing little true regularizing diversity against tree over-partitioning on borderline samples. Meanwhile, the GAM estimator is purely univariate additive and cannot capture joint non-linear representations. The ensemble fundamentally lacks a deep, continuous representation learner.\n\nMechanism: A neural network (`MLPClassifier`) operates in continuous latent space, projecting normalized continuous inputs and one-hot categorical features through distributed hidden layers. Unlike trees (which construct rigid orthogonal step boundaries) and GAMs (which sum isolated 1D spline terms), an MLP learns smooth, multi-dimensional hyperplane boundaries and joint interaction manifolds. Averaging the probabilistic posteriors of an MLP with tree ensembles and spline GAMs injects genuine orthogonal error variance, smoothing edge decisions and breaking the branch's performance plateau.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8122625134744714,
+  "duration_s": 243.6904718419537,
+  "extra": {
+   "grid": [
+    {
+     "ensemble_architecture": "quad_blend",
+     "mean_test_score": 0.8122625134744714
+    },
+    {
+     "ensemble_architecture": "tripartite",
+     "mean_test_score": 0.8112271049787882
+    },
+    {
+     "ensemble_architecture": "equal_quad",
+     "mean_test_score": 0.8096167195278425
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_f0d7a2ef7fee",
+   "parent_candidate": "expansion_9c248db9fb18_variant_1",
+   "direction": "auto: evolve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8171362852213916,
+    0.8039102932719954,
+    0.8177113283496262,
+    0.8193325661680092,
+    0.8032220943613348
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_07",
+  "parent": "pipeline_06",
+  "description": "Change: In the features block, compute domain-aligned amenity spending decomposition and relative expenditure ratios: aggregate service spending (RoomService + Spa + VRDeck) and leisure spending (FoodCourt + ShoppingMall), apply np.log1p transforms to both aggregates, calculate normalized expenditure fractions (PctRoomService, PctFoodCourt, PctShoppingMall, PctSpa, PctVRDeck, PctService, PctLeisure relative to TotalSpend + 1.0), and add an IsChild demographic indicator (Age <= 12).\n\nWhy parent is limited: The parent dual-tree ensemble achieved 0.81088 (std 0.0074), slightly behind standalone LightGBM's 0.81169, with fold 4 dropping to 0.79804. The parent pipeline only provides individual log-spending values and TotalSpend. In the Spaceship Titanic domain, transport probability is strongly differentiated by expenditure category: RoomService, Spa, and VRDeck expenditures heavily correlate with being not transported, whereas FoodCourt and ShoppingMall expenditures show neutral-to-positive transport correlation. Because decision trees make axis-aligned orthogonal cuts, calculating relative spending trade-offs across 5 individual continuous dimensions requires deep, sample-hungry split sequences that overfit on noisy training folds.\n\nMechanism: Providing explicit category aggregates and normalized spending ratios directly feeds the primary expenditure trade-offs into the top split levels of LightGBM and XGBoost without consuming tree depth. This reduces model variance on spending boundaries and stabilizes predictions across validation folds.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8116876688651533,
+  "duration_s": 17.210168057121336,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_566808a3af1c",
+   "parent_candidate": "expansion_7b11c09be14a_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8200115008625647,
+    0.8056354226566993,
+    0.8085106382978723,
+    0.8204833141542003,
+    0.8037974683544303
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_01",
+  "parent": null,
+  "description": "Draft an initial end-to-end gradient boosting pipeline using LightGBM with domain-specific feature engineering. The pipeline extracts Cabin components (deck, cabin number, side), PassengerId group structure (group ID, group size), aggregate amenity spending (total spending, zero-spending indicator), and handles categorical variables via categorical encoding. Root cause: as the root node, there is no existing model baseline to benchmark against. Mechanism: LightGBM naturally handles tabular mixtures of numerical and categorical signals and non-linear interactions (e.g. between CryoSleep, Cabin deck/side, and luxury amenities), providing a strong and fast benchmark on classification accuracy.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8116869409624595,
+  "duration_s": 14.216451422311366,
+  "extra": {
+   "grid": [
+    {
+     "estimator_variant": "lgb_lr003_500",
+     "mean_test_score": 0.8116869409624595
+    },
+    {
+     "estimator_variant": "lgb_lr005_300",
+     "mean_test_score": 0.8088109974185922
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_2c8181108922",
+   "parent_candidate": "root",
+   "direction": "auto: draft. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.816561242093157,
+    0.8062104657849338,
+    0.8177113283496262,
+    0.8107019562715765,
+    0.8072497123130035
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_06",
+  "parent": "pipeline_05",
+  "description": "Change: In the model block, remove the TorchTabularResNetClassifier from the VotingClassifier ensemble and replace it with XGBoost (XGBClassifier), comparing a dual gradient boosting ensemble (LightGBM + XGBoost) and a triple ensemble (LightGBM + XGBoost + HistGradientBoostingClassifier) in a named choose_from grid.\n\nRoot cause: The neural network sub-tree has consistently stagnated and lagged behind tree-based models: the standalone Tabular ResNet dropped to 0.78753 (std 0.0142). While ensembling LightGBM with ResNet in parent expansion_295ecf4c72c7 improved the score from 0.78753 to 0.80686, the weighting ablation revealed that ResNet was actively holding the ensemble back: equal weighting (1:1) dropped to 0.80340, whereas standalone LightGBM achieved 0.81169 in expansion_2c8181108922_variant_2. Deep tabular networks lack the orthogonal partitioning capacity needed for the sharp zero-spending thresholds of this dataset, injecting miscalibrated probability noise into the voting ensemble.\n\nMechanism: Replacing the weak neural model with XGBoost creates an ensemble composed exclusively of high-accuracy models that share domain-appropriate tabular inductive biases while maintaining algorithmic diversity. LightGBM partitions features leaf-wise (best-first) with histogram bucketing, whereas XGBoost uses depth-wise tree expansion with column subsampling (colsample_bytree) and L1/L2 leaf regularization. HistGradientBoosting adds an independent scikit-learn tree implementation. Ensembling these complementary tree algorithms averages out variance in individual split locations while preserving sharp amenity spending boundaries.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8108817482369866,
+  "duration_s": 40.865655709058046,
+  "extra": {
+   "grid": [
+    {
+     "ensemble_type": "dual_lgb_xgb",
+     "mean_test_score": 0.8108817482369866
+    },
+    {
+     "ensemble_type": "triple_lgb_xgb_hgb",
+     "mean_test_score": 0.8107670043032285
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_7b11c09be14a",
+   "parent_candidate": "expansion_295ecf4c72c7_variant_2",
+   "direction": "auto: evolve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8177113283496262,
+    0.8096607245543416,
+    0.8102357676825762,
+    0.8187571921749137,
+    0.7980437284234753
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_10",
+  "parent": "pipeline_09",
+  "description": "Change: In the features block, remove the raw high-cardinality `GroupId` string column, and introduce well-regularized social structure, spatial partitioning, and itinerary interactions:\n1. Social and family party structure: Compute `GroupSize` (frequency count of 4-digit group IDs within the split) and `IsAlone` (`GroupSize == 1.0`). Extract passenger surname from `Name` to compute `FamilySize` (surname frequency count) and `IsFamilyAlone` (`FamilySize == 1.0`).\n2. Drop `GroupId`: remove the 4-digit string identifier from the feature table so `TableVectorizer` no longer spends capacity fitting high-cardinality embeddings on arbitrary group IDs.\n3. Physical longitudinal ship partitioning: Compute `CabinRegion` (`CabinNum // 300`) and composite sector `DeckRegion` (`Deck + '_' + CabinRegion`) to localize physical sections along the ship's decks.\n4. Route interaction: Compute `Route` (`HomePlanet + '_' + Destination`) to capture travel itineraries and passenger demographic stratification.\n\nWhy parent is limited: In the parent pipeline (`expansion_246ebbac5eda_variant_1`, score 0.81468), `GroupId` was retained as a raw string (>6,200 unique values in 8,693 rows), forcing `TableVectorizer` to generate high-cardinality representations on arbitrary group numbers that cannot generalize to unseen test groups. Concurrently, while the parent description intended to compute `GroupSize` and `FamilySize`, they were omitted from the final `features.assign()`. Moreover, cabin localization remained purely coordinate-based without longitudinal zonal partitioning (`DeckRegion`), and the origin-destination itinerary was unrepresented.\n\nMechanism: Dropping raw `GroupId` prevents decision trees and vectorizers from overfitting on arbitrary group tokens. Continuous `GroupSize` and `FamilySize` scalars provide invariant group-dynamics signals that directly distinguish solo travelers from families. `DeckRegion` captures contiguous damage sectors from the spacetime anomaly across decks, while `Route` isolates distinct passenger classes and survival likelihoods.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.809157809965782,
+  "duration_s": 28.095807442441583,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_7e8b3ae46375",
+   "parent_candidate": "expansion_246ebbac5eda_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8148361127084531,
+    0.7987349051178838,
+    0.8050603795284647,
+    0.8222094361334867,
+    0.8049482163406214
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_02",
+  "parent": null,
+  "description": "Draft a tabular deep learning pipeline (PyTorch MLP on GPU) as a distinct model family from the root baseline. Root cause: The existing draft on the leaderboard relies solely on gradient boosted decision trees (LightGBM), which partition feature space with axis-aligned orthogonal splits. Mechanism: A deep neural network processes continuous numerical signals (spending amounts, age) after standardization alongside learnable dense embeddings for categorical inputs (Cabin deck/side, HomePlanet, Destination, CryoSleep). Optimizing binary cross-entropy with AdamW on GPU learns smooth, distributed representations across passenger attributes, establishing a complementary model family baseline necessary for family comparison and future ensembling.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8069702638514921,
+  "duration_s": 127.81073094252497,
+  "extra": {
+   "grid": [
+    {
+     "mlp_config": "mlp_h128_l3",
+     "mean_test_score": 0.8069702638514921
+    },
+    {
+     "mlp_config": "mlp_h256_l2",
+     "mean_test_score": 0.8013339147731822
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_ef35b912c334",
+   "parent_candidate": "root",
+   "direction": "auto: draft. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8148361127084531,
+    0.8033352501437608,
+    0.8102357676825762,
+    0.8181818181818182,
+    0.7882623705408516
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_05",
+  "parent": "pipeline_04",
+  "description": "Change: In the model block, replace the standalone TorchTabularResNetClassifier with a multi-family soft-voting ensemble (VotingClassifier) combining LightGBM (LGBMClassifier) with the Tabular ResNet, evaluating two weighting variants (equal weighting 1:1 vs GBDT-heavy weighting 2:1) in a named choose_from grid.\n\nRoot cause: The neural network branch has entered a clear plateau and regression across successive children: starting at 0.80697 (expansion_ef35b912c334_variant_1), dropping to 0.79351 in expansion_51daba20dc65_variant_1, and falling further to 0.78753 (std 0.0142, with folds 2 and 4 at 0.77746 and 0.77215) in parent expansion_cc8d2e249115_variant_1. Standalone deep neural networks struggle to model the sharp, axis-aligned decision boundaries inherent in tabular amenity thresholds (e.g. zero vs positive spending, CryoSleep interactions) without overfitting, leading to high validation variance. Conversely, gradient boosted decision trees (LightGBM in expansion_2c8181108922_variant_2, scoring 0.81169) excel at orthogonal tabular splits but yield piecewise constant step probabilities.\n\nMechanism: Combining these fundamentally complementary model families\u2014gradient boosted trees (orthogonal partitionings) and deep residual neural networks (smooth non-linear manifolds)\u2014via soft probability voting mitigates family-specific inductive biases, dampens fold variance, and leverages LightGBM's superior tabular partition accuracy while retaining the neural network's smooth calibration.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8068557184366503,
+  "duration_s": 207.1788782281801,
+  "extra": {
+   "grid": [
+    {
+     "ensemble_weights": "gbdt_heavy_2_1",
+     "mean_test_score": 0.8068557184366503
+    },
+    {
+     "ensemble_weights": "equal_1_1",
+     "mean_test_score": 0.8034051949753538
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_295ecf4c72c7",
+   "parent_candidate": "expansion_cc8d2e249115_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8125359401955147,
+    0.8021851638872916,
+    0.8090856814261069,
+    0.8135788262370541,
+    0.7968929804372842
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_17",
+  "parent": "pipeline_16",
+  "description": "Change: In the features/preprocessing block, decouple continuous and binary numeric features in the preprocessing pipeline: (1) Route the 9 true continuous variables (`Age`, `CabinNum`, `GroupNum`, `LogTotalSpend`, `LogRoomService`, `LogFoodCourt`, `LogShoppingMall`, `LogSpa`, `LogVRDeck`) through `SimpleImputer(strategy='median')` -> `SplineTransformer(degree=3, include_bias=False)` -> `StandardScaler()`; (2) Route the 6 binary indicators (`IsZeroSpend`, `HasRoomService`, `HasFoodCourt`, `HasShoppingMall`, `HasSpa`, `HasVRDeck`) through `SimpleImputer(strategy='most_frequent')` -> `StandardScaler()`, completely bypassing the spline transformation; (3) Drop redundant unlogged `TotalSpend` from spline inputs to prevent multicollinear basis inflation; (4) In the pipeline configuration, evaluate spline knot density for continuous features across `n_knots=4`, `n_knots=6`, and `n_knots=8` in a named `choose_from` grid (`spline_knots`).\n\nWhy parent is limited: Parent `expansion_ca817ed141c6_variant_2` (score 0.79972, std 0.00886) achieved a ~1.4% gain over linear baseline by introducing B-splines, but suffers from severe design matrix degeneracy: `SplineTransformer` was applied indiscriminately to all 16 numeric columns, including 6 binary indicator flags. Fitting cubic B-splines over binary {0, 1} inputs generates 7 collinear basis functions per flag (42 degenerate columns total), severely polluting the feature space and diluting L2 regularization across spurious dimensions. In addition, feeding both raw `TotalSpend` and `LogTotalSpend` into cubic splines causes redundant multicollinearity.\n\nMechanism: Restricting `SplineTransformer` exclusively to continuous physical and monetary variables eliminates dozens of redundant, ill-conditioned basis columns while allowing binary indicators to act as clean linear intercepts. Sweeping `n_knots` across 4, 6, and 8 systematically tests the bias-variance trade-off for modeling localized hull damage zones along `CabinNum` and age-dependent passenger vulnerabilities.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8022544469891628,
+  "duration_s": 111.10379589535296,
+  "extra": {
+   "grid": [
+    {
+     "spline_knots": "knots8",
+     "mean_test_score": 0.8022544469891628
+    },
+    {
+     "spline_knots": "knots6",
+     "mean_test_score": 0.8000687537180939
+    },
+    {
+     "spline_knots": "knots4",
+     "mean_test_score": 0.7988029309332838
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_c6cbc073a6f2",
+   "parent_candidate": "expansion_ca817ed141c6_variant_2",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8010350776308223,
+    0.79700977573318,
+    0.8108108108108109,
+    0.812428078250863,
+    0.7899884925201381
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_18",
+  "parent": "pipeline_17",
+  "description": "Change: In the features block, incorporate domain-driven structural features and deterministic imputation into the B-spline GAM pipeline: (1) Impute missing HomePlanet deterministically using ship layout rules ('Europa' for decks A, B, C, T; 'Earth' for deck G); (2) Add passenger social structure features GroupSize (continuous) and IsAlone (binary flag); (3) Add spending trade-off feature LogServiceLeisureDiff = log1p(RoomService + Spa + VRDeck) - log1p(FoodCourt + ShoppingMall) to continuous spline features. In the model block, evaluate LogisticRegression regularization parameter C across [0.5, 1.0, 2.0] in a named choose_from grid (`reg_c`).\n\nWhy parent is limited: Parent `expansion_c6cbc073a6f2_variant_3` achieved 0.80225 (std 0.00844) by properly decoupling continuous and binary spline inputs, demonstrating the viability of the GAM approach. However, it remains constrained by three domain oversights: (1) 2.3% of passengers have missing HomePlanet; using standard mode imputation incorrectly assigns Europa passengers residing on decks A, B, C, and T to 'Earth', distorting linear origin weights; (2) PassengerId is only parsed for within-group sequence number (GroupNum), omitting whether a passenger is traveling alone or in a party (GroupSize), which strongly influences passenger location and survival probability; (3) Amenity expenditures are modeled as separate dimensions without an explicit polarity feature contrasting private isolation amenities against communal amenities; (4) The parent used fixed C=1.0 without optimizing regularization over the expanded spline feature space.\n\nMechanism: Deterministic HomePlanet imputation correctly restores true planetary origin for over 70% of missing cases using deterministic spaceship deck constraints, eliminating spurious categorical noise. GroupSize and IsAlone provide essential group survival dynamics that linear models can exploit cleanly. LogServiceLeisureDiff provides a zero-centered, well-conditioned continuous gradient separating quiet-cabin passengers from active communal spenders. Sweeping C across [0.5, 1.0, 2.0] identifies the optimal L2 penalty to prevent spline overfitting while maximizing predictive margin.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8020250914675907,
+  "duration_s": 101.79133044183254,
+  "extra": {
+   "grid": [
+    {
+     "reg_c": "c0_5",
+     "mean_test_score": 0.8020250914675907
+    },
+    {
+     "reg_c": "c2_0",
+     "mean_test_score": 0.8020247606027299
+    },
+    {
+     "reg_c": "c1_0",
+     "mean_test_score": 0.8017948756973805
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_51251f25b8c5",
+   "parent_candidate": "expansion_c6cbc073a6f2_variant_3",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.7975848188614146,
+    0.7941345600920069,
+    0.8102357676825762,
+    0.8153049482163406,
+    0.7928653624856157
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_16",
+  "parent": "pipeline_15",
+  "description": "Change: In the features/preprocessing block, introduce non-linear B-spline basis expansion to the numerical transformation pipeline: replace the purely linear numerical pipeline with `Pipeline([('imputer', SimpleImputer(strategy='median')), ('spline', SplineTransformer(n_knots=5, degree=3, include_bias=False)), ('scaler', StandardScaler())])`. In the model block, evaluate regularization parameter C across an expanded spectrum (`C=0.5`, `C=1.0`, `C=2.0`) in a named `choose_from` grid (`reg_c`).\n\nWhy parent is limited: The parent pipeline (`expansion_ceac19dbf271_variant_3`, score 0.78534, std 0.01053) gained over 1.1% accuracy from domain interaction features (improving from 0.77407) and preferred the least regularized C=1.0 configuration. However, it still lags tree models (0.81468) by ~2.9% accuracy. The fundamental root cause is model rigidity: the parent forces strictly monotonic, additive linear relationships ($w_i x_i$) on all 16 continuous numeric inputs. Specifically: (1) Passenger age has a strongly non-monotonic, U-shaped relationship with transport odds\u2014infants and toddlers (ages 0-4) have very high transport rates (>65%), which drop sharply in adolescence (~45%) before stabilizing in adulthood; a linear weight `w * Age` is forced to compromise on a flat or inaccurate single slope across the entire lifespan; (2) `CabinNum` spans 0 to ~1900 along the spaceship hull, where spatial anomalies and hull breaches are localized in specific cabin intervals rather than following a continuous gradient from bow to stern.\n\nMechanism: Cubic B-spline transformation (`SplineTransformer(n_knots=5, degree=3)`) converts each continuous numerical coordinate into smooth, piece-wise polynomial basis functions. This transforms the linear classifier into a Generalized Additive Model (GAM), enabling `LogisticRegression` to fit flexible, non-monotonic response functions (such as localized hull damage zones along `CabinNum` and non-linear child survival patterns across `Age`) while preserving the convexity, stability, and speed of regularized linear estimation.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.7997232646303478,
+  "duration_s": 129.26847577374429,
+  "extra": {
+   "grid": [
+    {
+     "reg_c": "c10",
+     "mean_test_score": 0.7997232646303478
+    },
+    {
+     "reg_c": "c20",
+     "mean_test_score": 0.7996081898317287
+    },
+    {
+     "reg_c": "c05",
+     "mean_test_score": 0.7990332128764663
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_ca817ed141c6",
+   "parent_candidate": "expansion_ceac19dbf271_variant_3",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8021851638872916,
+    0.7952846463484762,
+    0.8073605520414031,
+    0.80897583429229,
+    0.7848101265822784
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_03",
+  "parent": "pipeline_02",
+  "description": "Log1p transform all continuous amenity spending features and TotalSpend in the features block. Root cause: In parent expansion_ef35b912c334_variant_1 (score 0.80697, lagging LightGBM's 0.81169), the luxury spending features have extreme positive skew (e.g. RoomService max is 14,327 vs mean 224; FoodCourt max is 29,813 vs mean 458). Passing raw spending amounts into StandardScaler causes rare extreme outliers to inflate the variance, compressing >95% of passengers with modest or zero expenditure into a very narrow input range near -0.2. The MLP's linear layers and ReLUs lose gradient sensitivity and discriminative resolution over typical spending levels. Mechanism: Applying np.log1p compresses the exponential dynamic range smoothly, producing a well-conditioned distribution where standardized values spread evenly across the dynamic range. This stabilizes MLP gradient propagation and allows the neural network to learn clean decision boundaries on passenger expenditure patterns.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.7935115415589427,
+  "duration_s": 76.38065017014742,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_51daba20dc65",
+   "parent_candidate": "expansion_ef35b912c334_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.8090856814261069,
+    0.7814836112708453,
+    0.7941345600920069,
+    0.8014959723820483,
+    0.7813578826237054
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_04",
+  "parent": "pipeline_03",
+  "description": "Replace the plain sequential feed-forward MLP in the model block with a Tabular ResNet (TorchTabularResNetClassifier) utilizing residual skip connections and a CosineAnnealingLR learning rate scheduler, comparing 2-block and 3-block configurations in a named choose_from grid.\n\nRoot cause: In parent expansion_51daba20dc65_variant_1, the score dropped severely from 0.80697 to 0.79351 (std 0.0109), with folds 1 and 4 crashing to 0.78148 and 0.78135. The plain 3-layer sequential MLP (Linear -> BatchNorm -> ReLU -> Dropout) lacks identity paths, causing gradient attenuation and representational degradation across dense transformations on tabular features. Additionally, training with a fixed learning rate of 0.001 under AdamW for 35 epochs without decay causes late-stage weight oscillation and overfitting on training folds, resulting in high fold variance and poor generalization.\n\nMechanism: Residual skip connections (x + f(x)) create direct gradient highways through the network, allowing the model to preserve low-level tabular signals while learning non-linear feature interactions without degradation. Adding CosineAnnealingLR smoothly anneals the learning rate from 0.001 down to 1e-5 over the 35 epochs, allowing rapid initial parameter discovery followed by fine convergence into flat, robust minima. This stabilizes training dynamics across folds and improves classification accuracy.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.7875291740091094,
+  "duration_s": 212.5888400087133,
+  "extra": {
+   "grid": [
+    {
+     "resnet_config": "resnet_2blocks",
+     "mean_test_score": 0.7875291740091094
+    },
+    {
+     "resnet_config": "resnet_3blocks",
+     "mean_test_score": 0.7848839756192302
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_cc8d2e249115",
+   "parent_candidate": "expansion_51daba20dc65_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.81196089706728,
+    0.78205865439908,
+    0.777458309373203,
+    0.7940161104718066,
+    0.7721518987341772
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_15",
+  "parent": "pipeline_14",
+  "description": "Change: In the features block, enrich the feature representation for linear classification with key domain interactions and discrete boundary indicators: (1) Deterministic CryoSleep imputation: resolve missing CryoSleep as 'False' whenever TotalSpend > 0; (2) Spatial quadrant interaction: add `DeckSide` (combining Deck and Side, e.g. 'F_S') so the linear model can fit quadrant-specific risk coefficients; (3) Discrete amenity indicators: add binary spend flags (`HasRoomService`, `HasFoodCourt`, `HasShoppingMall`, `HasSpa`, `HasVRDeck`) to capture the discontinuous jump in transport probability between zero spenders and active spenders; (4) Social structure: add `GroupSize` (frequency count of 4-digit passenger group ID) and `IsAlone` (`GroupSize == 1`). In the model block, evaluate L2 regularization strengths C across an expanded range (C=0.05, C=0.2, C=1.0) in a named `choose_from` grid.\n\nWhy parent is limited: The parent linear model (`expansion_5c8328badaa0_variant_1`) achieved 0.77407 (std 0.01104), lagging gradient-boosted trees (~0.814) by ~4% accuracy. Root causes: (1) Linear models are strictly additive and incapable of learning feature interactions autonomously. Decks and Sides are treated as orthogonal additive factors, completely missing localized hull damage concentrated in specific quadrants (e.g. Deck F Port); (2) Log1p transformations on luxury spending compress the continuous range but cannot capture the discontinuous step-change in odds between spending zero credits and spending positive amounts; (3) Missing CryoSleep values are filled by unconditioned mode imputation, ignoring the hard physical invariant that positive amenity spenders cannot be in cryosleep.\n\nMechanism: `DeckSide` allows the one-hot linear preprocessor to assign distinct additive log-odds weights to specific ship quadrants without requiring polynomial feature explosion. The binary `Has*` amenity flags provide exact step offsets at zero expenditure, allowing the linear model to distinguish non-spenders (often in CryoSleep) from active passengers. Group size features add social unit context, and deterministic CryoSleep imputation removes label noise on the single most influential predictive signal.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.7853436792569569,
+  "duration_s": 20.88083567004651,
+  "extra": {
+   "grid": [
+    {
+     "reg_c": "c10",
+     "mean_test_score": 0.7853436792569569
+    },
+    {
+     "reg_c": "c02",
+     "mean_test_score": 0.7843085354531626
+    },
+    {
+     "reg_c": "c005",
+     "mean_test_score": 0.783618549872253
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_ceac19dbf271",
+   "parent_candidate": "expansion_5c8328badaa0_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.7975848188614146,
+    0.777458309373203,
+    0.7883841288096607,
+    0.7940161104718066,
+    0.7692750287686997
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_14",
+  "parent": null,
+  "description": "Draft an end-to-end regularized linear classification pipeline (LogisticRegression) as a distinct model family from root.\n\nChange: In the features block, extract domain features including Cabin subcomponents (Deck, Num, Side), PassengerId within-group sequence (GroupNum), luxury amenity expenditure aggregates (TotalSpend, IsZeroSpend), and log1p-transformed spending amounts. Apply median imputation and standard scaling to numerical variables, and frequent imputation and one-hot encoding to categorical features (HomePlanet, CryoSleep, Destination, VIP, Deck, Side). In the model block, fit a regularized linear classifier evaluating L2 regularization strengths C=0.1 and C=1.0 in a named choose_from grid.\n\nWhy parent is limited: The existing drafts from root represent gradient boosted decision trees (LightGBM, score ~0.8117) and tabular deep learning (PyTorch MLP, score ~0.8070). The conventions mandate comparing distinct model families from root (gradient boosting, neural networks, linear models) under the locked evaluation before fine-tuning one family. Gradient boosting and neural networks can overfit on noisy interactions in small-to-moderate tabular datasets (8,693 rows), whereas a regularized linear model provides a convex, globally optimal baseline with linear decision boundaries.\n\nMechanism: Continuous standardization and log1p transformation stabilize heavy-tailed spending distributions, while one-hot encoding allows the linear model to learn independent additive risk coefficients for individual decks, destinations, and cryogenic states. The L2 penalty prevents weight explosion on sparse categories, providing a fast, calibrated, and complementary model family benchmark.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.7740701208516991,
+  "duration_s": 11.202584339305758,
+  "extra": {
+   "grid": [
+    {
+     "reg_c": "c_0_1",
+     "mean_test_score": 0.7740701208516991
+    },
+    {
+     "reg_c": "c_1_0",
+     "mean_test_score": 0.7737250949747583
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_5c8328badaa0",
+   "parent_candidate": "root",
+   "direction": "auto: draft. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    0.7929844738355377,
+    0.7630822311673375,
+    0.7745830937320299,
+    0.7767548906789413,
+    0.762945914844649
+   ]
+  }
+ }
+]

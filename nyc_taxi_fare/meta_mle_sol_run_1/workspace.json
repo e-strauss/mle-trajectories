@@ -1,0 +1,501 @@
+{
+  "task": {
+    "description": "# Task\n\nPredict the fare amount (`fare_amount`, in USD, inclusive of tolls) for a taxi ride in New York City given the pickup and dropoff locations, the pickup timestamp and the passenger count.\n\n# Metric\n\nSubmissions are evaluated on the root mean squared error (RMSE) between the predicted and the observed fare amounts. Lower is better.\n\n# Submission format\n\nA CSV with a header row and columns `key`, `fare_amount`: one row per test `key` with the predicted fare, e.g.\n\n```\nkey,fare_amount\n2015-01-27 13:08:24.0000002,11.00\n2015-02-27 13:08:24.0000003,12.05\netc.\n```\n\n# Data files\n\nThe dataset is stored in Google Cloud Storage at:\ngs://mle-trajectories-data/nyc_taxi_fare/input\n\n- `train.csv.gz` - the training set (55,423,856 rows, gzip-compressed CSV), with `fare_amount` as target and `key` as identifier\n- `test.csv` - the test set (9,914 rows); predict `fare_amount` for each `key`\n- `sample_submission.csv` - a sample submission file in the correct format\n\nColumns:\n- `key` - unique string identifying each row (the pickup datetime plus a unique integer)\n- `pickup_datetime` - timestamp of the start of the ride\n- `pickup_longitude`, `pickup_latitude` - pickup coordinates\n- `dropoff_longitude`, `dropoff_latitude` - dropoff coordinates\n- `passenger_count` - number of passengers in the taxi\n- `fare_amount` - (train only) the target, the fare in USD\n\nRead the data directly from GCS using the agent reader's Application Default Credentials (ADC), e.g.\n\n```python\nimport pandas as pd\nroot = \"gs://mle-trajectories-data/nyc_taxi_fare/input\"\ntrain = pd.read_csv(f\"{root}/train.csv.gz\")\ntest = pd.read_csv(f\"{root}/test.csv\")\n```\n",
+    "sources": {
+      "train": "gs://mle-trajectories-data/nyc_taxi_fare/input/train.csv.gz",
+      "test": "gs://mle-trajectories-data/nyc_taxi_fare/input/test.csv",
+      "sample_submission": "gs://mle-trajectories-data/nyc_taxi_fare/input/sample_submission.csv"
+    },
+    "train_source": "train",
+    "target": "fare_amount",
+    "drop_columns": []
+  },
+  "sources": {
+    "train": {
+      "path": "gs://mle-trajectories-data/nyc_taxi_fare/input/train.csv.gz"
+    },
+    "test": {
+      "path": "gs://mle-trajectories-data/nyc_taxi_fare/input/test.csv"
+    },
+    "sample_submission": {
+      "path": "gs://mle-trajectories-data/nyc_taxi_fare/input/sample_submission.csv"
+    }
+  },
+  "budget": {
+    "max_actions": 2000,
+    "max_expansions": 100,
+    "max_explorations": 8,
+    "max_evaluation_setups": 3,
+    "max_requested_explorations": 2,
+    "max_evaluations": 1000,
+    "max_probes": 4,
+    "max_repairs": 2,
+    "execution_timeout": 1800,
+    "max_model_calls": 2000,
+    "max_wall_seconds": 28800
+  },
+  "policy": "draft-greedy",
+  "memory": {
+    "name": "window",
+    "params": {}
+  },
+  "model": "openai/gpt-6.1-sol (reasoning medium)",
+  "config": {
+    "execution": {
+      "cpu_threads": 8,
+      "grid_n_jobs": 1
+    },
+    "hardware": {
+      "memory_gb": 120,
+      "gpus": [
+        "NVIDIA A100-SXM4-80GB"
+      ]
+    },
+    "plans": {
+      "restrict_primitives": false
+    },
+    "prompts": {
+      "default": {
+        "data_volume_study": true
+      }
+    },
+    "memory": {
+      "window": {},
+      "full": {},
+      "aide": {
+        "explorations": 4
+      }
+    },
+    "policy": {
+      "greedy": {},
+      "draft-greedy": {
+        "num_drafts": 5
+      },
+      "mcts": {
+        "exploration": 1.414
+      },
+      "mcgs": {
+        "seed": 42,
+        "exploration": 1.414
+      }
+    },
+    "controller": {
+      "llm": {},
+      "auto": {
+        "time_margin": 1.0
+      }
+    },
+    "models": {
+      "controller": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      },
+      "planner": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      },
+      "writer": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      },
+      "repairer": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      },
+      "interpreter": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      },
+      "summarizer": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      }
+    }
+  },
+  "policy_params": {
+    "num_drafts": 5
+  },
+  "controller": "llm",
+  "controller_params": {},
+  "prompts": {
+    "name": "default",
+    "params": {
+      "data_volume_study": true
+    }
+  },
+  "elapsed_s": 27537.60012330115,
+  "state": "complete",
+  "evaluation": {
+    "components": {
+      "X": "c5c534545c2ed05f2259720e7d923b6c12e880829ba8a44af6194dc4acfc9a0a",
+      "y": "5b6d34af480032848b5033dc52f51d418c9ca1bfdde7674309d19ec48ec9c23d",
+      "cv": "2cef914598be02c09743475dd2bd34b9dd6af8ecf4e5851408b1ce8a4772842c",
+      "scoring": "e79ecd06f9ebfe5de5e6fea08c8427184b38b5ba64e97b3efcce502447a3b4ba",
+      "row_keys": "2be8fc4619cce3d7d3edf66b73b7eddd1f4d3c6cf37d46312087636ea9cb3537"
+    },
+    "boundary_graph": {
+      "roots": {
+        "X": {
+          "node": "7ed1c3eca4641fc6de543cda65813140b2b2d602d7e61dd65b1f0a4a36977bd5"
+        },
+        "y": {
+          "node": "e43dd6fb99761a5ed0966e38eceeb5cbd99d027567ccf1b5d4a1bb693a43f5c9"
+        },
+        "cv": {
+          "splitter": "generated_plan.FixedDateHourSplits",
+          "state": {
+            "mapping": [
+              [
+                "random_state",
+                73191
+              ],
+              [
+                "validation_size",
+                30000
+              ]
+            ]
+          },
+          "methods": {
+            "__init__": "Module(body=[FunctionDef(name='__init__', args=arguments(args=[arg(arg='self'), arg(arg='random_state'), arg(arg='validation_size')], defaults=[Constant(value=73191), Constant(value=30000)]), body=[Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='random_state', ctx=Store())], value=Name(id='random_state', ctx=Load())), Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='validation_size', ctx=Store())], value=Name(id='validation_size', ctx=Load()))])])",
+            "get_n_splits": "Module(body=[FunctionDef(name='get_n_splits', args=arguments(args=[arg(arg='self'), arg(arg='X'), arg(arg='y'), arg(arg='groups')], defaults=[Constant(value=None), Constant(value=None), Constant(value=None)]), body=[Return(value=Constant(value=3))])])",
+            "split": "Module(body=[FunctionDef(name='split', args=arguments(args=[arg(arg='self'), arg(arg='X'), arg(arg='y'), arg(arg='groups')], defaults=[Constant(value=None), Constant(value=None)]), body=[Assign(targets=[Name(id='hours', ctx=Store())], value=Call(func=Attribute(value=Call(func=Attribute(value=Attribute(value=Call(func=Attribute(value=Subscript(value=Name(id='X', ctx=Load()), slice=Constant(value='pickup_datetime'), ctx=Load()), attr='astype', ctx=Load()), args=[Name(id='str', ctx=Load())]), attr='str', ctx=Load()), attr='slice', ctx=Load()), args=[Constant(value=0), Constant(value=13)]), attr='to_numpy', ctx=Load()))), Assign(targets=[Tuple(elts=[Name(id='unique', ctx=Store()), Name(id='inverse', ctx=Store()), Name(id='counts', ctx=Store())], ctx=Store())], value=Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='unique', ctx=Load()), args=[Name(id='hours', ctx=Load())], keywords=[keyword(arg='return_inverse', value=Constant(value=True)), keyword(arg='return_counts', value=Constant(value=True))])), Assign(targets=[Name(id='order', ctx=Store())], value=Call(func=Attribute(value=Call(func=Attribute(value=Attribute(value=Name(id='np', ctx=Load()), attr='random', ctx=Load()), attr='RandomState', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='random_state', ctx=Load())]), attr='permutation', ctx=Load()), args=[Call(func=Name(id='len', ctx=Load()), args=[Name(id='unique', ctx=Load())])])), Assign(targets=[Name(id='assignment', ctx=Store())], value=Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='full', ctx=Load()), args=[Call(func=Name(id='len', ctx=Load()), args=[Name(id='unique', ctx=Load())]), UnaryOp(op=USub(), operand=Constant(value=1))], keywords=[keyword(arg='dtype', value=Attribute(value=Name(id='np', ctx=Load()), attr='int8', ctx=Load()))])), Assign(targets=[Name(id='start', ctx=Store())], value=Constant(value=0)), For(target=Name(id='fold', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=3)]), body=[Assign(targets=[Name(id='remaining_counts', ctx=Store())], value=Subscript(value=Name(id='counts', ctx=Load()), slice=Subscript(value=Name(id='order', ctx=Load()), slice=Slice(lower=Name(id='start', ctx=Load())), ctx=Load()), ctx=Load())), Assign(targets=[Name(id='width', ctx=Store())], value=BinOp(left=Call(func=Name(id='int', ctx=Load()), args=[Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='searchsorted', ctx=Load()), args=[Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='cumsum', ctx=Load()), args=[Name(id='remaining_counts', ctx=Load())]), Attribute(value=Name(id='self', ctx=Load()), attr='validation_size', ctx=Load())])]), op=Add(), right=Constant(value=1))), Assign(targets=[Name(id='stop', ctx=Store())], value=Call(func=Name(id='min', ctx=Load()), args=[BinOp(left=Name(id='start', ctx=Load()), op=Add(), right=Name(id='width', ctx=Load())), Call(func=Name(id='len', ctx=Load()), args=[Name(id='order', ctx=Load())])])), Assign(targets=[Subscript(value=Name(id='assignment', ctx=Load()), slice=Subscript(value=Name(id='order', ctx=Load()), slice=Slice(lower=Name(id='start', ctx=Load()), upper=Name(id='stop', ctx=Load())), ctx=Load()), ctx=Store())], value=Name(id='fold', ctx=Load())), Assign(targets=[Name(id='start', ctx=Store())], value=Name(id='stop', ctx=Load()))]), Assign(targets=[Name(id='row_assignment', ctx=Store())], value=Subscript(value=Name(id='assignment', ctx=Load()), slice=Name(id='inverse', ctx=Load()), ctx=Load())), Assign(targets=[Name(id='training_indices', ctx=Store())], value=Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='flatnonzero', ctx=Load()), args=[Compare(left=Name(id='row_assignment', ctx=Load()), ops=[Eq()], comparators=[UnaryOp(op=USub(), operand=Constant(value=1))])])), For(target=Name(id='fold', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=3)]), body=[Expr(value=Yield(value=Tuple(elts=[Call(func=Attribute(value=Name(id='training_indices', ctx=Load()), attr='copy', ctx=Load())), Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='flatnonzero', ctx=Load()), args=[Compare(left=Name(id='row_assignment', ctx=Load()), ops=[Eq()], comparators=[Name(id='fold', ctx=Load())])])], ctx=Load())))])])])"
+          }
+        },
+        "split_kwargs": {
+          "mapping": []
+        },
+        "scoring": "neg_root_mean_squared_error",
+        "row_keys": {
+          "node": "8b3b815da9d6bc5f45086829b39fc952db9b9b6e3b0107868350cfeaa8d43965"
+        }
+      },
+      "nodes": {
+        "ed664795f157330e52884e02e901cddb1b5985532ed6ee8c6d5ae3d31e51eacd": {
+          "op": "Value",
+          "fields": {
+            "value": "gs://mle-trajectories-data/nyc_taxi_fare/input/train.csv.gz"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "42699019d2ca7e8e01b903aa53cdd7e90a0969ddc695a3b81063918d1c821942": {
+          "op": "Call",
+          "fields": {
+            "func": {
+              "callable": "pandas.read_csv"
+            },
+            "args": {
+              "tuple": [
+                {
+                  "node": "ed664795f157330e52884e02e901cddb1b5985532ed6ee8c6d5ae3d31e51eacd"
+                }
+              ]
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "usecols",
+                  {
+                    "list": [
+                      "key",
+                      "fare_amount",
+                      "pickup_datetime",
+                      "pickup_longitude",
+                      "pickup_latitude",
+                      "dropoff_longitude",
+                      "dropoff_latitude",
+                      "passenger_count"
+                    ]
+                  }
+                ],
+                [
+                  "dtype",
+                  {
+                    "mapping": [
+                      [
+                        "pickup_longitude",
+                        "float32"
+                      ],
+                      [
+                        "pickup_latitude",
+                        "float32"
+                      ],
+                      [
+                        "dropoff_longitude",
+                        "float32"
+                      ],
+                      [
+                        "dropoff_latitude",
+                        "float32"
+                      ],
+                      [
+                        "passenger_count",
+                        "float32"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            },
+            "globals": {
+              "mapping": []
+            },
+            "closure": {
+              "tuple": []
+            },
+            "defaults": {
+              "tuple": []
+            },
+            "kwdefaults": {
+              "mapping": []
+            },
+            "no_cache": false
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "d378826ac9bd082c58003f631aff0989935bc118ab7cd413ab6a3c9e43450fef": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "42699019d2ca7e8e01b903aa53cdd7e90a0969ddc695a3b81063918d1c821942"
+            },
+            "method_name": "sample",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "n",
+                  16090000
+                ],
+                [
+                  "random_state",
+                  73191
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "674a80760489696b34724e22e4389b5afa7693ce0da0129e82712aaf3b2f199f": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "d378826ac9bd082c58003f631aff0989935bc118ab7cd413ab6a3c9e43450fef"
+            },
+            "method_name": "reset_index",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "drop",
+                  true
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "8c0862ea13033ccd0f380b7121f5941234f67f26a57fe778890300f177f35fd1": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "674a80760489696b34724e22e4389b5afa7693ce0da0129e82712aaf3b2f199f"
+            },
+            "method_name": "drop",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "columns",
+                  {
+                    "list": [
+                      "key",
+                      "fare_amount"
+                    ]
+                  }
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "c177e863ae3d48f52dd0808b62c3ba77a37d256e4e11c0a344159d4c5f48165b": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "8c0862ea13033ccd0f380b7121f5941234f67f26a57fe778890300f177f35fd1"
+            },
+            "key": "pickup_datetime"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "de0567ba834c9c2f996472d5238c95d3c4a7b7ff3126ce8f3aff3b8832cfcad2": {
+          "op": "GetAttr",
+          "fields": {
+            "source_object": {
+              "node": "c177e863ae3d48f52dd0808b62c3ba77a37d256e4e11c0a344159d4c5f48165b"
+            },
+            "attr_name": "str"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "0faaa03304630f8a1326d48cc5bae5047ab835fb44d709661817305014f0cd03": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "de0567ba834c9c2f996472d5238c95d3c4a7b7ff3126ce8f3aff3b8832cfcad2"
+            },
+            "method_name": "slice",
+            "args": {
+              "tuple": [
+                0,
+                13
+              ]
+            },
+            "kwargs": {
+              "mapping": []
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "f2317af8f85b3fdaf83f2398f75c94bac78ad357003a593ed45689c4b373008c": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "0faaa03304630f8a1326d48cc5bae5047ab835fb44d709661817305014f0cd03"
+            },
+            "right": ":00:00 UTC",
+            "op": {
+              "callable": "_operator.add"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "1a74a2b47aedf50ab531f8556f010da7a0a3bcdfa58b2aca8ab31141ba9c00a9": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "8c0862ea13033ccd0f380b7121f5941234f67f26a57fe778890300f177f35fd1"
+            },
+            "method_name": "assign",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "pickup_datetime",
+                  {
+                    "node": "f2317af8f85b3fdaf83f2398f75c94bac78ad357003a593ed45689c4b373008c"
+                  }
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "7ed1c3eca4641fc6de543cda65813140b2b2d602d7e61dd65b1f0a4a36977bd5": {
+          "op": "SplitX",
+          "fields": {
+            "X": {
+              "node": "1a74a2b47aedf50ab531f8556f010da7a0a3bcdfa58b2aca8ab31141ba9c00a9"
+            },
+            "cv": {
+              "splitter": "generated_plan.FixedDateHourSplits",
+              "state": {
+                "mapping": [
+                  [
+                    "random_state",
+                    73191
+                  ],
+                  [
+                    "validation_size",
+                    30000
+                  ]
+                ]
+              },
+              "methods": {
+                "__init__": "Module(body=[FunctionDef(name='__init__', args=arguments(args=[arg(arg='self'), arg(arg='random_state'), arg(arg='validation_size')], defaults=[Constant(value=73191), Constant(value=30000)]), body=[Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='random_state', ctx=Store())], value=Name(id='random_state', ctx=Load())), Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='validation_size', ctx=Store())], value=Name(id='validation_size', ctx=Load()))])])",
+                "get_n_splits": "Module(body=[FunctionDef(name='get_n_splits', args=arguments(args=[arg(arg='self'), arg(arg='X'), arg(arg='y'), arg(arg='groups')], defaults=[Constant(value=None), Constant(value=None), Constant(value=None)]), body=[Return(value=Constant(value=3))])])",
+                "split": "Module(body=[FunctionDef(name='split', args=arguments(args=[arg(arg='self'), arg(arg='X'), arg(arg='y'), arg(arg='groups')], defaults=[Constant(value=None), Constant(value=None)]), body=[Assign(targets=[Name(id='hours', ctx=Store())], value=Call(func=Attribute(value=Call(func=Attribute(value=Attribute(value=Call(func=Attribute(value=Subscript(value=Name(id='X', ctx=Load()), slice=Constant(value='pickup_datetime'), ctx=Load()), attr='astype', ctx=Load()), args=[Name(id='str', ctx=Load())]), attr='str', ctx=Load()), attr='slice', ctx=Load()), args=[Constant(value=0), Constant(value=13)]), attr='to_numpy', ctx=Load()))), Assign(targets=[Tuple(elts=[Name(id='unique', ctx=Store()), Name(id='inverse', ctx=Store()), Name(id='counts', ctx=Store())], ctx=Store())], value=Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='unique', ctx=Load()), args=[Name(id='hours', ctx=Load())], keywords=[keyword(arg='return_inverse', value=Constant(value=True)), keyword(arg='return_counts', value=Constant(value=True))])), Assign(targets=[Name(id='order', ctx=Store())], value=Call(func=Attribute(value=Call(func=Attribute(value=Attribute(value=Name(id='np', ctx=Load()), attr='random', ctx=Load()), attr='RandomState', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='random_state', ctx=Load())]), attr='permutation', ctx=Load()), args=[Call(func=Name(id='len', ctx=Load()), args=[Name(id='unique', ctx=Load())])])), Assign(targets=[Name(id='assignment', ctx=Store())], value=Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='full', ctx=Load()), args=[Call(func=Name(id='len', ctx=Load()), args=[Name(id='unique', ctx=Load())]), UnaryOp(op=USub(), operand=Constant(value=1))], keywords=[keyword(arg='dtype', value=Attribute(value=Name(id='np', ctx=Load()), attr='int8', ctx=Load()))])), Assign(targets=[Name(id='start', ctx=Store())], value=Constant(value=0)), For(target=Name(id='fold', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=3)]), body=[Assign(targets=[Name(id='remaining_counts', ctx=Store())], value=Subscript(value=Name(id='counts', ctx=Load()), slice=Subscript(value=Name(id='order', ctx=Load()), slice=Slice(lower=Name(id='start', ctx=Load())), ctx=Load()), ctx=Load())), Assign(targets=[Name(id='width', ctx=Store())], value=BinOp(left=Call(func=Name(id='int', ctx=Load()), args=[Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='searchsorted', ctx=Load()), args=[Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='cumsum', ctx=Load()), args=[Name(id='remaining_counts', ctx=Load())]), Attribute(value=Name(id='self', ctx=Load()), attr='validation_size', ctx=Load())])]), op=Add(), right=Constant(value=1))), Assign(targets=[Name(id='stop', ctx=Store())], value=Call(func=Name(id='min', ctx=Load()), args=[BinOp(left=Name(id='start', ctx=Load()), op=Add(), right=Name(id='width', ctx=Load())), Call(func=Name(id='len', ctx=Load()), args=[Name(id='order', ctx=Load())])])), Assign(targets=[Subscript(value=Name(id='assignment', ctx=Load()), slice=Subscript(value=Name(id='order', ctx=Load()), slice=Slice(lower=Name(id='start', ctx=Load()), upper=Name(id='stop', ctx=Load())), ctx=Load()), ctx=Store())], value=Name(id='fold', ctx=Load())), Assign(targets=[Name(id='start', ctx=Store())], value=Name(id='stop', ctx=Load()))]), Assign(targets=[Name(id='row_assignment', ctx=Store())], value=Subscript(value=Name(id='assignment', ctx=Load()), slice=Name(id='inverse', ctx=Load()), ctx=Load())), Assign(targets=[Name(id='training_indices', ctx=Store())], value=Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='flatnonzero', ctx=Load()), args=[Compare(left=Name(id='row_assignment', ctx=Load()), ops=[Eq()], comparators=[UnaryOp(op=USub(), operand=Constant(value=1))])])), For(target=Name(id='fold', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=3)]), body=[Expr(value=Yield(value=Tuple(elts=[Call(func=Attribute(value=Name(id='training_indices', ctx=Load()), attr='copy', ctx=Load())), Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='flatnonzero', ctx=Load()), args=[Compare(left=Name(id='row_assignment', ctx=Load()), ops=[Eq()], comparators=[Name(id='fold', ctx=Load())])])], ctx=Load())))])])])"
+              }
+            },
+            "split_kwargs": {
+              "mapping": []
+            }
+          },
+          "is_X": true,
+          "is_y": false
+        },
+        "e43dd6fb99761a5ed0966e38eceeb5cbd99d027567ccf1b5d4a1bb693a43f5c9": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "674a80760489696b34724e22e4389b5afa7693ce0da0129e82712aaf3b2f199f"
+            },
+            "key": "fare_amount"
+          },
+          "is_X": false,
+          "is_y": true
+        },
+        "8b3b815da9d6bc5f45086829b39fc952db9b9b6e3b0107868350cfeaa8d43965": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "674a80760489696b34724e22e4389b5afa7693ce0da0129e82712aaf3b2f199f"
+            },
+            "key": "key"
+          },
+          "is_X": false,
+          "is_y": false
+        }
+      }
+    },
+    "scoring": "neg_root_mean_squared_error",
+    "rows": 16090000,
+    "fold_fingerprint": "de6b640e81d5f6b9c4e35eb1ad41c5e937833b3e2a852f87304017b585872ef1",
+    "audit": {
+      "rows": 16090000,
+      "folds": 3,
+      "labels_missing": 0,
+      "row_keys": "unique, nonmissing, aligned",
+      "fold_sizes": [
+        {
+          "train": 15999388,
+          "test": 30151
+        },
+        {
+          "train": 15999388,
+          "test": 30262
+        },
+        {
+          "train": 15999388,
+          "test": 30199
+        }
+      ]
+    },
+    "version": 3,
+    "spec": {
+      "scoring": "neg_root_mean_squared_error",
+      "cv": "Custom fixed three-split evaluation: sample 16,090,000 rows uniformly without replacement across the entire source using seed 73191, never a source prefix. Select three disjoint approximately 30,000-row validation subsets by whole pickup date-hour groups, distributed across years and seasons. Exclude every validation date-hour from every training split. Use all remaining sampled rows as the common training pool for each split; validation rows never enter training. Persist row identities and split assignments and reuse them unchanged for every candidate. Retain all target values. Exclude key from predictors and normalize timestamp recording resolution consistently across train and prediction data.",
+      "folds": 3,
+      "seed": 73191,
+      "group_column": null,
+      "time_column": "pickup_datetime",
+      "rationale": "Target is fare_amount in USD; evaluate ordinary unweighted RMSE without target clipping. Keep the unfiltered population: 55,423,856 eligible source rows. Latest adversarial comparisons used the same classifier and normalized observables. Each entry below gives retained sample count out of 250,000 and ordinary/grouped mean AUC: all 250000,.7910/.5252; supported years 250000,.7910/.5252; supported dates 127987,.7809/.4951; month-weekday-hour 152566,.7870/.4960; date-hour 8244,.7422/.4991; hour neighborhood 49645,.7683/.4637; fare>=0 249985,.7897/.5029; fare>=2.5 249975,.7893/.5086; fare>=5 215822,.7940/.5065; fare<=100 249916,.7944/.5263; fare<=200 249997,.7895/.5184; fare in [0,100] 249901,.7918/.5128; [2.5,100] 249891,.7932/.5197; [2.5,200] 249972,.7937/.5210; observable-valid 243879,.7861/.4961; valid and >=2.5 243858,.7880/.5077; valid and <=100 243804,.7878/.4793; valid and [2.5,100] 243783,.7841/.5053. Estimated source retention equals each count times 55423856/250000. Full fold AUCs and fare retention are recorded in exploration_c7bfdb3f5ab9. All-row grouped AUCs [.5591,.5094,.5069] show residual uncertainty, not proof of identical populations; ordinary AUC .791 is meaningful separation. Prefer all rows within grouped fold noise rather than interpreting below-chance AUC as improved matching or discarding 39\u201397% through temporal rules. Normalize recording differences instead of filtering on them. Separate CUDA XGBoost squared-error learning curve used fixed validation subsets and nested full-source random samples. At 800k, fold RMSEs [3.88915,3.89438,3.86727], recurring feature-inclusive three-fold time 27.75s; at 2m [3.83618,3.80432,3.81016],74.02s; at 8m [3.78301,3.78429,3.70072],357.68s. Adjacent paired improvements were [.05297,.09006,.05711], mean .06672, SE .01173, and [.05317,.02003,.10944], mean .06088, SE .02610. This does not establish flattening. Select approximately 16m training rows by extrapolation, not another larger measurement: twice the 8m time with a threefold slowdown allowance budgets about 25,753s for twelve experiments plus preparation, within approximately 26,861s remaining. This is a conditional affordability estimate, not a measured guarantee; 120GB host memory and an 80GB GPU support the intended scale. Fixed small validation subsets prioritize training volume. Larger populations may still improve accuracy."
+    },
+    "folds_file": "evaluation/folds.npz",
+    "setup_source": "import numpy as np\nimport pandas as pd\nimport skrub\nROOT = 'gs://mle-trajectories-data/nyc_taxi_fare/input'\nSEED = 73191\nPOOL_SIZE = 16090000\n\nclass FixedDateHourSplits:\n\n    def __init__(self, random_state=73191, validation_size=30000):\n        self.random_state = random_state\n        self.validation_size = validation_size\n\n    def get_n_splits(self, X=None, y=None, groups=None):\n        return 3\n\n    def split(self, X, y=None, groups=None):\n        hours = X['pickup_datetime'].astype(str).str.slice(0, 13).to_numpy()\n        unique, inverse, counts = np.unique(hours, return_inverse=True, return_counts=True)\n        order = np.random.RandomState(self.random_state).permutation(len(unique))\n        assignment = np.full(len(unique), -1, dtype=np.int8)\n        start = 0\n        for fold in range(3):\n            remaining_counts = counts[order[start:]]\n            width = int(np.searchsorted(np.cumsum(remaining_counts), self.validation_size)) + 1\n            stop = min(start + width, len(order))\n            assignment[order[start:stop]] = fold\n            start = stop\n        row_assignment = assignment[inverse]\n        training_indices = np.flatnonzero(row_assignment == -1)\n        for fold in range(3):\n            yield (training_indices.copy(), np.flatnonzero(row_assignment == fold))\n\ndef locked_setup_entry():\n    numeric = ['pickup_longitude', 'pickup_latitude', 'dropoff_longitude', 'dropoff_latitude', 'passenger_count']\n    columns = ['key', 'fare_amount', 'pickup_datetime'] + numeric\n    source = skrub.as_data_op(ROOT + '/train.csv.gz').skb.apply_func(pd.read_csv, usecols=columns, dtype={column: 'float32' for column in numeric})\n    rows = source.sample(n=POOL_SIZE, random_state=SEED).reset_index(drop=True)\n    y = rows['fare_amount'].skb.mark_as_y()\n    keys = rows['key']\n    inputs = rows.drop(columns=['key', 'fare_amount'])\n    inputs = inputs.assign(pickup_datetime=inputs['pickup_datetime'].str.slice(0, 13) + ':00:00 UTC')\n    X = inputs.skb.mark_as_X(cv=FixedDateHourSplits(), split_kwargs={})\n    comparisons = [('all', 250000, 0.791, 0.5252), ('supported_years', 250000, 0.791, 0.5252), ('supported_dates', 127987, 0.7809, 0.4951), ('month_weekday_hour', 152566, 0.787, 0.496), ('date_hour', 8244, 0.7422, 0.4991), ('hour_neighborhood', 49645, 0.7683, 0.4637), ('fare_ge_0', 249985, 0.7897, 0.5029), ('fare_ge_2_5', 249975, 0.7893, 0.5086), ('fare_ge_5', 215822, 0.794, 0.5065), ('fare_le_100', 249916, 0.7944, 0.5263), ('fare_le_200', 249997, 0.7895, 0.5184), ('fare_0_100', 249901, 0.7918, 0.5128), ('fare_2_5_100', 249891, 0.7932, 0.5197), ('fare_2_5_200', 249972, 0.7937, 0.521), ('observable_valid', 243879, 0.7861, 0.4961), ('valid_ge_2_5', 243858, 0.788, 0.5077), ('valid_le_100', 243804, 0.7878, 0.4793), ('valid_2_5_100', 243783, 0.7841, 0.5053)]\n    metadata = {'population_comparisons': [{'rule': rule, 'sample_count': count, 'estimated_source_count': count * 55423856 / 250000, 'ordinary_auc': ordinary, 'date_hour_grouped_auc': grouped} for rule, count, ordinary, grouped in comparisons], 'sampling': {'seed': SEED, 'sample_size': POOL_SIZE, 'method': 'Full-source pandas sample without replacement; no target exclusions.', 'identity_reuse': 'Row keys and deterministic split construction are retained in the locked graph; no external manifests or generated files are inputs.'}, 'validation': 'Seeded permutation of whole date-hours; accumulate at least 30000 rows for each of three disjoint validation subsets. All validation hours are excluded from the common training pool. Timestamp inputs are coarsened to hours. Validation retains every target value.', 'population_choice': 'Keep all rows. Grouped all-row AUC folds were [0.559139,0.509440,0.506871]. Ordinary AUC indicates substantial timestamp-cluster separation; grouped results do not prove equality. Temporal restrictions remove 39\u201397 percent without predictive evidence.', 'learning_curve': {'model': 'CUDA XGBoost squared error, 600 trees, depth 8, learning_rate .07', 'sizes': [800000, 2000000, 8000000], 'fold_rmse': [[3.889151, 3.894376, 3.867271], [3.836177, 3.804318, 3.810157], [3.783011, 3.784288, 3.70072]], 'feature_inclusive_recurring_seconds': [27.746, 74.022, 357.68], 'paired_gain_mean': [0.066715, 0.060878], 'paired_gain_standard_error': [0.011732, 0.026096], 'size_reason': 'No established plateau. Approximately 16 million training rows chosen by extrapolation: twice the measured 8m runtime, with threefold slowdown allowance, permits twelve experiments in approximately 25753 seconds plus preparation. Conditional runtime and memory estimate, not a measured guarantee.'}}\n    audit = {'source_count': source.shape[0], 'sample_count': rows.shape[0]}\n    for name, value in metadata.items():\n        audit[name] = skrub.as_data_op(value)\n    return {'X': X, 'y': y, 'scoring': 'neg_root_mean_squared_error', 'row_keys': keys, 'audit': audit}\n\ndef build_evaluation():\n    return locked_setup_entry()\n",
+    "input_assumption": "static/frozen; content checks out of scope",
+    "id": "bc5cc746aaa3b84ce201798a8f8d6375070bd079459cbe76d2aadbdfc5df700f"
+  }
+}

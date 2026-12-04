@@ -1,0 +1,3315 @@
+{
+  "root": "root",
+  "candidates": [
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "mlp_512_256_drop0.1"
+      },
+      "score": 0.6408750977566464,
+      "std": 0.0009519036984640441,
+      "fold_scores": [
+        0.6400955971664214,
+        0.6418168237344011,
+        0.6406857877399519,
+        0.639663909652439,
+        0.642113370490019
+      ],
+      "mean_fit_time": 18.36611680984497,
+      "mean_score_time": 0.6001708984375,
+      "id": "expansion_0335c4003705_variant_1",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc"
+      ],
+      "batch_id": "expansion_0335c4003705",
+      "description": "Establish the initial learned baseline pipeline using a GPU-accelerated PyTorch multi-label MLP with character n-gram TF-IDF and lexical domain features to predict tracker probabilities.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_0335c4003705/attempt_f18ae78dea35/plan.py",
+      "source_sha256": "bfe1056bad22d86e5870e14f1e6638b106bfd210df092805583ee6432fc70fef"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "mlp_512_256_drop0.2"
+      },
+      "score": 0.669013849889189,
+      "std": 0.0013109861684605397,
+      "fold_scores": [
+        0.6688699527145542,
+        0.6692981793799596,
+        0.6691318472136738,
+        0.6668298166212872,
+        0.6709394535164698
+      ],
+      "mean_fit_time": 17.367965412139892,
+      "mean_score_time": 0.5989736080169678,
+      "id": "expansion_0335c4003705_variant_2",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc"
+      ],
+      "batch_id": "expansion_0335c4003705",
+      "description": "Establish the initial learned baseline pipeline using a GPU-accelerated PyTorch multi-label MLP with character n-gram TF-IDF and lexical domain features to predict tracker probabilities.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_0335c4003705/attempt_f18ae78dea35/plan.py",
+      "source_sha256": "bfe1056bad22d86e5870e14f1e6638b106bfd210df092805583ee6432fc70fef"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "mlp_256_128_drop0.1"
+      },
+      "score": 0.697516924387532,
+      "std": 0.0021017981176733053,
+      "fold_scores": [
+        0.7000294019684307,
+        0.6969938446138485,
+        0.6959511188836963,
+        0.69475952825769,
+        0.6998507282139944
+      ],
+      "mean_fit_time": 17.387846994400025,
+      "mean_score_time": 0.6252813339233398,
+      "id": "expansion_0335c4003705_variant_3",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc"
+      ],
+      "batch_id": "expansion_0335c4003705",
+      "description": "Establish the initial learned baseline pipeline using a GPU-accelerated PyTorch multi-label MLP with character n-gram TF-IDF and lexical domain features to predict tracker probabilities.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_0335c4003705/attempt_f18ae78dea35/plan.py",
+      "source_sha256": "bfe1056bad22d86e5870e14f1e6638b106bfd210df092805583ee6432fc70fef"
+    },
+    {
+      "index": 3,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 3
+      },
+      "configuration_description": {
+        "model_variant": "mlp_256_128_drop0.2"
+      },
+      "score": 0.7213776993751002,
+      "std": 0.0004017496497768402,
+      "fold_scores": [
+        0.7220041459641149,
+        0.7214060244253511,
+        0.7209752078356799,
+        0.720919931367652,
+        0.7215831872827035
+      ],
+      "mean_fit_time": 17.326144886016845,
+      "mean_score_time": 0.5746463298797607,
+      "id": "expansion_0335c4003705_variant_4",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc"
+      ],
+      "batch_id": "expansion_0335c4003705",
+      "description": "Establish the initial learned baseline pipeline using a GPU-accelerated PyTorch multi-label MLP with character n-gram TF-IDF and lexical domain features to predict tracker probabilities.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_0335c4003705/attempt_f18ae78dea35/plan.py",
+      "source_sha256": "bfe1056bad22d86e5870e14f1e6638b106bfd210df092805583ee6432fc70fef"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "ridge_alpha_0.1"
+      },
+      "score": 0.6334928276473268,
+      "std": 0.0024864637020197444,
+      "fold_scores": [
+        0.6335861430257909,
+        0.6342015622780213,
+        0.6330931799109043,
+        0.6294082765355559,
+        0.637174976486362
+      ],
+      "mean_fit_time": 6.270792722702026,
+      "mean_score_time": 0.24482946395874022,
+      "id": "expansion_3933bcb33fa5_variant_1",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc"
+      ],
+      "batch_id": "expansion_3933bcb33fa5",
+      "description": "Draft an independent regularized linear model family pipeline from root using multi-output Ridge regression on character n-gram TF-IDF and lexical domain features, testing candidate regularization strengths alpha in [0.1, 1.0, 10.0, 100.0] to benchmark convex linear multi-label ranking against the neural network baseline.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_3933bcb33fa5/attempt_04a8d7d26026/plan.py",
+      "source_sha256": "0f2ad9ac7cb65ea18cb75fdae8a77c74f6b80e5448798408f9c1ea0ed005275b"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "ridge_alpha_1.0"
+      },
+      "score": 0.683831751434582,
+      "std": 0.002346223182943474,
+      "fold_scores": [
+        0.6825822725906704,
+        0.6854184045817443,
+        0.6846258887663764,
+        0.679936338612368,
+        0.6865958526217504
+      ],
+      "mean_fit_time": 6.293028974533081,
+      "mean_score_time": 0.24497718811035157,
+      "id": "expansion_3933bcb33fa5_variant_2",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc"
+      ],
+      "batch_id": "expansion_3933bcb33fa5",
+      "description": "Draft an independent regularized linear model family pipeline from root using multi-output Ridge regression on character n-gram TF-IDF and lexical domain features, testing candidate regularization strengths alpha in [0.1, 1.0, 10.0, 100.0] to benchmark convex linear multi-label ranking against the neural network baseline.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_3933bcb33fa5/attempt_04a8d7d26026/plan.py",
+      "source_sha256": "0f2ad9ac7cb65ea18cb75fdae8a77c74f6b80e5448798408f9c1ea0ed005275b"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "ridge_alpha_10.0"
+      },
+      "score": 0.735794267727027,
+      "std": 0.001401477334054998,
+      "fold_scores": [
+        0.7363932119291098,
+        0.7357903835238548,
+        0.7370510248536293,
+        0.7331122423491541,
+        0.736624475979387
+      ],
+      "mean_fit_time": 6.35386438369751,
+      "mean_score_time": 0.268842887878418,
+      "id": "expansion_3933bcb33fa5_variant_3",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc"
+      ],
+      "batch_id": "expansion_3933bcb33fa5",
+      "description": "Draft an independent regularized linear model family pipeline from root using multi-output Ridge regression on character n-gram TF-IDF and lexical domain features, testing candidate regularization strengths alpha in [0.1, 1.0, 10.0, 100.0] to benchmark convex linear multi-label ranking against the neural network baseline.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_3933bcb33fa5/attempt_04a8d7d26026/plan.py",
+      "source_sha256": "0f2ad9ac7cb65ea18cb75fdae8a77c74f6b80e5448798408f9c1ea0ed005275b"
+    },
+    {
+      "index": 3,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 3
+      },
+      "configuration_description": {
+        "model_variant": "ridge_alpha_100.0"
+      },
+      "score": 0.7369563185395616,
+      "std": 0.0011205969074538518,
+      "fold_scores": [
+        0.7382139345703316,
+        0.7377769977575743,
+        0.7370990089043223,
+        0.7367224173130791,
+        0.7349692341525004
+      ],
+      "mean_fit_time": 6.233354997634888,
+      "mean_score_time": 0.2443174362182617,
+      "id": "expansion_3933bcb33fa5_variant_4",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc"
+      ],
+      "batch_id": "expansion_3933bcb33fa5",
+      "description": "Draft an independent regularized linear model family pipeline from root using multi-output Ridge regression on character n-gram TF-IDF and lexical domain features, testing candidate regularization strengths alpha in [0.1, 1.0, 10.0, 100.0] to benchmark convex linear multi-label ranking against the neural network baseline.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_3933bcb33fa5/attempt_04a8d7d26026/plan.py",
+      "source_sha256": "0f2ad9ac7cb65ea18cb75fdae8a77c74f6b80e5448798408f9c1ea0ed005275b"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "knn_k15_cosine"
+      },
+      "score": 0.6701249218236184,
+      "std": 0.0019668768827991894,
+      "fold_scores": [
+        0.6731081649031223,
+        0.6711282702088933,
+        0.668125820962663,
+        0.6678149105143222,
+        0.6704474425290912
+      ],
+      "mean_fit_time": 3.922284984588623,
+      "mean_score_time": 0.9067136764526367,
+      "id": "expansion_9ff014c5b2b5_variant_1",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc"
+      ],
+      "batch_id": "expansion_9ff014c5b2b5",
+      "description": "Draft an independent instance-based / k-nearest neighbors model family pipeline from root to learn non-linear localized tracker co-occurrences and discrete domain clusterings. While the neural network (MLP, best score 0.7214) and regularized linear model (Ridge, best score 0.7370) learn global continuous functional mappings that assume additive tracker contributions, web domains naturally cluster into discrete sub-populations (e.g. regional media, e-commerce verticals, platform ecosystems) where specific tracker bundles strictly co-occur. An instance-based domain retrieval model operates directly in the subword TF-IDF space, identifying localized domain neighborhoods via cosine similarity and aggregating empirical tracker bundles directly from matching training domains. We test candidate neighborhood sizes k in [15, 30, 60] with cosine similarity weighting and compare against uniform neighbor weighting at k=60 to determine the optimal neighborhood resolution.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_9ff014c5b2b5/attempt_3fa51833a984/plan.py",
+      "source_sha256": "06a7d83da341ac05ef93f31cf63004d0deac757b31a8cc285d4c5bb83077b370"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "knn_k30_cosine"
+      },
+      "score": 0.7065983241495347,
+      "std": 0.0015844833226442362,
+      "fold_scores": [
+        0.7086780959851122,
+        0.7074334769831132,
+        0.7066558704698295,
+        0.7038653123347242,
+        0.7063588649748944
+      ],
+      "mean_fit_time": 3.7168030738830566,
+      "mean_score_time": 0.8474782466888428,
+      "id": "expansion_9ff014c5b2b5_variant_2",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc"
+      ],
+      "batch_id": "expansion_9ff014c5b2b5",
+      "description": "Draft an independent instance-based / k-nearest neighbors model family pipeline from root to learn non-linear localized tracker co-occurrences and discrete domain clusterings. While the neural network (MLP, best score 0.7214) and regularized linear model (Ridge, best score 0.7370) learn global continuous functional mappings that assume additive tracker contributions, web domains naturally cluster into discrete sub-populations (e.g. regional media, e-commerce verticals, platform ecosystems) where specific tracker bundles strictly co-occur. An instance-based domain retrieval model operates directly in the subword TF-IDF space, identifying localized domain neighborhoods via cosine similarity and aggregating empirical tracker bundles directly from matching training domains. We test candidate neighborhood sizes k in [15, 30, 60] with cosine similarity weighting and compare against uniform neighbor weighting at k=60 to determine the optimal neighborhood resolution.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_9ff014c5b2b5/attempt_3fa51833a984/plan.py",
+      "source_sha256": "06a7d83da341ac05ef93f31cf63004d0deac757b31a8cc285d4c5bb83077b370"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "knn_k60_cosine"
+      },
+      "score": 0.7265972841947355,
+      "std": 0.0013018859502068162,
+      "fold_scores": [
+        0.727991552985628,
+        0.7246827723484806,
+        0.7279532097052415,
+        0.7267614556358675,
+        0.7255974302984597
+      ],
+      "mean_fit_time": 4.149792909622192,
+      "mean_score_time": 0.8470822334289551,
+      "id": "expansion_9ff014c5b2b5_variant_3",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc"
+      ],
+      "batch_id": "expansion_9ff014c5b2b5",
+      "description": "Draft an independent instance-based / k-nearest neighbors model family pipeline from root to learn non-linear localized tracker co-occurrences and discrete domain clusterings. While the neural network (MLP, best score 0.7214) and regularized linear model (Ridge, best score 0.7370) learn global continuous functional mappings that assume additive tracker contributions, web domains naturally cluster into discrete sub-populations (e.g. regional media, e-commerce verticals, platform ecosystems) where specific tracker bundles strictly co-occur. An instance-based domain retrieval model operates directly in the subword TF-IDF space, identifying localized domain neighborhoods via cosine similarity and aggregating empirical tracker bundles directly from matching training domains. We test candidate neighborhood sizes k in [15, 30, 60] with cosine similarity weighting and compare against uniform neighbor weighting at k=60 to determine the optimal neighborhood resolution.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_9ff014c5b2b5/attempt_3fa51833a984/plan.py",
+      "source_sha256": "06a7d83da341ac05ef93f31cf63004d0deac757b31a8cc285d4c5bb83077b370"
+    },
+    {
+      "index": 3,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 3
+      },
+      "configuration_description": {
+        "model_variant": "knn_k60_uniform"
+      },
+      "score": 0.729272022740933,
+      "std": 0.00155399563587774,
+      "fold_scores": [
+        0.7315591594069845,
+        0.7280371807178889,
+        0.7307061313097807,
+        0.7283211526055644,
+        0.7277364896644464
+      ],
+      "mean_fit_time": 2.751222848892212,
+      "mean_score_time": 0.7996191024780274,
+      "id": "expansion_9ff014c5b2b5_variant_4",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc"
+      ],
+      "batch_id": "expansion_9ff014c5b2b5",
+      "description": "Draft an independent instance-based / k-nearest neighbors model family pipeline from root to learn non-linear localized tracker co-occurrences and discrete domain clusterings. While the neural network (MLP, best score 0.7214) and regularized linear model (Ridge, best score 0.7370) learn global continuous functional mappings that assume additive tracker contributions, web domains naturally cluster into discrete sub-populations (e.g. regional media, e-commerce verticals, platform ecosystems) where specific tracker bundles strictly co-occur. An instance-based domain retrieval model operates directly in the subword TF-IDF space, identifying localized domain neighborhoods via cosine similarity and aggregating empirical tracker bundles directly from matching training domains. We test candidate neighborhood sizes k in [15, 30, 60] with cosine similarity weighting and compare against uniform neighbor weighting at k=60 to determine the optimal neighborhood resolution.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_9ff014c5b2b5/attempt_3fa51833a984/plan.py",
+      "source_sha256": "06a7d83da341ac05ef93f31cf63004d0deac757b31a8cc285d4c5bb83077b370"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "ridge_alpha100_nograph"
+      },
+      "score": 0.7369563185395616,
+      "std": 0.0011205969074538518,
+      "fold_scores": [
+        0.7382139345703316,
+        0.7377769977575743,
+        0.7370990089043223,
+        0.7367224173130791,
+        0.7349692341525004
+      ],
+      "mean_fit_time": 60.85054955482483,
+      "mean_score_time": 55.61167058944702,
+      "id": "expansion_3f35d8ec61ba_variant_1",
+      "parent_id": "expansion_3933bcb33fa5_variant_4",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc"
+      ],
+      "batch_id": "expansion_3f35d8ec61ba",
+      "description": "Expand the leading regularized linear pipeline (MultiOutputRidgeTracker, score 0.7370) by incorporating web graph connectivity features from link-graph.parquet and exploring higher regularization penalties (alpha in [100.0, 300.0, 1000.0]). Over 93% of domains are connected in the link graph (finding_ad54bb45c7af), where domain in-degree and out-degree provide strong, label-free signals of site traffic, popularity, and web presence that help disambiguate sparse domain hostnames. In addition, validation recall rose monotonically by over 10 points up to alpha=100.0 in the parent; we benchmark alpha=100 without graph features against alpha=100, 300, and 1000 with graph features to isolate the attribution of graph structure and determine whether broader regularization penalties further suppress high-dimensional n-gram noise.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_3f35d8ec61ba/attempt_780746d7958e/plan.py",
+      "source_sha256": "af1ff544427ce8f8875951b2ae23e73d2c18ded94eb8fc8a238d8663cc40ff2e"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "ridge_alpha100_graph"
+      },
+      "score": 0.7582716924713573,
+      "std": 0.0010912267819756605,
+      "fold_scores": [
+        0.7601034492996683,
+        0.7588662720840391,
+        0.7574079553801032,
+        0.7571174844110138,
+        0.7578633011819622
+      ],
+      "mean_fit_time": 61.241556310653685,
+      "mean_score_time": 56.32437596321106,
+      "id": "expansion_3f35d8ec61ba_variant_2",
+      "parent_id": "expansion_3933bcb33fa5_variant_4",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc"
+      ],
+      "batch_id": "expansion_3f35d8ec61ba",
+      "description": "Expand the leading regularized linear pipeline (MultiOutputRidgeTracker, score 0.7370) by incorporating web graph connectivity features from link-graph.parquet and exploring higher regularization penalties (alpha in [100.0, 300.0, 1000.0]). Over 93% of domains are connected in the link graph (finding_ad54bb45c7af), where domain in-degree and out-degree provide strong, label-free signals of site traffic, popularity, and web presence that help disambiguate sparse domain hostnames. In addition, validation recall rose monotonically by over 10 points up to alpha=100.0 in the parent; we benchmark alpha=100 without graph features against alpha=100, 300, and 1000 with graph features to isolate the attribution of graph structure and determine whether broader regularization penalties further suppress high-dimensional n-gram noise.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_3f35d8ec61ba/attempt_780746d7958e/plan.py",
+      "source_sha256": "af1ff544427ce8f8875951b2ae23e73d2c18ded94eb8fc8a238d8663cc40ff2e"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "ridge_alpha300_graph"
+      },
+      "score": 0.7500124434972492,
+      "std": 0.0008619838838034672,
+      "fold_scores": [
+        0.7516017294405801,
+        0.7496328422682409,
+        0.749032681209829,
+        0.7497260356800062,
+        0.7500689288875898
+      ],
+      "mean_fit_time": 61.05069017410278,
+      "mean_score_time": 55.94059510231018,
+      "id": "expansion_3f35d8ec61ba_variant_3",
+      "parent_id": "expansion_3933bcb33fa5_variant_4",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc"
+      ],
+      "batch_id": "expansion_3f35d8ec61ba",
+      "description": "Expand the leading regularized linear pipeline (MultiOutputRidgeTracker, score 0.7370) by incorporating web graph connectivity features from link-graph.parquet and exploring higher regularization penalties (alpha in [100.0, 300.0, 1000.0]). Over 93% of domains are connected in the link graph (finding_ad54bb45c7af), where domain in-degree and out-degree provide strong, label-free signals of site traffic, popularity, and web presence that help disambiguate sparse domain hostnames. In addition, validation recall rose monotonically by over 10 points up to alpha=100.0 in the parent; we benchmark alpha=100 without graph features against alpha=100, 300, and 1000 with graph features to isolate the attribution of graph structure and determine whether broader regularization penalties further suppress high-dimensional n-gram noise.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_3f35d8ec61ba/attempt_780746d7958e/plan.py",
+      "source_sha256": "af1ff544427ce8f8875951b2ae23e73d2c18ded94eb8fc8a238d8663cc40ff2e"
+    },
+    {
+      "index": 3,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 3
+      },
+      "configuration_description": {
+        "model_variant": "ridge_alpha1000_graph"
+      },
+      "score": 0.7405509118899676,
+      "std": 0.0011324329988036748,
+      "fold_scores": [
+        0.7421739780253287,
+        0.7394848949377936,
+        0.7391750899122379,
+        0.7405057622034827,
+        0.7414148343709954
+      ],
+      "mean_fit_time": 61.15031833648682,
+      "mean_score_time": 55.76471834182739,
+      "id": "expansion_3f35d8ec61ba_variant_4",
+      "parent_id": "expansion_3933bcb33fa5_variant_4",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc"
+      ],
+      "batch_id": "expansion_3f35d8ec61ba",
+      "description": "Expand the leading regularized linear pipeline (MultiOutputRidgeTracker, score 0.7370) by incorporating web graph connectivity features from link-graph.parquet and exploring higher regularization penalties (alpha in [100.0, 300.0, 1000.0]). Over 93% of domains are connected in the link graph (finding_ad54bb45c7af), where domain in-degree and out-degree provide strong, label-free signals of site traffic, popularity, and web presence that help disambiguate sparse domain hostnames. In addition, validation recall rose monotonically by over 10 points up to alpha=100.0 in the parent; we benchmark alpha=100 without graph features against alpha=100, 300, and 1000 with graph features to isolate the attribution of graph structure and determine whether broader regularization penalties further suppress high-dimensional n-gram noise.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_3f35d8ec61ba/attempt_780746d7958e/plan.py",
+      "source_sha256": "af1ff544427ce8f8875951b2ae23e73d2c18ded94eb8fc8a238d8663cc40ff2e"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "ridge_graph_baseline"
+      },
+      "score": 0.7582716924713573,
+      "std": 0.0010912267819756605,
+      "fold_scores": [
+        0.7601034492996683,
+        0.7588662720840391,
+        0.7574079553801032,
+        0.7571174844110138,
+        0.7578633011819622
+      ],
+      "mean_fit_time": 64.11069478988648,
+      "mean_score_time": 58.97939915657044,
+      "id": "expansion_67b6905cf85a_variant_1",
+      "parent_id": "expansion_3f35d8ec61ba_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618"
+      ],
+      "batch_id": "expansion_67b6905cf85a",
+      "description": "Expand the leading regularized linear pipeline (MultiOutputRidgeTracker, score 0.7583) by integrating direct tracker hyperlink indicators from link-graph.parquet and metric-aligned frequency-calibrated ranking. In exploration_3d65c2a2f95f, direct hyperlinks to candidate tracker domains were found on ~13.9% of domains with 54.6% empirical precision (exceeding 93% for specific widget/beacon trackers, finding_557e00f73e23). In addition, error auditing revealed severe head-tracker crowding where the parent model achieved 98.2% recall on top-10 head trackers but only 40.1% on mid and 3.3% on tail trackers; frequency-calibrated power scaling boosted validation Recall@10 from 0.7582 to 0.7628 (+0.0046, finding_4abb4402275b). We evaluate a 5-variant choose_from grid comparing the exact graph baseline against tracker links alone, calibration alone (gamma=0.20), and combined links with calibration (gamma in [0.15, 0.20]) to establish clean attribution for both localized web ecosystem context and metric-aligned ranking.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_67b6905cf85a/attempt_781d30ba36f5/plan.py",
+      "source_sha256": "4fb23753305479c687e6a6157249139892af53ac87f0218c00ea78705073f73d"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "ridge_graph_links"
+      },
+      "score": 0.7764462687266294,
+      "std": 0.0012024655125609687,
+      "fold_scores": [
+        0.7783370612694838,
+        0.7772160130126151,
+        0.776169691868589,
+        0.7749860663437869,
+        0.7755225111386721
+      ],
+      "mean_fit_time": 64.77340774536133,
+      "mean_score_time": 59.23970918655395,
+      "id": "expansion_67b6905cf85a_variant_2",
+      "parent_id": "expansion_3f35d8ec61ba_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618"
+      ],
+      "batch_id": "expansion_67b6905cf85a",
+      "description": "Expand the leading regularized linear pipeline (MultiOutputRidgeTracker, score 0.7583) by integrating direct tracker hyperlink indicators from link-graph.parquet and metric-aligned frequency-calibrated ranking. In exploration_3d65c2a2f95f, direct hyperlinks to candidate tracker domains were found on ~13.9% of domains with 54.6% empirical precision (exceeding 93% for specific widget/beacon trackers, finding_557e00f73e23). In addition, error auditing revealed severe head-tracker crowding where the parent model achieved 98.2% recall on top-10 head trackers but only 40.1% on mid and 3.3% on tail trackers; frequency-calibrated power scaling boosted validation Recall@10 from 0.7582 to 0.7628 (+0.0046, finding_4abb4402275b). We evaluate a 5-variant choose_from grid comparing the exact graph baseline against tracker links alone, calibration alone (gamma=0.20), and combined links with calibration (gamma in [0.15, 0.20]) to establish clean attribution for both localized web ecosystem context and metric-aligned ranking.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_67b6905cf85a/attempt_781d30ba36f5/plan.py",
+      "source_sha256": "4fb23753305479c687e6a6157249139892af53ac87f0218c00ea78705073f73d"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "ridge_graph_calib20"
+      },
+      "score": 0.7618236753393666,
+      "std": 0.0011072267138611802,
+      "fold_scores": [
+        0.7632918728205919,
+        0.7609199142751814,
+        0.7615629780371846,
+        0.7604382590122295,
+        0.7629053525516452
+      ],
+      "mean_fit_time": 65.40224180221557,
+      "mean_score_time": 59.16883487701416,
+      "id": "expansion_67b6905cf85a_variant_3",
+      "parent_id": "expansion_3f35d8ec61ba_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618"
+      ],
+      "batch_id": "expansion_67b6905cf85a",
+      "description": "Expand the leading regularized linear pipeline (MultiOutputRidgeTracker, score 0.7583) by integrating direct tracker hyperlink indicators from link-graph.parquet and metric-aligned frequency-calibrated ranking. In exploration_3d65c2a2f95f, direct hyperlinks to candidate tracker domains were found on ~13.9% of domains with 54.6% empirical precision (exceeding 93% for specific widget/beacon trackers, finding_557e00f73e23). In addition, error auditing revealed severe head-tracker crowding where the parent model achieved 98.2% recall on top-10 head trackers but only 40.1% on mid and 3.3% on tail trackers; frequency-calibrated power scaling boosted validation Recall@10 from 0.7582 to 0.7628 (+0.0046, finding_4abb4402275b). We evaluate a 5-variant choose_from grid comparing the exact graph baseline against tracker links alone, calibration alone (gamma=0.20), and combined links with calibration (gamma in [0.15, 0.20]) to establish clean attribution for both localized web ecosystem context and metric-aligned ranking.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_67b6905cf85a/attempt_781d30ba36f5/plan.py",
+      "source_sha256": "4fb23753305479c687e6a6157249139892af53ac87f0218c00ea78705073f73d"
+    },
+    {
+      "index": 3,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 3
+      },
+      "configuration_description": {
+        "model_variant": "ridge_graph_links_calib15"
+      },
+      "score": 0.7798007880765605,
+      "std": 0.0011356468751696897,
+      "fold_scores": [
+        0.7815419835225833,
+        0.7792541105991532,
+        0.7800108243064126,
+        0.7780769068921275,
+        0.780120115062526
+      ],
+      "mean_fit_time": 64.65745258331299,
+      "mean_score_time": 59.238814783096316,
+      "id": "expansion_67b6905cf85a_variant_4",
+      "parent_id": "expansion_3f35d8ec61ba_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618"
+      ],
+      "batch_id": "expansion_67b6905cf85a",
+      "description": "Expand the leading regularized linear pipeline (MultiOutputRidgeTracker, score 0.7583) by integrating direct tracker hyperlink indicators from link-graph.parquet and metric-aligned frequency-calibrated ranking. In exploration_3d65c2a2f95f, direct hyperlinks to candidate tracker domains were found on ~13.9% of domains with 54.6% empirical precision (exceeding 93% for specific widget/beacon trackers, finding_557e00f73e23). In addition, error auditing revealed severe head-tracker crowding where the parent model achieved 98.2% recall on top-10 head trackers but only 40.1% on mid and 3.3% on tail trackers; frequency-calibrated power scaling boosted validation Recall@10 from 0.7582 to 0.7628 (+0.0046, finding_4abb4402275b). We evaluate a 5-variant choose_from grid comparing the exact graph baseline against tracker links alone, calibration alone (gamma=0.20), and combined links with calibration (gamma in [0.15, 0.20]) to establish clean attribution for both localized web ecosystem context and metric-aligned ranking.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_67b6905cf85a/attempt_781d30ba36f5/plan.py",
+      "source_sha256": "4fb23753305479c687e6a6157249139892af53ac87f0218c00ea78705073f73d"
+    },
+    {
+      "index": 4,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 4
+      },
+      "configuration_description": {
+        "model_variant": "ridge_graph_links_calib20"
+      },
+      "score": 0.7808848009239642,
+      "std": 0.0012547630690120067,
+      "fold_scores": [
+        0.782369102422775,
+        0.7804385873212615,
+        0.7807880826036708,
+        0.7788302203841909,
+        0.7819980118879228
+      ],
+      "mean_fit_time": 65.66486353874207,
+      "mean_score_time": 59.6850811958313,
+      "id": "expansion_67b6905cf85a_variant_5",
+      "parent_id": "expansion_3f35d8ec61ba_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618"
+      ],
+      "batch_id": "expansion_67b6905cf85a",
+      "description": "Expand the leading regularized linear pipeline (MultiOutputRidgeTracker, score 0.7583) by integrating direct tracker hyperlink indicators from link-graph.parquet and metric-aligned frequency-calibrated ranking. In exploration_3d65c2a2f95f, direct hyperlinks to candidate tracker domains were found on ~13.9% of domains with 54.6% empirical precision (exceeding 93% for specific widget/beacon trackers, finding_557e00f73e23). In addition, error auditing revealed severe head-tracker crowding where the parent model achieved 98.2% recall on top-10 head trackers but only 40.1% on mid and 3.3% on tail trackers; frequency-calibrated power scaling boosted validation Recall@10 from 0.7582 to 0.7628 (+0.0046, finding_4abb4402275b). We evaluate a 5-variant choose_from grid comparing the exact graph baseline against tracker links alone, calibration alone (gamma=0.20), and combined links with calibration (gamma in [0.15, 0.20]) to establish clean attribution for both localized web ecosystem context and metric-aligned ranking.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_67b6905cf85a/attempt_781d30ba36f5/plan.py",
+      "source_sha256": "4fb23753305479c687e6a6157249139892af53ac87f0218c00ea78705073f73d"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "parent_baseline"
+      },
+      "score": 0.7808848009239642,
+      "std": 0.0012547630690120067,
+      "fold_scores": [
+        0.782369102422775,
+        0.7804385873212615,
+        0.7807880826036708,
+        0.7788302203841909,
+        0.7819980118879228
+      ],
+      "mean_fit_time": 67.01314034461976,
+      "mean_score_time": 60.04355187416077,
+      "id": "expansion_2037d2a1793a_variant_1",
+      "parent_id": "expansion_67b6905cf85a_variant_5",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618"
+      ],
+      "batch_id": "expansion_2037d2a1793a",
+      "description": "Expand the leading regularized linear pipeline (score 0.7809) by integrating regional domain ecosystem features (top-50 TLD indicators and freedom-of-the-press scores) and refining metric-aligned frequency calibration. Finding_fb3f3d68b786 showed that ccTLDs join 27.6% of domains to country press freedom scores and isolate distinctive regional tracker clusters (e.g. .ru domains exhibit massive concentrations of Russian trackers t_320, t_175, and t_321 that rarely appear on generic .com domains). While direct tracker links boosted validation Recall@10 from 0.7583 to 0.7809, they cover only 13.9% of domains, leaving 86.1% of domains dependent solely on hostname and degree signals. By incorporating regional press freedom and TLD indicators, the multi-output Ridge model can learn direct linear affinities between national jurisdictions and regional tracking suites. Furthermore, parent calibration analysis (finding_4abb4402275b) showed head recall saturated at 97.7% while mid-frequency recall was only 41.9% and tail recall 6.4%, with performance monotonically rising up to gamma=0.20. We evaluate a 5-variant choose_from grid comparing the exact parent baseline against regional features at gamma=0.20, gamma=0.23, gamma=0.26, and alpha=150.0 to systematically optimize retrieval on unlinked domains and mid/tail trackers.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_2037d2a1793a/attempt_e5b6bbe6b154/plan.py",
+      "source_sha256": "14f0ad9696e00cefe1cb432f65686a731716149c586191e8aa9a6699205535f8"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "ridge_regional_calib20"
+      },
+      "score": 0.7826585539610029,
+      "std": 0.0015202240977719261,
+      "fold_scores": [
+        0.7845982330758337,
+        0.7824756332431758,
+        0.7820621167128365,
+        0.7802439068774363,
+        0.7839128798957321
+      ],
+      "mean_fit_time": 66.01586933135987,
+      "mean_score_time": 59.53130321502685,
+      "id": "expansion_2037d2a1793a_variant_2",
+      "parent_id": "expansion_67b6905cf85a_variant_5",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618"
+      ],
+      "batch_id": "expansion_2037d2a1793a",
+      "description": "Expand the leading regularized linear pipeline (score 0.7809) by integrating regional domain ecosystem features (top-50 TLD indicators and freedom-of-the-press scores) and refining metric-aligned frequency calibration. Finding_fb3f3d68b786 showed that ccTLDs join 27.6% of domains to country press freedom scores and isolate distinctive regional tracker clusters (e.g. .ru domains exhibit massive concentrations of Russian trackers t_320, t_175, and t_321 that rarely appear on generic .com domains). While direct tracker links boosted validation Recall@10 from 0.7583 to 0.7809, they cover only 13.9% of domains, leaving 86.1% of domains dependent solely on hostname and degree signals. By incorporating regional press freedom and TLD indicators, the multi-output Ridge model can learn direct linear affinities between national jurisdictions and regional tracking suites. Furthermore, parent calibration analysis (finding_4abb4402275b) showed head recall saturated at 97.7% while mid-frequency recall was only 41.9% and tail recall 6.4%, with performance monotonically rising up to gamma=0.20. We evaluate a 5-variant choose_from grid comparing the exact parent baseline against regional features at gamma=0.20, gamma=0.23, gamma=0.26, and alpha=150.0 to systematically optimize retrieval on unlinked domains and mid/tail trackers.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_2037d2a1793a/attempt_e5b6bbe6b154/plan.py",
+      "source_sha256": "14f0ad9696e00cefe1cb432f65686a731716149c586191e8aa9a6699205535f8"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "ridge_regional_calib23"
+      },
+      "score": 0.7825772500324752,
+      "std": 0.0017259340287824453,
+      "fold_scores": [
+        0.7843313428723839,
+        0.7819479615684454,
+        0.782418539179259,
+        0.7797565187100481,
+        0.7844318878322399
+      ],
+      "mean_fit_time": 66.0067852973938,
+      "mean_score_time": 59.12363624572754,
+      "id": "expansion_2037d2a1793a_variant_3",
+      "parent_id": "expansion_67b6905cf85a_variant_5",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618"
+      ],
+      "batch_id": "expansion_2037d2a1793a",
+      "description": "Expand the leading regularized linear pipeline (score 0.7809) by integrating regional domain ecosystem features (top-50 TLD indicators and freedom-of-the-press scores) and refining metric-aligned frequency calibration. Finding_fb3f3d68b786 showed that ccTLDs join 27.6% of domains to country press freedom scores and isolate distinctive regional tracker clusters (e.g. .ru domains exhibit massive concentrations of Russian trackers t_320, t_175, and t_321 that rarely appear on generic .com domains). While direct tracker links boosted validation Recall@10 from 0.7583 to 0.7809, they cover only 13.9% of domains, leaving 86.1% of domains dependent solely on hostname and degree signals. By incorporating regional press freedom and TLD indicators, the multi-output Ridge model can learn direct linear affinities between national jurisdictions and regional tracking suites. Furthermore, parent calibration analysis (finding_4abb4402275b) showed head recall saturated at 97.7% while mid-frequency recall was only 41.9% and tail recall 6.4%, with performance monotonically rising up to gamma=0.20. We evaluate a 5-variant choose_from grid comparing the exact parent baseline against regional features at gamma=0.20, gamma=0.23, gamma=0.26, and alpha=150.0 to systematically optimize retrieval on unlinked domains and mid/tail trackers.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_2037d2a1793a/attempt_e5b6bbe6b154/plan.py",
+      "source_sha256": "14f0ad9696e00cefe1cb432f65686a731716149c586191e8aa9a6699205535f8"
+    },
+    {
+      "index": 3,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 3
+      },
+      "configuration_description": {
+        "model_variant": "ridge_regional_calib26"
+      },
+      "score": 0.7817868594034965,
+      "std": 0.0014994903640757535,
+      "fold_scores": [
+        0.7834473811396722,
+        0.7816354510642436,
+        0.781058022196242,
+        0.7794439693149987,
+        0.7833494733023254
+      ],
+      "mean_fit_time": 66.03021130561828,
+      "mean_score_time": 59.90237798690796,
+      "id": "expansion_2037d2a1793a_variant_4",
+      "parent_id": "expansion_67b6905cf85a_variant_5",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618"
+      ],
+      "batch_id": "expansion_2037d2a1793a",
+      "description": "Expand the leading regularized linear pipeline (score 0.7809) by integrating regional domain ecosystem features (top-50 TLD indicators and freedom-of-the-press scores) and refining metric-aligned frequency calibration. Finding_fb3f3d68b786 showed that ccTLDs join 27.6% of domains to country press freedom scores and isolate distinctive regional tracker clusters (e.g. .ru domains exhibit massive concentrations of Russian trackers t_320, t_175, and t_321 that rarely appear on generic .com domains). While direct tracker links boosted validation Recall@10 from 0.7583 to 0.7809, they cover only 13.9% of domains, leaving 86.1% of domains dependent solely on hostname and degree signals. By incorporating regional press freedom and TLD indicators, the multi-output Ridge model can learn direct linear affinities between national jurisdictions and regional tracking suites. Furthermore, parent calibration analysis (finding_4abb4402275b) showed head recall saturated at 97.7% while mid-frequency recall was only 41.9% and tail recall 6.4%, with performance monotonically rising up to gamma=0.20. We evaluate a 5-variant choose_from grid comparing the exact parent baseline against regional features at gamma=0.20, gamma=0.23, gamma=0.26, and alpha=150.0 to systematically optimize retrieval on unlinked domains and mid/tail trackers.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_2037d2a1793a/attempt_e5b6bbe6b154/plan.py",
+      "source_sha256": "14f0ad9696e00cefe1cb432f65686a731716149c586191e8aa9a6699205535f8"
+    },
+    {
+      "index": 4,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 4
+      },
+      "configuration_description": {
+        "model_variant": "ridge_regional_a150_calib23"
+      },
+      "score": 0.7820362891506498,
+      "std": 0.0016396145164586904,
+      "fold_scores": [
+        0.7843398730045325,
+        0.7817038224662334,
+        0.78170871011943,
+        0.7794025143810438,
+        0.7830265257820095
+      ],
+      "mean_fit_time": 65.87330703735351,
+      "mean_score_time": 59.34354958534241,
+      "id": "expansion_2037d2a1793a_variant_5",
+      "parent_id": "expansion_67b6905cf85a_variant_5",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618"
+      ],
+      "batch_id": "expansion_2037d2a1793a",
+      "description": "Expand the leading regularized linear pipeline (score 0.7809) by integrating regional domain ecosystem features (top-50 TLD indicators and freedom-of-the-press scores) and refining metric-aligned frequency calibration. Finding_fb3f3d68b786 showed that ccTLDs join 27.6% of domains to country press freedom scores and isolate distinctive regional tracker clusters (e.g. .ru domains exhibit massive concentrations of Russian trackers t_320, t_175, and t_321 that rarely appear on generic .com domains). While direct tracker links boosted validation Recall@10 from 0.7583 to 0.7809, they cover only 13.9% of domains, leaving 86.1% of domains dependent solely on hostname and degree signals. By incorporating regional press freedom and TLD indicators, the multi-output Ridge model can learn direct linear affinities between national jurisdictions and regional tracking suites. Furthermore, parent calibration analysis (finding_4abb4402275b) showed head recall saturated at 97.7% while mid-frequency recall was only 41.9% and tail recall 6.4%, with performance monotonically rising up to gamma=0.20. We evaluate a 5-variant choose_from grid comparing the exact parent baseline against regional features at gamma=0.20, gamma=0.23, gamma=0.26, and alpha=150.0 to systematically optimize retrieval on unlinked domains and mid/tail trackers.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_2037d2a1793a/attempt_e5b6bbe6b154/plan.py",
+      "source_sha256": "14f0ad9696e00cefe1cb432f65686a731716149c586191e8aa9a6699205535f8"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "parent_baseline"
+      },
+      "score": 0.7826585539610029,
+      "std": 0.0015202240977719261,
+      "fold_scores": [
+        0.7845982330758337,
+        0.7824756332431758,
+        0.7820621167128365,
+        0.7802439068774363,
+        0.7839128798957321
+      ],
+      "mean_fit_time": 88.06365084648132,
+      "mean_score_time": 75.80884079933166,
+      "id": "expansion_49aeece00b3b_variant_1",
+      "parent_id": "expansion_2037d2a1793a_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618",
+        "finding_635d29b826b9",
+        "finding_3436aefc8d46",
+        "finding_d02a683a5b64",
+        "finding_370ffb1fda33"
+      ],
+      "batch_id": "expansion_49aeece00b3b",
+      "description": "Expand the leading regularized linear pipeline (score 0.7827) by integrating 1-hop web graph neighbor tracker profiles and metric-aligned tracker co-occurrence transition diffusion. Exploration_b2c73ff8d386 established that while direct tracker hyperlinks cover only 13.9% of domains, disjoint 1-hop web graph neighbors cover 91.0% of domains overall and 89.6% of the 86.1% of domains lacking direct tracker links (finding_635d29b826b9). Furthermore, neighbor tracker profiles alone lifted standalone Recall@10 on unlinked domains from 0.7076 to 0.7773 (+0.0697), with perfect distribution parity between target (90.8%) and training (91.0%) sets. By extracting out-neighbor and in-neighbor tracker distributions strictly from the 18.63M training domains disjoint from the 50,000 locked domains, we supply rich contextual tracker evidence for unlinked domains with zero data leakage. In addition, finding_d02a683a5b64 demonstrated that candidate trackers exhibit extreme modular co-occurrence clustering with pairwise lifts exceeding 200x and conditional probabilities over 90% (e.g. t_269/t_270, t_100/t_101, and advertising syndicate {t_34, t_122, t_166, t_283}). To address parent error auditing showing mid-frequency recall lagging at 41.9% and tail recall at 6.4% (finding_4abb4402275b), we introduce excess co-occurrence transition diffusion: S_refined = S + beta * S @ M, where M is the row-normalized excess conditional probability matrix M_{j,k} = max(0, P(k|j) - P(k)) computed strictly within each training fold. We evaluate a 5-variant choose_from grid comparing the parent baseline against out-neighbors alone, combined out+in neighbors, and combined neighbors with co-occurrence diffusion (beta = 0.15, 0.30) to establish clean attribution across web community context and syndicate co-occurrence structure.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_49aeece00b3b/attempt_8530bc0d0e67/plan.py",
+      "source_sha256": "0661f259b47324499a1c92268f25dcaf39eb036c38e7bb756a9d50da204cd9b5"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "ridge_out_neighbors"
+      },
+      "score": 0.8299659256191007,
+      "std": 0.0013911965335725875,
+      "fold_scores": [
+        0.8316582845521351,
+        0.8287574786505204,
+        0.8314620756058528,
+        0.8282163129517541,
+        0.8297354763352404
+      ],
+      "mean_fit_time": 89.24866104125977,
+      "mean_score_time": 75.36687359809875,
+      "id": "expansion_49aeece00b3b_variant_2",
+      "parent_id": "expansion_2037d2a1793a_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618",
+        "finding_635d29b826b9",
+        "finding_3436aefc8d46",
+        "finding_d02a683a5b64",
+        "finding_370ffb1fda33"
+      ],
+      "batch_id": "expansion_49aeece00b3b",
+      "description": "Expand the leading regularized linear pipeline (score 0.7827) by integrating 1-hop web graph neighbor tracker profiles and metric-aligned tracker co-occurrence transition diffusion. Exploration_b2c73ff8d386 established that while direct tracker hyperlinks cover only 13.9% of domains, disjoint 1-hop web graph neighbors cover 91.0% of domains overall and 89.6% of the 86.1% of domains lacking direct tracker links (finding_635d29b826b9). Furthermore, neighbor tracker profiles alone lifted standalone Recall@10 on unlinked domains from 0.7076 to 0.7773 (+0.0697), with perfect distribution parity between target (90.8%) and training (91.0%) sets. By extracting out-neighbor and in-neighbor tracker distributions strictly from the 18.63M training domains disjoint from the 50,000 locked domains, we supply rich contextual tracker evidence for unlinked domains with zero data leakage. In addition, finding_d02a683a5b64 demonstrated that candidate trackers exhibit extreme modular co-occurrence clustering with pairwise lifts exceeding 200x and conditional probabilities over 90% (e.g. t_269/t_270, t_100/t_101, and advertising syndicate {t_34, t_122, t_166, t_283}). To address parent error auditing showing mid-frequency recall lagging at 41.9% and tail recall at 6.4% (finding_4abb4402275b), we introduce excess co-occurrence transition diffusion: S_refined = S + beta * S @ M, where M is the row-normalized excess conditional probability matrix M_{j,k} = max(0, P(k|j) - P(k)) computed strictly within each training fold. We evaluate a 5-variant choose_from grid comparing the parent baseline against out-neighbors alone, combined out+in neighbors, and combined neighbors with co-occurrence diffusion (beta = 0.15, 0.30) to establish clean attribution across web community context and syndicate co-occurrence structure.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_49aeece00b3b/attempt_8530bc0d0e67/plan.py",
+      "source_sha256": "0661f259b47324499a1c92268f25dcaf39eb036c38e7bb756a9d50da204cd9b5"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "ridge_combined_neighbors"
+      },
+      "score": 0.8398524720934379,
+      "std": 0.0016427556704803259,
+      "fold_scores": [
+        0.8409181627806318,
+        0.840982654852887,
+        0.8380922384985156,
+        0.8376488389959713,
+        0.8416204653391843
+      ],
+      "mean_fit_time": 95.1727885723114,
+      "mean_score_time": 74.93930625915527,
+      "id": "expansion_49aeece00b3b_variant_3",
+      "parent_id": "expansion_2037d2a1793a_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618",
+        "finding_635d29b826b9",
+        "finding_3436aefc8d46",
+        "finding_d02a683a5b64",
+        "finding_370ffb1fda33"
+      ],
+      "batch_id": "expansion_49aeece00b3b",
+      "description": "Expand the leading regularized linear pipeline (score 0.7827) by integrating 1-hop web graph neighbor tracker profiles and metric-aligned tracker co-occurrence transition diffusion. Exploration_b2c73ff8d386 established that while direct tracker hyperlinks cover only 13.9% of domains, disjoint 1-hop web graph neighbors cover 91.0% of domains overall and 89.6% of the 86.1% of domains lacking direct tracker links (finding_635d29b826b9). Furthermore, neighbor tracker profiles alone lifted standalone Recall@10 on unlinked domains from 0.7076 to 0.7773 (+0.0697), with perfect distribution parity between target (90.8%) and training (91.0%) sets. By extracting out-neighbor and in-neighbor tracker distributions strictly from the 18.63M training domains disjoint from the 50,000 locked domains, we supply rich contextual tracker evidence for unlinked domains with zero data leakage. In addition, finding_d02a683a5b64 demonstrated that candidate trackers exhibit extreme modular co-occurrence clustering with pairwise lifts exceeding 200x and conditional probabilities over 90% (e.g. t_269/t_270, t_100/t_101, and advertising syndicate {t_34, t_122, t_166, t_283}). To address parent error auditing showing mid-frequency recall lagging at 41.9% and tail recall at 6.4% (finding_4abb4402275b), we introduce excess co-occurrence transition diffusion: S_refined = S + beta * S @ M, where M is the row-normalized excess conditional probability matrix M_{j,k} = max(0, P(k|j) - P(k)) computed strictly within each training fold. We evaluate a 5-variant choose_from grid comparing the parent baseline against out-neighbors alone, combined out+in neighbors, and combined neighbors with co-occurrence diffusion (beta = 0.15, 0.30) to establish clean attribution across web community context and syndicate co-occurrence structure.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_49aeece00b3b/attempt_8530bc0d0e67/plan.py",
+      "source_sha256": "0661f259b47324499a1c92268f25dcaf39eb036c38e7bb756a9d50da204cd9b5"
+    },
+    {
+      "index": 3,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 3
+      },
+      "configuration_description": {
+        "model_variant": "ridge_neighbors_diffuse15"
+      },
+      "score": 0.8408992308297136,
+      "std": 0.0012531869961811262,
+      "fold_scores": [
+        0.8425885498320907,
+        0.8406482500909822,
+        0.8396870698659784,
+        0.8394745237279061,
+        0.8420977606316111
+      ],
+      "mean_fit_time": 95.7810564994812,
+      "mean_score_time": 75.82467966079712,
+      "id": "expansion_49aeece00b3b_variant_4",
+      "parent_id": "expansion_2037d2a1793a_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618",
+        "finding_635d29b826b9",
+        "finding_3436aefc8d46",
+        "finding_d02a683a5b64",
+        "finding_370ffb1fda33"
+      ],
+      "batch_id": "expansion_49aeece00b3b",
+      "description": "Expand the leading regularized linear pipeline (score 0.7827) by integrating 1-hop web graph neighbor tracker profiles and metric-aligned tracker co-occurrence transition diffusion. Exploration_b2c73ff8d386 established that while direct tracker hyperlinks cover only 13.9% of domains, disjoint 1-hop web graph neighbors cover 91.0% of domains overall and 89.6% of the 86.1% of domains lacking direct tracker links (finding_635d29b826b9). Furthermore, neighbor tracker profiles alone lifted standalone Recall@10 on unlinked domains from 0.7076 to 0.7773 (+0.0697), with perfect distribution parity between target (90.8%) and training (91.0%) sets. By extracting out-neighbor and in-neighbor tracker distributions strictly from the 18.63M training domains disjoint from the 50,000 locked domains, we supply rich contextual tracker evidence for unlinked domains with zero data leakage. In addition, finding_d02a683a5b64 demonstrated that candidate trackers exhibit extreme modular co-occurrence clustering with pairwise lifts exceeding 200x and conditional probabilities over 90% (e.g. t_269/t_270, t_100/t_101, and advertising syndicate {t_34, t_122, t_166, t_283}). To address parent error auditing showing mid-frequency recall lagging at 41.9% and tail recall at 6.4% (finding_4abb4402275b), we introduce excess co-occurrence transition diffusion: S_refined = S + beta * S @ M, where M is the row-normalized excess conditional probability matrix M_{j,k} = max(0, P(k|j) - P(k)) computed strictly within each training fold. We evaluate a 5-variant choose_from grid comparing the parent baseline against out-neighbors alone, combined out+in neighbors, and combined neighbors with co-occurrence diffusion (beta = 0.15, 0.30) to establish clean attribution across web community context and syndicate co-occurrence structure.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_49aeece00b3b/attempt_8530bc0d0e67/plan.py",
+      "source_sha256": "0661f259b47324499a1c92268f25dcaf39eb036c38e7bb756a9d50da204cd9b5"
+    },
+    {
+      "index": 4,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 4
+      },
+      "configuration_description": {
+        "model_variant": "ridge_neighbors_diffuse30"
+      },
+      "score": 0.8404918256638443,
+      "std": 0.0016201437324442898,
+      "fold_scores": [
+        0.8427013783047878,
+        0.8410728318104324,
+        0.8390412706754891,
+        0.8382561413749648,
+        0.8413875061535473
+      ],
+      "mean_fit_time": 96.14774384498597,
+      "mean_score_time": 75.967174243927,
+      "id": "expansion_49aeece00b3b_variant_5",
+      "parent_id": "expansion_2037d2a1793a_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618",
+        "finding_635d29b826b9",
+        "finding_3436aefc8d46",
+        "finding_d02a683a5b64",
+        "finding_370ffb1fda33"
+      ],
+      "batch_id": "expansion_49aeece00b3b",
+      "description": "Expand the leading regularized linear pipeline (score 0.7827) by integrating 1-hop web graph neighbor tracker profiles and metric-aligned tracker co-occurrence transition diffusion. Exploration_b2c73ff8d386 established that while direct tracker hyperlinks cover only 13.9% of domains, disjoint 1-hop web graph neighbors cover 91.0% of domains overall and 89.6% of the 86.1% of domains lacking direct tracker links (finding_635d29b826b9). Furthermore, neighbor tracker profiles alone lifted standalone Recall@10 on unlinked domains from 0.7076 to 0.7773 (+0.0697), with perfect distribution parity between target (90.8%) and training (91.0%) sets. By extracting out-neighbor and in-neighbor tracker distributions strictly from the 18.63M training domains disjoint from the 50,000 locked domains, we supply rich contextual tracker evidence for unlinked domains with zero data leakage. In addition, finding_d02a683a5b64 demonstrated that candidate trackers exhibit extreme modular co-occurrence clustering with pairwise lifts exceeding 200x and conditional probabilities over 90% (e.g. t_269/t_270, t_100/t_101, and advertising syndicate {t_34, t_122, t_166, t_283}). To address parent error auditing showing mid-frequency recall lagging at 41.9% and tail recall at 6.4% (finding_4abb4402275b), we introduce excess co-occurrence transition diffusion: S_refined = S + beta * S @ M, where M is the row-normalized excess conditional probability matrix M_{j,k} = max(0, P(k|j) - P(k)) computed strictly within each training fold. We evaluate a 5-variant choose_from grid comparing the parent baseline against out-neighbors alone, combined out+in neighbors, and combined neighbors with co-occurrence diffusion (beta = 0.15, 0.30) to establish clean attribution across web community context and syndicate co-occurrence structure.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_49aeece00b3b/attempt_8530bc0d0e67/plan.py",
+      "source_sha256": "0661f259b47324499a1c92268f25dcaf39eb036c38e7bb756a9d50da204cd9b5"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 0
+      },
+      "configuration_description": {
+        "model_variant": "parent_baseline"
+      },
+      "score": 0.8408992308297136,
+      "std": 0.0012531869961811262,
+      "fold_scores": [
+        0.8425885498320907,
+        0.8406482500909822,
+        0.8396870698659784,
+        0.8394745237279061,
+        0.8420977606316111
+      ],
+      "mean_fit_time": 100.1659077167511,
+      "mean_score_time": 77.42779369354248,
+      "id": "expansion_81168d9ad604_variant_1",
+      "parent_id": "expansion_49aeece00b3b_variant_4",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618",
+        "finding_635d29b826b9",
+        "finding_3436aefc8d46",
+        "finding_d02a683a5b64",
+        "finding_370ffb1fda33",
+        "finding_0e6c6c1a7fa5",
+        "finding_04424906f7b8",
+        "finding_2d3608e019c6",
+        "finding_aa1f2676fa90"
+      ],
+      "batch_id": "expansion_81168d9ad604",
+      "description": "Expand the leading regularized linear pipeline (score 0.8409) by addressing hub noise on connected domains, spurious diffusion across weak tracker pairs, and head-tracker crowding on graph-isolated domains. Finding_0e6c6c1a7fa5 established that weighting neighbor connections by inverse link authority boosts empirical tracker precision from 1.81% on low-authority hub links to 37.07% on high-authority community edges. We extract Adamic-Adar authority-damped neighbor profiles (w = 1 / log(2 + deg)) strictly from disjoint training domains alongside uniform counts, supplying specific community evidence without hub distortion. In addition, finding_2d3608e019c6 revealed that while genuine tracker syndicates exhibit lifts > 20x to 288x with conditional probabilities > 90%, unthresholded transition diffusion dilutes probability mass across thousands of chance associations; we threshold the fold-level excess transition matrix to pairs with lift >= 3.0 and excess >= 0.02. Furthermore, finding_04424906f7b8 showed that ~9.0% of domains are graph-isolated with fewer true trackers (2.58 vs 3.12) dominated by head trackers; applying uniform power calibration divides weak TF-IDF signals by p^0.2, displacing head trackers in the top 10. We implement connectivity-adaptive calibration that maintains gamma_iso in [0.0, 0.05] for isolated domains while applying gamma = 0.20 for domains with neighbor evidence. We benchmark a 5-variant choose_from grid to isolate the attribution of each component and evaluate their collective synergy.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_81168d9ad604/attempt_234d88584c1e/plan.py",
+      "source_sha256": "bc7cf780926bcc152a86f53ae1d07d744f5c3278a0f581fb2ff8ec7879cf3c63"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 1
+      },
+      "configuration_description": {
+        "model_variant": "damped_neighbors"
+      },
+      "score": 0.8475986986406265,
+      "std": 0.0013793308423790788,
+      "fold_scores": [
+        0.8491574361869642,
+        0.8483100509066956,
+        0.8455640928309734,
+        0.8463832918633653,
+        0.8485786214151347
+      ],
+      "mean_fit_time": 118.62517366409301,
+      "mean_score_time": 77.78983640670776,
+      "id": "expansion_81168d9ad604_variant_2",
+      "parent_id": "expansion_49aeece00b3b_variant_4",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618",
+        "finding_635d29b826b9",
+        "finding_3436aefc8d46",
+        "finding_d02a683a5b64",
+        "finding_370ffb1fda33",
+        "finding_0e6c6c1a7fa5",
+        "finding_04424906f7b8",
+        "finding_2d3608e019c6",
+        "finding_aa1f2676fa90"
+      ],
+      "batch_id": "expansion_81168d9ad604",
+      "description": "Expand the leading regularized linear pipeline (score 0.8409) by addressing hub noise on connected domains, spurious diffusion across weak tracker pairs, and head-tracker crowding on graph-isolated domains. Finding_0e6c6c1a7fa5 established that weighting neighbor connections by inverse link authority boosts empirical tracker precision from 1.81% on low-authority hub links to 37.07% on high-authority community edges. We extract Adamic-Adar authority-damped neighbor profiles (w = 1 / log(2 + deg)) strictly from disjoint training domains alongside uniform counts, supplying specific community evidence without hub distortion. In addition, finding_2d3608e019c6 revealed that while genuine tracker syndicates exhibit lifts > 20x to 288x with conditional probabilities > 90%, unthresholded transition diffusion dilutes probability mass across thousands of chance associations; we threshold the fold-level excess transition matrix to pairs with lift >= 3.0 and excess >= 0.02. Furthermore, finding_04424906f7b8 showed that ~9.0% of domains are graph-isolated with fewer true trackers (2.58 vs 3.12) dominated by head trackers; applying uniform power calibration divides weak TF-IDF signals by p^0.2, displacing head trackers in the top 10. We implement connectivity-adaptive calibration that maintains gamma_iso in [0.0, 0.05] for isolated domains while applying gamma = 0.20 for domains with neighbor evidence. We benchmark a 5-variant choose_from grid to isolate the attribution of each component and evaluate their collective synergy.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_81168d9ad604/attempt_234d88584c1e/plan.py",
+      "source_sha256": "bc7cf780926bcc152a86f53ae1d07d744f5c3278a0f581fb2ff8ec7879cf3c63"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 2
+      },
+      "configuration_description": {
+        "model_variant": "thresholded_diffusion"
+      },
+      "score": 0.8352170830739608,
+      "std": 0.0015791015563896102,
+      "fold_scores": [
+        0.8364918974669981,
+        0.8370871998954779,
+        0.8330394452786635,
+        0.8337001442185265,
+        0.8357667285101379
+      ],
+      "mean_fit_time": 100.22300953865052,
+      "mean_score_time": 77.56089076995849,
+      "id": "expansion_81168d9ad604_variant_3",
+      "parent_id": "expansion_49aeece00b3b_variant_4",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618",
+        "finding_635d29b826b9",
+        "finding_3436aefc8d46",
+        "finding_d02a683a5b64",
+        "finding_370ffb1fda33",
+        "finding_0e6c6c1a7fa5",
+        "finding_04424906f7b8",
+        "finding_2d3608e019c6",
+        "finding_aa1f2676fa90"
+      ],
+      "batch_id": "expansion_81168d9ad604",
+      "description": "Expand the leading regularized linear pipeline (score 0.8409) by addressing hub noise on connected domains, spurious diffusion across weak tracker pairs, and head-tracker crowding on graph-isolated domains. Finding_0e6c6c1a7fa5 established that weighting neighbor connections by inverse link authority boosts empirical tracker precision from 1.81% on low-authority hub links to 37.07% on high-authority community edges. We extract Adamic-Adar authority-damped neighbor profiles (w = 1 / log(2 + deg)) strictly from disjoint training domains alongside uniform counts, supplying specific community evidence without hub distortion. In addition, finding_2d3608e019c6 revealed that while genuine tracker syndicates exhibit lifts > 20x to 288x with conditional probabilities > 90%, unthresholded transition diffusion dilutes probability mass across thousands of chance associations; we threshold the fold-level excess transition matrix to pairs with lift >= 3.0 and excess >= 0.02. Furthermore, finding_04424906f7b8 showed that ~9.0% of domains are graph-isolated with fewer true trackers (2.58 vs 3.12) dominated by head trackers; applying uniform power calibration divides weak TF-IDF signals by p^0.2, displacing head trackers in the top 10. We implement connectivity-adaptive calibration that maintains gamma_iso in [0.0, 0.05] for isolated domains while applying gamma = 0.20 for domains with neighbor evidence. We benchmark a 5-variant choose_from grid to isolate the attribution of each component and evaluate their collective synergy.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_81168d9ad604/attempt_234d88584c1e/plan.py",
+      "source_sha256": "bc7cf780926bcc152a86f53ae1d07d744f5c3278a0f581fb2ff8ec7879cf3c63"
+    },
+    {
+      "index": 3,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 3
+      },
+      "configuration_description": {
+        "model_variant": "adaptive_calibration"
+      },
+      "score": 0.8407072070201901,
+      "std": 0.0013284114401899548,
+      "fold_scores": [
+        0.8424718831654241,
+        0.8407582500909825,
+        0.8390337365326451,
+        0.8394327380136205,
+        0.841839427298278
+      ],
+      "mean_fit_time": 101.63870201110839,
+      "mean_score_time": 78.51753168106079,
+      "id": "expansion_81168d9ad604_variant_4",
+      "parent_id": "expansion_49aeece00b3b_variant_4",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618",
+        "finding_635d29b826b9",
+        "finding_3436aefc8d46",
+        "finding_d02a683a5b64",
+        "finding_370ffb1fda33",
+        "finding_0e6c6c1a7fa5",
+        "finding_04424906f7b8",
+        "finding_2d3608e019c6",
+        "finding_aa1f2676fa90"
+      ],
+      "batch_id": "expansion_81168d9ad604",
+      "description": "Expand the leading regularized linear pipeline (score 0.8409) by addressing hub noise on connected domains, spurious diffusion across weak tracker pairs, and head-tracker crowding on graph-isolated domains. Finding_0e6c6c1a7fa5 established that weighting neighbor connections by inverse link authority boosts empirical tracker precision from 1.81% on low-authority hub links to 37.07% on high-authority community edges. We extract Adamic-Adar authority-damped neighbor profiles (w = 1 / log(2 + deg)) strictly from disjoint training domains alongside uniform counts, supplying specific community evidence without hub distortion. In addition, finding_2d3608e019c6 revealed that while genuine tracker syndicates exhibit lifts > 20x to 288x with conditional probabilities > 90%, unthresholded transition diffusion dilutes probability mass across thousands of chance associations; we threshold the fold-level excess transition matrix to pairs with lift >= 3.0 and excess >= 0.02. Furthermore, finding_04424906f7b8 showed that ~9.0% of domains are graph-isolated with fewer true trackers (2.58 vs 3.12) dominated by head trackers; applying uniform power calibration divides weak TF-IDF signals by p^0.2, displacing head trackers in the top 10. We implement connectivity-adaptive calibration that maintains gamma_iso in [0.0, 0.05] for isolated domains while applying gamma = 0.20 for domains with neighbor evidence. We benchmark a 5-variant choose_from grid to isolate the attribution of each component and evaluate their collective synergy.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_81168d9ad604/attempt_234d88584c1e/plan.py",
+      "source_sha256": "bc7cf780926bcc152a86f53ae1d07d744f5c3278a0f581fb2ff8ec7879cf3c63"
+    },
+    {
+      "index": 4,
+      "status": "ok",
+      "configuration": {
+        "model_variant": 4
+      },
+      "configuration_description": {
+        "model_variant": "combined_synergy"
+      },
+      "score": 0.8427506833234704,
+      "std": 0.0013395772978339808,
+      "fold_scores": [
+        0.8447709493915958,
+        0.8434858504769225,
+        0.8410759110127918,
+        0.8415169501495237,
+        0.8429037555865186
+      ],
+      "mean_fit_time": 120.41331019401551,
+      "mean_score_time": 78.63485708236695,
+      "id": "expansion_81168d9ad604_variant_5",
+      "parent_id": "expansion_49aeece00b3b_variant_4",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618",
+        "finding_635d29b826b9",
+        "finding_3436aefc8d46",
+        "finding_d02a683a5b64",
+        "finding_370ffb1fda33",
+        "finding_0e6c6c1a7fa5",
+        "finding_04424906f7b8",
+        "finding_2d3608e019c6",
+        "finding_aa1f2676fa90"
+      ],
+      "batch_id": "expansion_81168d9ad604",
+      "description": "Expand the leading regularized linear pipeline (score 0.8409) by addressing hub noise on connected domains, spurious diffusion across weak tracker pairs, and head-tracker crowding on graph-isolated domains. Finding_0e6c6c1a7fa5 established that weighting neighbor connections by inverse link authority boosts empirical tracker precision from 1.81% on low-authority hub links to 37.07% on high-authority community edges. We extract Adamic-Adar authority-damped neighbor profiles (w = 1 / log(2 + deg)) strictly from disjoint training domains alongside uniform counts, supplying specific community evidence without hub distortion. In addition, finding_2d3608e019c6 revealed that while genuine tracker syndicates exhibit lifts > 20x to 288x with conditional probabilities > 90%, unthresholded transition diffusion dilutes probability mass across thousands of chance associations; we threshold the fold-level excess transition matrix to pairs with lift >= 3.0 and excess >= 0.02. Furthermore, finding_04424906f7b8 showed that ~9.0% of domains are graph-isolated with fewer true trackers (2.58 vs 3.12) dominated by head trackers; applying uniform power calibration divides weak TF-IDF signals by p^0.2, displacing head trackers in the top 10. We implement connectivity-adaptive calibration that maintains gamma_iso in [0.0, 0.05] for isolated domains while applying gamma = 0.20 for domains with neighbor evidence. We benchmark a 5-variant choose_from grid to isolate the attribution of each component and evaluate their collective synergy.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_81168d9ad604/attempt_234d88584c1e/plan.py",
+      "source_sha256": "bc7cf780926bcc152a86f53ae1d07d744f5c3278a0f581fb2ff8ec7879cf3c63"
+    },
+    {
+      "index": 0,
+      "status": "failed",
+      "score": null,
+      "configuration": {},
+      "error": "Execution timed out after 1s",
+      "id": "expansion_0c652b872b29_variant_1",
+      "parent_id": "expansion_81168d9ad604_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_3f06f6ef7f66",
+        "finding_6620934bfb09",
+        "finding_0e6958d4dc76",
+        "finding_ad54bb45c7af",
+        "finding_08d5433b38f4",
+        "finding_79f6cae71cdc",
+        "finding_557e00f73e23",
+        "finding_4abb4402275b",
+        "finding_fb3f3d68b786",
+        "finding_84a5df6dd618",
+        "finding_635d29b826b9",
+        "finding_3436aefc8d46",
+        "finding_d02a683a5b64",
+        "finding_370ffb1fda33",
+        "finding_0e6c6c1a7fa5",
+        "finding_04424906f7b8",
+        "finding_2d3608e019c6",
+        "finding_aa1f2676fa90"
+      ],
+      "batch_id": "expansion_0c652b872b29",
+      "description": "Expand the leading regularized linear pipeline (score 0.8476) by balancing directional authority signals on connected domains and tailoring metric-aligned calibration to graph-isolated domains, addressing the key error modes highlighted by the controller direction. In finding_0e6c6c1a7fa5, high-authority links achieved 37.07% precision compared to 1.81% for low-authority hub links; the parent model currently retains raw uniform neighbor counts alongside Adamic-Adar damped profiles, allowing hub connections to inject 710 noisy, collinear features. We test pure authority-damped neighbor representations that remove raw counts. Furthermore, finding_635d29b826b9 demonstrated that outgoing links have significantly higher precision than incoming links (3.06% vs 2.26%); we introduce directional scaling (downweighting incoming neighbor evidence by 0.5) to prevent noisy backlinks from drowning out direct community links. Finally, finding_04424906f7b8 showed that ~9.0% of domains are graph-isolated with fewer true trackers (2.58 vs 3.12) dominated by head trackers. Dividing small TF-IDF logits on isolated domains by p^0.20 over-promotes spurious tail noise and displaces head trackers; we evaluate adaptive calibration with gamma_iso = 0.10 for isolated domains and gamma = 0.20 for connected domains. We benchmark a 4-variant choose_from grid against the exact parent baseline to verify attribution across each component.",
+      "contract_id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6",
+      "source_path": "artifacts/expansion_0c652b872b29/attempt_d9f2be27c33f/plan.py",
+      "source_sha256": "191d67bb67e53b807c43ffe4dd42914ed1eed32c3f299b04fe56dcaaf0aaefdb"
+    }
+  ],
+  "primary_edges": [
+    [
+      "root",
+      "expansion_0335c4003705_variant_1"
+    ],
+    [
+      "root",
+      "expansion_0335c4003705_variant_2"
+    ],
+    [
+      "root",
+      "expansion_0335c4003705_variant_3"
+    ],
+    [
+      "root",
+      "expansion_0335c4003705_variant_4"
+    ],
+    [
+      "root",
+      "expansion_3933bcb33fa5_variant_1"
+    ],
+    [
+      "root",
+      "expansion_3933bcb33fa5_variant_2"
+    ],
+    [
+      "root",
+      "expansion_3933bcb33fa5_variant_3"
+    ],
+    [
+      "root",
+      "expansion_3933bcb33fa5_variant_4"
+    ],
+    [
+      "root",
+      "expansion_9ff014c5b2b5_variant_1"
+    ],
+    [
+      "root",
+      "expansion_9ff014c5b2b5_variant_2"
+    ],
+    [
+      "root",
+      "expansion_9ff014c5b2b5_variant_3"
+    ],
+    [
+      "root",
+      "expansion_9ff014c5b2b5_variant_4"
+    ],
+    [
+      "expansion_3933bcb33fa5_variant_4",
+      "expansion_3f35d8ec61ba_variant_1"
+    ],
+    [
+      "expansion_3933bcb33fa5_variant_4",
+      "expansion_3f35d8ec61ba_variant_2"
+    ],
+    [
+      "expansion_3933bcb33fa5_variant_4",
+      "expansion_3f35d8ec61ba_variant_3"
+    ],
+    [
+      "expansion_3933bcb33fa5_variant_4",
+      "expansion_3f35d8ec61ba_variant_4"
+    ],
+    [
+      "expansion_3f35d8ec61ba_variant_2",
+      "expansion_67b6905cf85a_variant_1"
+    ],
+    [
+      "expansion_3f35d8ec61ba_variant_2",
+      "expansion_67b6905cf85a_variant_2"
+    ],
+    [
+      "expansion_3f35d8ec61ba_variant_2",
+      "expansion_67b6905cf85a_variant_3"
+    ],
+    [
+      "expansion_3f35d8ec61ba_variant_2",
+      "expansion_67b6905cf85a_variant_4"
+    ],
+    [
+      "expansion_3f35d8ec61ba_variant_2",
+      "expansion_67b6905cf85a_variant_5"
+    ],
+    [
+      "expansion_67b6905cf85a_variant_5",
+      "expansion_2037d2a1793a_variant_1"
+    ],
+    [
+      "expansion_67b6905cf85a_variant_5",
+      "expansion_2037d2a1793a_variant_2"
+    ],
+    [
+      "expansion_67b6905cf85a_variant_5",
+      "expansion_2037d2a1793a_variant_3"
+    ],
+    [
+      "expansion_67b6905cf85a_variant_5",
+      "expansion_2037d2a1793a_variant_4"
+    ],
+    [
+      "expansion_67b6905cf85a_variant_5",
+      "expansion_2037d2a1793a_variant_5"
+    ],
+    [
+      "expansion_2037d2a1793a_variant_2",
+      "expansion_49aeece00b3b_variant_1"
+    ],
+    [
+      "expansion_2037d2a1793a_variant_2",
+      "expansion_49aeece00b3b_variant_2"
+    ],
+    [
+      "expansion_2037d2a1793a_variant_2",
+      "expansion_49aeece00b3b_variant_3"
+    ],
+    [
+      "expansion_2037d2a1793a_variant_2",
+      "expansion_49aeece00b3b_variant_4"
+    ],
+    [
+      "expansion_2037d2a1793a_variant_2",
+      "expansion_49aeece00b3b_variant_5"
+    ],
+    [
+      "expansion_49aeece00b3b_variant_4",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "expansion_49aeece00b3b_variant_4",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "expansion_49aeece00b3b_variant_4",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "expansion_49aeece00b3b_variant_4",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "expansion_49aeece00b3b_variant_4",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "expansion_81168d9ad604_variant_2",
+      "expansion_0c652b872b29_variant_1"
+    ]
+  ],
+  "reference_edges": [],
+  "evidence_links": [
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_0335c4003705_variant_1"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_0335c4003705_variant_1"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_0335c4003705_variant_1"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_0335c4003705_variant_1"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_0335c4003705_variant_1"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_0335c4003705_variant_1"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_0335c4003705_variant_2"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_0335c4003705_variant_2"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_0335c4003705_variant_2"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_0335c4003705_variant_2"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_0335c4003705_variant_2"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_0335c4003705_variant_2"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_0335c4003705_variant_3"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_0335c4003705_variant_3"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_0335c4003705_variant_3"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_0335c4003705_variant_3"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_0335c4003705_variant_3"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_0335c4003705_variant_3"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_0335c4003705_variant_4"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_0335c4003705_variant_4"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_0335c4003705_variant_4"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_0335c4003705_variant_4"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_0335c4003705_variant_4"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_0335c4003705_variant_4"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_3933bcb33fa5_variant_1"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_3933bcb33fa5_variant_1"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_3933bcb33fa5_variant_1"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_3933bcb33fa5_variant_1"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_3933bcb33fa5_variant_1"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_3933bcb33fa5_variant_1"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_3933bcb33fa5_variant_2"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_3933bcb33fa5_variant_2"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_3933bcb33fa5_variant_2"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_3933bcb33fa5_variant_2"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_3933bcb33fa5_variant_2"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_3933bcb33fa5_variant_2"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_3933bcb33fa5_variant_3"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_3933bcb33fa5_variant_3"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_3933bcb33fa5_variant_3"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_3933bcb33fa5_variant_3"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_3933bcb33fa5_variant_3"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_3933bcb33fa5_variant_3"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_3933bcb33fa5_variant_4"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_3933bcb33fa5_variant_4"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_3933bcb33fa5_variant_4"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_3933bcb33fa5_variant_4"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_3933bcb33fa5_variant_4"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_3933bcb33fa5_variant_4"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_9ff014c5b2b5_variant_1"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_9ff014c5b2b5_variant_1"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_9ff014c5b2b5_variant_1"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_9ff014c5b2b5_variant_1"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_9ff014c5b2b5_variant_1"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_9ff014c5b2b5_variant_1"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_9ff014c5b2b5_variant_2"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_9ff014c5b2b5_variant_2"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_9ff014c5b2b5_variant_2"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_9ff014c5b2b5_variant_2"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_9ff014c5b2b5_variant_2"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_9ff014c5b2b5_variant_2"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_9ff014c5b2b5_variant_3"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_9ff014c5b2b5_variant_3"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_9ff014c5b2b5_variant_3"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_9ff014c5b2b5_variant_3"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_9ff014c5b2b5_variant_3"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_9ff014c5b2b5_variant_3"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_9ff014c5b2b5_variant_4"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_9ff014c5b2b5_variant_4"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_9ff014c5b2b5_variant_4"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_9ff014c5b2b5_variant_4"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_9ff014c5b2b5_variant_4"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_9ff014c5b2b5_variant_4"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_3f35d8ec61ba_variant_1"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_3f35d8ec61ba_variant_1"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_3f35d8ec61ba_variant_1"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_3f35d8ec61ba_variant_1"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_3f35d8ec61ba_variant_1"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_3f35d8ec61ba_variant_1"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_3f35d8ec61ba_variant_2"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_3f35d8ec61ba_variant_2"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_3f35d8ec61ba_variant_2"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_3f35d8ec61ba_variant_2"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_3f35d8ec61ba_variant_2"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_3f35d8ec61ba_variant_2"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_3f35d8ec61ba_variant_3"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_3f35d8ec61ba_variant_3"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_3f35d8ec61ba_variant_3"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_3f35d8ec61ba_variant_3"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_3f35d8ec61ba_variant_3"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_3f35d8ec61ba_variant_3"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_3f35d8ec61ba_variant_4"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_3f35d8ec61ba_variant_4"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_3f35d8ec61ba_variant_4"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_3f35d8ec61ba_variant_4"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_3f35d8ec61ba_variant_4"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_3f35d8ec61ba_variant_4"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_67b6905cf85a_variant_1"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_67b6905cf85a_variant_1"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_67b6905cf85a_variant_1"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_67b6905cf85a_variant_1"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_67b6905cf85a_variant_1"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_67b6905cf85a_variant_1"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_67b6905cf85a_variant_1"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_67b6905cf85a_variant_1"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_67b6905cf85a_variant_1"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_67b6905cf85a_variant_1"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_67b6905cf85a_variant_2"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_67b6905cf85a_variant_2"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_67b6905cf85a_variant_2"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_67b6905cf85a_variant_2"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_67b6905cf85a_variant_2"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_67b6905cf85a_variant_2"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_67b6905cf85a_variant_2"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_67b6905cf85a_variant_2"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_67b6905cf85a_variant_2"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_67b6905cf85a_variant_2"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_67b6905cf85a_variant_3"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_67b6905cf85a_variant_3"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_67b6905cf85a_variant_3"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_67b6905cf85a_variant_3"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_67b6905cf85a_variant_3"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_67b6905cf85a_variant_3"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_67b6905cf85a_variant_3"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_67b6905cf85a_variant_3"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_67b6905cf85a_variant_3"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_67b6905cf85a_variant_3"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_67b6905cf85a_variant_4"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_67b6905cf85a_variant_4"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_67b6905cf85a_variant_4"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_67b6905cf85a_variant_4"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_67b6905cf85a_variant_4"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_67b6905cf85a_variant_4"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_67b6905cf85a_variant_4"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_67b6905cf85a_variant_4"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_67b6905cf85a_variant_4"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_67b6905cf85a_variant_4"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_67b6905cf85a_variant_5"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_67b6905cf85a_variant_5"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_67b6905cf85a_variant_5"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_67b6905cf85a_variant_5"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_67b6905cf85a_variant_5"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_67b6905cf85a_variant_5"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_67b6905cf85a_variant_5"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_67b6905cf85a_variant_5"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_67b6905cf85a_variant_5"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_67b6905cf85a_variant_5"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_2037d2a1793a_variant_1"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_2037d2a1793a_variant_1"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_2037d2a1793a_variant_1"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_2037d2a1793a_variant_1"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_2037d2a1793a_variant_1"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_2037d2a1793a_variant_1"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_2037d2a1793a_variant_1"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_2037d2a1793a_variant_1"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_2037d2a1793a_variant_1"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_2037d2a1793a_variant_1"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_2037d2a1793a_variant_2"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_2037d2a1793a_variant_2"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_2037d2a1793a_variant_2"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_2037d2a1793a_variant_2"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_2037d2a1793a_variant_2"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_2037d2a1793a_variant_2"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_2037d2a1793a_variant_2"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_2037d2a1793a_variant_2"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_2037d2a1793a_variant_2"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_2037d2a1793a_variant_2"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_2037d2a1793a_variant_3"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_2037d2a1793a_variant_3"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_2037d2a1793a_variant_3"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_2037d2a1793a_variant_3"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_2037d2a1793a_variant_3"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_2037d2a1793a_variant_3"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_2037d2a1793a_variant_3"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_2037d2a1793a_variant_3"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_2037d2a1793a_variant_3"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_2037d2a1793a_variant_3"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_2037d2a1793a_variant_4"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_2037d2a1793a_variant_4"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_2037d2a1793a_variant_4"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_2037d2a1793a_variant_4"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_2037d2a1793a_variant_4"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_2037d2a1793a_variant_4"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_2037d2a1793a_variant_4"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_2037d2a1793a_variant_4"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_2037d2a1793a_variant_4"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_2037d2a1793a_variant_4"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_2037d2a1793a_variant_5"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_2037d2a1793a_variant_5"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_2037d2a1793a_variant_5"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_2037d2a1793a_variant_5"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_2037d2a1793a_variant_5"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_2037d2a1793a_variant_5"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_2037d2a1793a_variant_5"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_2037d2a1793a_variant_5"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_2037d2a1793a_variant_5"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_2037d2a1793a_variant_5"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_49aeece00b3b_variant_1"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_49aeece00b3b_variant_1"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_49aeece00b3b_variant_1"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_49aeece00b3b_variant_1"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_49aeece00b3b_variant_1"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_49aeece00b3b_variant_1"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_49aeece00b3b_variant_1"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_49aeece00b3b_variant_1"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_49aeece00b3b_variant_1"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_49aeece00b3b_variant_1"
+    ],
+    [
+      "finding_635d29b826b9",
+      "expansion_49aeece00b3b_variant_1"
+    ],
+    [
+      "finding_3436aefc8d46",
+      "expansion_49aeece00b3b_variant_1"
+    ],
+    [
+      "finding_d02a683a5b64",
+      "expansion_49aeece00b3b_variant_1"
+    ],
+    [
+      "finding_370ffb1fda33",
+      "expansion_49aeece00b3b_variant_1"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_49aeece00b3b_variant_2"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_49aeece00b3b_variant_2"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_49aeece00b3b_variant_2"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_49aeece00b3b_variant_2"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_49aeece00b3b_variant_2"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_49aeece00b3b_variant_2"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_49aeece00b3b_variant_2"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_49aeece00b3b_variant_2"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_49aeece00b3b_variant_2"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_49aeece00b3b_variant_2"
+    ],
+    [
+      "finding_635d29b826b9",
+      "expansion_49aeece00b3b_variant_2"
+    ],
+    [
+      "finding_3436aefc8d46",
+      "expansion_49aeece00b3b_variant_2"
+    ],
+    [
+      "finding_d02a683a5b64",
+      "expansion_49aeece00b3b_variant_2"
+    ],
+    [
+      "finding_370ffb1fda33",
+      "expansion_49aeece00b3b_variant_2"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_49aeece00b3b_variant_3"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_49aeece00b3b_variant_3"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_49aeece00b3b_variant_3"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_49aeece00b3b_variant_3"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_49aeece00b3b_variant_3"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_49aeece00b3b_variant_3"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_49aeece00b3b_variant_3"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_49aeece00b3b_variant_3"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_49aeece00b3b_variant_3"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_49aeece00b3b_variant_3"
+    ],
+    [
+      "finding_635d29b826b9",
+      "expansion_49aeece00b3b_variant_3"
+    ],
+    [
+      "finding_3436aefc8d46",
+      "expansion_49aeece00b3b_variant_3"
+    ],
+    [
+      "finding_d02a683a5b64",
+      "expansion_49aeece00b3b_variant_3"
+    ],
+    [
+      "finding_370ffb1fda33",
+      "expansion_49aeece00b3b_variant_3"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_49aeece00b3b_variant_4"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_49aeece00b3b_variant_4"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_49aeece00b3b_variant_4"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_49aeece00b3b_variant_4"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_49aeece00b3b_variant_4"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_49aeece00b3b_variant_4"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_49aeece00b3b_variant_4"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_49aeece00b3b_variant_4"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_49aeece00b3b_variant_4"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_49aeece00b3b_variant_4"
+    ],
+    [
+      "finding_635d29b826b9",
+      "expansion_49aeece00b3b_variant_4"
+    ],
+    [
+      "finding_3436aefc8d46",
+      "expansion_49aeece00b3b_variant_4"
+    ],
+    [
+      "finding_d02a683a5b64",
+      "expansion_49aeece00b3b_variant_4"
+    ],
+    [
+      "finding_370ffb1fda33",
+      "expansion_49aeece00b3b_variant_4"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_49aeece00b3b_variant_5"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_49aeece00b3b_variant_5"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_49aeece00b3b_variant_5"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_49aeece00b3b_variant_5"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_49aeece00b3b_variant_5"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_49aeece00b3b_variant_5"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_49aeece00b3b_variant_5"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_49aeece00b3b_variant_5"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_49aeece00b3b_variant_5"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_49aeece00b3b_variant_5"
+    ],
+    [
+      "finding_635d29b826b9",
+      "expansion_49aeece00b3b_variant_5"
+    ],
+    [
+      "finding_3436aefc8d46",
+      "expansion_49aeece00b3b_variant_5"
+    ],
+    [
+      "finding_d02a683a5b64",
+      "expansion_49aeece00b3b_variant_5"
+    ],
+    [
+      "finding_370ffb1fda33",
+      "expansion_49aeece00b3b_variant_5"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_635d29b826b9",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_3436aefc8d46",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_d02a683a5b64",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_370ffb1fda33",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_0e6c6c1a7fa5",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_04424906f7b8",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_2d3608e019c6",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_aa1f2676fa90",
+      "expansion_81168d9ad604_variant_1"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_635d29b826b9",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_3436aefc8d46",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_d02a683a5b64",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_370ffb1fda33",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_0e6c6c1a7fa5",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_04424906f7b8",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_2d3608e019c6",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_aa1f2676fa90",
+      "expansion_81168d9ad604_variant_2"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_635d29b826b9",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_3436aefc8d46",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_d02a683a5b64",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_370ffb1fda33",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_0e6c6c1a7fa5",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_04424906f7b8",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_2d3608e019c6",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_aa1f2676fa90",
+      "expansion_81168d9ad604_variant_3"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_635d29b826b9",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_3436aefc8d46",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_d02a683a5b64",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_370ffb1fda33",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_0e6c6c1a7fa5",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_04424906f7b8",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_2d3608e019c6",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_aa1f2676fa90",
+      "expansion_81168d9ad604_variant_4"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_635d29b826b9",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_3436aefc8d46",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_d02a683a5b64",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_370ffb1fda33",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_0e6c6c1a7fa5",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_04424906f7b8",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_2d3608e019c6",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_aa1f2676fa90",
+      "expansion_81168d9ad604_variant_5"
+    ],
+    [
+      "finding_3f06f6ef7f66",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_6620934bfb09",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_0e6958d4dc76",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_ad54bb45c7af",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_08d5433b38f4",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_79f6cae71cdc",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_557e00f73e23",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_4abb4402275b",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_fb3f3d68b786",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_84a5df6dd618",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_635d29b826b9",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_3436aefc8d46",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_d02a683a5b64",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_370ffb1fda33",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_0e6c6c1a7fa5",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_04424906f7b8",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_2d3608e019c6",
+      "expansion_0c652b872b29_variant_1"
+    ],
+    [
+      "finding_aa1f2676fa90",
+      "expansion_0c652b872b29_variant_1"
+    ]
+  ],
+  "search_stats": {
+    "expansion_0335c4003705_variant_1": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "root": {
+      "visits": 37,
+      "reward_sum": 58
+    },
+    "expansion_0335c4003705_variant_2": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_0335c4003705_variant_3": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_0335c4003705_variant_4": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_3933bcb33fa5_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_3933bcb33fa5_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_3933bcb33fa5_variant_3": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_3933bcb33fa5_variant_4": {
+      "visits": 26,
+      "reward_sum": 42
+    },
+    "expansion_9ff014c5b2b5_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_9ff014c5b2b5_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_9ff014c5b2b5_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_9ff014c5b2b5_variant_4": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_3f35d8ec61ba_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_3f35d8ec61ba_variant_2": {
+      "visits": 22,
+      "reward_sum": 35
+    },
+    "expansion_3f35d8ec61ba_variant_3": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_3f35d8ec61ba_variant_4": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_67b6905cf85a_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_67b6905cf85a_variant_2": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_67b6905cf85a_variant_3": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_67b6905cf85a_variant_4": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_67b6905cf85a_variant_5": {
+      "visits": 17,
+      "reward_sum": 26
+    },
+    "expansion_2037d2a1793a_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_2037d2a1793a_variant_2": {
+      "visits": 12,
+      "reward_sum": 17
+    },
+    "expansion_2037d2a1793a_variant_3": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_2037d2a1793a_variant_4": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_2037d2a1793a_variant_5": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_49aeece00b3b_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_49aeece00b3b_variant_2": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_49aeece00b3b_variant_3": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_49aeece00b3b_variant_4": {
+      "visits": 7,
+      "reward_sum": 8
+    },
+    "expansion_49aeece00b3b_variant_5": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_81168d9ad604_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_81168d9ad604_variant_2": {
+      "visits": 2,
+      "reward_sum": 1
+    },
+    "expansion_81168d9ad604_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_81168d9ad604_variant_4": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_81168d9ad604_variant_5": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_0c652b872b29_variant_1": {
+      "visits": 1,
+      "reward_sum": -1
+    }
+  }
+}

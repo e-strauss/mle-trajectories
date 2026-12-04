@@ -1,0 +1,302 @@
+[
+ {
+  "pipeline": "pipeline_07",
+  "parent": "pipeline_06",
+  "description": "Error analysis in probe probe_63c007508ddf on the winning pipeline (expansion_89fba5c987f2_variant_2, CV accuracy 0.96238) demonstrated that 78.5% of all out-of-fold misclassifications occur along two primary boundaries: mutual confusion between dominant classes 1 and 2 (81,738 errors; 54.3% of total errors) and between classes 2 and 3 (36,456 errors; 24.2% of total errors). In these elevation overlap zones, greedy tree splitting repeatedly partitions along Elevation, suppressing orthogonal signals from hydrology, solar hillshade, and soil types. Following the controller direction, we expand directly on the parent pipeline using a 3-variant choose_from grid: (1) 'feature_bagging_500' (num_leaves=255, n_estimators=500, lr=0.04, colsample_bytree=0.75, subsample=0.8, subsample_freq=1, reg_lambda=5.0, min_child_samples=50), (2) 'l1_regularized_500' (adds reg_alpha=1.0 and increases min_child_samples=75 to regularize sparse binary soil splits), and (3) 'extended_schedule_750' (colsample_bytree=0.75, reg_alpha=1.0, min_child_samples=75, n_estimators=750, lr=0.03). We hypothesize that feature bagging combined with L1 regularization will force trees to utilize multi-dimensional physical features beyond Elevation alone, while the lengthened boosting schedule with lower learning rate will resolve the critical multi-way transition boundaries, driving CV accuracy higher.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9623969999339327,
+  "duration_s": 2008.4286051448435,
+  "extra": {
+   "grid": [
+    {
+     "regularization_and_schedule": "l1_regularized_500",
+     "mean_test_score": 0.9623969999339327
+    },
+    {
+     "regularization_and_schedule": "extended_schedule_750",
+     "mean_test_score": 0.9623747499488079
+    },
+    {
+     "regularization_and_schedule": "feature_bagging_500",
+     "mean_test_score": 0.9623627499296828
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_54b35629f692",
+   "parent_candidate": "expansion_89fba5c987f2_variant_2",
+   "direction": "Probe probe_63c007508ddf on top candidate expansion_89fba5c987f2_variant_2 revealed that >54% of all out-of-fold errors (81,738 / 150,486) are mutual misclassifications between dominant classes 1 and 2, and another 24% (36,456 errors) are between classes 2 and 3. These boundaries occur in elevation overlap zones where greedy tree splitting with colsample_bytree=1.0 repeatedly selects Elevation, suppressing orthogonal signals from hydrology, hillshade, and soil types. Building directly on expansion_89fba5c987f2_variant_2 (255 leaves, subsample=0.8, reg_lambda=5.0, min_child_samples=50), we evaluate a 3-variant choose_from grid: (1) 'feature_bagging_500' (adds colsample_bytree=0.75 to decorrelate trees and force splits on secondary physical features), (2) 'l1_regularized_500' (adds colsample_bytree=0.75, reg_alpha=1.0, and min_child_samples=75 to regularize sparse binary Soil_Type splits), and (3) 'extended_schedule_750' (colsample_bytree=0.75, reg_alpha=1.0, min_child_samples=75, n_estimators=750, lr=0.03) to enable finer gradient steps along the critical multi-class transition boundaries.",
+   "fold_scores": [
+    0.9626612686693656,
+    0.9623372405843101,
+    0.9621924905481226
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_09",
+  "parent": "pipeline_07",
+  "description": "Following the controller direction, we expand directly on the top-performing pipeline expansion_54b35629f692_variant_2 (CV accuracy 0.96240). Previous probe error analysis demonstrated that 94.4% of misclassifications concentrate along adjacent elevation overlap boundaries (dominant Class 1 vs 2, Class 2 vs 3, and Class 1 vs 7), and recent experiments show boosting iterations and feature interaction additions have reached diminishing returns. Crucially, all prior models operated with unconstrained tree depth (max_depth=-1, num_leaves=255), allowing greedy leaf-wise splits to build 25-35 level deep branches that isolate noisy micro-clusters in continuous elevation space. We test tree structural regularization on top of the winning L1/L2 regularized configuration via a 3-variant choose_from grid: (1) 'depth_constrained_14' (max_depth=14, num_leaves=255, colsample_bytree=0.75, subsample=0.8, reg_lambda=5.0, reg_alpha=1.0, min_child_samples=75, n_estimators=500, lr=0.04) to enforce balanced hierarchical partitioning and eliminate extreme branch depths; (2) 'path_smoothed_leaf100' (max_depth=-1, num_leaves=255, min_child_samples=100, path_smooth=10.0, reg_lambda=5.0, reg_alpha=1.0, colsample_bytree=0.75, subsample=0.8, n_estimators=500, lr=0.04) to shrink noisy boundary leaf estimates toward parent nodes; and (3) 'extra_trees_bagged' (extra_trees=True, colsample_bytree=0.65, max_depth=16, num_leaves=255, reg_lambda=5.0, reg_alpha=1.0, min_child_samples=75, subsample=0.8, n_estimators=500, lr=0.04) to randomize split thresholds and suppress greedy elevation dominance. Each variant requires ~140s fit per fold (~1260s total across 3 folds), fitting comfortably within the 3,488s remaining time budget and 3,600s execution timeout.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9623787499293703,
+  "duration_s": 1731.6336908740923,
+  "extra": {
+   "grid": [
+    {
+     "tree_structural_regularization": "path_smoothed_leaf100",
+     "mean_test_score": 0.9623787499293703
+    },
+    {
+     "tree_structural_regularization": "depth_constrained_14",
+     "mean_test_score": 0.9623139999617454
+    },
+    {
+     "tree_structural_regularization": "extra_trees_bagged",
+     "mean_test_score": 0.9615509999508077
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_c4cbf7f8e47c",
+   "parent_candidate": "expansion_54b35629f692_variant_2",
+   "direction": "Following the controller direction, we expand directly on the top-performing pipeline expansion_54b35629f692_variant_2 (CV accuracy 0.96240). Previous probe error analysis demonstrated that 94.4% of misclassifications concentrate along adjacent elevation overlap boundaries (dominant Class 1 vs 2, Class 2 vs 3, and Class 1 vs 7), and recent experiments show boosting iterations and feature interaction additions have reached diminishing returns. Crucially, all prior models operated with unconstrained tree depth (max_depth=-1, num_leaves=255), allowing greedy leaf-wise splits to build 25-35 level deep branches that isolate noisy micro-clusters in continuous elevation space. We test tree structural regularization on top of the winning L1/L2 regularized configuration via a 3-variant choose_from grid: (1) 'depth_constrained_14' (max_depth=14, num_leaves=255, colsample_bytree=0.75, subsample=0.8, reg_lambda=5.0, reg_alpha=1.0, min_child_samples=75, n_estimators=500, lr=0.04) to enforce balanced hierarchical partitioning and eliminate extreme branch depths; (2) 'path_smoothed_leaf100' (max_depth=-1, num_leaves=255, min_child_samples=100, path_smooth=10.0, reg_lambda=5.0, reg_alpha=1.0, colsample_bytree=0.75, n_estimators=500, lr=0.04) to shrink noisy boundary leaf estimates toward parent nodes; and (3) 'extra_trees_bagged' (extra_trees=True, colsample_bytree=0.65, max_depth=16, num_leaves=255, reg_lambda=5.0, reg_alpha=1.0, min_child_samples=75, n_estimators=500, lr=0.04) to randomize split thresholds and suppress greedy elevation dominance. Each variant requires ~140s fit per fold (~1260s total across 3 folds), fitting comfortably within the 3,540s remaining time budget and 3,600s execution timeout.",
+   "fold_scores": [
+    0.9626612686693656,
+    0.9623702405925602,
+    0.9621047405261851
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_06",
+  "parent": "pipeline_05",
+  "description": "Following the controller direction, we expand on the top-performing pipeline expansion_ca1dc827521d_variant_1 (CV accuracy 0.95604). The previous ablation established that the 'parent_all' feature set provides strong predictive signal, whereas complex categorical and ratio features degraded accuracy. With 4,000,000 training observations across 7 classes, default leaf constraints (min_child_samples=20, reg_lambda=0.0) allow deep trees to isolate noisy micro-clusters. We introduce leaf regularization (min_child_samples=50, reg_lambda=5.0) alongside row subsampling (subsample=0.8, subsample_freq=1) and evaluate a 3-variant choose_from grid: (1) 'reg_bagging_300' (baseline capacity 255 leaves, 300 trees, lr=0.06), (2) 'extended_schedule_500' (255 leaves, 500 trees, lr=0.04), and (3) 'scaled_capacity_384' (384 leaves, 500 trees, lr=0.04). We hypothesize that leaf regularization combined with row bagging will stabilize leaf weights, and that a longer boosting schedule with lower learning rate and expanded leaf capacity will enable finer gradient descent steps and resolve complex multi-way spatial boundaries between dominant classes 1 and 2, driving accuracy beyond 0.95604.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9623784999306203,
+  "duration_s": 1551.7675519250333,
+  "extra": {
+   "grid": [
+    {
+     "regularized_capacity": "extended_schedule_500",
+     "mean_test_score": 0.9623784999306203
+    },
+    {
+     "regularized_capacity": "reg_300",
+     "mean_test_score": 0.9623204999178078
+    },
+    {
+     "regularized_capacity": "scaled_capacity_384",
+     "mean_test_score": 0.9623104999186828
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_89fba5c987f2",
+   "parent_candidate": "expansion_ca1dc827521d_variant_1",
+   "direction": "Bagging (subsample=0.8, subsample_freq=1) on top of the 'all' feature pipeline broke the tree-depth plateau, yielding the current best CV accuracy of 0.95604, while additional complex engineered features degraded accuracy. With row subsampling now controlling variance across the 4,000,000 observations, we expand on expansion_ca1dc827521d_variant_1 to test whether leaf regularization (min_child_samples=50, reg_lambda=5.0), an extended boosting schedule (n_estimators=500, lr=0.04), and scaled leaf capacity (num_leaves=384) can further refine decision boundaries and improve multiclass accuracy.",
+   "fold_scores": [
+    0.9626560186719907,
+    0.9623312405828102,
+    0.9621482405370602
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_08",
+  "parent": "pipeline_07",
+  "description": "Hyperparameter optimization and schedule scaling in expansion_54b35629 (feature bagging, L1 regularization, extended schedule to 750 trees) plateaued between 0.96236 and 0.96240, demonstrating that boosting iterations alone have reached diminishing returns. Furthermore, error analysis in probe probe_63c007508ddf revealed that 94.4% of all misclassifications (141,976 out of 150,480 errors) occur along three elevation-adjacent transition boundaries: Class 1 vs 2 (81,738 errors), Class 2 vs 3 (36,456 errors), and Class 1 vs 7 (23,782 errors). In these elevation overlap zones, tree splitters require orthogonal physical and geometric signals to differentiate forest types. Following the controller direction, we expand directly on the winning parent pipeline (expansion_54b35629f692_variant_2, CV 0.96240) by evaluating a 3-variant choose_from feature engineering grid on top of the winning regularized LightGBM architecture: (1) 'benchmark_raw' evaluates whether raw features alone under strong L1/L2 regularization perform competitively, (2) 'hydrology_elevation_and_counts' tests the hypothesis that targeted hydrological elevation geometry and synthetic CTGAN density artifact counts provide the primary orthogonal signals needed to resolve elevation confusion boundaries without introducing collinear noise, and (3) 'full_topographic_interactions' tests whether adding full pairwise distance combinations, aspect trigonometric transformations, and diurnal hillshade gradients provides additional marginal gain. Sizing: each variant requires ~145s fit + ~41s score per fold (~555s total per variant; ~1665s total across 3 folds), fitting comfortably within the 5,399s remaining budget and 3,600s execution timeout.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9623502499154952,
+  "duration_s": 1665.6276423353702,
+  "extra": {
+   "grid": [
+    {
+     "feature_set": "full_topographic_interactions",
+     "mean_test_score": 0.9623502499154952
+    },
+    {
+     "feature_set": "hydrology_elevation_and_counts",
+     "mean_test_score": 0.9623174999442453
+    },
+    {
+     "feature_set": "benchmark_raw",
+     "mean_test_score": 0.9617479999505578
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_051fe74c819f",
+   "parent_candidate": "expansion_54b35629f692_variant_2",
+   "direction": "Hyperparameter optimization and schedule scaling in expansion_54b35629 (feature bagging, L1 regularization, extended schedule to 750 trees) plateaued between 0.96236 and 0.96240, well within the fold-score variance (~0.0005). This confirms that tree depth and boosting iterations on the raw 54 features have saturated. Furthermore, probe probe_63c007508ddf revealed that 94.4% of all errors (141,976 out of 150,480 total misclassifications) occur along three elevation-adjacent transition boundaries: Class 1 vs 2 (81,738 errors), Class 2 vs 3 (36,456 errors), and Class 1 vs 7 (23,782 errors). In these overlapping elevation bands, Elevation alone cannot distinguish forest communities without orthogonal hydrological and illumination signals. We expand on next_expansion_parent (expansion_54b35629f692_variant_2) by evaluating a 3-variant choose_from feature engineering grid on top of the winning regularized LightGBM model (num_leaves=255, n_estimators=500, lr=0.04, colsample_bytree=0.75, subsample=0.8, subsample_freq=1, reg_lambda=5.0, reg_alpha=1.0, min_child_samples=75): (1) 'benchmark_parent' (exact baseline retaining all 54 raw features), (2) 'hydrology_elevation_and_counts' (keeps all 54 raw features and adds absolute hydrology elevation [Elevation - Vertical_Distance_To_Hydrology], Euclidean distance to hydrology [sqrt(Horizontal_Distance_To_Hydrology**2 + Vertical_Distance_To_Hydrology**2)], and synthetic CTGAN density artifact counts [Soil_Count = rowSums(Soil_Type1..40), Wilderness_Count = rowSums(Wilderness_Area1..4)]), and (3) 'full_topographic_interactions' (adds Variant 2 features plus pairwise amenity distance combinations [Horizontal_Distance_To_Roadways +/- Horizontal_Distance_To_Hydrology, Horizontal_Distance_To_Fire_Points +/- Horizontal_Distance_To_Hydrology, Horizontal_Distance_To_Roadways +/- Horizontal_Distance_To_Fire_Points] and solar hillshade differentials [Hillshade_9am - Hillshade_3pm, Hillshade_Noon - Hillshade_3pm]). We hypothesize that absolute water elevation and synthetic artifact counts will provide the orthogonal geometric partitions needed to resolve the Class 1/2/3/7 elevation boundaries, improving CV accuracy beyond 0.96240.",
+   "fold_scores": [
+    0.9626882686558657,
+    0.9622314905578726,
+    0.9621309905327476
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_05",
+  "parent": "pipeline_04",
+  "description": "Tree capacity scaling from 127 leaves (CV 0.95463) to 255 leaves (CV 0.95472) showed performance plateauing within fold score variance (~0.003-0.004), demonstrating that tree depth alone is bottlenecked by the existing feature space. Following the controller direction, we enrich the feature representation on top of the parent capacity_255_300 LightGBM model with bagging (subsample=0.8, subsample_freq=1) via a choose_from feature ablation grid: (1) 'parent_all' (benchmark winning pipeline), (2) 'categorical_and_solar' (adds holistic integer indices for Soil_Type [1-40] and Wilderness_Area [1-4] to enable unified geological/regional splits, Aspect modulo 360 to rectify synthetic angle artifacts [-33, 407], and hillshade diurnal range/min/max metrics), and (3) 'full_engineered' (adds multi-distance amenity summary statistics [mean, min, max] and smoothed pairwise distance ratios across hydrology, roadways, and wildfire ignition points). We hypothesize that these domain-specific categorical and spatial interaction features will provide trees with higher-order geometric and ecological boundaries between dominant forest types (classes 1 and 2) and rare classes, driving accuracy beyond the 0.9547 plateau.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9560417490921198,
+  "duration_s": 1246.7359456215054,
+  "extra": {
+   "grid": [
+    {
+     "feature_ablation": "parent_all",
+     "mean_test_score": 0.9560417490921198
+    },
+    {
+     "feature_ablation": "categorical_and_solar",
+     "mean_test_score": 0.954070998953807
+    },
+    {
+     "feature_ablation": "full_engineered",
+     "mean_test_score": 0.953471748880307
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_ca1dc827521d",
+   "parent_candidate": "expansion_300b701aa2d4_variant_3",
+   "direction": "Capacity scaling on the previous candidate showed that 127 leaves (CV 0.95463) and 255 leaves (CV 0.95472) are tied within fold score spread (~0.003-0.004), demonstrating that increasing tree capacity alone has plateaued on the existing feature set. To drive further performance gains, we hypothesize that enriching the feature representation with domain-specific spatial and categorical aggregations will allow the model to better separate the dominant forest types (classes 1 and 2, ~93.2% of data) and rare classes. Specifically, on top of the parent capacity_255_300 LightGBM model with bagging (subsample=0.8, subsample_freq=1 for variance reduction), evaluate a choose_from feature ablation grid: (1) 'parent_all' (the current winning feature pipeline), (2) 'categorical_and_solar' (adding integer index encodings for the 40 Soil_Types and 4 Wilderness_Areas via argmax to enable holistic geological/ecological splits, aspect modulo 360 to repair synthetic angle artifacts [-33, 407], and daily hillshade composite statistics including mean illumination and diurnal range), and (3) 'full_engineered' (adding categorical indices, solar composites, and multi-distance infrastructure aggregations including mean distance across hydrology/roadways/fire points and pairwise distance ratios).",
+   "fold_scores": [
+    0.9596732701633649,
+    0.9563304890826223,
+    0.952121488030372
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_04",
+  "parent": "pipeline_03",
+  "description": "Scale LightGBM tree capacity and ensemble size on top of the winning 'all' feature pipeline from expansion_672d8160cf2e_variant_3 (CV accuracy 0.9497), following the controller direction. With 4,000,000 training observations and 7 classes, 63 leaves averages over 40,000 observations per leaf, severely under-partitioning the feature space. We evaluate three higher-capacity configurations in a choose_from grid: (1) capacity_127_200 (num_leaves=127, n_estimators=200, lr=0.08, colsample_bytree=0.8), (2) capacity_255_200 (num_leaves=255, n_estimators=200, lr=0.08, colsample_bytree=0.8), and (3) capacity_255_300 (num_leaves=255, n_estimators=300, lr=0.06, colsample_bytree=0.8). We hypothesize that higher leaf capacity combined with feature subsampling will allow the model to capture fine-grained decision boundaries between overlapping dominant forest types and rare classes, further improving classification accuracy beyond 0.9497.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9547187488575571,
+  "duration_s": 917.2991652833298,
+  "extra": {
+   "grid": [
+    {
+     "model_capacity": "capacity_255_300",
+     "mean_test_score": 0.9547187488575571
+    },
+    {
+     "model_capacity": "capacity_127_200",
+     "mean_test_score": 0.9546347490173072
+    },
+    {
+     "model_capacity": "capacity_255_200",
+     "mean_test_score": 0.9528919988671819
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_300b701aa2d4",
+   "parent_candidate": "expansion_672d8160cf2e_variant_3",
+   "direction": "Scale LightGBM model capacity (increasing num_leaves from 63 to 127 and 255, and n_estimators from 100 to 250-400 with calibrated learning rate and feature subsampling) on top of the winning feature set ('all') from expansion_672d8160cf2e_variant_3. With 4,000,000 rows and 7 classes, 63 leaves severely under-partitions the feature space (~42k samples per leaf), so higher capacity trees with colsample_bytree feature subsampling should enable the model to capture fine-grained boundaries between the dominant overlapping classes (Spruce/Fir and Lodgepole Pine) and rare forest types.",
+   "fold_scores": [
+    0.9592885203557399,
+    0.9556494889123722,
+    0.9492182373045593
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_03",
+  "parent": "pipeline_02",
+  "description": "Test domain-specific physical and synthetic-data feature engineering on top of the parent LightGBM classifier (100% data volume, baseline CV accuracy 0.9435) via a choose_from feature ablation grid following the controller direction. We evaluate three configurations: (1) 'baseline' (parent features with constant zero columns Soil_Type7 and Soil_Type15 removed), (2) 'physical' (adding Euclidean distance to hydrology, relative water elevation, normalized cyclical aspect sin/cos, and hillshade solar differences), and (3) 'all' (physical features plus pairwise distance interaction sums/differences and Wilderness/Soil row-sum synthetic artifact counts). We hypothesize that physical geometry and synthetic count artifacts provide informative signals that enhance tree split quality and multiclass separation beyond the baseline 0.9435 accuracy.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9497449987537441,
+  "duration_s": 271.29889739118516,
+  "extra": {
+   "grid": [
+    {
+     "feature_set": "all",
+     "mean_test_score": 0.9497449987537441
+    },
+    {
+     "feature_set": "physical",
+     "mean_test_score": 0.9432467480078058
+    },
+    {
+     "feature_set": "baseline",
+     "mean_test_score": 0.938853997380618
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_672d8160cf2e",
+   "parent_candidate": "expansion_a3b56014eced_variant_3",
+   "direction": "Test domain-specific physical and synthetic-data feature engineering on top of next_expansion_parent (LightGBM on 100% data, accuracy 0.9435). We hypothesize that adding (1) terrain & hydrology geometry (Euclidean distance to hydrology hypot(H, V), water source elevation Elevation - Vertical_Distance_To_Hydrology), (2) cyclical aspect and hillshade solar differences (sin/cos aspect, Hillshade_9am - Hillshade_Noon, Hillshade_Noon - Hillshade_3pm), (3) distance interactions between hydrology, roadways, and fire points (sums and absolute differences), and (4) synthetic data artifact indicators (Soil_Count across 40 soil columns, Wilderness_Count across 4 wilderness columns) will provide informative nonlinear signals that improve class separation (particularly the Spruce/Fir vs Lodgepole Pine boundary) and improve cross-validation accuracy beyond the fold score spread.",
+   "fold_scores": [
+    0.9547300226349886,
+    0.945558236389559,
+    0.9489467372366843
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_02",
+  "parent": "pipeline_01",
+  "description": "Measure a learning curve following the controller direction and data volume study convention. Keeping the locked 3-fold StratifiedKFold test folds fixed, we train the baseline multiclass LightGBM classifier on deterministic subsample fractions of 20%, 50%, and 100% of the training folds in fit(). We hypothesize that accuracy will increase monotonically as data volume increases, verifying that data construction is free of leakage and errors, and revealing whether performance is saturating or still actively benefiting from the full 4,000,000-row volume.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9434589982301809,
+  "duration_s": 179.02975415904075,
+  "extra": {
+   "grid": [
+    {
+     "subsample_fraction": "subsample_1.0",
+     "mean_test_score": 0.9434589982301809
+    },
+    {
+     "subsample_fraction": "subsample_0.2",
+     "mean_test_score": 0.9432319994060556
+    },
+    {
+     "subsample_fraction": "subsample_0.5",
+     "mean_test_score": 0.9379012477823677
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_a3b56014eced",
+   "parent_candidate": "expansion_74e721d8fb49_variant_1",
+   "direction": "Measure a learning curve following the data volume convention: keeping the evaluation test folds fixed, train on growing deterministic fractions of the training folds (e.g. 20%, 50%, and 100% subsample fractions in fit) using the baseline LightGBM model. This verifies monotonic accuracy scaling, checks whether data construction is error-free, and determines whether model performance is saturating or still actively benefiting from larger data volume.",
+   "fold_scores": [
+    0.9505382747308626,
+    0.9404507351126837,
+    0.9393879848469963
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_01",
+  "parent": null,
+  "description": "Establish the baseline multiclass LightGBM classifier pipeline for Cover_Type following the controller direction. The pipeline removes constant zero columns Soil_Type7 and Soil_Type15 (verified in finding_ab41c08a1e89), maps labels 1-7 to 0-6 during training, and fits a LightGBM multiclass model with moderate capacity (n_estimators=100, num_leaves=63, learning_rate=0.1) across the locked 3-fold StratifiedKFold CV setup to establish the primary accuracy benchmark.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9357339951574307,
+  "duration_s": 92.07174832932651,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_74e721d8fb49",
+   "parent_candidate": "root",
+   "direction": "Establish a baseline LightGBM multiclass classifier pipeline for Cover_Type (mapping labels 1-7 to 0-6 for multiclass training) that drops uninformative constant columns Soil_Type7 and Soil_Type15, configured with histogram binning and moderate estimators to establish initial cross-validation accuracy and assess data volume scaling.",
+   "fold_scores": [
+    0.9551042724478638,
+    0.9143934785983696,
+    0.9377042344260587
+   ]
+  }
+ }
+]

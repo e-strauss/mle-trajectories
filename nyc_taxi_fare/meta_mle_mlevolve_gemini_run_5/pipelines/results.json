@@ -1,0 +1,849 @@
+[
+ {
+  "pipeline": "pipeline_22",
+  "parent": "pipeline_21",
+  "description": "The change touches the 'model' block by introducing a Wide-and-Deep linear skip connection into the neural network architecture (`TabularResNet`) and exploring whether this enhanced linear-residual decomposition warrants an increased neural ensemble weighting (comparing 25% vs 30% ResNet blend weights via `skrub.choose_from`). Specifically: (1) In `TabularResNet`, we add `self.skip = nn.Linear(in_features, 1)` that maps normalized input features directly to the output head, yielding prediction `pred = head(h) + skip(x)`. (2) In `TriEnsembleRegressor`, we evaluate two blend variants: (A) 'wide_resnet_weight_25' (0.375 LightGBM, 0.375 XGBoost, 0.250 Wide-ResNet) and (B) 'wide_resnet_weight_30' (0.350 LightGBM, 0.350 XGBoost, 0.300 Wide-ResNet).\n\nWhy the parent is limited: The parent (expansion_ff8b90a73410_variant_2) broke below 3.90 to achieve a new benchmark best score of -3.8978. Examining the trajectory across previous iterations reveals a strictly monotonic improvement as neural capacity and blending weight expanded: 10% ResNet (-3.9131) -> 15% ResNet (-3.9059) -> 20% ResNet (-3.9028 / -3.9011) -> 25% ResNet (-3.8978). Each 5% shift towards the neural model consistently reduced CV RMSE by regularizing the step-function boundary variance of the 256-leaf trees. However, Tabular ResNet currently lacks a direct linear highway from inputs to output. Because every input feature must pass through three successive SiLU non-linearities and batch normalization layers, the network is forced to dedicate significant representational capacity merely to preserve the dominant global linear relationship (fare ~ base + rate * distance). Batch normalization repeatedly centers and scales activations to zero mean, dampening the dynamic range of statutory fare inputs on expensive rides ($50-$200). Furthermore, because 25% neural weight proved strictly superior to 20%, the upper frontier of neural ensemble weighting (30%) remains unexplored.\n\nMechanism: The Wide-and-Deep skip connection cleanly decouples the global linear regression trend from local non-linear residual modeling. The direct linear branch instantly learns the unconstrained statutory baseline scale across the input space, freeing all three deep residual blocks with SiLU activations to concentrate exclusively on fitting high-order coordinate manifolds, non-linear traffic delays, and neighborhood boundary effects. Comparing 25% and 30% ensemble blend weights determines whether the better-calibrated Wide-and-Deep neural predictions provide even greater complementary variance reduction alongside LightGBM and XGBoost, directly optimizing test-fold RMSE.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.8947244212257957,
+  "duration_s": 1557.8625661125407,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "wide_resnet_weight_30",
+     "mean_test_score": 3.8947244212257957
+    },
+    {
+     "model_variant": "wide_resnet_weight_25",
+     "mean_test_score": 3.8968016796114773
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_5e4b486ef55a",
+   "parent_candidate": "expansion_ff8b90a73410_variant_2",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.696000583403714,
+    3.4326411725552157,
+    4.08178078596729,
+    4.249517705096195,
+    4.013681859106565
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_24",
+  "parent": "pipeline_23",
+  "description": "The change touches both the 'features' and 'model' blocks: (1) In 'features', we resolve the physical water-crossing routing bottleneck in NYC taxi pricing and correct the statutory fare baseline. Specifically: (a) We revert the unconditional LGA toll surcharge from composite_statutory_fare, removing the systematic overestimation on toll-free Queensboro Bridge trips to LaGuardia. (b) We introduce topological East River and Hudson River bridge/tunnel chokepoint detour features. For any trip crossing between Manhattan and the outer boroughs or New Jersey, straight-line and grid distances are physically impossible because taxis cannot cross water without funneled bridge/tunnel routing. We compute the exact minimum network path across the 5 East River crossings (Queensboro, Midtown Tunnel, Williamsburg, Manhattan, Brooklyn bridges) and Hudson crossings (Lincoln, Holland, GWB) to generate `bridge_detour_km`, `effective_road_km`, and `water_detour_excess_km`. (c) We update `statutory_meter_fare = statutory_base_charge + statutory_meter_rate * effective_road_km` so the TLC meter rate scales with true road odometer mileage rather than unobstructed grid lines. (2) In 'model', we evaluate two natural ensemble blend weighting variants via `skrub.choose_from`: (A) 'bridge_detour_weight_30' (0.35 LGBM, 0.35 XGBoost, 0.30 Wide-ResNet) and (B) 'bridge_detour_weight_35' (0.325 LGBM, 0.325 XGBoost, 0.35 Wide-ResNet).\n\nWhy the parent is limited: The parent (expansion_764a4514a5de_variant_1) regressed from the benchmark best of -3.89472 to -3.89735. The root cause is twofold: First, adding `lga_toll` unconditionally into `composite_statutory_fare` introduced an artificial +$5.00 to +$7.00 tariff bias on LGA trips, ignoring the fact that yellow cabs routinely take the toll-free Queensboro Bridge. Second, for all cross-river trips between Manhattan and Queens/Brooklyn (comprising over 20% of inter-borough rides), the parent relied solely on `rot_manhattan_km` and `euclidean_km`. For example, an Upper East Side to Long Island City ride is separated by only 1.5 km of water, but a taxi must detour south to 59th St, cross the bridge, and travel north\u2014driving over 6 km. Because taxi meters calculate fare based on actual vehicle wheel rotations, models relying on Manhattan grid metrics suffer large systematic under-prediction errors on cross-water trips. Furthermore, testing whether the smoother Wide-and-Deep ResNet benefits from a higher 35% blend weight allows us to verify if neural variance reduction further improves performance on topological routing features.\n\nMechanism: Providing `bridge_detour_km` and `effective_road_km` replaces straight-line water approximations with realistic road network kilometers, eliminating multi-dollar residual spikes on cross-borough trips. Correcting `composite_statutory_fare` restores accurate calibration to LGA and outer-borough journeys, while testing 30% vs 35% Wide-ResNet weights ensures optimal ensemble variance reduction, directly optimizing test-fold RMSE.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.894796521784457,
+  "duration_s": 1599.4781248467043,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "bridge_detour_weight_35",
+     "mean_test_score": 3.894796521784457
+    },
+    {
+     "model_variant": "bridge_detour_weight_30",
+     "mean_test_score": 3.8958340016879
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_504db42f8907",
+   "parent_candidate": "expansion_764a4514a5de_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.699408162315102,
+    3.433739019409212,
+    4.0858789416846415,
+    4.246709996298044,
+    4.008246489215284
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_23",
+  "parent": "pipeline_22",
+  "description": "The change touches the 'features' block by addressing two key domain-specific physical gaps in the current feature set: (1) NYC TLC statutory toll refinement: introducing `lga_manhattan_trip` and `lga_toll` ($5.00 pre-Sep 2012, $7.00 post-Sep 2012 for the mandatory Queens-Midtown Tunnel / RFK Triborough Bridge crossings) directly into `composite_statutory_fare` and as a standalone feature, correcting systematic multi-dollar statutory tariff underestimation on airport trips. (2) Congestion-distance interaction: adding `intra_manhattan_morning_km = manhattan_morning_peak * rot_manhattan_km` to represent continuous meter accrual during weekday morning rush hours (07:00-09:00). We evaluate two natural variants via `skrub.choose_from`: (A) 'lga_toll_and_morning_congestion' (incorporating LGA toll in composite statutory fare, standalone `lga_toll`, and `intra_manhattan_morning_km`) and (B) 'full_borough_and_toll_features' (Variant A plus Bronx borough indicators `p_bronx`, `d_bronx`, `manhattan_to_bronx`, and inter-borough `brooklyn_to_queens`).\n\nWhy the parent is limited: The parent (expansion_5e4b486ef55a_variant_2) attained a new benchmark best CV score of -3.89472 by introducing the Wide-and-Deep linear highway to Tabular ResNet and elevating its blend weight to 30%. However, examining the domain logic in `composite_statutory_fare` reveals a severe asymmetry: while JFK flat-rate trips and EWR Newark trips have dedicated statutory surcharges and bridge/tunnel tolls explicitly modeled, trips between Manhattan and LaGuardia Airport (LGA)\u2014the second most frequent airport taxi destination in NYC\u2014currently receive zero toll adjustment. In reality, MTA regulations mandate a $5.00 (pre-2012) or $7.00 (post-2012) toll via the Queens Midtown Tunnel or RFK Triborough Bridge for all trips connecting Manhattan and LGA. For thousands of test-fold LGA trips, `composite_statutory_fare` currently suffers from a systematic $5.00-$7.00 negative bias. Furthermore, while afternoon rush hour distance interaction (`manhattan_rush_km`) was introduced in ff8b90a73410 and yielded strong gains, weekday morning rush hours (07:00-09:00) only exist as a 0/1 binary indicator (`is_morning_peak`), leaving the models unable to smoothly scale time-meter charges with distance during morning gridlock. Finally, trips involving the Bronx or cross-borough trips between Brooklyn and Queens that bypass Manhattan lack explicit topological indicators.\n\nMechanism: Injecting `lga_toll` into `composite_statutory_fare` directly shifts the baseline prediction by the exact statutory toll amount for Manhattan-LGA airport trips, eliminating tariff underestimation for both the gradient boosted trees and the linear skip connection of Tabular ResNet. Adding `intra_manhattan_morning_km` provides a continuous proxy for time-based meter accrual under severe morning peak traffic (<12 mph), while the borough crossing indicators capture distinct highway routing regimes, directly driving down test-fold RMSE.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.8973514028554526,
+  "duration_s": 1570.533942409791,
+  "extra": {
+   "grid": [
+    {
+     "feature_variant": "lga_toll_and_morning_congestion",
+     "mean_test_score": 3.8973514028554526
+    },
+    {
+     "feature_variant": "full_borough_and_toll_features",
+     "mean_test_score": 3.9093363756495934
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_764a4514a5de",
+   "parent_candidate": "expansion_5e4b486ef55a_variant_2",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.6930387365216673,
+    3.438980310605661,
+    4.083578413393842,
+    4.257139732456574,
+    4.0140198212995175
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_21",
+  "parent": "pipeline_20",
+  "description": "The change touches both the 'features' and 'model' blocks: (1) In 'features', we introduce domain-specific congestion distance interactions and statutory toll refinements: `intra_manhattan_km` (Manhattan-specific distance where taxi meters charge for time due to gridlock speeds under 12 mph), `manhattan_rush_km` (peak-hour Manhattan distance interaction), JFK flat rate statutory peak surcharge ($4.50 weekday 16:00-20:00 post-2012) and toll proxy additions ($5.00 pre-2012, $7.00 post-2012) within `composite_statutory_fare`, distances to Grand Central Terminal and Penn Station/MSG (the two primary Midtown rail transit hubs), and a Hudson River crossing indicator (`crosses_hudson`). (2) In 'model', we upgrade Tabular ResNet's activations from `ReLU` to `SiLU` (Swish) to eliminate dying neuron saturation and guarantee continuous gradients across spatial coordinates, and evaluate two blending weight variants via `skrub.choose_from`: (A) 'silu_weight_20' (0.40 LGBM, 0.40 XGBoost, 0.20 ResNet) and (B) 'silu_weight_25' (0.375 LGBM, 0.375 XGBoost, 0.25 ResNet).\n\nWhy the parent is limited: The parent (expansion_fdac56b10832_variant_2) attained a new best CV score of -3.90286 by extending ResNet training to 25 epochs and elevating its ensemble blend weight from 15% to 20% (improving over variant 1 at -3.90758). However, two clear limitations remain: First, in the 'features' block, statutory meter fares treat distance uniformly regardless of whether a ride occurs on an open highway to Queens or in dense Midtown Manhattan gridlock. In reality, NYC TLC meters charge $0.40-$0.50 per 60 seconds whenever vehicle speed drops below 12 mph, meaning per-kilometer charges inside Manhattan during peak hours are drastically higher than suburban miles. Furthermore, JFK flat-rate trips ($45 pre-2012 / $52 post-2012) routinely include Queens Midtown Tunnel / RFK tolls and a post-2012 $4.50 afternoon rush surcharge, which `composite_statutory_fare` previously omitted. Second, in the 'model' block, Tabular ResNet relies on standard `ReLU` activations, which have zero second derivatives and suffer from inactive neuron dead zones when fitting fine-scale spatial manifold embeddings. Upgrading to smooth `SiLU` activations enhances coordinate interpolation, while testing 20% vs 25% ensemble weighting explores the optimal balance as neural spatial representations continue to strengthen.\n\nMechanism: Congestion-distance interactions (`intra_manhattan_km`, `manhattan_rush_km`) supply tree splits with direct proxies for time-based meter accrual in heavy traffic, eliminating systematic fare underestimation in Manhattan. Accurately incorporating JFK bridge/tunnel tolls and peak surcharges aligns the composite statutory baseline with real-world TLC flat-rate billings. Transitioning Tabular ResNet to `SiLU` provides smooth, non-monotonic activation dynamics that regularize tree step-discontinuities across coordinate space, directly minimizing test-fold RMSE.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.8977982342607347,
+  "duration_s": 1546.012975643389,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "silu_weight_25",
+     "mean_test_score": 3.8977982342607347
+    },
+    {
+     "model_variant": "silu_weight_20",
+     "mean_test_score": 3.901162680237595
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_ff8b90a73410",
+   "parent_candidate": "expansion_fdac56b10832_variant_2",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.7004377263443953,
+    3.4368485733070706,
+    4.084826283308751,
+    4.252086224625214,
+    4.014792363718244
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_25",
+  "parent": "pipeline_24",
+  "description": "The change touches the 'features' block to resolve a fundamental mathematical metric mismatch in the parent's bridge detour calculation and introduce temporal traffic congestion regimes: (1) In parent `expansion_504db42f8907`, bridge detours were calculated by summing Euclidean distances (`qb_dist`, etc.) and subtracting rotated Manhattan grid distance (`rot_manhattan_km`). Because Euclidean distance is strictly shorter than Manhattan grid distance ($L_2 \\le L_1$, often by ~1.2-1.4x), the difference `min_east_river_crossing - rot_manhattan_km` was frequently negative even on journeys with major physical detours, causing `np.maximum(0.0)` to zero out detours for a large fraction of cross-river trips! We define a consistent grid routing metric (`rot_dist`) for every crossing leg: by the triangle inequality of the $L_1$ norm, `bridge_grid_dist >= rot_manhattan_km` is mathematically guaranteed for every single ride, producing the exact positive road odometer excess `water_detour_excess_km` and `effective_road_km`. (2) We add the RFK Triborough Bridge (40.780, -73.926), which handles thousands of northern Manhattan to Queens/airport crossings. (3) We introduce `is_toll_crossing`, signaling when the optimal route selects tolled infrastructure (Queens Midtown Tunnel, RFK, or Hudson tunnels) over toll-free bridges (Queensboro, Williamsburg, Manhattan, Brooklyn). (4) We add continuous Manhattan traffic congestion interaction features (`manhattan_midday_km` for 10:00-16:00 business gridlock and `late_night_km` for free-flowing 22:00-06:00 traffic). (5) In a `skrub.choose_from` grid, we evaluate: (A) 'grid_bridge_detour_and_traffic', and (B) 'grid_bridge_detour_traffic_and_2015_surcharge' (incorporating the TLC Jan 2015 $0.50 Taxi Improvement Surcharge into `statutory_base_charge`).\n\nWhy the parent is limited: The parent (expansion_504db42f8907_variant_2) plateaued at -3.8948, failing to beat the benchmark best of -3.89472 (expansion_5e4b486ef55a_variant_2). Root cause analysis reveals that the Euclidean-to-Manhattan subtraction in `excess_east_river` caused severe zero-inflation, blinding the models to true bridge diversions on trips between Midtown/Upper Manhattan and Long Island City/Astoria. Furthermore, the parent only distinguished weekday evening rush hour (16-20h), treating 12:00 PM bumper-to-bumper Midtown gridlock identically to 3:00 AM open-throttle avenues where meters tick only distance charges. Finally, the test set includes rides from 2015 where the TLC added a statutory $0.50 surcharge currently missing from the tariff baseline.\n\nMechanism: Computing detours in the native rotated street grid guarantees that every water crossing correctly inflates `effective_road_km` and `statutory_meter_fare` by the vehicle's true odometer miles. `is_toll_crossing` enables the trees and neural network to learn toll jumps directly, while `manhattan_midday_km` and `late_night_km` allow continuous scaling for time-based meter accrual below 12 mph, reducing cross-fold RMSE.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.8996753077588457,
+  "duration_s": 1603.4290912915021,
+  "extra": {
+   "grid": [
+    {
+     "feature_variant": "grid_bridge_detour_traffic_and_2015_surcharge",
+     "mean_test_score": 3.8996753077588457
+    },
+    {
+     "feature_variant": "grid_bridge_detour_and_traffic",
+     "mean_test_score": 3.904138864889334
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_aca5e4ded6cd",
+   "parent_candidate": "expansion_504db42f8907_variant_2",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.7013526741788843,
+    3.432100204217966,
+    4.0963854323986,
+    4.2601879619099075,
+    4.008350266088871
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_20",
+  "parent": "pipeline_19",
+  "description": "The change touches the 'model' block by extending Tabular ResNet training from 15 to 25 epochs, introducing gradient norm clipping (`clip_grad_norm_` at 1.0) for stable late-stage cosine descent, and evaluating whether the fully converged neural model warrants an increased ensemble weighting. Specifically, we test two variants using `skrub.choose_from`: (A) 'resnet_25ep_weight_15' (25 epochs with gradient clipping, blend weights: 0.425 LightGBM, 0.425 XGBoost, 0.15 ResNet) and (B) 'resnet_25ep_weight_20' (25 epochs with gradient clipping, testing elevated neural blend weight: 0.40 LightGBM, 0.40 XGBoost, 0.20 ResNet).\n\nWhy the parent is limited: The parent (expansion_ffadee794e66_variant_2) achieved a new best score of -3.9059 by shifting the ResNet blending weight from 10% to 15%, demonstrating that the continuous coordinate manifold learned by the neural network effectively regularizes the step-function discontinuities of the 256-leaf LightGBM and depth-10 XGBoost trees. However, Tabular ResNet in the parent is trained for only 15 epochs. With batch size 2048 over ~390,000 training samples per fold, 15 epochs corresponds to just 2,850 gradient descent steps, leaving the 3 residual blocks under-converged before the CosineAnnealingLR schedule reaches its minimum learning rate. Furthermore, without gradient norm clipping, rare high-fare outliers ($100-$400) induce large gradient spikes that destabilize late-epoch parameter refinement. Finally, because shifting from 10% to 15% ResNet weight produced a significant 0.007 RMSE gain, the optimal blending frontier has not yet been explored at 20%.\n\nMechanism: Training for 25 epochs gives AdamW and the CosineAnnealingLR scheduler sufficient iterations to explore and then smoothly anneal parameters into high-precision minima across the 63-dimensional feature space. Gradient clipping at max_norm=1.0 prevents residual spikes from corrupting the batch normalization statistics. Testing 15% vs 20% ensemble weight determines the ideal trade-off between the high-capacity, axis-aligned partitions of the dual gradient boosted trees and the smooth spatial interpolation of the converged Tabular ResNet, directly driving down validation RMSE.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.9028643751569256,
+  "duration_s": 1516.4523692866787,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "resnet_25ep_weight_20",
+     "mean_test_score": 3.9028643751569256
+    },
+    {
+     "model_variant": "resnet_25ep_weight_15",
+     "mean_test_score": 3.9075884565554246
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_fdac56b10832",
+   "parent_candidate": "expansion_ffadee794e66_variant_2",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.710524721534351,
+    3.445408109074589,
+    4.08751082624815,
+    4.252860287876907,
+    4.018017931050632
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_19",
+  "parent": "pipeline_18",
+  "description": "The change touches the 'model' block by integrating a CosineAnnealingLR learning rate schedule into the Tabular ResNet optimizer, expanding LightGBM leaf capacity from 192 to 256 leaves to symmetrically match XGBoost's depth-10 capacity, and evaluating the optimal neural-to-tree blending balance. Specifically, we test two variants using `skrub.choose_from`: (A) 'cosine_lr_leaves_256_weight_10' (`num_leaves=256` for LightGBM, `max_depth=10` for XGBoost, CosineAnnealingLR for ResNet decaying from 1e-3 to 1e-5 over 15 epochs, blending weights: 0.45 LGBM, 0.45 XGBoost, 0.10 ResNet) and (B) 'cosine_lr_leaves_256_weight_15' (same architecture and scheduler, but testing elevated neural blend weight: 0.425 LGBM, 0.425 XGBoost, 0.15 ResNet).\n\nWhy the parent is limited: The parent (expansion_64b8334e7884_variant_1) reached CV RMSE -3.9131 with 192 LightGBM leaves and fixed-lr ResNet training. Two key bottlenecks persist in its 'model' block: First, TabularResNet trains for 15 epochs using AdamW with a constant learning rate of 0.001 and no decay. In late epochs, fixed-step gradient descent oscillates across steep loss ravines, preventing the neural weights from settling into high-precision minima on smooth spatial coordinate manifolds. Second, LightGBM is constrained to 192 leaves while XGBoost operates at `max_depth=10` (capable of up to 1024 leaves). In a 63-dimensional feature space across ~390,000 training rows, 192 leaves forces LightGBM to under-partition micro-neighborhood coordinates relative to XGBoost, causing an imbalance in the ensemble's gradient tree diversity.\n\nMechanism: Decaying the ResNet learning rate with `CosineAnnealingLR` allows the neural net to take broad initial exploratory steps before smoothly refining its parameters into stable minima, yielding better calibrated continuous fare estimates. Expanding LightGBM capacity to 256 leaves enables it to match XGBoost's spatial granularity, resolving street-level pickup/dropoff corridors without over-regularizing. Evaluating 10% vs 15% neural weighting tests whether the better-converged ResNet provides higher complementary value alongside the tree models, directly lowering ensemble RMSE.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.905880749585843,
+  "duration_s": 1178.3710218090564,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "cosine_lr_leaves_256_weight_15",
+     "mean_test_score": 3.905880749585843
+    },
+    {
+     "model_variant": "cosine_lr_leaves_256_weight_10",
+     "mean_test_score": 3.9127804662734675
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_ffadee794e66",
+   "parent_candidate": "expansion_64b8334e7884_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.7185733141605453,
+    3.4506672193616206,
+    4.08626122254912,
+    4.2569255703998925,
+    4.016976421458036
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_26",
+  "parent": "pipeline_25",
+  "description": "The change touches the 'model' block by fusing the wider hidden representation (hidden_dim=512) from reference `expansion_d53f986de1b2_variant_2` into the parent's `TabularResNet` inside `TriEnsembleRegressor`.\n\nWhy the parent is limited: The parent (expansion_aca5e4ded6cd_variant_2) plateaued at -3.8997, trailing the benchmark best of -3.89472 (expansion_5e4b486ef55a_variant_2). Examining the root cause reveals a capacity bottleneck in the neural model: the feature pipeline has expanded to over 80 dense continuous features (rotated coordinates, multi-bridge grid detours, traffic congestion regimes, statutory fare calculations, and temporal cycles). With hidden_dim=256, TabularResNet compresses this 80+ dimensional space through a narrow projection before the residual blocks, restricting the network's capacity to simultaneously resolve smooth coordinate manifolds and complex non-linear detour interactions. In reference `expansion_d53f986de1b2_variant_2`, an MLP with `hidden_dim=512` demonstrated stable gradient convergence on the A100 GPU and strong representation across spatial coordinates. Fusing this wider 512-dimensional hidden capacity into the parent's TabularResNet directly addresses the bottleneck.\n\nMechanism: Expanding the hidden dimension from 256 to 512 in `TabularResNet` provides double the activation capacity across each of the three residual blocks, enabling the network to project the high-dimensional feature vector into a richer latent space. Coupled with the Wide-and-Deep skip connection that handles linear statutory fare scales, the 512-wide residual blocks can better learn fine-grained non-linear residual corrections across NYC geography and traffic regimes, improving ensemble prediction diversity alongside LightGBM and XGBoost to reduce test-fold RMSE.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.906714795551212,
+  "duration_s": 813.4373535076156,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_ce76b96ff816",
+   "parent_candidate": "expansion_aca5e4ded6cd_variant_2",
+   "direction": "auto: fuse. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.7029626544372807,
+    3.4419322010225883,
+    4.098552565960675,
+    4.272169869263703,
+    4.0179566870718135
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_17",
+  "parent": "pipeline_16",
+  "description": "The change touches the 'model' block by scaling gradient boosting capacity, slowing the learning rate for deeper convergence, expanding leaf and tree depth to match the 57-dimensional feature space, introducing L1 and L2 regularization to suppress outlier-driven splits, and tuning the ensemble weighting across LightGBM, GPU XGBoost, and the Tabular ResNet. Specifically, we evaluate two variants via `skrub.choose_from`: (A) 'scaled_capacity_leaves_192' (`n_estimators=1000`, `learning_rate=0.030`, `num_leaves=192` in LightGBM, `max_depth=10` in XGBoost, `reg_alpha=0.1`, `reg_lambda=1.0`, weights: 0.45 LGBM, 0.45 XGBoost, 0.10 ResNet) and (B) 'deep_capacity_leaves_224' (`n_estimators=1150`, `learning_rate=0.025`, `num_leaves=224` in LightGBM, `max_depth=10` in XGBoost, `reg_alpha=0.2`, `reg_lambda=1.5`, weights: 0.46 LGBM, 0.46 XGBoost, 0.08 ResNet).\n\nWhy the parent is limited: The parent (expansion_88b161142a8e_variant_2) achieved a new best CV score of -3.9177 (std 0.285) by enriching the feature set with composite statutory tariffs, crosstown congestion ratios, zero-distance flags, and inter-borough indicators. However, its 'model' block has remained at `n_estimators=800, learning_rate=0.035, num_leaves=127`. In a 57-dimensional feature space over 487,692 training samples, 127 leaves restricts LightGBM to partitioning the sample pool into groups averaging ~3,840 rides per leaf, forcing the trees to sacrifice micro-neighborhood coordinate resolution whenever splitting on statutory tariff regimes and peak-hour flags. Furthermore, XGBoost at `max_depth=9` can produce up to 512 leaves, creating an asymmetry where LightGBM is under-parameterized relative to XGBoost. Crucially, neither model employs L1/L2 leaf regularization (`reg_alpha=0.0, reg_lambda=0.0` in LightGBM), leaving deep splits susceptible to noisy residual spikes from atypical taxi delay vouchers. Finally, each fold fit currently takes only ~80 seconds, leaving substantial headroom within the 1800-second execution window.\n\nMechanism: Increasing `n_estimators` to 1000-1150 while decreasing `learning_rate` to 0.025-0.030 allows both gradient boosting estimators to execute finer descent steps without overshooting sharp regulatory boundaries. Expanding leaf capacity to 192-224 leaves and depth 10 enables LightGBM and XGBoost to simultaneously resolve granular NYC street-grid blocks alongside statutory flat-rate and peak-congestion states. Injecting `reg_alpha` (0.1-0.2) and `reg_lambda` (1.0-1.5) regularizes leaf weights against extreme fare outliers, reducing test-fold variance and directly lowering validation RMSE.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.9121599154402498,
+  "duration_s": 1143.0172533653677,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "scaled_capacity_leaves_192",
+     "mean_test_score": 3.9121599154402498
+    },
+    {
+     "model_variant": "deep_capacity_leaves_224",
+     "mean_test_score": 3.914376684195406
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_0471a8ecf805",
+   "parent_candidate": "expansion_88b161142a8e_variant_2",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.728780164449184,
+    3.4611576946782843,
+    4.073052211982625,
+    4.269955808360824,
+    4.027853697730332
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_18",
+  "parent": "pipeline_17",
+  "description": "The change touches the 'features' block by introducing domain-grounded tariff interactions, log-transformed distance scales, directional peak-congestion commute flow indicators, and toll crossing/chokepoint proximity metrics. Specifically, we test two variants using `skrub.choose_from`: (A) 'toll_and_rate_interaction_features', adding: (1) post-2012 distance rate interaction terms (`rot_manhattan_km_post_2012 = rot_manhattan_km * is_post_2012` and `euclidean_km_post_2012 = euclidean_km * is_post_2012`), allowing tree splits to natively differentiate the 25% TLC metered distance rate jump ($2.00/mile to $2.50/mile) enacted in September 2012; (2) non-linear logarithmic distance transforms (`log_euclidean_km = np.log1p(euclidean_km)` and `log_rot_manhattan_km = np.log1p(rot_manhattan_km)`), capturing diminishing marginal traffic delays on long hauls; and (3) directional rush-hour flows (`inbound_morning = is_morning_peak * (d_midtown < p_midtown).astype('float64')` and `outbound_evening = rush_hour_surcharge * (p_midtown < d_midtown).astype('float64')`), capturing directional traffic choke points into and out of Manhattan commercial centers; and (B) 'comprehensive_toll_rate_and_chokepoint_features', which augments Variant A with proximity to high-toll East River / Harlem River vehicular crossings (`mid_qmt` for Queens-Midtown Tunnel, `mid_bbt` for Brooklyn-Battery Tunnel, and `mid_rfk` for RFK/Triborough Bridge) plus a `manhattan_to_bronx` indicator.\n\nWhy the parent is limited: The parent (expansion_0471a8ecf805_variant_1) reached a new best score of -3.9122 by expanding model capacity (1000 estimators, 192 leaves, depth 10). However, its feature block treats statutory rate epoch (`is_post_2012`) as an isolated scalar flag. Because decision tree estimators split orthogonal to feature axes, partitioning on `is_post_2012` requires repeating identical spatial distance splits in both subtrees, effectively halving the effective sample size and leaf capacity for both pre-2012 and post-2012 regimes. Furthermore, taxi fares in NYC include mandatory bridge/tunnel tolls ($5.33 - $8.00+) that are added directly onto the metered fare; currently, the model cannot distinguish between toll-free East River crossings (e.g., Queensboro Bridge) and toll tunnels (Queens-Midtown Tunnel). Finally, commute delays are heavily asymmetric by time of day (inbound in the morning, outbound in the evening), yet the parent's rush hour flags lack trip directionality.\n\nMechanism: Providing explicit distance-rate interaction features (`rot_manhattan_km_post_2012`) directly aligns the gradient boosting trees and Tabular ResNet with the statutory meter tariff change without requiring redundant tree splits. Directional commute indicators isolate severe peak-hour idling penalties ($0.50/min below 12 mph) that occur along unidirectional commuter paths. Toll chokepoint proximity coordinates enable the models to isolate discrete $5-$8 toll surcharges, directly shrinking validation residual variance and lowering RMSE.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.913051664907549,
+  "duration_s": 1134.3828733712435,
+  "extra": {
+   "grid": [
+    {
+     "feature_variant": "toll_and_rate_interaction_features",
+     "mean_test_score": 3.913051664907549
+    },
+    {
+     "feature_variant": "comprehensive_toll_rate_and_chokepoint_features",
+     "mean_test_score": 3.918483449807927
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_64b8334e7884",
+   "parent_candidate": "expansion_0471a8ecf805_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.737220882513026,
+    3.4555018049767816,
+    4.090295475736497,
+    4.259432793739314,
+    4.022807367572129
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_16",
+  "parent": "pipeline_15",
+  "description": "The change touches the 'features' block by formulating a unified statutory tariff schedule, dimensionless crosstown congestion ratios, zero-distance ride flags, and downtown/inter-borough crossing features. Specifically, we introduce: (1) `composite_statutory_fare`, which synthesizes the TLC regulatory tariff schedule into a single coherent price baseline that switches from metered fare + EWR surcharge to the JFK flat rate ($45 or $52 post-2012 plus MTA/overnight/rush surcharges) whenever a JFK flat-rate trip is identified; (2) `crosstown_ratio = crosstown_km / (rot_manhattan_km + 0.05)`, capturing the proportion of distance traveled along congested cross streets where speeds drop to 4-6 mph and per-minute idling charges dominate; (3) `is_zero_dist = (euclidean_km < 0.05).astype('float64')`, explicitly isolating zero- and near-zero distance rides that accrue curb waiting charges without distorting spatial distance slopes; (4) `p_fidi` and `d_fidi`, Euclidean distance to Lower Manhattan / Financial District (40.7075, -74.0090), capturing downtown choke-points and East River bridgeheads; and (5) for Variant B, `detour_ratio = rot_manhattan_km / (euclidean_km + 0.05)` along with inter-borough crossing indicators `manhattan_to_queens` and `manhattan_to_brooklyn`.\n\nWhy the parent is limited: The parent (expansion_49e426165a3c_variant_1) achieved a new best CV score of -3.9209 (std 0.285) by upgrading model capacity, but its feature representation still presents statutory pricing as disconnected scalar terms (`statutory_meter_fare`, `jfk_statutory_fare`, `ewr_surcharge`). Because decision trees split one feature at a time, trees must expend multiple deep partitioning splits to recognize when the meter tariff is superseded by statutory flat rates. Furthermore, while the parent decomposed displacement into `crosstown_km` and `avenue_km`, it lacks the normalized `crosstown_ratio`, forcing trees to approximate a 2D ratio boundary across continuous distances. Additionally, zero-distance rides (passenger entry followed by quick exit or prolonged idling) have nonzero fares ($2.50 to $15+) that bias the tree leaves near zero distance. Finally, East River inter-borough crossings incur substantial bridge/tunnel traffic bottlenecks that are currently unindexed.\n\nMechanism: Providing `composite_statutory_fare` gives LightGBM, GPU XGBoost, and the Tabular ResNet an immediate zero-order baseline for all trip categories, so gradient boosting steps can focus purely on residual traffic and toll deviations. `crosstown_ratio` directly correlates with TLC time-based idling surcharges ($30/hour below 12 mph). Flagging `is_zero_dist` allows the estimators to cleanly separate idling vouchers from rolling rides. Inter-borough indicators equip the ensemble to account for bridge/tunnel delay premiums, driving test RMSE down further.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.917734795778961,
+  "duration_s": 900.3173550665379,
+  "extra": {
+   "grid": [
+    {
+     "feature_variant": "composite_statutory_crossings_and_boroughs",
+     "mean_test_score": 3.917734795778961
+    },
+    {
+     "feature_variant": "composite_statutory_and_crossings",
+     "mean_test_score": 3.9184751945997163
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_88b161142a8e",
+   "parent_candidate": "expansion_49e426165a3c_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.7389764213310226,
+    3.463034574870577,
+    4.073981355834315,
+    4.27717074077643,
+    4.035510886082464
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_15",
+  "parent": "pipeline_14",
+  "description": "The change touches the 'model' block by scaling up gradient boosting capacity, introducing feature-subsampling and row-bagging regularization to LightGBM, and tuning the ensemble weighting across LightGBM, GPU XGBoost, and the Tabular ResNet. Specifically: (1) we increase tree capacity from n_estimators=500, learning_rate=0.05 to n_estimators=800, learning_rate=0.035, allowing smaller, more precise gradient descent steps; (2) we increase tree expressive power from num_leaves=95 to 127 in LightGBM and max_depth=8 to 9 in XGBoost; (3) we equip LightGBM with colsample_bytree=0.8, subsample=0.8, subsample_freq=1, and min_child_samples=50 (matching XGBoost's subsampling) to prevent greedy over-splitting on dominant statutory features and decorrelate individual trees; and (4) we evaluate two ensemble weighting schemes via skrub.choose_from: (A) 'high_capacity_balanced_ensemble' (weights: 0.45 LightGBM, 0.45 XGBoost, 0.10 ResNet) and (B) 'high_capacity_tree_dominant_ensemble' (weights: 0.475 LightGBM, 0.475 XGBoost, 0.05 ResNet).\n\nWhy the parent is limited: Across the last five expansions (d4802a80275c through b662534310aa), the feature block has evolved to 54 domain-engineered spatial, grid-aligned, directional, temporal, and statutory tariff features. However, throughout this trajectory, the 'model' block has remained strictly frozen at n_estimators=500, learning_rate=0.05, num_leaves=95. In a 54-dimensional feature space with 487,692 training samples, 95 leaves constrain the tree models to at most 95 partitioning bins per iteration, preventing the trees from simultaneously capturing high-order interactions (such as grid-rotated avenue coordinates intersected with statutory fare regimes and peak-hour temporal flags) without sacrificing spatial granularity. Furthermore, LightGBM currently operates with colsample_bytree=1.0 and subsample=1.0, meaning every tree greedily splits on the single highest-variance feature (rot_manhattan_km), reducing intra-ensemble diversity. Finally, each fold fit takes only ~68 seconds, demonstrating ample headroom on the A100 GPU and 8 CPU threads to train more expressive trees.\n\nMechanism: Increasing n_estimators to 800 while reducing learning_rate to 0.035 allows both LightGBM and XGBoost to converge to a lower-loss minimum without stepping over sharp fare boundaries. Expanding leaf capacity to 127 leaves and depth 9 enables the models to learn joint interactions between street-grid coordinates and statutory tariff rate shifts. Adding column and row subsampling to LightGBM decorrelates individual trees, reducing ensemble variance on test folds. Comparing 10% vs 5% ResNet weight tests whether tree-dominant predictions further reduce RMSE on piecewise-linear TLC meter tariff structures.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.920900873735492,
+  "duration_s": 1782.7101380918175,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "high_capacity_balanced_ensemble",
+     "mean_test_score": 3.920900873735492
+    },
+    {
+     "model_variant": "high_capacity_tree_dominant_ensemble",
+     "mean_test_score": 3.92573259966355
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_49e426165a3c",
+   "parent_candidate": "expansion_b662534310aa_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.7336060454355984,
+    3.473741362159944,
+    4.100781773754375,
+    4.279629681035921,
+    4.016745506291622
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_14",
+  "parent": "pipeline_13",
+  "description": "The change touches the 'features' block by removing artificial, uncalibrated toll add-ons in statutory fare features and introducing signed directional street-grid displacements, rotated trip midpoint coordinates, and peak-hour directional congestion asymmetry. Specifically: (1) we revert the unconditional statutory markups ($5.33 toll and $12 Port Authority toll) that were added to all airport trips in the parent, restoring clean official statutory baselines (`jfk_statutory_fare = jfk_flat_rate * (45.0 + 7.0 * is_post_2012)` and `ewr_surcharge = ewr_trip * (15.0 + 2.5 * is_post_2012)`); (2) we introduce signed grid-aligned displacements `crosstown_signed_km = dx_km * cos(29\u00b0) + dy_km * sin(29\u00b0)` and `avenue_signed_km = -dx_km * sin(29\u00b0) + dy_km * cos(29\u00b0)` to distinguish uptown (+avenue) vs downtown (-avenue) and eastbound (+crosstown) vs westbound (-crosstown) travel; (3) we compute rotated midpoint coordinates `rot_mid_x = (rot_p_x + rot_d_x) / 2.0` and `rot_mid_y = (rot_p_y + rot_d_y) / 2.0`, providing grid-aligned corridor location; and (4) we formulate directional rush-hour congestion interactions capturing NYC traffic asymmetry (`inbound_morning = is_morning_peak * (avenue_signed_km < 0) * intra_manhattan` for downtown morning commutes and `outbound_evening = rush_hour_surcharge * (avenue_signed_km > 0) * intra_manhattan` for uptown evening commutes). We evaluate two variants via `skrub.choose_from`: (A) 'directional_grid_features' (reverted clean statutory baselines + signed crosstown/avenue displacements + rotated midpoint coordinates) and (B) 'directional_grid_and_peak_asymmetry' (Variant A plus directional morning/evening peak delay interactions and midpoint distance from Midtown `mid_rot_dist`).\n\nWhy the parent is limited: The parent (expansion_b6b1b101b0c8_variant_1) regressed from the branch best (expansion_aeb2b5283f67_variant_1, score -3.9256) to -3.9279. The primary cause of this regression is that adding a flat $5.83 ($5.33 toll + $0.50 MTA tax) to all JFK trips and $12+ to all Newark trips created a severe positive prediction bias on airport rides that use free East River crossings (e.g. Ed Koch Queensboro Bridge, Williamsburg Bridge) or non-toll routes. Furthermore, while the parent introduced absolute `crosstown_km` and `avenue_km`, collapsing signed direction into absolute values discards the direction of travel. In NYC, traffic flow is heavily asymmetric: morning rush hour (7-10 AM) crawls downtown (southbound avenues) at 4-6 mph incurring massive $0.50/min meter delay charges, while uptown traffic flows freely; during evening rush (4-8 PM), uptown avenues crawl while downtown flows. Because meters charge time-based idling when vehicle speed drops below 12 mph, trips of identical magnitude in opposite directions have vastly different metered fares, which absolute distances cannot differentiate.\n\nMechanism: Restoring clean statutory pricing terms eliminates the positive bias on free-bridge airport vouchers, re-anchoring the base tariff to actual TLC meter rates. Supplying `avenue_signed_km` and `crosstown_signed_km` gives the tree models and neural network explicit access to heading along the avenue and crosstown axes. Interacting signed avenue direction with peak congestion windows (`inbound_morning` and `outbound_evening`) equips LightGBM, GPU XGBoost, and the ResNet to assign distinct delay multipliers to inbound morning vs outbound evening commutes, directly minimizing squared residual errors on high-delay peak-hour rides.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.9235741344389026,
+  "duration_s": 736.7570635052398,
+  "extra": {
+   "grid": [
+    {
+     "feature_variant": "directional_grid_features",
+     "mean_test_score": 3.9235741344389026
+    },
+    {
+     "feature_variant": "directional_grid_and_peak_asymmetry",
+     "mean_test_score": 3.926743742080376
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_b662534310aa",
+   "parent_candidate": "expansion_b6b1b101b0c8_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.7334285708981816,
+    3.4816439396792633,
+    4.0904908204704915,
+    4.281788371656341,
+    4.030518969490236
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_12",
+  "parent": "pipeline_11",
+  "description": "The change touches the 'features' block by introducing grid-aligned spatial coordinates, decomposing Manhattan displacement into distinct crosstown and avenue components, and capturing Central Park transverse detour bottlenecks. Specifically, we add: (1) absolute rotated pickup and dropoff coordinates (`rot_p_x`, `rot_p_y`, `rot_d_x`, `rot_d_y`) rotated by NYC's 29-degree street grid angle, aligning orthogonal coordinates directly with Manhattan's avenues and streets; (2) directional distance decomposition into `crosstown_km = (dx_km * cos(29\u00b0) + dy_km * sin(29\u00b0)).abs()` and `avenue_km = (-dx_km * sin(29\u00b0) + dy_km * cos(29\u00b0)).abs()`; (3) an indicator for trips crossing Central Park (`cp_cross`) between the Upper East Side and Upper West Side through narrow transverse corridors; and (4) an explicit zero-distance idling ride flag (`is_zero_dist = (euclidean_km < 0.05)`). We evaluate two variants via `skrub.choose_from`: (A) 'rotated_grid_features' (rotated coordinate system and crosstown/avenue split) and (B) 'rotated_grid_and_transverse_features' (including `cp_cross` and `is_zero_dist`).\n\nWhy the parent is limited: The parent achieved a CV score of -3.9266 (std 0.285), but its improvement over its predecessor (-3.9275) was only 0.0009, well below fold noise, indicating a representational bottleneck in the spatial feature space. Specifically, while the parent computes scalar `rot_manhattan_km`, it collapses crosstown (East-West) and avenue (North-South) distances into an identical sum. In reality, NYC TLC meters charge $0.50 per 60 seconds ($30/hour) when vehicle speeds fall below 12 mph; crosstown traffic in Manhattan crawls at 4-6 mph due to short blocks and frequent signals, while avenue traffic moves at 10-15 mph. Consequently, crosstown rides exhibit a significantly steeper fare-per-kilometer slope than avenue rides. Furthermore, the parent forces tree models to partition absolute pickup and dropoff locations using standard unrotated latitude/longitude. Because Manhattan runs diagonally at ~29 degrees, isolating specific avenue corridors (e.g. 5th Ave vs Park Ave) or street thresholds (e.g. 42nd St) requires deep diagonal staircases of splits, diluting tree capacity. Finally, trips crossing between the Upper East and Upper West sides cannot travel straight through Central Park (a 4 km x 0.8 km barrier), leading to severe under-prediction when relying on straight-line coordinates.\n\nMechanism: Aligning absolute coordinates (`rot_p_x`, `rot_p_y`, `rot_d_x`, `rot_d_y`) with the 29-degree Manhattan grid allows axis-aligned decision trees to partition avenues and cross-streets with single clean splits. Decomposing `rot_manhattan_km` into `crosstown_km` and `avenue_km` enables LightGBM, XGBoost, and the ResNet to assign distinct delay-inflated coefficients to crosstown travel. Flagging Central Park transverse crossings accounts for mandatory physical detours, directly lowering residual error on Manhattan crosstown rides.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.925608885893999,
+  "duration_s": 732.8886380251497,
+  "extra": {
+   "grid": [
+    {
+     "feature_variant": "rotated_grid_features",
+     "mean_test_score": 3.925608885893999
+    },
+    {
+     "feature_variant": "rotated_grid_and_transverse_features",
+     "mean_test_score": 3.926318443956864
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_aeb2b5283f67",
+   "parent_candidate": "expansion_bfea2f4575fc_variant_2",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.742547418925212,
+    3.4829998332221614,
+    4.078786455710624,
+    4.284024670616433,
+    4.039686050995565
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_11",
+  "parent": "pipeline_10",
+  "description": "The change touches the 'features' block by introducing smooth trigonometric representations for trip heading and domain-grounded congestion features capturing NYC traffic delay dynamics. Specifically, we add: (1) continuous bearing components `sin_bearing = np.sin(bearing)` and `cos_bearing = np.cos(bearing)`; (2) centroid distance from the trip midpoint to the Midtown Manhattan traffic bottleneck `mid_midtown = (((mid_lat - 40.7580) * 111.0)**2 + ((mid_lon - -73.9855) * 84.3)**2)**0.5`; (3) the intra-Manhattan rush-hour traffic interaction `manhattan_rush = intra_manhattan * rush_hour_surcharge`; and (4) cyclical annual seasonality `sin_month`, `cos_month` alongside a binary weekend indicator `is_weekend = (weekday >= 5)`. We compare two variants via `skrub.choose_from`: (A) 'congestion_and_bearing' (bearing trigonometry + mid_midtown + manhattan_rush), and (B) 'full_temporal_spatial' (including weekend indicator and cyclical monthly terms).\n\nWhy the parent is limited: The parent achieved a new best score of -3.9275 (std 0.2807) through upgraded boosting capacity, but suffers from two clear feature representation bottlenecks. First, trip direction `bearing` is currently passed as a raw scalar in [-pi, pi], creating a severe artificial discontinuity at +/- 180 degrees (due west) where infinitesimal heading shifts jump across the entire range; this causes activation distortion in the Tabular ResNet and split fragmentation in LightGBM and XGBoost. Second, NYC TLC meters charge $0.50 per 60 seconds of idling when vehicle speed drops below 12 mph (accumulating up to $30/hr in pure delay charges). The parent treats `intra_manhattan` and `rush_hour_surcharge` as purely additive independent terms, preventing the models from directly scaling the distance-to-fare slope for rides traversing Midtown Manhattan during peak weekday congestion regimes. Furthermore, trips with identical start/end distances produce vastly different fares if their route bisects Midtown vs taking peripheral expressways.\n\nMechanism: Projecting `bearing` into `sin_bearing` and `cos_bearing` creates a smooth, continuous, 2D unit circle representation that eliminates the angular boundary jump, allowing the ResNet and tree ensembles to learn smooth directional routing biases. Providing `mid_midtown` directly informs the models whether the ride's physical trajectory traverses the central congestion zone. The multiplicative interaction `manhattan_rush` equips the linear layers and tree splits with the exact physical regime where stop-and-go idling time inflates the meter far above standard mileage tariffs, driving down residual variance.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.9266207923238667,
+  "duration_s": 703.4842606931925,
+  "extra": {
+   "grid": [
+    {
+     "feature_variant": "full_temporal_spatial",
+     "mean_test_score": 3.9266207923238667
+    },
+    {
+     "feature_variant": "congestion_and_bearing",
+     "mean_test_score": 3.92705369931747
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_bfea2f4575fc",
+   "parent_candidate": "expansion_d4802a80275c_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.7399562901578727,
+    3.4767876742213155,
+    4.070734827198896,
+    4.288445525362077,
+    4.057179644679172
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_10",
+  "parent": "pipeline_09",
+  "description": "The change touches the 'model' block in `TriEnsembleRegressor` by upgrading the boosting capacity, refining the learning rate, applying a statutory minimum fare clipping floor, and rebalancing ensemble weights via a `skrub.choose_from` grid. Specifically: (1) we increase boosting iterations from 300 to 500 while shrinking the learning rate from 0.08 to 0.05 for both LightGBM and GPU XGBoost; (2) we expand tree capacity to capture finer spatial coordinate resolution (LightGBM `num_leaves=95` up from 63; XGBoost `max_depth=8` up from 7); (3) we enforce the physical NYC TLC minimum fare bound (`np.clip(pred, 2.50, None)`) on all ensemble predictions; and (4) we evaluate two weighting variants: (A) 'balanced_deep_ensemble' (LGBM 0.45, GPU XGBoost 0.45, ResNet 0.10) and (B) 'lgb_dominant_deep_ensemble' (LGBM 0.55, GPU XGBoost 0.35, ResNet 0.10).\n\nWhy the parent is limited: The parent achieved a new best CV score of -3.9332 (std 0.280) by introducing statutory pricing features, but its boosting configuration is noticeably under-converged. On ~390,000 training rows per fold across NYC's intricate street grid, 300 trees at lr=0.08 with `num_leaves=63` and `max_depth=7` partition coordinates too coarsely (yielding ~1 km spatial bins), leaving systematic micro-neighborhood and traffic delay residuals unmodelled. Furthermore, the parent's unconstrained regression head occasionally outputs predictions below the legal NYC TLC base flag-drop rate of $2.50 for short or zero-distance trips, incurring unforced squared-error penalties. Finally, the parent's arbitrary 0.50 / 0.35 tree weighting underweights XGBoost despite its rapid GPU histogram execution and complementary depth-wise structure.\n\nMechanism: Moving to 500 trees at lr=0.05 with deeper tree architectures allows both LightGBM (leaf-wise best-first splits) and GPU XGBoost (depth-wise symmetric splits) to partition the coordinate space at high spatial resolution, isolating specific bridge approaches, airport access roads, and congested Midtown avenues without step overshoot. Enforcing the statutory $2.50 clipping floor strictly truncates low-end regression extrapolation. Balancing the tree blend weights (0.45/0.45) maximizes ensemble variance reduction across the two distinct tree growth paradigms.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.9275498826743656,
+  "duration_s": 706.324192494154,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "balanced_deep_ensemble",
+     "mean_test_score": 3.9275498826743656
+    },
+    {
+     "model_variant": "lgb_dominant_deep_ensemble",
+     "mean_test_score": 3.928164048818202
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_d4802a80275c",
+   "parent_candidate": "expansion_9edce451aa09_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.7504413278242796,
+    3.4844656800794045,
+    4.076457251695709,
+    4.291569637027769,
+    4.034815516744666
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_13",
+  "parent": "pipeline_12",
+  "description": "The change touches the 'features' block by introducing domain-grounded bridge/tunnel water-crossing indicators, morning peak congestion features, and realistic statutory toll/tax corrections for JFK and Newark airport trips. Specifically, we add: (1) `east_river_crossing`: identifying trips crossing between Manhattan and the outer boroughs (Brooklyn/Queens) that must traverse East River bridge/tunnel choke-points and frequently incur toll charges; (2) weekday morning peak congestion indicators (`is_morning_peak = (weekday < 5) & (hour >= 7) & (hour <= 9)` and `manhattan_morning_peak = intra_manhattan * is_morning_peak`) capturing the $0.50/min idling delay incurred during NYC's heaviest commute; (3) realistic JFK and EWR statutory fare calculations accounting for mandatory bridge/tunnel tolls ($5.33 for Queens-Midtown Tunnel, $12+ round-trip Port Authority toll for Newark), the $0.50 MTA state tax, and post-2012 JFK peak surcharges (`jfk_toll`, `jfk_rush`, `ewr_surcharge`); and (4) directional aspect ratio and tariff interactions (`crosstown_ratio = crosstown_km / (rot_manhattan_km + 0.001)`, `log_euclidean`, `log_rot_manhattan`, `crosstown_post_2012`, `avenue_post_2012`). We compare two variants via `skrub.choose_from`: (A) 'statutory_toll_and_morning_congestion' (East River crossing + morning peak + toll/tax corrected statutory pricing) and (B) 'statutory_toll_congestion_and_aspect_ratios' (adding crosstown ratio, log distances, and post-2012 directional interactions).\n\nWhy the parent is limited: The parent achieved CV RMSE -3.9256 (std 0.2808), but exhibits systematic residual bottlenecks. First, its `jfk_statutory_fare` formula calculates flat rates as $45 (pre-2012) and $52 (post-2012), completely omitting the mandatory Queens-Midtown Tunnel toll ($4.50-$5.33) and the $0.50 MTA state surcharge that yellow cab drivers legally add to every Manhattan-JFK voucher. This induces a persistent $5.50 - $6.00 under-prediction on airport rides, incurring severe squared-error penalties ((5.5)^2 ~ 30.25). Second, the parent's Newark surcharge (`ewr_trip * 15.0`) omits the required $12+ round-trip Port Authority toll and 2012 rate hike to $17.50. Third, while the parent models evening rush hour, it completely ignores weekday morning rush hour (7-10 AM) when Midtown traffic crawls at 5-7 mph, triggering massive $0.50/min meter idling charges. Finally, trips crossing the East River cannot follow straight Manhattan street grids and must funnel into specific bridge and tunnel bottlenecks.\n\nMechanism: Correcting the statutory JFK and EWR pricing terms directly aligns the physical base fare with actual meter totals, eliminating the large negative residuals on airport trips. The `east_river_crossing` indicator equips the tree splits to separate free bridge crossings from toll tunnel routes and detours. Incorporating morning peak delay regimes provides the missing temporal congestion signal, allowing LightGBM, GPU XGBoost, and the ResNet to accurately scale the fare-per-kilometer slope during peak traffic.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.9279139587118217,
+  "duration_s": 755.5326638994738,
+  "extra": {
+   "grid": [
+    {
+     "feature_variant": "statutory_toll_and_morning_congestion",
+     "mean_test_score": 3.9279139587118217
+    },
+    {
+     "feature_variant": "statutory_toll_congestion_and_aspect_ratios",
+     "mean_test_score": 3.9306326182796
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_b6b1b101b0c8",
+   "parent_candidate": "expansion_aeb2b5283f67_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.73743274395207,
+    3.4953157373502206,
+    4.083622292527665,
+    4.289342229755963,
+    4.033856789973189
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_09",
+  "parent": "pipeline_08",
+  "description": "The change touches the 'features' block by replacing noisy, collinear multiplicative interaction products with domain-grounded official NYC Taxi & Limousine Commission (TLC) statutory pricing features. Specifically, we add: (1) `statutory_base_charge` ($2.50 base + $0.50 post-2009 MTA surcharge + $0.50 overnight + $1.00 weekday rush hour); (2) `statutory_meter_rate` ($1.243/km pre-Sept 2012, $1.553/km post-Sept 2012 based on the official $0.40 vs $0.50 per 1/5th mile statutory tariff); (3) `statutory_meter_fare` = statutory_base_charge + statutory_meter_rate * rot_manhattan_km; (4) `jfk_statutory_fare` = jfk_flat_rate * (45.0 + 7.0 * is_post_2012) directly reflecting official JFK flat rates; and (5) `ewr_surcharge` = ewr_trip * 15.0 (the TLC out-of-city Newark surcharge). In a skrub.choose_from grid, we evaluate: (A) 'statutory_tariff_features' (purging the noisy `rot_dist_post_2012`, `dist_post_2012`, `dist_x_year` products and replacing them with statutory pricing), and (B) 'statutory_and_borough_crossing_features' (further adding cross-borough river crossings `cross_borough_trip = (p_manhattan != d_manhattan)` and minimum airport proximities).\n\nWhy the parent is limited: The parent pipeline improved performance to -3.9460 via the LightGBM + GPU XGBoost + ResNet tri-ensemble, but inherits the feature set from expansion_6a854333068f which degraded performance from -3.9428 to -3.9549. The root cause is that ad-hoc interaction terms (`dist_post_2012`, `rot_dist_post_2012`) are zero for over 60% of trips, creating artificial zero-inflation spikes and multicollinearity that dilute tree split quality and distort ResNet feature scaling. Crucially, taxi meters do not compute arbitrary polynomial products; they compute deterministic statutory piecewise tariffs. Without explicit statutory rate terms, the tree models and neural network must spend dozens of split levels and high-dimensional parameter weights attempting to approximate the statutory base fare, tariff step changes, and airport flat rates.\n\nMechanism: Providing `statutory_meter_fare` and `jfk_statutory_fare` hands all three models (LightGBM, XGBoost, and Tabular ResNet) the exact physical baseline of the NYC taxi meter. The ensemble's learning capacity is then freed from reconstructing the base pricing formula, allowing the trees and neural network to focus exclusively on learning traffic congestion multipliers (time-based meter increments below 12 mph) and bridge/tunnel toll variations. Eliminating the collinear zero-inflated interaction features restores gradient stability and reduces test RMSE.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.933246346438542,
+  "duration_s": 632.9896194916219,
+  "extra": {
+   "grid": [
+    {
+     "feature_variant": "statutory_tariff_features",
+     "mean_test_score": 3.933246346438542
+    },
+    {
+     "feature_variant": "statutory_and_borough_crossing_features",
+     "mean_test_score": 3.93659140661793
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_9edce451aa09",
+   "parent_candidate": "expansion_ea7cb030cd9f_variant_2",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.7592676702859196,
+    3.4933070489580995,
+    4.07645106425256,
+    4.3031972093803486,
+    4.034008739315782
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_06",
+  "parent": "pipeline_05",
+  "description": "The change touches the 'features' block by introducing spatial congestion context and legally precise TLC tariff interactions. Specifically, we add: (1) trip midpoint coordinates (mid_lat = (p_lat + d_lat) / 2, mid_lon = (p_lon + d_lon) / 2) to anchor the geographic density regime of the ride; (2) binary indicators identifying whether the pickup, dropoff, or both are located inside Manhattan (lat 40.70-40.83, lon -74.02 to -73.93); (3) the legally accurate JFK-Manhattan flat rate trip interaction ((p_jfk_close & d_manhattan) | (d_jfk_close & p_manhattan)), replacing the over-broad general JFK proximity flag; and (4) continuous temporal drift (decimal_year = year + (month - 1) / 12.0 + (day - 1) / 365.25). We compare two variants via choose_from: core Manhattan traffic features versus full routing features including the grid detour ratio (rot_manhattan_km / (euclidean_km + 0.01)).\n\nWhy the parent is limited: The parent pipeline improved RMSE from -3.964 to -3.952 by incorporating legal tariff flags and airport distances. However, NYC taxi meters operate under two distinct physical regimes: distance-based ($0.50 per 1/5 mile) above 12 mph, and time-based ($0.50 per 60 seconds) when stopped or moving in heavy traffic below 12 mph. Because Manhattan traffic speeds average 7-9 mph while outer-borough and highway corridor speeds exceed 30 mph, the fare-per-kilometer slope is drastically steeper in Manhattan. The parent provides no midpoint or borough indicator, requiring deep tree splits or complex high-order neural activations just to approximate Manhattan's bounding box. Furthermore, the parent's `jfk_trip` indicator flags any trip near JFK, violating official NYC TLC rules where flat rates ($45 pre-Sept 2012, $52 post-Sept 2012) apply exclusively to trips between JFK and Manhattan, misclassifying short local trips within Queens as flat-rate rides.\n\nMechanism: Providing explicit Manhattan bounding indicators and trip midpoints gives LightGBM and the ResNet direct linear terms to adjust the distance-to-fare slope based on local congestion, reducing residual variance on slow intra-Manhattan rides. Constraining the flat-rate feature strictly to JFK-Manhattan pairs eliminates false positive flat-fare predictions for local outer-borough airport traffic. Continuous decimal year enables smooth inflation and meter drift interpolation across the 2009-2015 window.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.9428279150726055,
+  "duration_s": 597.6981082623824,
+  "extra": {
+   "grid": [
+    {
+     "feature_variant": "manhattan_traffic_features",
+     "mean_test_score": 3.9428279150726055
+    },
+    {
+     "feature_variant": "manhattan_and_detour_features",
+     "mean_test_score": 3.9509459032135568
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_718178b9f93d",
+   "parent_candidate": "expansion_9a10ef205af3_variant_2",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.7608937946709866,
+    3.4973615414893615,
+    4.088398282027975,
+    4.299467015258923,
+    4.068018941915783
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_08",
+  "parent": "pipeline_07",
+  "description": "The change touches the 'model' block by integrating GPU-accelerated XGBoost (device='cuda', tree_method='hist', max_depth=7, subsample=0.8, colsample_bytree=0.8) into the ensemble. We compare two variants via skrub.choose_from: (1) 'lgb_xgb_ensemble', an ensemble combining LightGBM (leaf-wise CPU boosting) and XGBoost (depth-wise GPU boosting) with weights 0.55 / 0.45; and (2) 'tri_ensemble_lgb_xgb_resnet', combining LightGBM, GPU XGBoost, and Tabular ResNet with weights 0.50 / 0.35 / 0.15.\n\nWhy the parent is limited: The parent relies on an ensemble of LightGBM and a PyTorch Tabular ResNet (score -3.9550, std 0.2879). While Tabular ResNet provides gradient diversity, its individual regression performance is substantially weaker (~4.18 vs LightGBM's ~3.98), forcing LightGBM to shoulder 75% of the predictive burden alone. Crucially, the parent leaves the high-performance NVIDIA A100-80GB GPU completely idle during GBDT training, relying strictly on a single tree-building family (LightGBM's CPU histogram leaf-wise splitting). Gradient boosted decision trees are the premier architecture for tabular coordinate regression, but relying on a single tree structure leaves the model vulnerable to leaf-wise split artifacts along geographic coordinate boundaries.\n\nMechanism: XGBoost on GPU with depth-wise tree expansion (level-wise growth) provides a structurally orthogonal inductive bias to LightGBM's leaf-wise (best-first) tree expansion. Depth-wise growth enforces balanced regional partitioning across latitude/longitude bounding boxes and distance scales, while column subsampling (`colsample_bytree=0.8`) and row subsampling (`subsample=0.8`) decorrelate the individual trees. Running XGBoost on the A100 GPU (`device='cuda'`) completes 300 boosting rounds in seconds per fold, dramatically accelerating training while producing complementary residual predictions that, when blended with LightGBM and ResNet, reduce prediction variance and drive down test RMSE.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.9460704879764292,
+  "duration_s": 391.68582667410374,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "tri_ensemble_lgb_xgb_resnet",
+     "mean_test_score": 3.9460704879764292
+    },
+    {
+     "model_variant": "lgb_xgb_ensemble",
+     "mean_test_score": 3.965086599878961
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_ea7cb030cd9f",
+   "parent_candidate": "expansion_6a854333068f_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.781814188755548,
+    3.4901308380418206,
+    4.0990841233495905,
+    4.297630500878307,
+    4.061692788856882
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_05",
+  "parent": "pipeline_04",
+  "description": "The change touches the 'features' block by enriching raw coordinate and timestamp inputs with domain-specific NYC taxi fare drivers: official NYC TLC tariff rules (the major September 2012 fare rate hike, the $0.50 overnight surcharge, and the $1.00 weekday rush hour surcharge), trip trajectory bearing (arctan2 of coordinate offsets), and Manhattan street-grid aligned Manhattan distance (rotating coordinates 29 degrees clockwise to match Manhattan's avenue/street grid). We test two variants in a choose_from grid: core domain features vs. full domain features (adding JFK/airport flat-rate proximity interactions).\n\nWhy the parent is limited: The parent ensemble achieves RMSE -3.964 (std 0.282), an improvement over standalone LightGBM (-3.988) and Tabular ResNet (-4.178). However, both parent estimators rely on raw continuous coordinates, standard axis-aligned coordinate differences, and generic calendar units (year, month, day, hour, weekday). In reality, NYC taxi fares are governed by discrete legal tariff regimes: in September 2012, TLC raised the mileage rate by ~17%, creating a structural step-change that raw calendar integers cannot easily isolate without partitioning splits. Furthermore, NYC street navigation is strongly constrained by the 29-degree tilted street grid and directional avenue-vs-crosstown traffic speeds, which raw unrotated coordinate differences fail to capture.\n\nMechanism: Explicitly injecting the September 2012 rate hike, overnight surcharge (20:00-06:00), and rush hour surcharge (weekday 16:00-20:00) gives both LightGBM and ResNet direct linear terms for fixed dollar increments without requiring deep decision trees or complex high-order polynomial activations. Rotated grid distances measure true street travel distance along Manhattan avenues and crosstown streets rather than an unrealistic north-south / east-west Manhattan distance, directly lowering variance in distance-to-fare estimation.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.9526821765621754,
+  "duration_s": 570.8981085969135,
+  "extra": {
+   "grid": [
+    {
+     "feature_variant": "full_domain_features",
+     "mean_test_score": 3.9526821765621754
+    },
+    {
+     "feature_variant": "core_domain_features",
+     "mean_test_score": 3.957955295298439
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_9a10ef205af3",
+   "parent_candidate": "expansion_b25e4c02b3d2_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.7928879172673406,
+    3.512084284012162,
+    4.101986991922341,
+    4.305081474434954,
+    4.051370215174081
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_07",
+  "parent": "pipeline_06",
+  "description": "The change touches the 'features' block by introducing domain-grounded multiplicative tariff-distance interactions and continuous cyclical diurnal features. Specifically, we add: (1) distance-rate tariff interactions (rot_dist_post_2012 = rot_manhattan_km * is_post_2012, dist_post_2012 = euclidean_km * is_post_2012, dist_x_year = euclidean_km * (decimal_year - 2009.0)); (2) cyclical diurnal time representations (sin_hour = sin(2*pi*hour/24), cos_hour = cos(2*pi*hour/24)); and (3) cross-borough river crossing and minimum airport proximity features (manhattan_outer_trip = p_manhattan != d_manhattan, min_p_airport = min(p_jfk, p_lga, p_ewr), min_d_airport = min(d_jfk, d_lga, d_ewr)). We compare two variants via choose_from: core tariff & diurnal interactions versus full interactions including cross-borough river crossings and airport distance minima.\n\nWhy the parent is limited: The parent pipeline reached RMSE -3.9428 by adding Manhattan indicators and JFK flat-rate logic, but still treats distance and tariff period as separate additive features. In reality, NYC taxi meters compute fares multiplicatively: distance is multiplied by a statutory mileage rate that jumped by 25% in September 2012 ($2.00/mile to $2.50/mile). Because the parent only provides `rot_manhattan_km` and `is_post_2012` as independent features, both LightGBM and the ResNet must learn this fundamental slope change via deep interaction splits or complex polynomial activations. Furthermore, representing time as discrete integer hours (0 to 23) forces an artificial numerical chasm between 23:00 and 00:00 for the ResNet's continuous layers. Finally, trips crossing between Manhattan and the outer boroughs (`p_manhattan != d_manhattan`) routinely incur fixed $5-$8 bridge and tunnel tolls that are not captured by local coordinates alone.\n\nMechanism: Providing explicit multiplicative distance-tariff terms gives the ensemble's linear and tree layers direct access to the regime-dependent fare slope, immediately reducing residual error on post-2012 rides without exhausting tree capacity. Cyclical sine and cosine hour encodings provide smooth diurnal representations across the midnight boundary for the neural network. The cross-borough crossing flag enables the model to isolate toll-bearing river crossings from intra-borough rides.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.954958881718375,
+  "duration_s": 603.2628813544288,
+  "extra": {
+   "grid": [
+    {
+     "feature_variant": "tariff_diurnal_interactions",
+     "mean_test_score": 3.954958881718375
+    },
+    {
+     "feature_variant": "full_interactions",
+     "mean_test_score": 3.955212643484333
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_6a854333068f",
+   "parent_candidate": "expansion_718178b9f93d_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.788196636921274,
+    3.485764557989113,
+    4.123706934104467,
+    4.308758856679094,
+    4.0683674228979285
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_04",
+  "parent": "pipeline_03",
+  "description": "The change touches the model block by replacing the standalone PyTorch ResNet estimator with an ensemble model that blends predictions from the parent Tabular ResNet and the best GBDT model (LightGBM from expansion_7a35a2ba1d47_variant_2). We evaluate two blend weighting schemes (75% LightGBM / 25% ResNet vs. 85% LightGBM / 15% ResNet) in a choose_from grid.\n\nWhy the parent is limited: The neural network branch has plateaued across consecutive expansions (MLP at -4.181, ResNet at -4.178, a difference of only 0.003 against a fold standard deviation of 0.280) and lags substantially behind the tree-based LightGBM model (-3.988). The root cause is structural: neural networks excel at modeling smooth continuous spatial manifolds and global distance trends, but struggle to fit sharp, discontinuous geographic boundaries (such as discrete airport flat-fare zones, borough boundaries, and toll bridge thresholds) that decision trees partition with high fidelity.\n\nMechanism: LightGBM and Tabular ResNet possess highly complementary inductive biases. Tree-based partitioning creates axis-aligned local step functions, while ResNet produces smooth continuous representations across coordinate and distance space. Blending their predictions averages out model-specific variance and residual errors, retaining LightGBM's sharp spatial boundary precision while smoothing high-variance boundary predictions with the neural net's continuous distance response.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.963643226816336,
+  "duration_s": 586.924778515473,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "blend_75_25",
+     "mean_test_score": 3.963643226816336
+    },
+    {
+     "model_variant": "blend_85_15",
+     "mean_test_score": 3.967623146197905
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_b25e4c02b3d2",
+   "parent_candidate": "expansion_53a6fedd6ee1_variant_2",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.770816925728134,
+    3.5217372233900264,
+    4.128942955253442,
+    4.31578802789742,
+    4.080931001812659
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_01",
+  "parent": null,
+  "description": "Establish a foundational baseline pipeline for the NYC taxi fare prediction task. The parent is root, so we draft a simple, fast, and domain-aligned gradient boosted tree model. Because NYC taxi fares are primarily driven by trip distance, airport flat rates/tolls, and time-of-day/inflation rate shifts, raw coordinates and timestamps alone require high tree depth to discover geometric relationships. We implement a feature engineering transformer that computes Haversine distance, coordinate differentials, proximity to major transport hubs (JFK, LGA, EWR, Midtown), and temporal features (year, month, day of week, hour), feeding into an LGBMRegressor optimized for RMSE.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 3.9882749251630196,
+  "duration_s": 85.39312642533332,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "lgbm_leaves63",
+     "mean_test_score": 3.9882749251630196
+    },
+    {
+     "model_variant": "lgbm_leaves31",
+     "mean_test_score": 3.994832785161459
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_7a35a2ba1d47",
+   "parent_candidate": "root",
+   "direction": "auto: draft. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.818436186668952,
+    3.5373809311909903,
+    4.144586082546691,
+    4.337686337311469,
+    4.103285088096995
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_03",
+  "parent": "pipeline_02",
+  "description": "The change replaces the sequential feedforward MLP in the model block with a Tabular ResNet architecture featuring residual skip connections across hidden transformation blocks (Linear -> BatchNorm -> ReLU -> Dropout -> Linear -> BatchNorm + identity skip connection).\n\nWhy the parent is limited: The parent PyTorch MLP attained an RMSE of 4.181 (std 0.264), lagging significantly behind the GBDT baseline (3.988). In NYC taxi fare prediction, the target has a dominant linear dependency on distance ($2.50 base plus per-mile rate) overlaid with non-linear corrections (rush-hour surcharges, bridge/tunnel tolls, and airport flat rates). Sequential MLPs with repeated ReLU activations distort and struggle to propagate this direct linear relationship across depth without high-frequency distortion, while suffering from gradient attenuation in tabular regimes.\n\nMechanism: Tabular ResNet architectures (demonstrated in Gorishniy et al., 2021) preserve linear gradient highways via additive residual connections, allowing the network to effortlessly preserve the strong baseline linear distance response while utilizing deep residual transformations to learn local geographic non-linearities and airport surcharge boundaries. Evaluating 2 residual blocks versus 3 residual blocks will test the optimal capacity for this tabular regime.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 4.178711404358836,
+  "duration_s": 528.2391280224547,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "resnet_3blocks",
+     "mean_test_score": 4.178711404358836
+    },
+    {
+     "model_variant": "resnet_2blocks",
+     "mean_test_score": 4.196986650229377
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_53a6fedd6ee1",
+   "parent_candidate": "expansion_d53f986de1b2_variant_1",
+   "direction": "auto: improve. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.9234930686210863,
+    3.778269687117458,
+    4.369794713440835,
+    4.517572509329301,
+    4.3044270432855
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_02",
+  "parent": null,
+  "description": "Draft an alternative model family from root using a deep tabular neural network (PyTorch MLP) accelerated on the NVIDIA A100 GPU. The existing draft relies exclusively on gradient boosted decision trees (LightGBM). Deep neural networks represent a fundamentally different inductive bias, learning smooth continuous coordinate representations and high-dimensional non-linear interactions across spatial coordinates, airport distances, and temporal embeddings via gradient descent with MSE loss.",
+  "metric": "root_mean_squared_error",
+  "cv": null,
+  "score": 4.181358382483024,
+  "duration_s": 439.91210101544857,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "mlp_hidden256",
+     "mean_test_score": 4.181358382483024
+    },
+    {
+     "model_variant": "mlp_hidden512",
+     "mean_test_score": 4.185493029552421
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_d53f986de1b2",
+   "parent_candidate": "root",
+   "direction": "auto: draft. Propose an experiment directly; do not request exploration.",
+   "fold_scores": [
+    3.959677216939023,
+    3.7994328677032425,
+    4.355071129660995,
+    4.5189254257155556,
+    4.273685272396306
+   ]
+  }
+ }
+]

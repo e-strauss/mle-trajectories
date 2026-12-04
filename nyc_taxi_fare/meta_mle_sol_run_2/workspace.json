@@ -1,0 +1,494 @@
+{
+  "task": {
+    "description": "# Task\n\nPredict the fare amount (`fare_amount`, in USD, inclusive of tolls) for a taxi ride in New York City given the pickup and dropoff locations, the pickup timestamp and the passenger count.\n\n# Metric\n\nSubmissions are evaluated on the root mean squared error (RMSE) between the predicted and the observed fare amounts. Lower is better.\n\n# Submission format\n\nA CSV with a header row and columns `key`, `fare_amount`: one row per test `key` with the predicted fare, e.g.\n\n```\nkey,fare_amount\n2015-01-27 13:08:24.0000002,11.00\n2015-02-27 13:08:24.0000003,12.05\netc.\n```\n\n# Data files\n\nThe dataset is stored in Google Cloud Storage at:\ngs://mle-trajectories-data/nyc_taxi_fare/input\n\n- `train.csv.gz` - the training set (55,423,856 rows, gzip-compressed CSV), with `fare_amount` as target and `key` as identifier\n- `test.csv` - the test set (9,914 rows); predict `fare_amount` for each `key`\n- `sample_submission.csv` - a sample submission file in the correct format\n\nColumns:\n- `key` - unique string identifying each row (the pickup datetime plus a unique integer)\n- `pickup_datetime` - timestamp of the start of the ride\n- `pickup_longitude`, `pickup_latitude` - pickup coordinates\n- `dropoff_longitude`, `dropoff_latitude` - dropoff coordinates\n- `passenger_count` - number of passengers in the taxi\n- `fare_amount` - (train only) the target, the fare in USD\n\nRead the data directly from GCS using the agent reader's Application Default Credentials (ADC), e.g.\n\n```python\nimport pandas as pd\nroot = \"gs://mle-trajectories-data/nyc_taxi_fare/input\"\ntrain = pd.read_csv(f\"{root}/train.csv.gz\")\ntest = pd.read_csv(f\"{root}/test.csv\")\n```\n",
+    "sources": {
+      "train": "gs://mle-trajectories-data/nyc_taxi_fare/input/train.csv.gz",
+      "test": "gs://mle-trajectories-data/nyc_taxi_fare/input/test.csv",
+      "sample_submission": "gs://mle-trajectories-data/nyc_taxi_fare/input/sample_submission.csv"
+    },
+    "train_source": "train",
+    "target": "fare_amount",
+    "drop_columns": []
+  },
+  "sources": {
+    "train": {
+      "path": "gs://mle-trajectories-data/nyc_taxi_fare/input/train.csv.gz"
+    },
+    "test": {
+      "path": "gs://mle-trajectories-data/nyc_taxi_fare/input/test.csv"
+    },
+    "sample_submission": {
+      "path": "gs://mle-trajectories-data/nyc_taxi_fare/input/sample_submission.csv"
+    }
+  },
+  "budget": {
+    "max_actions": 2000,
+    "max_expansions": 100,
+    "max_explorations": 8,
+    "max_evaluation_setups": 3,
+    "max_requested_explorations": 2,
+    "max_evaluations": 1000,
+    "max_probes": 4,
+    "max_repairs": 2,
+    "execution_timeout": 1800,
+    "max_model_calls": 2000,
+    "max_wall_seconds": 28800
+  },
+  "policy": "draft-greedy",
+  "memory": {
+    "name": "window",
+    "params": {}
+  },
+  "model": "openai/gpt-6.1-sol (reasoning medium)",
+  "config": {
+    "execution": {
+      "cpu_threads": 8,
+      "grid_n_jobs": 1
+    },
+    "hardware": {
+      "memory_gb": 120,
+      "gpus": [
+        "NVIDIA A100-SXM4-80GB"
+      ]
+    },
+    "plans": {
+      "restrict_primitives": false
+    },
+    "prompts": {
+      "default": {
+        "data_volume_study": true
+      }
+    },
+    "memory": {
+      "window": {},
+      "full": {},
+      "aide": {
+        "explorations": 4
+      }
+    },
+    "policy": {
+      "greedy": {},
+      "draft-greedy": {
+        "num_drafts": 5
+      },
+      "mcts": {
+        "exploration": 1.414
+      },
+      "mcgs": {
+        "seed": 42,
+        "exploration": 1.414
+      }
+    },
+    "controller": {
+      "llm": {},
+      "auto": {
+        "time_margin": 1.0
+      }
+    },
+    "models": {
+      "controller": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      },
+      "planner": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      },
+      "writer": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      },
+      "repairer": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      },
+      "interpreter": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      },
+      "summarizer": {
+        "api_base": "http://127.0.0.1:10531/v1"
+      }
+    }
+  },
+  "policy_params": {
+    "num_drafts": 5
+  },
+  "controller": "llm",
+  "controller_params": {},
+  "prompts": {
+    "name": "default",
+    "params": {
+      "data_volume_study": true
+    }
+  },
+  "elapsed_s": 28633.004490458407,
+  "state": "complete",
+  "evaluation": {
+    "components": {
+      "X": "63dcadf47a93971cd4b97828cd6a17585416082dff9705abaeed57c11cb823db",
+      "y": "383121211d4da5f7bb72b05a56780190d2524851f29c8ca217950df1beeadf19",
+      "cv": "5c9822786f6360b9f7cb5aec99b02dff21e03c0e503d91f6ada8bcb5acfee58e",
+      "scoring": "e79ecd06f9ebfe5de5e6fea08c8427184b38b5ba64e97b3efcce502447a3b4ba",
+      "row_keys": "ca485433c930abb7bff0ee5f1201755007f64bdd1e8d7587482c881a2e939e38"
+    },
+    "boundary_graph": {
+      "roots": {
+        "X": {
+          "node": "5ab1bd4da2b80d14909cda58b3d863df5a3f13658d30cb266eea5cddb89f3a50"
+        },
+        "y": {
+          "node": "14f880a951d017d4d865b49271f1f47de5ed657460411c9a1dde1e6886150ca1"
+        },
+        "cv": {
+          "splitter": "generated_plan.FixedTimestampHoldouts",
+          "state": {
+            "mapping": []
+          },
+          "methods": {
+            "get_n_splits": "Module(body=[FunctionDef(name='get_n_splits', args=arguments(args=[arg(arg='self'), arg(arg='X'), arg(arg='y'), arg(arg='groups')], defaults=[Constant(value=None), Constant(value=None), Constant(value=None)]), body=[Return(value=Constant(value=3))])])",
+            "split": "Module(body=[FunctionDef(name='split', args=arguments(args=[arg(arg='self'), arg(arg='X'), arg(arg='y'), arg(arg='groups')], defaults=[Constant(value=None), Constant(value=None)]), body=[If(test=Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='X', ctx=Load())]), ops=[NotEq()], comparators=[BinOp(left=Name(id='N_TRAIN', ctx=Load()), op=Add(), right=Name(id='N_VALID', ctx=Load()))]), body=[Raise(exc=Call(func=Name(id='ValueError', ctx=Load()), args=[Constant(value='Unexpected locked population size')]))]), Assign(targets=[Name(id='training', ctx=Store())], value=Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='arange', ctx=Load()), args=[Name(id='N_TRAIN', ctx=Load())], keywords=[keyword(arg='dtype', value=Attribute(value=Name(id='np', ctx=Load()), attr='int64', ctx=Load()))])), For(target=Name(id='fold', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=3)]), body=[Assign(targets=[Name(id='start', ctx=Store())], value=BinOp(left=Name(id='N_TRAIN', ctx=Load()), op=Add(), right=BinOp(left=Name(id='fold', ctx=Load()), op=Mult(), right=Constant(value=20000)))), Expr(value=Yield(value=Tuple(elts=[Name(id='training', ctx=Load()), Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='arange', ctx=Load()), args=[Name(id='start', ctx=Load()), BinOp(left=Name(id='start', ctx=Load()), op=Add(), right=Constant(value=20000))], keywords=[keyword(arg='dtype', value=Attribute(value=Name(id='np', ctx=Load()), attr='int64', ctx=Load()))])], ctx=Load())))])])])"
+          }
+        },
+        "split_kwargs": {
+          "mapping": []
+        },
+        "scoring": "neg_root_mean_squared_error",
+        "row_keys": null
+      },
+      "nodes": {
+        "ed664795f157330e52884e02e901cddb1b5985532ed6ee8c6d5ae3d31e51eacd": {
+          "op": "Value",
+          "fields": {
+            "value": "gs://mle-trajectories-data/nyc_taxi_fare/input/train.csv.gz"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "ae1181703cfc1b4d076db0ec8fc37fb5ed4e349de4287b3da069e4266767af79": {
+          "op": "Call",
+          "fields": {
+            "func": {
+              "callable": "pandas.read_csv"
+            },
+            "args": {
+              "tuple": [
+                {
+                  "node": "ed664795f157330e52884e02e901cddb1b5985532ed6ee8c6d5ae3d31e51eacd"
+                }
+              ]
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "usecols",
+                  {
+                    "list": [
+                      "pickup_datetime",
+                      "pickup_longitude",
+                      "pickup_latitude",
+                      "dropoff_longitude",
+                      "dropoff_latitude",
+                      "passenger_count",
+                      "fare_amount"
+                    ]
+                  }
+                ]
+              ]
+            },
+            "globals": {
+              "mapping": []
+            },
+            "closure": {
+              "tuple": []
+            },
+            "defaults": {
+              "tuple": []
+            },
+            "kwdefaults": {
+              "mapping": []
+            },
+            "no_cache": false
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "64d03d1a8b31e3571342faf6b27665e97719b54495725b2053817b02195b692f": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "ae1181703cfc1b4d076db0ec8fc37fb5ed4e349de4287b3da069e4266767af79"
+            },
+            "key": "pickup_datetime"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "82e6d2f23f3a5154e5f3ec4d998fd6a967b3425217611b03a6dd34a0981ee7b7": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "ae1181703cfc1b4d076db0ec8fc37fb5ed4e349de4287b3da069e4266767af79"
+            },
+            "method_name": "sample",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "n",
+                  1400000
+                ],
+                [
+                  "random_state",
+                  1971
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "e1aade8ac11c77637a61c4a2aa59eb70b0fc34a0272a3cf4da17166b0602cefa": {
+          "op": "GetAttr",
+          "fields": {
+            "source_object": {
+              "node": "82e6d2f23f3a5154e5f3ec4d998fd6a967b3425217611b03a6dd34a0981ee7b7"
+            },
+            "attr_name": "iloc"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "e7ab23672acc42ea9f1412b2447ce7d2d2bf2f9b0baa0694859de266d0274737": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "e1aade8ac11c77637a61c4a2aa59eb70b0fc34a0272a3cf4da17166b0602cefa"
+            },
+            "key": {
+              "slice": [
+                -60000,
+                null,
+                null
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "3be47c0514dd0be5fff124b8ca3830f149e954e832533e6e247778ab1565db45": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "e7ab23672acc42ea9f1412b2447ce7d2d2bf2f9b0baa0694859de266d0274737"
+            },
+            "key": "pickup_datetime"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "1e883342827aab41684cf51b48588158ee2ec61e06557ac63ff52134fa89a752": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "64d03d1a8b31e3571342faf6b27665e97719b54495725b2053817b02195b692f"
+            },
+            "method_name": "isin",
+            "args": {
+              "tuple": [
+                {
+                  "node": "3be47c0514dd0be5fff124b8ca3830f149e954e832533e6e247778ab1565db45"
+                }
+              ]
+            },
+            "kwargs": {
+              "mapping": []
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "63ab3d939713c71fa56ab7fb23c6165b8a126ee1cb89109c85bbb8aee3894745": {
+          "op": "UnaryOp",
+          "fields": {
+            "operand": {
+              "node": "1e883342827aab41684cf51b48588158ee2ec61e06557ac63ff52134fa89a752"
+            },
+            "op": {
+              "callable": "_operator.invert"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "e63becbfe82caf78e73da76c50d611eae550f95ddd4d543c88eca379fb04fb37": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "ae1181703cfc1b4d076db0ec8fc37fb5ed4e349de4287b3da069e4266767af79"
+            },
+            "key": {
+              "node": "63ab3d939713c71fa56ab7fb23c6165b8a126ee1cb89109c85bbb8aee3894745"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "3ce758e60b145f9b0ed789ce130fedbe6fec0e39866e1462463e0251c8fa0a5c": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "e63becbfe82caf78e73da76c50d611eae550f95ddd4d543c88eca379fb04fb37"
+            },
+            "method_name": "sample",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "n",
+                  8300000
+                ],
+                [
+                  "random_state",
+                  1971
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "d42d85b1305a568662349d66b333ea98ed0264e428c81a337571b67ede8ec23d": {
+          "op": "Concat",
+          "fields": {
+            "first": {
+              "node": "3ce758e60b145f9b0ed789ce130fedbe6fec0e39866e1462463e0251c8fa0a5c"
+            },
+            "others": {
+              "list": [
+                {
+                  "node": "e7ab23672acc42ea9f1412b2447ce7d2d2bf2f9b0baa0694859de266d0274737"
+                }
+              ]
+            },
+            "axis": 0
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "6a3e05c54aa2b7c676376db1c972812ba182ee46cf532282e487c64945831f4f": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "d42d85b1305a568662349d66b333ea98ed0264e428c81a337571b67ede8ec23d"
+            },
+            "method_name": "reset_index",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "drop",
+                  true
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "3c3e4b43eb4e5daf4b4616128c50607d22c22526f51459445e11001b57b847d3": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "6a3e05c54aa2b7c676376db1c972812ba182ee46cf532282e487c64945831f4f"
+            },
+            "key": {
+              "list": [
+                "pickup_datetime",
+                "pickup_longitude",
+                "pickup_latitude",
+                "dropoff_longitude",
+                "dropoff_latitude",
+                "passenger_count"
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "5ab1bd4da2b80d14909cda58b3d863df5a3f13658d30cb266eea5cddb89f3a50": {
+          "op": "SplitX",
+          "fields": {
+            "X": {
+              "node": "3c3e4b43eb4e5daf4b4616128c50607d22c22526f51459445e11001b57b847d3"
+            },
+            "cv": {
+              "splitter": "generated_plan.FixedTimestampHoldouts",
+              "state": {
+                "mapping": []
+              },
+              "methods": {
+                "get_n_splits": "Module(body=[FunctionDef(name='get_n_splits', args=arguments(args=[arg(arg='self'), arg(arg='X'), arg(arg='y'), arg(arg='groups')], defaults=[Constant(value=None), Constant(value=None), Constant(value=None)]), body=[Return(value=Constant(value=3))])])",
+                "split": "Module(body=[FunctionDef(name='split', args=arguments(args=[arg(arg='self'), arg(arg='X'), arg(arg='y'), arg(arg='groups')], defaults=[Constant(value=None), Constant(value=None)]), body=[If(test=Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='X', ctx=Load())]), ops=[NotEq()], comparators=[BinOp(left=Name(id='N_TRAIN', ctx=Load()), op=Add(), right=Name(id='N_VALID', ctx=Load()))]), body=[Raise(exc=Call(func=Name(id='ValueError', ctx=Load()), args=[Constant(value='Unexpected locked population size')]))]), Assign(targets=[Name(id='training', ctx=Store())], value=Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='arange', ctx=Load()), args=[Name(id='N_TRAIN', ctx=Load())], keywords=[keyword(arg='dtype', value=Attribute(value=Name(id='np', ctx=Load()), attr='int64', ctx=Load()))])), For(target=Name(id='fold', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=3)]), body=[Assign(targets=[Name(id='start', ctx=Store())], value=BinOp(left=Name(id='N_TRAIN', ctx=Load()), op=Add(), right=BinOp(left=Name(id='fold', ctx=Load()), op=Mult(), right=Constant(value=20000)))), Expr(value=Yield(value=Tuple(elts=[Name(id='training', ctx=Load()), Call(func=Attribute(value=Name(id='np', ctx=Load()), attr='arange', ctx=Load()), args=[Name(id='start', ctx=Load()), BinOp(left=Name(id='start', ctx=Load()), op=Add(), right=Constant(value=20000))], keywords=[keyword(arg='dtype', value=Attribute(value=Name(id='np', ctx=Load()), attr='int64', ctx=Load()))])], ctx=Load())))])])])"
+              }
+            },
+            "split_kwargs": {
+              "mapping": []
+            }
+          },
+          "is_X": true,
+          "is_y": false
+        },
+        "14f880a951d017d4d865b49271f1f47de5ed657460411c9a1dde1e6886150ca1": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "6a3e05c54aa2b7c676376db1c972812ba182ee46cf532282e487c64945831f4f"
+            },
+            "key": "fare_amount"
+          },
+          "is_X": false,
+          "is_y": true
+        }
+      }
+    },
+    "scoring": "neg_root_mean_squared_error",
+    "rows": 8360000,
+    "fold_fingerprint": "3495b9723df2fd961ee7d79ade4d7edd1e38c3c345338c472eb0e66b819888d5",
+    "audit": {
+      "rows": 8360000,
+      "folds": 3,
+      "labels_missing": 0,
+      "row_keys": "not declared",
+      "fold_sizes": [
+        {
+          "train": 8300000,
+          "test": 20000
+        },
+        {
+          "train": 8300000,
+          "test": 20000
+        },
+        {
+          "train": 8300000,
+          "test": 20000
+        }
+      ]
+    },
+    "version": 3,
+    "spec": {
+      "scoring": "neg_root_mean_squared_error",
+      "cv": "Custom fixed timestamp-disjoint holdouts: uniformly sample across the entire source with seed 1971. Reserve three fixed disjoint 20,000-row validation subsets; exclude all their exact pickup timestamps from the common training pool. Retain 8,300,000 training rows plus 60,000 validation rows. Each split fits the entire common training pool and scores one validation subset. No input-validity or fare filtering; never include validation rows in training.",
+      "folds": 3,
+      "seed": 1971,
+      "group_column": "pickup_datetime",
+      "time_column": null,
+      "rationale": "Predict fare_amount directly in USD and evaluate RMSE. Retain the least restrictive population within adversarial fold noise of the minimum. Normalized adversarial comparisons (retained rows of 300,000; mean AUC): unfiltered 300000, .52281; input-valid 292477, .50882; fare>=0 299992, .50511; fare>=2.5 299984, .53977; fare<=100 299891, .52596; fare<=200 299996, .51713; fare [0,200] 299988, .52121; fare [2.5,100] 299875, .51911; valid and fare>=0 292470, .51878; valid and fare<=200 292474, .51912; valid and fare [2.5,100] 292369, .54131. Unfiltered fold AUCs [.53126,.53756,.49960] overlap the minimum rule's [.50499,.48730,.52304]. Input-valid excludes 2.5% without consistent paired validation benefit; removing fares above $100 worsens both holdouts. Raw timestamp-grouped AUC is also near chance; recording normalization does not justify row exclusion. Exact-timestamp separation addresses test timestamp clustering. Standalone learning curve: CUDA XGBoost squared-error, 600 trees, depth 8, learning rate .06, geographic/calendar inputs. At 100k/300k/1m training rows, fold RMSEs were [4.135986,3.874339,4.421140]/[4.092864,3.764580,4.304618]/[3.854782,3.668225,4.184640]; feature-inclusive three-fit times 5.31/11.43/50.57 seconds, plus about 100 seconds decoding. Paired gains were [.043123,.109760,.116522], mean .089801 SE .023421, then [.238081,.096355,.119978], mean .151471 SE .043839: no saturation. Extrapolated 8.3m training rows plus 60k fixed validation rows costs approximately 1492 seconds per complete experiment including conservative headroom; twelve cost 17908 seconds versus 27544 remaining. This is a runtime-supported limit, not a measured optimum; larger-size GPU memory feasibility remains extrapolated under 120 GB host/80 GB GPU budgets. Construct the larger pool reproducibly across the full source, not from a file prefix, and verify counts and timestamp disjointness."
+    },
+    "folds_file": "evaluation/folds.npz",
+    "setup_source": "import numpy as np\nimport pandas as pd\nimport skrub\nTRAIN_PATH = 'gs://mle-trajectories-data/nyc_taxi_fare/input/train.csv.gz'\nSEED = 1971\nN_TRAIN = 8300000\nN_VALID = 60000\nFEATURE_COLUMNS = ['pickup_datetime', 'pickup_longitude', 'pickup_latitude', 'dropoff_longitude', 'dropoff_latitude', 'passenger_count']\n\nclass FixedTimestampHoldouts:\n\n    def get_n_splits(self, X=None, y=None, groups=None):\n        return 3\n\n    def split(self, X, y=None, groups=None):\n        if len(X) != N_TRAIN + N_VALID:\n            raise ValueError('Unexpected locked population size')\n        training = np.arange(N_TRAIN, dtype=np.int64)\n        for fold in range(3):\n            start = N_TRAIN + fold * 20000\n            yield (training, np.arange(start, start + 20000, dtype=np.int64))\n\ndef locked_setup_entry():\n    source = skrub.as_data_op(TRAIN_PATH).skb.apply_func(pd.read_csv, usecols=FEATURE_COLUMNS + ['fare_amount'])\n    initial_sample = source.sample(n=1400000, random_state=SEED)\n    validation = initial_sample.iloc[-N_VALID:]\n    validation_timestamps = validation['pickup_datetime']\n    eligible = source[~source['pickup_datetime'].isin(validation_timestamps)]\n    training = eligible.sample(n=N_TRAIN, random_state=SEED)\n    rows = training.skb.concat([validation], axis=0).reset_index(drop=True)\n    X = rows[FEATURE_COLUMNS].skb.mark_as_X(cv=FixedTimestampHoldouts(), split_kwargs={})\n    y = rows['fare_amount'].skb.mark_as_y()\n    comparisons = {'unfiltered': [300000, [0.53126, 0.53756, 0.4996]], 'input_valid': [292477, [0.48007, 0.55583, 0.49055]], 'fare_ge_zero': [299992, [0.50499, 0.4873, 0.52304]], 'fare_ge_2_5': [299984, [0.52796, 0.5411, 0.55024]], 'fare_le_100': [299891, [0.49469, 0.54942, 0.53377]], 'fare_le_200': [299996, [0.49988, 0.50905, 0.54248]], 'fare_band_zero_200': [299988, [0.49019, 0.5423, 0.53114]], 'fare_band_2_5_100': [299875, [0.5028, 0.53866, 0.51587]], 'valid_ge_zero': [292470, [0.54868, 0.52252, 0.48516]], 'valid_le_200': [292474, [0.47625, 0.56143, 0.51969]], 'valid_band_2_5_100': [292369, [0.56252, 0.55509, 0.50633]]}\n    audit = {'training_rows': training.shape[0], 'validation_rows': validation.shape[0], 'population_rows': rows.shape[0], 'timestamp_overlap_rows': training['pickup_datetime'].isin(validation_timestamps).sum(), 'validation_unique_timestamps': validation_timestamps.nunique(), 'population_comparisons': skrub.as_data_op(comparisons), 'population_decision': skrub.as_data_op({'rule': 'No input or target filtering', 'reason': 'Least restrictive rule within adversarial fold noise; restrictive filters lacked consistent paired RMSE benefit.', 'adversary': 'Balanced LightGBM, three exact-timestamp-grouped stratified folds; normalized label-free geographic/calendar inputs.'}), 'learning_curve': skrub.as_data_op({'model': 'CUDA XGBoost squared-error, 600 trees, depth 8, learning_rate .06, min_child_weight 20, subsample .85, colsample_bytree .9, reg_lambda 10', 'sizes': [100000, 300000, 1000000], 'rmse': [[4.135986, 3.874339, 4.42114], [4.092864, 3.76458, 4.304618], [3.854782, 3.668225, 4.18464]], 'three_fit_feature_inclusive_seconds': [5.310838, 11.428575, 50.56976], 'source_decode_seconds': 99.999396, 'paired_gains': [[0.043123, 0.10976, 0.116522], [0.238081, 0.096355, 0.119978]], 'paired_gain_means': [0.089801, 0.151471], 'paired_gain_standard_errors': [0.023421, 0.043839], 'selected_training_rows': N_TRAIN, 'estimated_experiment_seconds_with_headroom': 1492.307264, 'reason': 'Curve still improving; extrapolated runtime limit leaves room for twelve experiments. Larger-size memory feasibility is extrapolated, not measured.'}), 'sampling': skrub.as_data_op({'validation': 'Last 60000 rows of full-source uniform 1400000-row sample, seed 1971', 'training': 'Full-source uniform sample after excluding every validation timestamp, seed 1971', 'folds': 'Common training pool; three disjoint contiguous 20000-row slices of randomly sampled validation rows'})}\n    return {'X': X, 'y': y, 'scoring': 'neg_root_mean_squared_error', 'audit': audit}\n\ndef build_evaluation():\n    return locked_setup_entry()\n",
+    "input_assumption": "static/frozen; content checks out of scope",
+    "id": "a6a9874745774ea59bb29291035f57926428eb06dcce648cd6d1c9ff09da5b77"
+  }
+}

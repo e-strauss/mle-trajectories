@@ -1,0 +1,1528 @@
+{
+  "root": "root",
+  "candidates": [
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model": 0
+      },
+      "configuration_description": {
+        "model": "lgbm_150"
+      },
+      "score": 0.9395449991152427,
+      "std": 0.002580288339926405,
+      "fold_scores": [
+        0.9430840284579858,
+        0.9385457346364336,
+        0.9370052342513085
+      ],
+      "mean_fit_time": 25.042141993840534,
+      "mean_score_time": 7.907257080078125,
+      "id": "expansion_c6c5e8a4847a_variant_1",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_c6c5e8a4847a",
+      "description": "Establish the initial LightGBM multiclass classification baseline on the locked 3-fold CV. The pipeline drops constant columns (Soil_Type7, Soil_Type15), creates domain spatial interaction features (Euclidean distance to hydrology, surface water elevation, and distance sums/differences across hydrology, roadways, and fire points), and evaluates LightGBM across tree capacity variants to measure accuracy and convergence on the 4M-row dataset.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_c6c5e8a4847a/attempt_8bed593e33a7/plan.py",
+      "source_sha256": "7ade14a5a5cc95ae70fc1d5027465463ee737bde4d0b0eed927b5bcbb4a022db"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model": 1
+      },
+      "configuration_description": {
+        "model": "lgbm_300"
+      },
+      "score": 0.9465352481384312,
+      "std": 0.005265464231229916,
+      "fold_scores": [
+        0.9539815230092384,
+        0.9428612357153089,
+        0.9427629856907465
+      ],
+      "mean_fit_time": 41.575558026631676,
+      "mean_score_time": 16.41458257039388,
+      "id": "expansion_c6c5e8a4847a_variant_2",
+      "parent_id": "root",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_c6c5e8a4847a",
+      "description": "Establish the initial LightGBM multiclass classification baseline on the locked 3-fold CV. The pipeline drops constant columns (Soil_Type7, Soil_Type15), creates domain spatial interaction features (Euclidean distance to hydrology, surface water elevation, and distance sums/differences across hydrology, roadways, and fire points), and evaluates LightGBM across tree capacity variants to measure accuracy and convergence on the 4M-row dataset.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_c6c5e8a4847a/attempt_8bed593e33a7/plan.py",
+      "source_sha256": "7ade14a5a5cc95ae70fc1d5027465463ee737bde4d0b0eed927b5bcbb4a022db"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model": 0
+      },
+      "configuration_description": {
+        "model": "lgbm_500_leaves63"
+      },
+      "score": 0.9434682465588687,
+      "std": 0.012103905783351332,
+      "fold_scores": [
+        0.9572327713836143,
+        0.9277734819433705,
+        0.9453984863496215
+      ],
+      "mean_fit_time": 88.31072322527568,
+      "mean_score_time": 27.069342136383057,
+      "id": "expansion_5d0a96ad9d22_variant_1",
+      "parent_id": "expansion_c6c5e8a4847a_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_5d0a96ad9d22",
+      "description": "Expand on baseline lgbm_300 (0.9465 accuracy) by introducing domain-informed terrain and geospatial feature engineering (cyclic aspect transformations, diurnal hillshade contrasts, Manhattan distance to hydrology, and wilderness/soil type active counts and dominant category indices), combined with a choose_from model capacity grid (500 estimators with num_leaves=63 and num_leaves=127) to capture complex non-linear ecological boundaries within the compute budget.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_5d0a96ad9d22/attempt_583d2d51565f/plan.py",
+      "source_sha256": "836debb0ee3a4459ef320a9a264bd64ed88a1337a07d8d0323f8774e270e55ad"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model": 1
+      },
+      "configuration_description": {
+        "model": "lgbm_500_leaves127"
+      },
+      "score": 0.9431554967923063,
+      "std": 0.009590342211159054,
+      "fold_scores": [
+        0.955986272006864,
+        0.9329334832333708,
+        0.9405467351366837
+      ],
+      "mean_fit_time": 101.77385465304057,
+      "mean_score_time": 32.614879767100014,
+      "id": "expansion_5d0a96ad9d22_variant_2",
+      "parent_id": "expansion_c6c5e8a4847a_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_5d0a96ad9d22",
+      "description": "Expand on baseline lgbm_300 (0.9465 accuracy) by introducing domain-informed terrain and geospatial feature engineering (cyclic aspect transformations, diurnal hillshade contrasts, Manhattan distance to hydrology, and wilderness/soil type active counts and dominant category indices), combined with a choose_from model capacity grid (500 estimators with num_leaves=63 and num_leaves=127) to capture complex non-linear ecological boundaries within the compute budget.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_5d0a96ad9d22/attempt_583d2d51565f/plan.py",
+      "source_sha256": "836debb0ee3a4459ef320a9a264bd64ed88a1337a07d8d0323f8774e270e55ad"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model": 0
+      },
+      "configuration_description": {
+        "model": "lgbm_500_reg"
+      },
+      "score": 0.949563998874619,
+      "std": 0.0033503064784529977,
+      "fold_scores": [
+        0.9540655229672386,
+        0.9485934871483718,
+        0.9460329865082466
+      ],
+      "mean_fit_time": 71.28183070818584,
+      "mean_score_time": 24.979803482691448,
+      "id": "expansion_bc51974c040a_variant_1",
+      "parent_id": "expansion_c6c5e8a4847a_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_bc51974c040a",
+      "description": "Expand on the best baseline expansion_c6c5e8a4847a_variant_2 (0.9465 accuracy) following the controller's direction. We introduce physically grounded continuous terrain features: cyclic aspect solar orientation (Northness = cos(Aspect) and Eastness = sin(Aspect)) and diurnal hillshade contrasts (3pm - 9am and Noon - 3pm), strictly omitting categorical argmax indices that degraded prior runs. To enable deeper learning without overfitting across folds, we apply feature subsampling (colsample_bytree=0.8), row subsampling (subsample=0.8, subsample_freq=1), and a slightly dampened learning rate (0.08) across a capacity grid of 500 vs 700 trees.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_bc51974c040a/attempt_40c93a500286/plan.py",
+      "source_sha256": "c41ed018f5a9f036e82a7a3f42f2ec23b4a2e59197350f5f44c2c8c9e72a87b3"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model": 1
+      },
+      "configuration_description": {
+        "model": "lgbm_700_reg"
+      },
+      "score": 0.9459562476081814,
+      "std": 0.006849678356907134,
+      "fold_scores": [
+        0.9555235222382389,
+        0.9424869856217464,
+        0.9398582349645588
+      ],
+      "mean_fit_time": 95.51775368054707,
+      "mean_score_time": 33.72393767038981,
+      "id": "expansion_bc51974c040a_variant_2",
+      "parent_id": "expansion_c6c5e8a4847a_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_bc51974c040a",
+      "description": "Expand on the best baseline expansion_c6c5e8a4847a_variant_2 (0.9465 accuracy) following the controller's direction. We introduce physically grounded continuous terrain features: cyclic aspect solar orientation (Northness = cos(Aspect) and Eastness = sin(Aspect)) and diurnal hillshade contrasts (3pm - 9am and Noon - 3pm), strictly omitting categorical argmax indices that degraded prior runs. To enable deeper learning without overfitting across folds, we apply feature subsampling (colsample_bytree=0.8), row subsampling (subsample=0.8, subsample_freq=1), and a slightly dampened learning rate (0.08) across a capacity grid of 500 vs 700 trees.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_bc51974c040a/attempt_40c93a500286/plan.py",
+      "source_sha256": "c41ed018f5a9f036e82a7a3f42f2ec23b4a2e59197350f5f44c2c8c9e72a87b3"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model": 0
+      },
+      "configuration_description": {
+        "model": "lgbm_500_mc50_l2_1"
+      },
+      "score": 0.9620614999456828,
+      "std": 0.00027400594918033764,
+      "fold_scores": [
+        0.9622787688606156,
+        0.9622307405576851,
+        0.9616749904187476
+      ],
+      "mean_fit_time": 91.74802144368489,
+      "mean_score_time": 30.326343218485516,
+      "id": "expansion_082c745e99b5_variant_1",
+      "parent_id": "expansion_bc51974c040a_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_082c745e99b5",
+      "description": "Expand on top candidate expansion_bc51974c040a_variant_1 (0.94956 accuracy) following the controller's direction. We incorporate synthetic artifact indicator sums (`soil_type_sum` and `wilderness_area_sum`) to capture CTGAN generation distortions where synthetic observations have zero or multiple active binary indicators, along with physical 3D terrain gradients: slope-projected aspect terms (Slope * cos(Aspect), Slope * sin(Aspect)), diurnal solar dynamics (total hillshade and Noon - 9am morning contrast), and absolute vertical distance to hydrology. To control the fold variance and overfitting observed in higher-capacity ensembles, we evaluate a choose_from regularization grid over min_child_samples (50 vs 100) and L2 leaf penalty reg_lambda (1.0 vs 5.0) at 500 trees.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_082c745e99b5/attempt_2d36016f62b5/plan.py",
+      "source_sha256": "b0f960b0a0323bb683b5d83a1d5c7096b6db3f8bc16a527238fde947a837d1c7"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model": 1
+      },
+      "configuration_description": {
+        "model": "lgbm_500_mc100_l2_5"
+      },
+      "score": 0.9622177499509954,
+      "std": 0.00016427932651764214,
+      "fold_scores": [
+        0.9624137687931156,
+        0.9622277405569352,
+        0.9620117405029351
+      ],
+      "mean_fit_time": 97.31522576014201,
+      "mean_score_time": 31.96268304189046,
+      "id": "expansion_082c745e99b5_variant_2",
+      "parent_id": "expansion_bc51974c040a_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_082c745e99b5",
+      "description": "Expand on top candidate expansion_bc51974c040a_variant_1 (0.94956 accuracy) following the controller's direction. We incorporate synthetic artifact indicator sums (`soil_type_sum` and `wilderness_area_sum`) to capture CTGAN generation distortions where synthetic observations have zero or multiple active binary indicators, along with physical 3D terrain gradients: slope-projected aspect terms (Slope * cos(Aspect), Slope * sin(Aspect)), diurnal solar dynamics (total hillshade and Noon - 9am morning contrast), and absolute vertical distance to hydrology. To control the fold variance and overfitting observed in higher-capacity ensembles, we evaluate a choose_from regularization grid over min_child_samples (50 vs 100) and L2 leaf penalty reg_lambda (1.0 vs 5.0) at 500 trees.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_082c745e99b5/attempt_2d36016f62b5/plan.py",
+      "source_sha256": "b0f960b0a0323bb683b5d83a1d5c7096b6db3f8bc16a527238fde947a837d1c7"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model": 0
+      },
+      "configuration_description": {
+        "model": "lgbm_750_mc100_l2_5_l1_05"
+      },
+      "score": 0.9622684999554328,
+      "std": 0.00015296481231685848,
+      "fold_scores": [
+        0.9624467687766156,
+        0.9622854905713727,
+        0.9620732405183101
+      ],
+      "mean_fit_time": 152.61332964897156,
+      "mean_score_time": 46.12866179148356,
+      "id": "expansion_01b30a5e21e5_variant_1",
+      "parent_id": "expansion_082c745e99b5_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_01b30a5e21e5",
+      "description": "Expand on the best candidate expansion_082c745e99b5_variant_2 (0.962218 accuracy, fold std 0.00016) following the controller's guidance. The prior experiment confirmed that domain interactions and synthetic artifact indicator sums drastically improved accuracy from 0.9495 to 0.9622. We now build upon this by: 1) normalizing azimuth with Aspect % 360 to reconcile out-of-range angles; 2) capturing synthetic CTGAN generation signatures via anomaly counts for negative distances and out-of-range hillshades; 3) adding ecological terrain interactions (Elevation * cos(Aspect_rad), Elevation * sin(Aspect_rad), and aggregate horizontal distance); 4) scaling boosting iterations to 750 at learning_rate=0.06 while testing moderate vs heavy leaf regularization (min_child_samples=100 with reg_lambda=5.0 and reg_alpha=0.5 versus min_child_samples=150 with reg_lambda=10.0 and reg_alpha=1.0) to capture finer non-linear boundaries while maintaining cross-fold stability.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_01b30a5e21e5/attempt_8d2c414e2a55/plan.py",
+      "source_sha256": "30a6fe7b54309912dd2dac0b06adeb51cdb15926b90ba613451c9f78e3a94389"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model": 1
+      },
+      "configuration_description": {
+        "model": "lgbm_750_mc150_l2_10_l1_1"
+      },
+      "score": 0.9622309999496202,
+      "std": 0.00017293040522882474,
+      "fold_scores": [
+        0.9624325187837406,
+        0.9622502405625601,
+        0.9620102405025601
+      ],
+      "mean_fit_time": 160.79929494857788,
+      "mean_score_time": 47.49678532282511,
+      "id": "expansion_01b30a5e21e5_variant_2",
+      "parent_id": "expansion_082c745e99b5_variant_2",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_01b30a5e21e5",
+      "description": "Expand on the best candidate expansion_082c745e99b5_variant_2 (0.962218 accuracy, fold std 0.00016) following the controller's guidance. The prior experiment confirmed that domain interactions and synthetic artifact indicator sums drastically improved accuracy from 0.9495 to 0.9622. We now build upon this by: 1) normalizing azimuth with Aspect % 360 to reconcile out-of-range angles; 2) capturing synthetic CTGAN generation signatures via anomaly counts for negative distances and out-of-range hillshades; 3) adding ecological terrain interactions (Elevation * cos(Aspect_rad), Elevation * sin(Aspect_rad), and aggregate horizontal distance); 4) scaling boosting iterations to 750 at learning_rate=0.06 while testing moderate vs heavy leaf regularization (min_child_samples=100 with reg_lambda=5.0 and reg_alpha=0.5 versus min_child_samples=150 with reg_lambda=10.0 and reg_alpha=1.0) to capture finer non-linear boundaries while maintaining cross-fold stability.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_01b30a5e21e5/attempt_8d2c414e2a55/plan.py",
+      "source_sha256": "30a6fe7b54309912dd2dac0b06adeb51cdb15926b90ba613451c9f78e3a94389"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model": 0
+      },
+      "configuration_description": {
+        "model": "lgbm_750_leaves63_mc100"
+      },
+      "score": 0.9622504999479329,
+      "std": 0.00020914183232203593,
+      "fold_scores": [
+        0.9624587687706156,
+        0.9623282405820601,
+        0.9619644904911226
+      ],
+      "mean_fit_time": 163.9150378704071,
+      "mean_score_time": 46.72846762339274,
+      "id": "expansion_217f1b633e8f_variant_1",
+      "parent_id": "expansion_01b30a5e21e5_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_217f1b633e8f",
+      "description": "Expand on top performer expansion_01b30a5e21e5_variant_1 (0.962268 accuracy) by following the controller's direction to capture higher-order non-linear boundaries between the dominant, overlapping Cover_Type 1 (Spruce/Fir) and 2 (Lodgepole Pine) zones. We introduce targeted physical and ecological terrain interactions: 1) hydrology slope ratio (Vertical_Distance_To_Hydrology / (Horizontal_Distance_To_Hydrology.abs() + 10.0)), 2) moisture-fire contrast (Horizontal_Distance_To_Hydrology / (Horizontal_Distance_To_Fire_Points.clip(lower=0) + 100.0)), and 3) elevation-steepness interaction (Elevation * Slope). We then evaluate a choose_from capacity grid testing num_leaves=63 (750 trees, min_child_samples=100, reg_lambda=5.0, reg_alpha=0.5) against deeper num_leaves=127 (650 trees, min_child_samples=150, reg_lambda=10.0, reg_alpha=1.0) to unlock finer leaf partitioning while constraining cross-fold variance.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_217f1b633e8f/attempt_7ab0b73a01e4/plan.py",
+      "source_sha256": "0709ded8ab5abca15266854867da85f3d1d7bfd2af5607439de03b0868257937"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model": 1
+      },
+      "configuration_description": {
+        "model": "lgbm_650_leaves127_mc150"
+      },
+      "score": 0.9621502499545578,
+      "std": 0.00016180253812957812,
+      "fold_scores": [
+        0.9623320188339906,
+        0.9621797405449352,
+        0.9619389904847476
+      ],
+      "mean_fit_time": 184.71798769632974,
+      "mean_score_time": 52.314141035079956,
+      "id": "expansion_217f1b633e8f_variant_2",
+      "parent_id": "expansion_01b30a5e21e5_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_217f1b633e8f",
+      "description": "Expand on top performer expansion_01b30a5e21e5_variant_1 (0.962268 accuracy) by following the controller's direction to capture higher-order non-linear boundaries between the dominant, overlapping Cover_Type 1 (Spruce/Fir) and 2 (Lodgepole Pine) zones. We introduce targeted physical and ecological terrain interactions: 1) hydrology slope ratio (Vertical_Distance_To_Hydrology / (Horizontal_Distance_To_Hydrology.abs() + 10.0)), 2) moisture-fire contrast (Horizontal_Distance_To_Hydrology / (Horizontal_Distance_To_Fire_Points.clip(lower=0) + 100.0)), and 3) elevation-steepness interaction (Elevation * Slope). We then evaluate a choose_from capacity grid testing num_leaves=63 (750 trees, min_child_samples=100, reg_lambda=5.0, reg_alpha=0.5) against deeper num_leaves=127 (650 trees, min_child_samples=150, reg_lambda=10.0, reg_alpha=1.0) to unlock finer leaf partitioning while constraining cross-fold variance.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_217f1b633e8f/attempt_7ab0b73a01e4/plan.py",
+      "source_sha256": "0709ded8ab5abca15266854867da85f3d1d7bfd2af5607439de03b0868257937"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "subsample_fraction": 0
+      },
+      "configuration_description": {
+        "subsample_fraction": "train_frac_0.25"
+      },
+      "score": 0.9612467499435576,
+      "std": 0.00018193608912280416,
+      "fold_scores": [
+        0.9614725192637403,
+        0.961240740310185,
+        0.9610269902567475
+      ],
+      "mean_fit_time": 53.4130224386851,
+      "mean_score_time": 48.74029127756754,
+      "id": "expansion_b2f70299a092_variant_1",
+      "parent_id": "expansion_01b30a5e21e5_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_b2f70299a092",
+      "description": "Execute the required post-lock data volume learning curve study on top candidate expansion_01b30a5e21e5_variant_1 (0.962268 accuracy) as directed by the controller. Under the locked 3-fold stratified CV evaluation, all feature transformations and base LightGBM hyperparameters are held strictly constant while evaluating a choose_from grid over deterministic nested training fractions (frac=0.25 vs frac=0.50 vs frac=1.00) in fit. This directly establishes the empirical scaling curve d(Accuracy)/d(log(N)) to determine whether model capacity and performance are saturating or actively climbing toward the locked 4M row population ceiling.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_b2f70299a092/attempt_700c1dc06915/plan.py",
+      "source_sha256": "cac31d424f6dfa62bd1609bdbd0b6d19e62f72e30d9d7a1c90b4515ff06b20af"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "subsample_fraction": 1
+      },
+      "configuration_description": {
+        "subsample_fraction": "train_frac_0.50"
+      },
+      "score": 0.9619567499091829,
+      "std": 0.0002620300615081022,
+      "fold_scores": [
+        0.9623200188399906,
+        0.9618384904596227,
+        0.9617117404279351
+      ],
+      "mean_fit_time": 88.62120652198792,
+      "mean_score_time": 47.883854945500694,
+      "id": "expansion_b2f70299a092_variant_2",
+      "parent_id": "expansion_01b30a5e21e5_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_b2f70299a092",
+      "description": "Execute the required post-lock data volume learning curve study on top candidate expansion_01b30a5e21e5_variant_1 (0.962268 accuracy) as directed by the controller. Under the locked 3-fold stratified CV evaluation, all feature transformations and base LightGBM hyperparameters are held strictly constant while evaluating a choose_from grid over deterministic nested training fractions (frac=0.25 vs frac=0.50 vs frac=1.00) in fit. This directly establishes the empirical scaling curve d(Accuracy)/d(log(N)) to determine whether model capacity and performance are saturating or actively climbing toward the locked 4M row population ceiling.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_b2f70299a092/attempt_700c1dc06915/plan.py",
+      "source_sha256": "cac31d424f6dfa62bd1609bdbd0b6d19e62f72e30d9d7a1c90b4515ff06b20af"
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "configuration": {
+        "subsample_fraction": 2
+      },
+      "configuration_description": {
+        "subsample_fraction": "train_frac_1.00"
+      },
+      "score": 0.9622684999554328,
+      "std": 0.00015296481231685848,
+      "fold_scores": [
+        0.9624467687766156,
+        0.9622854905713727,
+        0.9620732405183101
+      ],
+      "mean_fit_time": 154.39612317085266,
+      "mean_score_time": 46.56454737981161,
+      "id": "expansion_b2f70299a092_variant_3",
+      "parent_id": "expansion_01b30a5e21e5_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_b2f70299a092",
+      "description": "Execute the required post-lock data volume learning curve study on top candidate expansion_01b30a5e21e5_variant_1 (0.962268 accuracy) as directed by the controller. Under the locked 3-fold stratified CV evaluation, all feature transformations and base LightGBM hyperparameters are held strictly constant while evaluating a choose_from grid over deterministic nested training fractions (frac=0.25 vs frac=0.50 vs frac=1.00) in fit. This directly establishes the empirical scaling curve d(Accuracy)/d(log(N)) to determine whether model capacity and performance are saturating or actively climbing toward the locked 4M row population ceiling.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_b2f70299a092/attempt_700c1dc06915/plan.py",
+      "source_sha256": "cac31d424f6dfa62bd1609bdbd0b6d19e62f72e30d9d7a1c90b4515ff06b20af"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model": 0
+      },
+      "configuration_description": {
+        "model": "lgbm_1000_leaves31_lr005"
+      },
+      "score": 0.9625839999176828,
+      "std": 0.0002453767729023105,
+      "fold_scores": [
+        0.9629132685433657,
+        0.9625142406285602,
+        0.9623244905811227
+      ],
+      "mean_fit_time": 181.69583264986673,
+      "mean_score_time": 46.73264797528585,
+      "id": "expansion_0f878ed4778a_variant_1",
+      "parent_id": "expansion_01b30a5e21e5_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_0f878ed4778a",
+      "description": "Expand on top candidate expansion_01b30a5e21e5_variant_1 (0.962268 accuracy) directly targeting the empirical finding from probe probe_2d2ab749b31f that >94% of errors occur across adjacent ecological elevation boundaries (54.2% mutual confusion between Spruce/Fir and Lodgepole Pine, 24.2% between Lodgepole Pine and Ponderosa Pine, and 15.8% between Spruce/Fir and timberline Krummholz). To give the tree learners cleaner ecological partitioning signals without fitting spurious CTGAN noise, we introduce: 1) ecological soil-climatic zone groupings (lower montane soils 1-6, montane soils 7-13, montane/subalpine soils 14-24, subalpine/alpine soils 25-40, plus rock-outcrop and stony soil composites) that directly bound tree species elevation tolerances; 2) fire-elevation ratio interaction (Elevation / (Horizontal_Distance_To_Fire_Points + 100)) reflecting Lodgepole post-fire seral dominance; and 3) a choose_from capacity grid comparing 1000 trees at num_leaves=31 against 850 trees at num_leaves=45 (max_depth=9) with increased leaf sample and L1/L2 penalties to maintain generalization across folds.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_0f878ed4778a/attempt_a29d32b15b3d/plan.py",
+      "source_sha256": "d04e7ab1e0bf2279914a8376d56d0b2b560616cd061cc4e4a80eae0e759e185d"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model": 1
+      },
+      "configuration_description": {
+        "model": "lgbm_850_leaves45_depth9_lr005"
+      },
+      "score": 0.9625109999472453,
+      "std": 0.0001578304326039833,
+      "fold_scores": [
+        0.9627220186389907,
+        0.9624684906171227,
+        0.9623424905856226
+      ],
+      "mean_fit_time": 168.16900340716043,
+      "mean_score_time": 47.25351103146871,
+      "id": "expansion_0f878ed4778a_variant_2",
+      "parent_id": "expansion_01b30a5e21e5_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_0f878ed4778a",
+      "description": "Expand on top candidate expansion_01b30a5e21e5_variant_1 (0.962268 accuracy) directly targeting the empirical finding from probe probe_2d2ab749b31f that >94% of errors occur across adjacent ecological elevation boundaries (54.2% mutual confusion between Spruce/Fir and Lodgepole Pine, 24.2% between Lodgepole Pine and Ponderosa Pine, and 15.8% between Spruce/Fir and timberline Krummholz). To give the tree learners cleaner ecological partitioning signals without fitting spurious CTGAN noise, we introduce: 1) ecological soil-climatic zone groupings (lower montane soils 1-6, montane soils 7-13, montane/subalpine soils 14-24, subalpine/alpine soils 25-40, plus rock-outcrop and stony soil composites) that directly bound tree species elevation tolerances; 2) fire-elevation ratio interaction (Elevation / (Horizontal_Distance_To_Fire_Points + 100)) reflecting Lodgepole post-fire seral dominance; and 3) a choose_from capacity grid comparing 1000 trees at num_leaves=31 against 850 trees at num_leaves=45 (max_depth=9) with increased leaf sample and L1/L2 penalties to maintain generalization across folds.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_0f878ed4778a/attempt_a29d32b15b3d/plan.py",
+      "source_sha256": "d04e7ab1e0bf2279914a8376d56d0b2b560616cd061cc4e4a80eae0e759e185d"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model": 0
+      },
+      "configuration_description": {
+        "model": "lgbm_1250_leaves35_lr004"
+      },
+      "score": 0.9625549999443704,
+      "std": 0.0001657306697855561,
+      "fold_scores": [
+        0.9627775186112407,
+        0.9625074906268727,
+        0.9623799905949977
+      ],
+      "mean_fit_time": 250.02500573794046,
+      "mean_score_time": 60.58198229471842,
+      "id": "expansion_74bfaf9be2f3_variant_1",
+      "parent_id": "expansion_0f878ed4778a_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_74bfaf9be2f3",
+      "description": "Expand on top candidate expansion_0f878ed4778a_variant_1 (0.962584 accuracy) following the controller's guidance to target the primary error clusters revealed by probe probe_2d2ab749b31f: 1) the ~24,000 mutual confusions between Spruce/Fir (1) and Krummholz (7) at the subalpine-alpine timberline, and 2) the ~81,000 mutual confusions between Spruce/Fir (1) and Lodgepole Pine (2) at overlapping elevations. We introduce domain-grounded ecological features: (a) explicit alpine Cryorthents/Cryumbrepts/Cryaquolls soil grouping (soils 34-40) and subalpine Leighcan till soil grouping (soils 21-25, 27-28, 31-33, 38-39); (b) Southwest solar radiation index cos((Aspect - 225) * pi / 180) and its elevation interaction (Elevation * Southwestness), isolating warm, dry SW-facing slopes preferred by Lodgepole Pine from cool, moist slopes preferred by Spruce/Fir. We evaluate a choose_from capacity grid scaling to 1250 boosting iterations at a reduced learning rate of 0.04, comparing num_leaves=35 (min_child_samples=80, reg_lambda=5.0) against num_leaves=42 (min_child_samples=100, reg_lambda=7.0) to capture finer non-linear boundary transitions without overfitting across folds.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_74bfaf9be2f3/attempt_16c7c4477d09/plan.py",
+      "source_sha256": "57bbef65a0694a66e7dcc93d82ec0356aca78f114069f4341af67612429032f1"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model": 1
+      },
+      "configuration_description": {
+        "model": "lgbm_1250_leaves42_lr004"
+      },
+      "score": 0.9625519999342455,
+      "std": 0.00019599689845835588,
+      "fold_scores": [
+        0.9628150185924907,
+        0.9624962406240601,
+        0.9623447405861851
+      ],
+      "mean_fit_time": 247.63429713249207,
+      "mean_score_time": 65.04989949862163,
+      "id": "expansion_74bfaf9be2f3_variant_2",
+      "parent_id": "expansion_0f878ed4778a_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_74bfaf9be2f3",
+      "description": "Expand on top candidate expansion_0f878ed4778a_variant_1 (0.962584 accuracy) following the controller's guidance to target the primary error clusters revealed by probe probe_2d2ab749b31f: 1) the ~24,000 mutual confusions between Spruce/Fir (1) and Krummholz (7) at the subalpine-alpine timberline, and 2) the ~81,000 mutual confusions between Spruce/Fir (1) and Lodgepole Pine (2) at overlapping elevations. We introduce domain-grounded ecological features: (a) explicit alpine Cryorthents/Cryumbrepts/Cryaquolls soil grouping (soils 34-40) and subalpine Leighcan till soil grouping (soils 21-25, 27-28, 31-33, 38-39); (b) Southwest solar radiation index cos((Aspect - 225) * pi / 180) and its elevation interaction (Elevation * Southwestness), isolating warm, dry SW-facing slopes preferred by Lodgepole Pine from cool, moist slopes preferred by Spruce/Fir. We evaluate a choose_from capacity grid scaling to 1250 boosting iterations at a reduced learning rate of 0.04, comparing num_leaves=35 (min_child_samples=80, reg_lambda=5.0) against num_leaves=42 (min_child_samples=100, reg_lambda=7.0) to capture finer non-linear boundary transitions without overfitting across folds.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_74bfaf9be2f3/attempt_16c7c4477d09/plan.py",
+      "source_sha256": "57bbef65a0694a66e7dcc93d82ec0356aca78f114069f4341af67612429032f1"
+    },
+    {
+      "index": 0,
+      "status": "ok",
+      "configuration": {
+        "model": 0
+      },
+      "configuration_description": {
+        "model": "lgbm_1100_leaves35_lr0045"
+      },
+      "score": 0.9625639999329328,
+      "std": 0.00020957786680873443,
+      "fold_scores": [
+        0.9628322685838657,
+        0.9625389906347477,
+        0.9623207405801851
+      ],
+      "mean_fit_time": 213.29334529240927,
+      "mean_score_time": 54.681876262029014,
+      "id": "expansion_d0dcdd20699b_variant_1",
+      "parent_id": "expansion_0f878ed4778a_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_d0dcdd20699b",
+      "description": "Expand on top candidate expansion_0f878ed4778a_variant_1 (0.962584 accuracy) following the controller's direction to resolve the primary ecological boundary misclassifications identified in probe probe_2d2ab749b31f (>94% of errors between Spruce/Fir, Lodgepole Pine, Ponderosa Pine, and Krummholz). Because species altitudinal limits shift significantly across Roosevelt National Forest's four wilderness areas (ranging from lower-elevation Cache la Poudre canyon to high-elevation Neota), we add explicit wilderness-conditioned elevation interactions (Elevation * Wilderness_Area[1..4]) along with roadway-firepoint distance contrast ratios. We then evaluate a choose_from capacity grid scaling to 1100 trees at lr=0.045 with feature subsampling (colsample_bytree=0.85) to decorrelate tree splits across num_leaves=35 vs num_leaves=45 with regularized min_child_samples and L1/L2 penalties, fitting comfortably within the remaining run time budget.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_d0dcdd20699b/attempt_59902f9ddf06/plan.py",
+      "source_sha256": "ccc6a1908e7b86f4b3126b1605ef617ef7dd127eed0111c5878bd3771c622f3c"
+    },
+    {
+      "index": 1,
+      "status": "ok",
+      "configuration": {
+        "model": 1
+      },
+      "configuration_description": {
+        "model": "lgbm_1100_leaves45_lr0045"
+      },
+      "score": 0.9625622499581828,
+      "std": 0.00012837542661181634,
+      "fold_scores": [
+        0.9627295186352407,
+        0.9625397406349352,
+        0.9624174906043726
+      ],
+      "mean_fit_time": 219.83578824996948,
+      "mean_score_time": 58.72664475440979,
+      "id": "expansion_d0dcdd20699b_variant_2",
+      "parent_id": "expansion_0f878ed4778a_variant_1",
+      "reference_ids": [],
+      "finding_ids": [
+        "finding_cb9935eb9db2",
+        "finding_10a806f7999e",
+        "finding_428816c937e1",
+        "finding_aed1e1eb6782",
+        "finding_5ebc6314afdd",
+        "finding_c2f3d8e6e3fb",
+        "finding_ef6611299f44"
+      ],
+      "batch_id": "expansion_d0dcdd20699b",
+      "description": "Expand on top candidate expansion_0f878ed4778a_variant_1 (0.962584 accuracy) following the controller's direction to resolve the primary ecological boundary misclassifications identified in probe probe_2d2ab749b31f (>94% of errors between Spruce/Fir, Lodgepole Pine, Ponderosa Pine, and Krummholz). Because species altitudinal limits shift significantly across Roosevelt National Forest's four wilderness areas (ranging from lower-elevation Cache la Poudre canyon to high-elevation Neota), we add explicit wilderness-conditioned elevation interactions (Elevation * Wilderness_Area[1..4]) along with roadway-firepoint distance contrast ratios. We then evaluate a choose_from capacity grid scaling to 1100 trees at lr=0.045 with feature subsampling (colsample_bytree=0.85) to decorrelate tree splits across num_leaves=35 vs num_leaves=45 with regularized min_child_samples and L1/L2 penalties, fitting comfortably within the remaining run time budget.",
+      "contract_id": "ab45e6309ac4fa62bb9fa218215c76bc0fa745f1a514584db220639c66090823",
+      "source_path": "artifacts/expansion_d0dcdd20699b/attempt_59902f9ddf06/plan.py",
+      "source_sha256": "ccc6a1908e7b86f4b3126b1605ef617ef7dd127eed0111c5878bd3771c622f3c"
+    }
+  ],
+  "primary_edges": [
+    [
+      "root",
+      "expansion_c6c5e8a4847a_variant_1"
+    ],
+    [
+      "root",
+      "expansion_c6c5e8a4847a_variant_2"
+    ],
+    [
+      "expansion_c6c5e8a4847a_variant_2",
+      "expansion_5d0a96ad9d22_variant_1"
+    ],
+    [
+      "expansion_c6c5e8a4847a_variant_2",
+      "expansion_5d0a96ad9d22_variant_2"
+    ],
+    [
+      "expansion_c6c5e8a4847a_variant_2",
+      "expansion_bc51974c040a_variant_1"
+    ],
+    [
+      "expansion_c6c5e8a4847a_variant_2",
+      "expansion_bc51974c040a_variant_2"
+    ],
+    [
+      "expansion_bc51974c040a_variant_1",
+      "expansion_082c745e99b5_variant_1"
+    ],
+    [
+      "expansion_bc51974c040a_variant_1",
+      "expansion_082c745e99b5_variant_2"
+    ],
+    [
+      "expansion_082c745e99b5_variant_2",
+      "expansion_01b30a5e21e5_variant_1"
+    ],
+    [
+      "expansion_082c745e99b5_variant_2",
+      "expansion_01b30a5e21e5_variant_2"
+    ],
+    [
+      "expansion_01b30a5e21e5_variant_1",
+      "expansion_217f1b633e8f_variant_1"
+    ],
+    [
+      "expansion_01b30a5e21e5_variant_1",
+      "expansion_217f1b633e8f_variant_2"
+    ],
+    [
+      "expansion_01b30a5e21e5_variant_1",
+      "expansion_b2f70299a092_variant_1"
+    ],
+    [
+      "expansion_01b30a5e21e5_variant_1",
+      "expansion_b2f70299a092_variant_2"
+    ],
+    [
+      "expansion_01b30a5e21e5_variant_1",
+      "expansion_b2f70299a092_variant_3"
+    ],
+    [
+      "expansion_01b30a5e21e5_variant_1",
+      "expansion_0f878ed4778a_variant_1"
+    ],
+    [
+      "expansion_01b30a5e21e5_variant_1",
+      "expansion_0f878ed4778a_variant_2"
+    ],
+    [
+      "expansion_0f878ed4778a_variant_1",
+      "expansion_74bfaf9be2f3_variant_1"
+    ],
+    [
+      "expansion_0f878ed4778a_variant_1",
+      "expansion_74bfaf9be2f3_variant_2"
+    ],
+    [
+      "expansion_0f878ed4778a_variant_1",
+      "expansion_d0dcdd20699b_variant_1"
+    ],
+    [
+      "expansion_0f878ed4778a_variant_1",
+      "expansion_d0dcdd20699b_variant_2"
+    ]
+  ],
+  "reference_edges": [],
+  "evidence_links": [
+    [
+      "finding_cb9935eb9db2",
+      "expansion_c6c5e8a4847a_variant_1"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_c6c5e8a4847a_variant_1"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_c6c5e8a4847a_variant_1"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_c6c5e8a4847a_variant_1"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_c6c5e8a4847a_variant_1"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_c6c5e8a4847a_variant_1"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_c6c5e8a4847a_variant_1"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_c6c5e8a4847a_variant_2"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_c6c5e8a4847a_variant_2"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_c6c5e8a4847a_variant_2"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_c6c5e8a4847a_variant_2"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_c6c5e8a4847a_variant_2"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_c6c5e8a4847a_variant_2"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_c6c5e8a4847a_variant_2"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_5d0a96ad9d22_variant_1"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_5d0a96ad9d22_variant_1"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_5d0a96ad9d22_variant_1"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_5d0a96ad9d22_variant_1"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_5d0a96ad9d22_variant_1"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_5d0a96ad9d22_variant_1"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_5d0a96ad9d22_variant_1"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_5d0a96ad9d22_variant_2"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_5d0a96ad9d22_variant_2"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_5d0a96ad9d22_variant_2"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_5d0a96ad9d22_variant_2"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_5d0a96ad9d22_variant_2"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_5d0a96ad9d22_variant_2"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_5d0a96ad9d22_variant_2"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_bc51974c040a_variant_1"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_bc51974c040a_variant_1"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_bc51974c040a_variant_1"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_bc51974c040a_variant_1"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_bc51974c040a_variant_1"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_bc51974c040a_variant_1"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_bc51974c040a_variant_1"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_bc51974c040a_variant_2"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_bc51974c040a_variant_2"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_bc51974c040a_variant_2"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_bc51974c040a_variant_2"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_bc51974c040a_variant_2"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_bc51974c040a_variant_2"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_bc51974c040a_variant_2"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_082c745e99b5_variant_1"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_082c745e99b5_variant_1"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_082c745e99b5_variant_1"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_082c745e99b5_variant_1"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_082c745e99b5_variant_1"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_082c745e99b5_variant_1"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_082c745e99b5_variant_1"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_082c745e99b5_variant_2"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_082c745e99b5_variant_2"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_082c745e99b5_variant_2"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_082c745e99b5_variant_2"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_082c745e99b5_variant_2"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_082c745e99b5_variant_2"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_082c745e99b5_variant_2"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_01b30a5e21e5_variant_1"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_01b30a5e21e5_variant_1"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_01b30a5e21e5_variant_1"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_01b30a5e21e5_variant_1"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_01b30a5e21e5_variant_1"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_01b30a5e21e5_variant_1"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_01b30a5e21e5_variant_1"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_01b30a5e21e5_variant_2"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_01b30a5e21e5_variant_2"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_01b30a5e21e5_variant_2"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_01b30a5e21e5_variant_2"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_01b30a5e21e5_variant_2"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_01b30a5e21e5_variant_2"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_01b30a5e21e5_variant_2"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_217f1b633e8f_variant_1"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_217f1b633e8f_variant_1"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_217f1b633e8f_variant_1"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_217f1b633e8f_variant_1"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_217f1b633e8f_variant_1"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_217f1b633e8f_variant_1"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_217f1b633e8f_variant_1"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_217f1b633e8f_variant_2"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_217f1b633e8f_variant_2"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_217f1b633e8f_variant_2"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_217f1b633e8f_variant_2"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_217f1b633e8f_variant_2"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_217f1b633e8f_variant_2"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_217f1b633e8f_variant_2"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_b2f70299a092_variant_1"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_b2f70299a092_variant_1"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_b2f70299a092_variant_1"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_b2f70299a092_variant_1"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_b2f70299a092_variant_1"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_b2f70299a092_variant_1"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_b2f70299a092_variant_1"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_b2f70299a092_variant_2"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_b2f70299a092_variant_2"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_b2f70299a092_variant_2"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_b2f70299a092_variant_2"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_b2f70299a092_variant_2"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_b2f70299a092_variant_2"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_b2f70299a092_variant_2"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_b2f70299a092_variant_3"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_b2f70299a092_variant_3"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_b2f70299a092_variant_3"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_b2f70299a092_variant_3"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_b2f70299a092_variant_3"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_b2f70299a092_variant_3"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_b2f70299a092_variant_3"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_0f878ed4778a_variant_1"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_0f878ed4778a_variant_1"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_0f878ed4778a_variant_1"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_0f878ed4778a_variant_1"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_0f878ed4778a_variant_1"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_0f878ed4778a_variant_1"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_0f878ed4778a_variant_1"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_0f878ed4778a_variant_2"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_0f878ed4778a_variant_2"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_0f878ed4778a_variant_2"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_0f878ed4778a_variant_2"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_0f878ed4778a_variant_2"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_0f878ed4778a_variant_2"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_0f878ed4778a_variant_2"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_74bfaf9be2f3_variant_1"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_74bfaf9be2f3_variant_1"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_74bfaf9be2f3_variant_1"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_74bfaf9be2f3_variant_1"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_74bfaf9be2f3_variant_1"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_74bfaf9be2f3_variant_1"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_74bfaf9be2f3_variant_1"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_74bfaf9be2f3_variant_2"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_74bfaf9be2f3_variant_2"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_74bfaf9be2f3_variant_2"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_74bfaf9be2f3_variant_2"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_74bfaf9be2f3_variant_2"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_74bfaf9be2f3_variant_2"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_74bfaf9be2f3_variant_2"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_d0dcdd20699b_variant_1"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_d0dcdd20699b_variant_1"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_d0dcdd20699b_variant_1"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_d0dcdd20699b_variant_1"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_d0dcdd20699b_variant_1"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_d0dcdd20699b_variant_1"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_d0dcdd20699b_variant_1"
+    ],
+    [
+      "finding_cb9935eb9db2",
+      "expansion_d0dcdd20699b_variant_2"
+    ],
+    [
+      "finding_10a806f7999e",
+      "expansion_d0dcdd20699b_variant_2"
+    ],
+    [
+      "finding_428816c937e1",
+      "expansion_d0dcdd20699b_variant_2"
+    ],
+    [
+      "finding_aed1e1eb6782",
+      "expansion_d0dcdd20699b_variant_2"
+    ],
+    [
+      "finding_5ebc6314afdd",
+      "expansion_d0dcdd20699b_variant_2"
+    ],
+    [
+      "finding_c2f3d8e6e3fb",
+      "expansion_d0dcdd20699b_variant_2"
+    ],
+    [
+      "finding_ef6611299f44",
+      "expansion_d0dcdd20699b_variant_2"
+    ]
+  ],
+  "search_stats": {
+    "expansion_c6c5e8a4847a_variant_1": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "root": {
+      "visits": 21,
+      "reward_sum": 30
+    },
+    "expansion_c6c5e8a4847a_variant_2": {
+      "visits": 20,
+      "reward_sum": 28
+    },
+    "expansion_5d0a96ad9d22_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_5d0a96ad9d22_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_bc51974c040a_variant_1": {
+      "visits": 16,
+      "reward_sum": 23
+    },
+    "expansion_bc51974c040a_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_082c745e99b5_variant_1": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_082c745e99b5_variant_2": {
+      "visits": 14,
+      "reward_sum": 19
+    },
+    "expansion_01b30a5e21e5_variant_1": {
+      "visits": 12,
+      "reward_sum": 15
+    },
+    "expansion_01b30a5e21e5_variant_2": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_217f1b633e8f_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_217f1b633e8f_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_b2f70299a092_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_b2f70299a092_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_b2f70299a092_variant_3": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_0f878ed4778a_variant_1": {
+      "visits": 5,
+      "reward_sum": 6
+    },
+    "expansion_0f878ed4778a_variant_2": {
+      "visits": 1,
+      "reward_sum": 2
+    },
+    "expansion_74bfaf9be2f3_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_74bfaf9be2f3_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_d0dcdd20699b_variant_1": {
+      "visits": 1,
+      "reward_sum": 1
+    },
+    "expansion_d0dcdd20699b_variant_2": {
+      "visits": 1,
+      "reward_sum": 1
+    }
+  }
+}

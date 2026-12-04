@@ -1,0 +1,1384 @@
+[
+ {
+  "pipeline": "pipeline_27",
+  "parent": "pipeline_26",
+  "description": "The controller direction highlights that the ensemble accuracy deficit concentrates on fold 4 (0.8078 vs 0.8285 on fold 3) and borderline ambiguous predictions (particularly among zero-spending non-cryogenic passengers and lower deck compartments), driven by intermediate probability overconfidence. Exploration finding_b455e1fcc723 demonstrated that non-linear power averaging (p=3.0) significantly reduced intermediate overconfidence, while finding_0d5e60dddc65 and finding_e4aca0e6fa7c showed that integrating orthogonal inductive biases (HistGB and XGBoost) dampened fold-to-fold variance and improved fold 4 performance. We hypothesize that systematically evaluating consensus architectures\u2014spanning higher-order power sharpening, 4-way multi-model inductive diversity (LGBM, CatBoost, HistGB, XGBoost), and temperature-scaled probability calibration\u2014will stabilize decision boundaries across lagging validation partitions and lift overall generalization on the top feature representation.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8198550679563338,
+  "duration_s": 56.63279921282083,
+  "extra": {
+   "grid": [
+    {
+     "consensus_variant": "lgb_cat_hgb_xgb_p2",
+     "mean_test_score": 0.8198550679563338
+    },
+    {
+     "consensus_variant": "lgb_cat_hgb_xgb_p3",
+     "mean_test_score": 0.8198550679563338
+    },
+    {
+     "consensus_variant": "lgb_cat_hgb_p2",
+     "mean_test_score": 0.8185895760363845
+    },
+    {
+     "consensus_variant": "lgb_cat_hgb_p3",
+     "mean_test_score": 0.8185895760363845
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_9fa2429a2a7e",
+   "parent_candidate": "expansion_8cdbeb7891d2_variant_2",
+   "direction": "Goal: eliminate the ~2.1% performance deficit on fold 4 (0.8078 vs 0.8285 on fold 3) and improve classification accuracy on borderline ambiguous predictions. Evidence: Fold error diagnostics show misclassifications heavily concentrate among passengers from the largest planetary origin group (where accuracy lags at 73.3%) and lower deck compartments, particularly zero-spending non-cryogenic travelers where base rates hover near 54% and error rates exceed 41%. Furthermore, intermediate prediction probability tiers show systematic overconfidence on localized cabin regions. Direction: diversify model consensus architectures and regularize probability calibration to stabilize decision boundaries across lagging validation partitions and resolve borderline cases.",
+   "fold_scores": [
+    0.8263369752731455,
+    0.816561242093157,
+    0.816561242093157,
+    0.8291139240506329,
+    0.8107019562715765
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_28",
+  "parent": "pipeline_27",
+  "description": "The controller direction highlights that out-of-fold misclassifications concentrate predominantly in Earth passengers (error rate 26.2%, accounting for >73% of total errors) and Deck G occupants, driving the persistent performance deficit on CV fold 4 (0.8107 vs 0.8291 on fold 3). Findings (finding_5ff0255bfe77, finding_acb4f53ca19a, finding_900c72d98c22) reveal that: (1) Earth passengers exhibit an 11.2% transit gap between Port (36.9%) and Starboard (48.1%), and an 11.0% gap between PSO J318.5-22 (49.9%) and TRAPPIST-1e (38.9%), yet neither HomePlanet_Side nor HomePlanet_Destination are currently represented in the categorical encoding; (2) Deck G Starboard exhibits strong spatial non-linearity (+0.177 CabinNum correlation) where lower cabins (<600) drop to ~35% transit rate while the 750-1200 cluster surges to 84-94%, contrasting with flat distributions on Port (-0.021 correlation). We hypothesize that directly exposing HomePlanet_Side, HomePlanet_Destination, and continuous/binned Deck G Starboard spatial coordinates will provide the 4-way consensus ensemble the explicit split criteria needed to resolve borderline ambiguities on Earth and Deck G cohorts, reduce fold 4 error concentration, and lift overall generalization.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8198550679563338,
+  "duration_s": 75.74250393360853,
+  "extra": {
+   "grid": [
+    {
+     "feature_enhancement_variant": "baseline_parent",
+     "mean_test_score": 0.8198550679563338
+    },
+    {
+     "feature_enhancement_variant": "planetary_stratification",
+     "mean_test_score": 0.8176699702420145
+    },
+    {
+     "feature_enhancement_variant": "spatial_deck_g",
+     "mean_test_score": 0.8164046768409816
+    },
+    {
+     "feature_enhancement_variant": "integrated_spatial_planetary",
+     "mean_test_score": 0.8161749242815766
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_332333bd7bbe",
+   "parent_candidate": "expansion_9fa2429a2a7e_variant_3",
+   "direction": "The 4-way consensus parent achieved a new top CV accuracy of 0.8199, but fold 4 exhibits a persistent performance deficit (0.8107 vs 0.8291 on fold 3). Empirical evidence from findings (finding_900c72d98c22, finding_acb4f53ca19a, finding_efbd7776bd36) demonstrates that out-of-fold misclassifications concentrate predominantly in Earth passengers (error rate 26.2% representing over 73% of total ensemble errors), specifically Earth zero-spending non-cryogenic passengers (error rate >40%), Earth CryoSleep passengers (33.8% error rate driven by false-positive overconfidence), and Deck G Starboard occupants where localized spatial compartments surge to transit rates above 84%. The goal is to resolve decision boundary ambiguities for these lagging Earth and Deck G passenger cohorts and close the validation deficit on fold 4.",
+   "fold_scores": [
+    0.8263369752731455,
+    0.816561242093157,
+    0.816561242093157,
+    0.8291139240506329,
+    0.8107019562715765
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_29",
+  "parent": "pipeline_27",
+  "description": "Exploration finding_338d921abf71 established that Cabin Side is 100% homogeneous within passenger groups (1,365/1,365 groups) and co-traveler propagation recovers 100 missing Cabins in train and 37 in test. However, the current parent pipeline only performs cross-fold HomePlanet mapping (which misses within-split group co-travelers due to zero group overlap between train and test) and completely leaves missing Cabin records unpropagated as 'Missing'. Because Cabin Deck and Side are primary split drivers (Deck B 73.4% vs Deck E 35.7%, Side S 55.5% vs Side P 45.1%), unpropagated cabin records cause tree estimators to assign generic missing splits to 199 training and 100 test passengers. We hypothesize that recovering Deck, Side, CabinNum, and HomePlanet from co-traveling group members will disambiguate boundary passengers and eliminate error concentration on ambiguous lower deck compartments. We evaluate this via a choose_from grid over the 4-way consensus ensemble.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8198550679563338,
+  "duration_s": 73.03938575368375,
+  "extra": {
+   "grid": [
+    {
+     "feature_imputation_variant": "baseline_parent",
+     "mean_test_score": 0.8198550679563338
+    },
+    {
+     "feature_imputation_variant": "full_cotraveler_imputation",
+     "mean_test_score": 0.8180144667351776
+    },
+    {
+     "feature_imputation_variant": "cotraveler_imputation_plus_deck_g_spatial",
+     "mean_test_score": 0.8175550939623119
+    },
+    {
+     "feature_imputation_variant": "cabin_group_imputation",
+     "mean_test_score": 0.8168643143057362
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_56f6b351b430",
+   "parent_candidate": "expansion_9fa2429a2a7e_variant_3",
+   "direction": "Fold 4 accuracy lags significantly behind other folds (0.8107 vs 0.8291 on fold 3, fold spread 0.0068), driven by severe misclassification concentration where Earth passengers account for over 73% of all errors (26.2% error rate vs <13% for other departure origins) and non-cryogenic zero-spending passengers suffer error rates exceeding 41%. Furthermore, intermediate probability deciles exhibit systematic overconfidence gaps of 2.3% to 3.9%, and co-traveling groups exhibit 43.6% complete outcome concordance that is currently contradicted by discordant individual predictions. The goal is to calibrate borderline probability distributions and enforce relational concordance across co-traveler cohorts to eliminate Earth subgroup error concentration and close the fold 4 deficit.",
+   "fold_scores": [
+    0.8263369752731455,
+    0.816561242093157,
+    0.816561242093157,
+    0.8291139240506329,
+    0.8107019562715765
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_33",
+  "parent": "pipeline_27",
+  "description": "The controller direction highlights that over 73% of ensemble errors concentrate on Earth passengers (26.2% error rate vs 7.6% on Europa and 12.6% on Mars), with Earth cryogenic travelers suffering a 33.8% error rate (427 false positives due to a 65.6% empirical rate vs 93.6% model prediction) and young dependents suffering 36.6% error rate. Simultaneously, Deck G Starboard exhibits sharp non-linear spatial disparities (<35% in cabins <600 vs >84% in 750-1200). Because global tree splits on CryoSleep and standardized CabinNum fail to capture these Earth- and Deck G-specific boundary shifts, we hypothesize that explicitly introducing Deck G continuous/binned spatial coordinates and Earth-specific cryogenic/dependent interaction terms will eliminate overconfidence, resolve boundary ambiguities on lagging validation folds, and lift generalization accuracy.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8198550679563338,
+  "duration_s": 61.47371442243457,
+  "extra": {
+   "grid": [
+    {
+     "feature_enhancement_variant": "baseline_parent",
+     "mean_test_score": 0.8198550679563338
+    },
+    {
+     "feature_enhancement_variant": "deck_g_spatial_partitioning",
+     "mean_test_score": 0.8166346940922755
+    },
+    {
+     "feature_enhancement_variant": "earth_cohort_disambiguation",
+     "mean_test_score": 0.8160594524451245
+    },
+    {
+     "feature_enhancement_variant": "comprehensive_earth_deck_g",
+     "mean_test_score": 0.815944245300561
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_e02d785ba76e",
+   "parent_candidate": "expansion_9fa2429a2a7e_variant_3",
+   "direction": "Goal: Reduce false positives and improve decision accuracy on the Earth passenger cohort\u2014specifically cryogenic travelers and young dependents\u2014while capturing the sharp spatial outcome disparities in Deck G compartments. Evidence: Earth passengers account for over 73% of all model errors (73.8% accuracy vs 92.4% on Europa and 87.4% on Mars), with Earth cryogenic travelers and minors under 13 experiencing error rates of 33.8% and 36.6% respectively, and Deck G compartments driving persistent excess misclassifications on lagging validation folds.",
+   "fold_scores": [
+    0.8263369752731455,
+    0.816561242093157,
+    0.816561242093157,
+    0.8291139240506329,
+    0.8107019562715765
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_34",
+  "parent": "pipeline_27",
+  "description": "The controller direction highlights that the existing top ensemble models suffer from severe mutual collinearity (>0.98 pairwise correlation across tree variants), leaving shared inductive blind spots where over 73% of remaining errors concentrate on Earth passengers and lagging fold 4 validation splits. While tree models partition feature space via orthogonal hyperplanes, neural networks (MLP) and linear models (LogisticRegression) provide smooth continuous decision surfaces that learn fundamentally distinct representations on one-hot and scaled numerical inputs. We hypothesize that integrating non-tree inductive biases (MLP and regularized LogisticRegression) into the consensus power-averaging framework will diversify decision boundaries across borderline instances, reduce ensemble correlation, and boost cross-validation accuracy. We test this hypothesis systematically via a choose_from grid spanning tree-only and non-tree hybrid consensus architectures.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8198550679563338,
+  "duration_s": 91.35565977171063,
+  "extra": {
+   "grid": [
+    {
+     "consensus_variant": "baseline_4way_tree",
+     "mean_test_score": 0.8198550679563338
+    },
+    {
+     "consensus_variant": "5way_lr_hybrid",
+     "mean_test_score": 0.8184748982755986
+    },
+    {
+     "consensus_variant": "5way_mlp_hybrid",
+     "mean_test_score": 0.818245013370249
+    },
+    {
+     "consensus_variant": "6way_all_hybrid",
+     "mean_test_score": 0.8177847803487447
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_4d5b104e0564",
+   "parent_candidate": "expansion_9fa2429a2a7e_variant_3",
+   "direction": "Existing top ensemble candidates rely heavily on tree partitioning whose predictions exhibit extreme mutual collinearity (>0.98 correlation), leaving shared blind spots where over 73% of remaining errors concentrate on Earth passengers and lagging fold 4 partitions. Goal: incorporate complementary non-tree inductive representations and meta-level combination to break model correlation and correct stubborn boundary misclassifications.",
+   "fold_scores": [
+    0.8263369752731455,
+    0.816561242093157,
+    0.816561242093157,
+    0.8291139240506329,
+    0.8107019562715765
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_26",
+  "parent": "pipeline_25",
+  "description": "The controller direction highlights that Earth passengers account for over 73% of ensemble errors (accuracy ~73.8%), with heavy misclassifications among zero-spending non-cryogenic passengers (error rate >41%) and young dependents, driving a 1.96% fold-to-fold deficit on fold 4. Exploration finding_1c64cc519d19 showed that multi-passenger groups exhibit 43.6% complete target concordance, with group-level CryoSleep ratio (+0.32) and group zero-spend ratio (+0.22) providing strong predictive signal. Furthermore, finding_10cb0a9ac50b and finding_900c72d98c22 revealed that for Earth dependents and zero-spenders, destination (especially PSO J318.5-22 with 71.7% base rate) and Starboard spatial orientation strongly stratify outcomes. We hypothesize that incorporating group-level behavioral aggregates and targeted Earth subgroup interactions will disambiguate borderline classifications on high-error cohorts and shrink fold 4 variance. We evaluate these feature enhancements using a choose_from grid over the parent pipeline.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8185895760363845,
+  "duration_s": 63.31695528421551,
+  "extra": {
+   "grid": [
+    {
+     "feature_enhancement_variant": "group_concordance_features",
+     "mean_test_score": 0.8185895760363845
+    },
+    {
+     "feature_enhancement_variant": "combined_group_and_earth",
+     "mean_test_score": 0.8175541675407013
+    },
+    {
+     "feature_enhancement_variant": "parent_baseline",
+     "mean_test_score": 0.8173244811542684
+    },
+    {
+     "feature_enhancement_variant": "earth_subgroup_features",
+     "mean_test_score": 0.8157140295303504
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_8cdbeb7891d2",
+   "parent_candidate": "expansion_ebcbb09a0984_variant_2",
+   "direction": "Goal: Increase overall cross-validation accuracy and reduce the persistent split dispersion (fold 4 trailing fold 3 by ~1.96 percentage points) by improving discrimination on high-error passenger subgroups. Evidence: Out-of-fold error analysis reveals that Earth origin passengers still generate over 73% of all misclassifications with an accuracy of only ~73.8% (compared to >87% for Mars and >92% for Europa), with the heaviest error concentration falling on zero-spending non-cryogenic passengers (error rate >41%) and young dependents. Furthermore, passengers travelling in groups share environmental and transit outcomes that can disambiguate borderline probability predictions.",
+   "fold_scores": [
+    0.8246118458884416,
+    0.8171362852213916,
+    0.8148361127084531,
+    0.8285385500575374,
+    0.807825086306099
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_32",
+  "parent": "pipeline_27",
+  "description": "The controller direction highlights that the existing top consensus architectures have plateaued at 81.99% accuracy due to extreme prediction collinearity (>0.98 pairwise correlation) across gradient boosted decision trees. Out-of-fold errors concentrate overwhelmingly on Earth passengers (>73% of all misclassifications, 26.2% error rate vs 7.6% on Europa), particularly dependent minors (36.6% error rate) and non-spending travelers (>33% error rate), while fold 4 suffers a persistent performance deficit (0.8107 vs 0.8291 on fold 3). Axis-aligned boosting trees partition these dense ambiguous cohorts with sharp orthogonal step boundaries, creating systematic false-positive clustering. We hypothesize that integrating genuinely diverse inductive learning families\u2014specifically LogisticRegression for smooth monotonic global boundaries, MLPClassifier for continuous non-axis-aligned latent representations, and ExtraTrees for randomized variance reduction\u2014will break boosting collinearity, regularize borderline decision boundaries on ambiguous passenger cohorts, and improve generalization stability across folds.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8184752953134316,
+  "duration_s": 95.45984477829188,
+  "extra": {
+   "grid": [
+    {
+     "consensus_family": "boost_linear_bagging_6way",
+     "mean_test_score": 0.8184752953134316
+    },
+    {
+     "consensus_family": "boost_logreg_5way",
+     "mean_test_score": 0.8184748982755986
+    },
+    {
+     "consensus_family": "boost_extratrees_5way",
+     "mean_test_score": 0.8183596911310349
+    },
+    {
+     "consensus_family": "boost_mlp_5way",
+     "mean_test_score": 0.8182448148513325
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_f814fd20826b",
+   "parent_candidate": "expansion_9fa2429a2a7e_variant_3",
+   "direction": "Goal: Introduce diverse inductive learning families and alternative training objectives to resolve systematic false-positive errors on ambiguous passenger cohorts and improve stability across validation splits. Evidence: Existing top candidates exhibit extreme prediction collinearity (>0.98 correlation) and have plateaued near 81.99% accuracy. Out-of-fold errors concentrate heavily on Earth passengers, who account for over 73% of all misclassifications (26.2% error rate vs 7.6% on Europa and 12.6% on Mars), especially among dependent minors (36.6% error rate) and non-spending travelers (>33% error rate), while fold 4 suffers a persistent performance deficit (0.8107 vs 0.8291 on fold 3).",
+   "fold_scores": [
+    0.821161587119034,
+    0.81196089706728,
+    0.816561242093157,
+    0.8268124280782508,
+    0.8158803222094362
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_31",
+  "parent": "pipeline_27",
+  "description": "The controller direction notes that misclassifications concentrate overwhelmingly on Earth passengers (>73% of total errors, with 73.8% accuracy vs >87% for Europa/Mars), particularly on Earth cryogenic travelers (33.8% error rate) and minors under 13 (36.6% error rate), while Deck G exhibits localized non-linear spatial clustering across cabin numbers. In the parent pipeline, tree models are restricted to shallow depth (depth 4 or 15 leaves), which limits their capacity to partition multi-attribute subgroup conditions (such as Planet + Cryo/Age + Destination/Deck/Side) alongside fine-grained amenity spend splits. Moreover, all 4 models in the parent ensemble are axis-aligned gradient boosted decision trees. We hypothesize that: (1) supplying the explicit Earth interaction features directly to the ColumnTransformer, (2) expanding boosting tree capacity to depth 6 / 31 leaves with L2 regularization, and (3) incorporating a Multi-Layer Perceptron (MLP) into the PowerVoting consensus to provide a diversified continuous inductive bias will significantly reduce Earth false positives, capture localized Deck G boundaries, and improve overall cross-validation accuracy.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8181297400527134,
+  "duration_s": 81.25814532116055,
+  "extra": {
+   "grid": [
+    {
+     "consensus_architecture": "base_capacity_4way",
+     "mean_test_score": 0.8181297400527134
+    },
+    {
+     "consensus_architecture": "hybrid_5way_with_mlp",
+     "mean_test_score": 0.8178996566284473
+    },
+    {
+     "consensus_architecture": "deep_capacity_4way",
+     "mean_test_score": 0.8167493718530616
+    },
+    {
+     "consensus_architecture": "deep_hybrid_5way_with_mlp",
+     "mean_test_score": 0.8143337275036708
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_17e01ba4f489",
+   "parent_candidate": "expansion_9fa2429a2a7e_variant_3",
+   "direction": "Errors concentrate heavily on Earth passengers (accounting for over 73% of total ensemble misclassifications, with 73.8% accuracy compared to 92.4% on Europa and 87.4% on Mars), driven by acute false-positive overprediction on Earth cryogenic travelers (33.8% error rate) and minors under 13 (36.6% error rate), while Deck G displays steep non-linear spatial clustering across cabin numbers. We aim to resolve these systematic subgroup errors by exploring diversified inductive architectures and capacity variations that can better capture segment-specific transit boundaries.",
+   "fold_scores": [
+    0.8228867165037378,
+    0.81196089706728,
+    0.8177113283496262,
+    0.8279631760644419,
+    0.810126582278481
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_30",
+  "parent": "pipeline_27",
+  "description": "The controller direction highlights that the existing 4-way gradient boosting ensemble has plateaued (0.819855 accuracy) due to severe prediction collinearity (>0.98 pairwise correlation), causing shared false-positive misclassifications that concentrate predominantly on Earth passengers (26.2% error rate, >400 false positives on Earth CryoSleep travelers). Fixed-weight soft voting or power consensus cannot correct this systematic cohort bias because weights are constant across all instances. We hypothesize that cross-validated stacking with a regularized LogisticRegression meta-estimator and feature passthrough (passthrough=True) will break this bottleneck: by receiving both out-of-fold base model probability outputs and the underlying feature representations, the meta-learner can learn instance- and subgroup-sensitive coefficients that downscale overconfident positive probabilities specifically for Earth and lower deck cohorts. We evaluate this via a choose_from grid over meta-learner regularization strengths, passthrough options, and multi-family base model diversity.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8177841847919952,
+  "duration_s": 237.29964390583336,
+  "extra": {
+   "grid": [
+    {
+     "stacking_architecture": "stack_trees_c10_nopass",
+     "mean_test_score": 0.8177841847919952
+    },
+    {
+     "stacking_architecture": "stack_multifamily_mlp_passthrough",
+     "mean_test_score": 0.8173245473272406
+    },
+    {
+     "stacking_architecture": "stack_trees_c10_passthrough",
+     "mean_test_score": 0.8172094063556493
+    },
+    {
+     "stacking_architecture": "stack_trees_c01_passthrough",
+     "mean_test_score": 0.8164043459761208
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_8cb5b656a7da",
+   "parent_candidate": "expansion_9fa2429a2a7e_variant_3",
+   "direction": "Current ensemble predictions exhibit extreme collinearity (>0.98 pairwise correlation), leading to shared false-positive misclassifications that concentrate predominantly on Earth passengers (accounting for over 73% of total out-of-fold errors with a 26.2% error rate and over 400 false positives among cryogenic travelers). Furthermore, recent expansions have plateaued within the 0.0068 fold score spread. The goal is to break this collinear error bottleneck by introducing orthogonal inductive biases from diverse model families and utilizing meta-learning aggregation to better separate ambiguous passenger cohorts.",
+   "fold_scores": [
+    0.8246118458884416,
+    0.8154111558366878,
+    0.8154111558366878,
+    0.8239355581127733,
+    0.8095512082853855
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_25",
+  "parent": "pipeline_24",
+  "description": "The controller direction highlights that while the comprehensive Earth subgroup features elevated mean CV accuracy to 0.8169, fold variance increased (std 0.0062) with fold 4 dropping to 0.8078, and intermediate probability deciles (0.55 to 0.70) continue to display overconfidence gaps. Exploration findings (finding_0d5e60dddc65 and finding_e4aca0e6fa7c) demonstrated that blending orthogonal inductive biases\u2014specifically HistGradientBoosting's binned histogram partitioning and XGBoost's regularized depth-wise subsampling with LightGBM and CatBoost\u2014cut cross-validation standard deviation by more than half (to 0.0026) and improved fold 4 performance. We hypothesize that integrating these orthogonal tree architectures into the PowerVoting consensus framework on top of the parent's comprehensive feature representation will regularize borderline decision boundaries, reduce intermediate decile overconfidence, and dampen fold variance on the lagging fold. We test these consensus ensembling variants using a choose_from grid over the parent pipeline.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8174394897799152,
+  "duration_s": 79.00824443716556,
+  "extra": {
+   "grid": [
+    {
+     "consensus_variant": "lgb_cat_hgb_p2",
+     "mean_test_score": 0.8174394897799152
+    },
+    {
+     "consensus_variant": "lgb_cat_hgb_p3",
+     "mean_test_score": 0.8174394897799152
+    },
+    {
+     "consensus_variant": "lgb_cat_hgb_xgb_p2",
+     "mean_test_score": 0.8169792567584111
+    },
+    {
+     "consensus_variant": "lgb_cat_xgb_p2",
+     "mean_test_score": 0.8168643143057362
+    },
+    {
+     "consensus_variant": "lgb_cat_p3_parent",
+     "mean_test_score": 0.8168639834408754
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_ebcbb09a0984",
+   "parent_candidate": "expansion_43c71a4d2697_variant_4",
+   "direction": "Cross-validation fold variance increased with fold 4 dropping to 0.8078 while other folds reach up to 0.8245 (fold spread std 0.0062). Furthermore, intermediate probability bands between 0.55 and 0.70 exhibit persistent overconfidence gaps, whereas consensus blending with orthogonal inductive biases previously dampened split dispersion by over half. The goal is to regularize decision boundary uncertainty and dampen split variance on the lagging fold.",
+   "fold_scores": [
+    0.821161587119034,
+    0.8113858539390454,
+    0.8182863714778609,
+    0.8279631760644419,
+    0.8084004602991944
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_24",
+  "parent": "pipeline_23",
+  "description": "Exploration finding_5ff0255bfe77 and the controller direction identify that Earth passengers account for 73.8% of all prediction errors with only 73.8% classification accuracy (compared to >87% for Europa and Mars). Finding_efbd7776bd36 established the exact failure mode: the ensemble severely overpredicts Earth CryoSleep passengers (empirical positive rate of 65.6% vs 93.6% predicted rate, creating 427 false positives) and Earth minors (59.4% empirical vs 73.2% predicted rate). Inspection of the parent pipeline reveals that while HomePlanet_Cryo and IsEarthChild were computed in PartyFeatureEngineer, they were accidentally excluded from ColumnTransformer cat_cols and num_cols, leaving tree models unable to directly partition Earth cryogenic passengers from other planetary origins. Furthermore, finding_338d921abf71 proved HomePlanet is 100% homogeneous within passenger groups and surnames. We hypothesize that: (1) supplying explicit HomePlanet_Cryo and HomePlanet_Deck interactions enables the tree estimators to calibrate Earth's lower cryogenic baseline (~65% vs >95% for Europa/Mars); (2) adding IsEarthChild and Earth_NonCryo_ZeroSpend isolates the tricky non-billing and zero-spending Earth subgroups; and (3) group/surname HomePlanet propagation disambiguates missing origin planets. We test these feature variations in a choose_from grid over the parent pipeline.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8168639834408754,
+  "duration_s": 48.70152452867478,
+  "extra": {
+   "grid": [
+    {
+     "earth_feature_variant": "earth_comprehensive",
+     "mean_test_score": 0.8168639834408754
+    },
+    {
+     "earth_feature_variant": "parent_baseline",
+     "mean_test_score": 0.8162891388315574
+    },
+    {
+     "earth_feature_variant": "earth_spend_calibrated",
+     "mean_test_score": 0.8153690036534098
+    },
+    {
+     "earth_feature_variant": "earth_core",
+     "mean_test_score": 0.8128380198135113
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_43c71a4d2697",
+   "parent_candidate": "expansion_e68ff3fd5cb6_variant_4",
+   "direction": "Address the heavy concentration of misclassifications on Earth passengers (who generate 73.8% of all ensemble prediction errors with an accuracy of only 73.8% compared to over 87% for other origin planets), specifically counteracting the systematic false-positive overconfidence observed on cryogenic travelers originating from Earth (65.6% empirical transported rate vs 93.6% model predicted positive rate, causing over 400 false positives) and minors, to sharpen decision boundaries and improve subgroup probability calibration.",
+   "fold_scores": [
+    0.8223116733755031,
+    0.81196089706728,
+    0.8177113283496262,
+    0.8245109321058688,
+    0.807825086306099
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_23",
+  "parent": "pipeline_22",
+  "description": "Exploration findings (finding_b455e1fcc723 and finding_0d5e60dddc65) demonstrated that: (1) power averaging (p=3.0) over LightGBM and CatBoost probabilities outperforms linear soft voting by contracting intermediate overconfidence and lifting CV accuracy (+0.10%); and (2) incorporating HistGradientBoosting with LightGBM and CatBoost (weights [2, 3, 1]) dampens fold-to-fold variance and lifts the lagging fold 4 score. The current top candidate (0.8161 CV accuracy) won through localized Deck G spatial feature engineering, but still relies on standard linear soft-voting between LightGBM and CatBoost with noticeable split dispersion (fold 4 trailing fold 3 by ~1.0%). We hypothesize that applying non-linear power-averaging consensus and 3-way boosting ensembling on top of the parent's spatial representation will regularize intermediate decile probabilities, dampen fold variance, and improve overall generalization. We evaluate these consensus ensembling schemes using a choose_from grid over the parent pipeline.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8162891388315574,
+  "duration_s": 51.654473832808435,
+  "extra": {
+   "grid": [
+    {
+     "consensus_variant": "lgb_cat_power_p3",
+     "mean_test_score": 0.8162891388315574
+    },
+    {
+     "consensus_variant": "parent_lgb_cat_linear",
+     "mean_test_score": 0.8160590554072913
+    },
+    {
+     "consensus_variant": "lgb_cat_power_p2",
+     "mean_test_score": 0.8160590554072913
+    },
+    {
+     "consensus_variant": "lgb_cat_hgb_linear",
+     "mean_test_score": 0.815483747587168
+    },
+    {
+     "consensus_variant": "lgb_cat_hgb_power_p2",
+     "mean_test_score": 0.815483747587168
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_e68ff3fd5cb6",
+   "parent_candidate": "expansion_46552e7528a9_variant_3",
+   "direction": "The parent with localized spatial features achieves a new top cross-validation score of 0.8161, but split variance remains notable with fold 4 trailing fold 3 by ~1.0 percentage points (0.8119 vs 0.8216) and intermediate probability deciles still suffer from overconfidence. Previous exploration showed non-linear consensus aggregation and multi-model probability weighting reduce split dispersion and lift the weakest fold. The goal is to explore consensus ensembling and probability calibration over the enhanced representation to dampen prediction variance across splits.",
+   "fold_scores": [
+    0.8205865439907993,
+    0.8102357676825762,
+    0.816561242093157,
+    0.8222094361334867,
+    0.8118527042577676
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_22",
+  "parent": "pipeline_11",
+  "description": "Exploration finding_5ff0255bfe77 and the controller direction establish that Earth passengers account for 73.8% of all ensemble misclassifications (26.2% error rate vs 7.6% on Europa and 12.6% on Mars). Finding_efbd7776bd36 diagnosed the root cause: the parent ensemble severely overpredicts Earth CryoSleep passengers (empirical positive rate 65.6% vs 93.6% predicted, producing 427 false positives) and Earth minors (59.4% empirical vs 73.2% predicted), failing to calibrate for Earth-specific survival baselines. Concurrently, finding_acb4f53ca19a revealed a localized non-linear spatial cluster in Deck G Starboard cabins between 750 and 1200 where transported rates surge to 84-94% (compared to ~45% elsewhere on Deck G). We hypothesize that: (1) creating an explicit HomePlanet_Cryo composite feature and Earth_Child indicator directly provides tree estimators the split boundaries needed to correct Earth overconfidence; (2) flagging the Deck G Starboard hotspot resolves spatial non-linearities without noisy deep tree splits; and (3) deterministically imputing CryoSleep=False when TotalSpend > 0 eliminates ambiguous missing-value routes. We test these feature sets in a choose_from ablation grid over the parent pipeline.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8160590554072913,
+  "duration_s": 51.00964299123734,
+  "extra": {
+   "grid": [
+    {
+     "feature_variant": "deck_g_spatial",
+     "mean_test_score": 0.8160590554072913
+    },
+    {
+     "feature_variant": "parent_baseline",
+     "mean_test_score": 0.8152530686061523
+    },
+    {
+     "feature_variant": "earth_interactions",
+     "mean_test_score": 0.8144477435347353
+    },
+    {
+     "feature_variant": "all_targeted_features",
+     "mean_test_score": 0.8138730312713613
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_46552e7528a9",
+   "parent_candidate": "expansion_d698c801ddff_variant_3",
+   "direction": "Errors concentrate heavily on Earth passengers, who account for 73.8% of all misclassifications (26.2% error rate vs 7.6% on Europa and 12.6% on Mars). Specifically, the parent ensemble exhibits severe false-positive overprediction on Earth CryoSleep passengers (empirical positive rate 65.6% vs 93.6% predicted, generating over 420 false positives) and Earth minors, while Deck G cabins show sharp localized spatial variations on the Starboard side (84-94% transported rates in mid cabins vs ~40% elsewhere). The goal is to correct this Earth-specific overconfidence and resolve localized cabin cluster patterns to reduce boundary misclassifications.",
+   "fold_scores": [
+    0.8205865439907993,
+    0.8102357676825762,
+    0.8159861989649224,
+    0.8216340621403913,
+    0.8118527042577676
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_11",
+  "parent": "pipeline_10",
+  "description": "The parent ensemble achieved top cross-validation accuracy (0.8143, std 0.0025) by combining CatBoost's symmetric oblivious trees with LightGBM's leaf-wise tree growth. However, uniform averaging assigns equal weight to both models despite CatBoost demonstrating higher standalone accuracy (0.8127 vs 0.8117) and distinct margin calibration in ambiguous probability deciles. We hypothesize that: (1) shifting voting weights towards CatBoost (weights=[1, 2] or [2, 3]) leverages its regularizing oblivious tree structure to sharpen borderline classifications; (2) incorporating XGBoost with proportional weights ([1, 2, 3]) adds depth-wise partitioning diversity; and (3) a 5-fold cross-validated StackingClassifier with a LogisticRegression meta-learner learns optimal continuous probability alignment between the complementary model families. We test these alignment variants in a choose_from grid over the parent pipeline.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8152530686061523,
+  "duration_s": 63.424130119383335,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "lgb_cat_weighted_1_2",
+     "mean_test_score": 0.8152530686061523
+    },
+    {
+     "model_variant": "lgb_cat_equal",
+     "mean_test_score": 0.8143330657739491
+    },
+    {
+     "model_variant": "lgb_cat_stacking",
+     "mean_test_score": 0.8142179909753301
+    },
+    {
+     "model_variant": "lgb_cat_weighted_2_3",
+     "mean_test_score": 0.8141030485226555
+    },
+    {
+     "model_variant": "xgb_lgb_cat_weighted_1_2_3",
+     "mean_test_score": 0.8138730312713616
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_d698c801ddff",
+   "parent_candidate": "expansion_9809add7d993_variant_2",
+   "direction": "The parent ensemble achieved top cross-validation accuracy (0.8143) with low fold spread (std 0.0025) by combining complementary symmetric and leaf-wise tree partitioning. However, uniform probability averaging treats both architectures identically despite differences in standalone cross-validation accuracy (0.8127 vs 0.8117) and distinct calibration characteristics in the intermediate probability range. The goal is to optimize ensemble blend weighting and probability alignment between the complementary architectures to resolve ambiguous borderline cases near the decision boundary.",
+   "fold_scores": [
+    0.816561242093157,
+    0.8154111558366878,
+    0.8188614146060954,
+    0.8164556962025317,
+    0.80897583429229
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_12",
+  "parent": "pipeline_11",
+  "description": "Probe error analysis on the parent ensemble reveals that misclassifications and systematic overconfidence (mean predicted 0.685 vs 0.646 positive rate in decile 6) concentrate heavily on ~2,600 borderline passengers with ambiguous transit or spending indicators. In particular, CryoSleep is the single strongest indicator of Transported status (~80% correlation), yet ~2.5% of records have missing values that cause tree partitions to default into intermediate probability deciles. Because passengers confined to cryogenic cabins cannot utilize ship amenities, any passenger with positive amenity spend (TotalSpend > 0) is conclusively NOT in CryoSleep. Furthermore, co-travelers within a passenger group ('gggg') share travel context: group CryoSleep proportion and group HomePlanet propagation provide clean non-leaking disambiguation. Finally, partitioning spending into luxury vs communal (FoodCourt, ShoppingMall) amenities captures distinct passenger behavior profiles. We hypothesize that resolving these deterministic transit ambiguities will sharpen borderline decision boundaries and mitigate intermediate overconfidence. We evaluate feature engineering blocks in a choose_from grid over the parent pipeline.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8152530686061523,
+  "duration_s": 45.98599514178932,
+  "extra": {
+   "grid": [
+    {
+     "feature_set": "baseline",
+     "mean_test_score": 0.8152530686061523
+    },
+    {
+     "feature_set": "transit_context",
+     "mean_test_score": 0.8142177262834414
+    },
+    {
+     "feature_set": "inferred_cryo",
+     "mean_test_score": 0.8141028500037388
+    },
+    {
+     "feature_set": "full_relational",
+     "mean_test_score": 0.8122625796474436
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_9a33be124711",
+   "parent_candidate": "expansion_d698c801ddff_variant_3",
+   "direction": "Out-of-fold error analysis on the parent reveals that prediction errors concentrate in intermediate probability ranges (deciles 4 to 6, spanning ~2,600 passengers) where the ensemble exhibits systematic overconfidence (mean predicted probability 0.685 versus true positive rate 0.646 in decile 6). The goal is to mitigate intermediate margin overconfidence and improve decision boundary discrimination for borderline instances.",
+   "fold_scores": [
+    0.816561242093157,
+    0.8154111558366878,
+    0.8188614146060954,
+    0.8164556962025317,
+    0.80897583429229
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_13",
+  "parent": "pipeline_11",
+  "description": "Probe analysis and the controller direction demonstrate that the parent weighted LightGBM + CatBoost ensemble suffers from overconfidence in intermediate probability deciles (deciles 4-6 spanning ~2,600 passengers, where empirical positive rates lag predicted margins by up to 4 percentage points) and fold-to-fold variance (fold 4 dropping to 0.8090). In the current configuration, LightGBM operates without L2 regularization or feature/sample subsampling, while CatBoost uses default leaf regularization (l2_leaf_reg=3), allowing noisy boundary instances to receive overly sharp leaf log-odds. We hypothesize that: (1) injecting feature/sample subsampling and explicit L2 leaf shrinkage across both estimators will regularize intermediate predictions toward conservative priors, directly mitigating decile overconfidence; and (2) throttling tree capacity (shallower oblivious trees and fewer leaves) or incorporating regularized HistGradientBoosting into the soft voting mix will stabilize fold 4 without sacrificing overall predictive accuracy. We test these regularization and capacity variants in a choose_from grid over the parent pipeline.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8152530686061523,
+  "duration_s": 48.0890893265605,
+  "extra": {
+   "grid": [
+    {
+     "regularization_variant": "parent_baseline",
+     "mean_test_score": 0.8152530686061523
+    },
+    {
+     "regularization_variant": "strong_regularization",
+     "mean_test_score": 0.8130673753350834
+    },
+    {
+     "regularization_variant": "regularized_3way_ensemble",
+     "mean_test_score": 0.8127228788419201
+    },
+    {
+     "regularization_variant": "moderate_regularization",
+     "mean_test_score": 0.8122629766852768
+    },
+    {
+     "regularization_variant": "capacity_throttled",
+     "mean_test_score": 0.8091564865063384
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_7f0c094e126a",
+   "parent_candidate": "expansion_d698c801ddff_variant_3",
+   "direction": "Probe analysis of the parent ensemble reveals that prediction errors and overconfidence concentrate heavily in intermediate probability deciles 4 through 6 (probabilities 0.45 to 0.69 across ~2,600 passengers, where empirical positive rates lag predicted margins by up to 4 percentage points), and fold 4 consistently lags behind other folds (0.8090 vs 0.816-0.818). The goal is to stabilize noisy boundary predictions and mitigate intermediate overconfidence by exploring higher tree regularization, capacity adjustments, and ensembling additional complementary estimators.",
+   "fold_scores": [
+    0.816561242093157,
+    0.8154111558366878,
+    0.8188614146060954,
+    0.8164556962025317,
+    0.80897583429229
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_14",
+  "parent": "pipeline_11",
+  "description": "Probe analysis and the controller direction indicate that the parent ensemble (LightGBM + CatBoost weighted 1:2) suffers from overconfidence in intermediate probability deciles 5 and 6 (predicted 0.574 and 0.685 vs empirical positive rates 0.551 and 0.646 across ~1,700 passengers) and fold-to-fold variance (fold 4 dropping to 0.8090 vs ~0.817 on other folds). Because tree boosting relies on axis-aligned recursive step partitions that produce rigid margin estimates in sparse boundary regions, adding models with orthogonal inductive biases can regularize probability predictions toward empirical priors. Specifically: (1) randomized bagging in ExtraTrees averages hundreds of decorrelated trees to dampen extreme leaf margins; (2) L2-regularized LogisticRegression enforces smooth sigmoidal posterior calibration; and (3) MLP neural networks provide smooth non-linear decision manifolds. We evaluate these complementary multi-family soft-voting combinations in a choose_from grid over the parent pipeline.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8152530686061523,
+  "duration_s": 63.78881279565394,
+  "extra": {
+   "grid": [
+    {
+     "ensemble_model": "parent_lgb_cat_1_2",
+     "mean_test_score": 0.8152530686061523
+    },
+    {
+     "ensemble_model": "lgb_cat_et",
+     "mean_test_score": 0.8149086382859612
+    },
+    {
+     "ensemble_model": "lgb_cat_mlp",
+     "mean_test_score": 0.8124927292446819
+    },
+    {
+     "ensemble_model": "lgb_cat_et_lr",
+     "mean_test_score": 0.8122625134744714
+    },
+    {
+     "ensemble_model": "lgb_cat_lr",
+     "mean_test_score": 0.8122623149555551
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_99f34ed26e12",
+   "parent_candidate": "expansion_d698c801ddff_variant_3",
+   "direction": "Probe error analysis reveals systematic overconfidence in intermediate prediction deciles 5 and 6 (predicted positive probabilities of 0.574 and 0.685 versus empirical positive rates of 0.551 and 0.646 across ~1,700 instances) as well as fold-to-fold instability (fold 4 drops to 0.8090 versus 0.8166-0.8189 on other folds). With recent expansions plateauing within fold noise (std 0.0033), the goal is to introduce an ensemble combining complementary model families with fundamentally distinct inductive biases to improve calibration on ambiguous instances and stabilize fold variance.",
+   "fold_scores": [
+    0.816561242093157,
+    0.8154111558366878,
+    0.8188614146060954,
+    0.8164556962025317,
+    0.80897583429229
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_15",
+  "parent": "pipeline_11",
+  "description": "Probe error analysis and the controller direction demonstrate that the parent LightGBM + CatBoost ensemble suffers from systematic probability overconfidence across intermediate probability deciles 4 through 6 (e.g. decile 6 predicted mean 0.685 vs empirical positive rate 0.646 across ~2,600 borderline passengers) and split-to-split score dispersion (fold 4 dropping to 0.8090 vs ~0.817 on other folds). Uncalibrated tree ensembles produce raw soft-voting margins distorted by leaf-wise logit scaling. We hypothesize that: (1) Platt sigmoid calibration (CalibratedClassifierCV with method='sigmoid') fits a monotonic parametric mapping that shrinks overconfident intermediate probabilities back to true empirical base rates; (2) isotonic regression provides non-parametric flexibility to correct local margin warping; and (3) internal K-fold cross-validation inside the calibrator acts as an additional bagging mechanism that dampens out-of-fold prediction variance and stabilizes fold 4. We evaluate these calibration and bagging variants using a choose_from grid over the parent pipeline.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8152530686061523,
+  "duration_s": 88.66560519486666,
+  "extra": {
+   "grid": [
+    {
+     "calibration_variant": "parent_uncalibrated",
+     "mean_test_score": 0.8152530686061523
+    },
+    {
+     "calibration_variant": "calibrated_sigmoid_cv5",
+     "mean_test_score": 0.8112275681895934
+    },
+    {
+     "calibration_variant": "calibrated_isotonic_cv3",
+     "mean_test_score": 0.8095018432481401
+    },
+    {
+     "calibration_variant": "calibrated_sigmoid_cv3",
+     "mean_test_score": 0.8089264030820724
+    },
+    {
+     "calibration_variant": "component_calibrated_sigmoid",
+     "mean_test_score": 0.80789132545125
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_ed42e1a4f933",
+   "parent_candidate": "expansion_d698c801ddff_variant_3",
+   "direction": "Calibration analysis from out-of-fold predictions reveals systematic probability distortion in intermediate deciles 4 through 6 spanning ~2,600 passengers (e.g. predicted mean 0.685 vs 0.646 empirical positive rate in decile 6), while validation scores exhibit substantial dispersion across splits (fold 4 drops to 0.8090 vs 0.8154-0.8189 on other splits, std 0.0033). The goal is to calibrate ambiguous boundary predictions and stabilize split-to-split variance to resolve misclassified borderline instances.",
+   "fold_scores": [
+    0.816561242093157,
+    0.8154111558366878,
+    0.8188614146060954,
+    0.8164556962025317,
+    0.80897583429229
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_16",
+  "parent": "pipeline_11",
+  "description": "Probe error analysis and the controller direction indicate that the parent ensemble plateaued at 0.8152 because over 2,600 ambiguous passengers cluster in intermediate probability deciles 4 through 6 where raw tree splits lack sufficient micro-spatial and transit constraints. In exploration findings (finding_e98e17a3865d and finding_e962132e6da9), we established that: (1) CryoSleep strictly precludes amenity spending (0% of true CryoSleep passengers have spend > 0), allowing unambiguous deduction of CryoSleep=False for 55-59% of missing CryoSleep cases; (2) Cabin Deck and Side exhibit sharp non-additive interaction rates (ranging from 34.3% on E/P to 78.4% on B/S); and (3) partitioning spending into luxury vs communal (FoodCourt, ShoppingMall) amenities along with non-zero amenity counts separates distinct passenger profiles. We hypothesize that injecting these deterministic transit deductions and structural spatial interactions will eliminate threshold ambiguity and stabilize fold variance. We evaluate these feature enhancements in a choose_from grid over the parent pipeline.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8152530686061523,
+  "duration_s": 32.31698494963348,
+  "extra": {
+   "grid": [
+    {
+     "feature_representation": "parent_baseline",
+     "mean_test_score": 0.8152530686061523
+    },
+    {
+     "feature_representation": "full_context_fe",
+     "mean_test_score": 0.8149077118643507
+    },
+    {
+     "feature_representation": "deductive_deckside",
+     "mean_test_score": 0.8130675076810278
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_f21d02439b55",
+   "parent_candidate": "expansion_d698c801ddff_variant_3",
+   "direction": "Goal: improve discrimination and probability calibration for ambiguous passengers near the decision threshold and stabilize performance across folds. Evidence: probe out-of-fold analysis reveals that misclassifications concentrate heavily within intermediate probability deciles 4 through 6 (~2,600 passengers) where predictions exhibit systematic overconfidence (decile 6 predicted positive rate 0.685 vs empirical 0.646), while fold 4 suffers a score drop to 0.8090 compared to ~0.817 on other splits. Recent model-level ensemble and calibration sweeps have plateaued at 0.8152, indicating that further progress requires richer passenger interaction representations and spatial context to resolve ambiguous boundary cases.",
+   "fold_scores": [
+    0.816561242093157,
+    0.8154111558366878,
+    0.8188614146060954,
+    0.8164556962025317,
+    0.80897583429229
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_17",
+  "parent": "pipeline_11",
+  "description": "Cross-validation progress has plateaued at 0.81525 across five consecutive expansions where architectural sweeps, aggressive feature expansions, and calibration sweeps failed to beat the parent ensemble. Probe error analysis highlights that intermediate probability deciles (deciles 5 and 6, spanning ~1,700 borderline passengers) suffer from systematic overconfidence, and fold 4 exhibits pronounced score degradation (0.8090 vs ~0.817 on other splits). In the parent configuration, both estimators operate under heavily constrained capacities (CatBoost depth 5 and LightGBM num_leaves 15, both capped at 300 steps with lr=0.05, fitting in just ~1.08s per fold). As dictated by working conventions when a family plateaus, we test scaling capacity and training horizon: deeper tree representations (CatBoost oblivious depth 6, LightGBM num_leaves 23-31) paired with lower learning rates (0.02 to 0.035), longer optimization trajectories (500 to 1,000 trees), and feature/row subsampling to capture subtle non-linear passenger interactions without overfitting noisy boundaries.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8152530686061523,
+  "duration_s": 72.38991715013981,
+  "extra": {
+   "grid": [
+    {
+     "capacity_variant": "parent_baseline",
+     "mean_test_score": 0.8152530686061523
+    },
+    {
+     "capacity_variant": "deep_capacity",
+     "mean_test_score": 0.8145636124090203
+    },
+    {
+     "capacity_variant": "extended_fine_step",
+     "mean_test_score": 0.8137582211646311
+    },
+    {
+     "capacity_variant": "moderate_capacity",
+     "mean_test_score": 0.8131827148255912
+    },
+    {
+     "capacity_variant": "subsampled_regularized",
+     "mean_test_score": 0.8105375826086842
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_046a9369e58e",
+   "parent_candidate": "expansion_d698c801ddff_variant_3",
+   "direction": "Out-of-fold error analysis reveals that errors and systematic overconfidence concentrate on intermediate probability deciles (predicted probabilities 0.55 to 0.70 where empirical positive rates lag predictions by 2 to 4 percentage points across ~1,700 passengers), accompanied by high fold dispersion where fold 4 drops to 0.8090 versus ~0.817 on other splits. While passenger groups have zero overlap between splits, co-travelers share identical transit conditions and spatial accommodations. The goal is to provide relational group context and cross-validation regularized representations to sharpen ambiguous borderline classifications and stabilize out-of-fold performance across all splits.",
+   "fold_scores": [
+    0.816561242093157,
+    0.8154111558366878,
+    0.8188614146060954,
+    0.8164556962025317,
+    0.80897583429229
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_18",
+  "parent": "pipeline_11",
+  "description": "Probe analysis and the controller direction demonstrate that the parent weighted LightGBM + CatBoost ensemble suffers from intermediate probability overconfidence (deciles 5 and 6 overestimating empirical positive rates by up to 3.9 percentage points across ~1,700 passengers) and sharp fold 4 degradation (0.8090 vs ~0.817 on other splits). In exploration findings (finding_b455e1fcc723 and finding_0d5e60dddc65), non-linear power consensus aggregation (p=3.0) lifted 5-fold CV accuracy from 81.53% to 81.63% by compressing intermediate borderline overconfidence toward empirical base rates, while incorporating HistGradientBoosting with LightGBM and CatBoost dampened fold-to-fold variance and lifted fold 4 accuracy to 0.8101. We hypothesize that replacing standard linear soft-voting with power-averaged and logit consensus aggregation will stabilize boundary predictions and eliminate intermediate decile overconfidence. We evaluate these consensus variants using a choose_from grid over the parent pipeline.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8152530686061523,
+  "duration_s": 42.73515157215297,
+  "extra": {
+   "grid": [
+    {
+     "consensus_variant": "parent_linear_1_2",
+     "mean_test_score": 0.8152530686061523
+    },
+    {
+     "consensus_variant": "power_p2_1_2",
+     "mean_test_score": 0.8152530686061523
+    },
+    {
+     "consensus_variant": "power_p3_3way_2_3_1",
+     "mean_test_score": 0.8151383246723942
+    },
+    {
+     "consensus_variant": "power_p3_1_2",
+     "mean_test_score": 0.8151380599805055
+    },
+    {
+     "consensus_variant": "logit_consensus_1_2",
+     "mean_test_score": 0.8151380599805055
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_ae25f513a97e",
+   "parent_candidate": "expansion_d698c801ddff_variant_3",
+   "direction": "Out-of-fold probe error analysis reveals that prediction errors concentrate heavily in intermediate probability deciles 5 and 6, where the ensemble's predicted positive rates (0.574 and 0.685) systematically overestimate the empirical positive rates (0.551 and 0.646) across roughly 1,700 borderline passengers. Furthermore, validation accuracy degrades sharply on the fifth split (0.8090 vs 0.816-0.819 across all other splits), demonstrating acute sensitivity to borderline boundary distortion. The goal is to stabilize split variance and eliminate overconfidence on ambiguous passengers by replacing uniform margin aggregation with rank-preserving prediction consensus, meta-learning over out-of-fold probability distributions, or training under margin-regularized objectives that penalize borderline overconfidence.",
+   "fold_scores": [
+    0.816561242093157,
+    0.8154111558366878,
+    0.8188614146060954,
+    0.8164556962025317,
+    0.80897583429229
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_19",
+  "parent": "pipeline_11",
+  "description": "Error analysis (finding_5ff0255bfe77, finding_efbd7776bd36, finding_acb4f53ca19a) revealed that 73.8% of all parent misclassifications concentrate on Earth passengers (73.8% accuracy vs 92.4% on Europa and 87.4% on Mars). The ensemble suffers massive false-positive overprediction on Earth CryoSleep passengers (65.6% actual transported rate vs 93.6% predicted positive rate, yielding 427 false positives), fails to recognize that Earth minors (<13) transport at 59.4% vs 38.5% for Earth adults, and misses a severe localized spatial cluster on Deck G Starboard between cabins 750 and 1200 (where transported rates jump to 78.5%-93.6% vs 32%-47% elsewhere). We hypothesize that providing explicit Earth transit interaction features and Deck G Starboard hotspot indicators, along with deterministic spend-based CryoSleep deduction and group HomePlanet propagation, will calibrate borderline predictions for Earth passengers and lift cross-validation accuracy beyond the 0.8153 plateau.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8152530686061523,
+  "duration_s": 49.65249298326671,
+  "extra": {
+   "grid": [
+    {
+     "feature_representation": "parent_baseline",
+     "mean_test_score": 0.8152530686061523
+    },
+    {
+     "feature_representation": "earth_calibrated",
+     "mean_test_score": 0.8143337275036708
+    },
+    {
+     "feature_representation": "earth_calibrated_hotspot",
+     "mean_test_score": 0.8139879075510642
+    },
+    {
+     "feature_representation": "deduction_and_spatial_only",
+     "mean_test_score": 0.813068301756694
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_aafc3632efae",
+   "parent_candidate": "expansion_d698c801ddff_variant_3",
+   "direction": "Diagnostic error analysis shows that over 73.8% of all parent misclassifications concentrate on Earth passengers (73.8% accuracy vs 92.4% on Europa and 87.4% on Mars). Specifically, Earth CryoSleep passengers suffer severe false-positive overprediction (65.6% true transported rate vs 93.6% model predicted positive rate, producing 427 false positives), Earth minors under 13 have distinct transit dynamics (59.4% transported vs 38.5% for Earth adults), and Deck G Starboard occupants exhibit a sharp localized non-linear spatial surge in cabins 750-1200 (78.5% to 93.6% transported rate vs 32% to 47% in lower cabins). The goal is to calibrate for origin-specific transit behaviors and localized cabin cluster boundaries to resolve Earth passenger misclassifications.",
+   "fold_scores": [
+    0.816561242093157,
+    0.8154111558366878,
+    0.8188614146060954,
+    0.8164556962025317,
+    0.80897583429229
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_20",
+  "parent": "pipeline_11",
+  "description": "Probe analysis and detailed error decomposition reveal that over 73% of all parent misclassifications concentrate on Earth passengers (26.2% error rate vs 7.6% on Europa and 12.6% on Mars). Specifically, the parent ensemble exhibits severe false-positive overprediction on Earth CryoSleep passengers (33.8% error rate, 427 false positives; empirical base rate 65.6% vs 93.6% predicted) and Earth minors under 13 (36.6% error rate; base rate 59.4% vs 73.2% predicted). In addition, localized non-linear spatial analysis demonstrates that Deck G Starboard cabins exhibit a pronounced transport surge between CabinNum 750 and 1200 (rates spike to 78.5%-93.6% compared to ~40% elsewhere on Deck G), which standard linear binning fails to capture. Finally, CryoSleep strictly precludes amenity spending (0% of true CryoSleep passengers spend > 0), allowing unambiguous deduction of CryoSleep=False for positive spenders. We hypothesize that injecting origin-specific transit interaction features, localized Deck G Starboard hotspot indicators, and spend-based CryoSleep resolution into the parent ensemble will eliminate dominant false-positive errors on Earth passengers and capture localized spatial surges. We test these feature representations using a choose_from grid over the parent pipeline.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8152530686061523,
+  "duration_s": 45.739479042589664,
+  "extra": {
+   "grid": [
+    {
+     "feature_representation": "parent_baseline",
+     "mean_test_score": 0.8152530686061523
+    },
+    {
+     "feature_representation": "combined_all",
+     "mean_test_score": 0.8144486699563457
+    },
+    {
+     "feature_representation": "earth_transit",
+     "mean_test_score": 0.8139883707618694
+    },
+    {
+     "feature_representation": "spatial_deckside",
+     "mean_test_score": 0.8138732297902781
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_7a10cf3f7649",
+   "parent_candidate": "expansion_d698c801ddff_variant_3",
+   "direction": "Diagnostic error analysis shows that over 73% of all parent misclassifications concentrate on Earth passengers (26.2% error rate vs 7.6% on Europa and 12.6% on Mars). Within this cohort, the model severely overpredicts positive outcomes on CryoSleep passengers (33.8% error rate with 427 false positives) and minors under 13 (36.6% error rate), while failing to capture localized non-linear spatial surges on Deck G Starboard cabins (where transported rates spike to 78-94% in intermediate cabin numbers). The goal is to better discriminate origin-specific transit dynamics and localized deck variations to cut the error rate on this dominant misclassified segment.",
+   "fold_scores": [
+    0.816561242093157,
+    0.8154111558366878,
+    0.8188614146060954,
+    0.8164556962025317,
+    0.80897583429229
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_21",
+  "parent": "pipeline_11",
+  "description": "Exploration findings (finding_5ff0255bfe77, finding_efbd7776bd36, finding_acb4f53ca19a) and the controller direction reveal the exact bottleneck limiting the parent ensemble: 73.8% of all errors concentrate on Earth passengers (73.8% accuracy vs 92.4% on Europa and 87.4% on Mars). Specifically: (1) the model severely overpredicts Earth CryoSleep passengers (predicting 93.6% positive vs 65.6% empirical rate, causing 427 false positives and a 33.8% error rate) and Earth minors under 13 (predicting 73.2% vs 59.4% base rate, causing a 36.6% error rate); (2) Deck G Starboard cabins exhibit an unmodeled non-linear spatial surge where transported rates spike to 78.5%-93.6% in CabinNum 750-1200 versus 32%-47% in surrounding sections; and (3) missing CryoSleep records with positive amenity spend can be deterministically resolved to CryoSleep=False, while group co-travelers share 100% HomePlanet and Side homogeneity. We hypothesize that providing explicit indicators for the Earth subpopulation failure modes and the localized Deck G Starboard cluster, combined with deterministic transit imputation, will eliminate the subpopulation calibration gap and improve overall accuracy. We evaluate these representations in a choose_from grid over the parent pipeline.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8152530686061523,
+  "duration_s": 32.661596935242414,
+  "extra": {
+   "grid": [
+    {
+     "feature_representation": "parent_baseline",
+     "mean_test_score": 0.8152530686061523
+    },
+    {
+     "feature_representation": "full_calibrated_propagation",
+     "mean_test_score": 0.8144483390914848
+    },
+    {
+     "feature_representation": "spatial_and_subpopulations",
+     "mean_test_score": 0.8129530284391583
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_8201a4d0a1d7",
+   "parent_candidate": "expansion_d698c801ddff_variant_3",
+   "direction": "Parent ensemble errors concentrate overwhelmingly on Earth passengers, who account for 73.8% of all classification errors with an accuracy of only 73.8% (compared to 92.4% on Europa and 87.4% on Mars). Specifically, the parent suffers severe false-positive overprediction on Earth passengers in cryosleep (33.8% error rate from predicting a 93.6% positive rate vs 65.6% empirical base rate) and Earth minors under 13 (36.6% error rate), while Deck G Starboard cabins display an unmodeled non-linear spatial surge where transported rates spike to 78.5%-93.6% in cabin numbers 750-1200 versus 32%-47% in surrounding sections. The goal is to disambiguate these subpopulation failure modes and resolve the localized spatial structure to correct Earth passenger overprediction.",
+   "fold_scores": [
+    0.816561242093157,
+    0.8154111558366878,
+    0.8188614146060954,
+    0.8164556962025317,
+    0.80897583429229
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_10",
+  "parent": "pipeline_06",
+  "description": "Probe error analysis and the controller direction indicate that prediction errors concentrate in ambiguous intermediate confidence deciles (probabilities 0.44 to 0.70 across ~2,600 passengers), with decile 6 exhibiting pronounced overconfidence (mean predicted 0.690 vs true positive rate 0.636). Exploration findings (finding_98cca406e075 and finding_b833931ee867) established that CatBoost achieves the highest standalone CV accuracy (81.27%) owing to its regularizing oblivious (symmetric) tree architecture. We hypothesize that: (1) integrating CatBoost's oblivious trees with XGBoost's depth-wise and LightGBM's leaf-wise partitioning combines three orthogonal tree-growth inductive biases to stabilize noisy decision boundaries; and (2) a StackingClassifier with a regularized LogisticRegression meta-learner learns optimal non-linear blending weights on cross-validated probability outputs, directly mitigating intermediate decile overconfidence. We evaluate a choose_from grid spanning 3-way soft voting, 2-way boosting pairs with CatBoost, and stacked meta-learning on top of the parent's party-relational feature pipeline.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8143330657739491,
+  "duration_s": 48.893126719631255,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "lgb_cat_voting",
+     "mean_test_score": 0.8143330657739491
+    },
+    {
+     "model_variant": "xgb_lgb_cat_stacking",
+     "mean_test_score": 0.8132982528350154
+    },
+    {
+     "model_variant": "xgb_lgb_cat_voting",
+     "mean_test_score": 0.8130676400269721
+    },
+    {
+     "model_variant": "xgb_cat_voting",
+     "mean_test_score": 0.8118019495881063
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_9809add7d993",
+   "parent_candidate": "expansion_f453085aa940_variant_1",
+   "direction": "Errors concentrate in ambiguous intermediate confidence deciles (probabilities 0.44 to 0.70 covering ~2,600 passengers), with decile 6 exhibiting notable overconfidence (mean predicted 0.690 vs true positive rate 0.636). The goal is to improve boundary discrimination and correct false-positive bias on these borderline instances using orthogonal inductive biases or stacked decision representations.",
+   "fold_scores": [
+    0.8159861989649224,
+    0.8148361127084531,
+    0.8148361127084531,
+    0.8164556962025317,
+    0.8095512082853855
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_06",
+  "parent": "pipeline_05",
+  "description": "Probe error analysis and the controller direction indicate that borderline ambiguous passengers concentrated near the 0.5 decision boundary share transit context with fellow travelers in their party, cabin, or family. We hypothesize that incorporating travel party and cabin relational context\u2014specifically GroupSize, IsAlone, GroupTotalSpend, GroupMeanSpend, CabinOccupants, CabinRegion, and FamilySize\u2014will provide the necessary structural disambiguation to resolve threshold errors. We encapsulate this feature extraction inside a clean scikit-learn transformer at the head of the pipeline, avoiding skrub DataOp operator restrictions, and evaluate the top soft-voting ensemble architectures.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.814218388013163,
+  "duration_s": 26.210100235417485,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "xgb_lgb_ensemble",
+     "mean_test_score": 0.814218388013163
+    },
+    {
+     "model_variant": "xgb_lgb_mlp_ensemble",
+     "mean_test_score": 0.8088117253212864
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_f453085aa940",
+   "parent_candidate": "expansion_db085f3961bd_variant_2",
+   "direction": "Out-of-fold predictions still show ambiguous cases concentrated near the decision threshold. Passengers travelling in the same party or cabin share common origins, destinations, spatial ship locations, and shared expenditure patterns; incorporating travel party context aims to resolve borderline classification ambiguities while preserving the current top-performing ensemble diversity.",
+   "fold_scores": [
+    0.8159861989649224,
+    0.8102357676825762,
+    0.8159861989649224,
+    0.8204833141542003,
+    0.8084004602991944
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_08",
+  "parent": "pipeline_06",
+  "description": "Probe analysis on the parent ensemble indicates that over 2,600 passengers are concentrated in the intermediate predicted probability window [0.44, 0.69], with decile 6 displaying marked overconfidence (mean predicted 0.690 vs true positive rate 0.636), inducing threshold misclassifications around the 0.5 decision boundary. We hypothesize that post-hoc probability calibration (Platt scaling sigmoid or non-parametric isotonic regression via CalibratedClassifierCV) will rescale distorted booster margins to match empirical posterior probabilities, correcting overconfident intermediate predictions and sharpening boundary separation without altering the underlying feature representation. We evaluate a choose_from grid comparing uncalibrated voting against sigmoid and isotonic calibrated ensembles.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.814218388013163,
+  "duration_s": 37.98399863578379,
+  "extra": {
+   "grid": [
+    {
+     "calibration_method": "uncalibrated",
+     "mean_test_score": 0.814218388013163
+    },
+    {
+     "calibration_method": "calibrated_sigmoid",
+     "mean_test_score": 0.8078917224890831
+    },
+    {
+     "calibration_method": "calibrated_isotonic",
+     "mean_test_score": 0.8067417024055861
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_e925afdd38cb",
+   "parent_candidate": "expansion_f453085aa940_variant_1",
+   "direction": "Goal is to sharpen separation and correct systematic overconfidence in the intermediate confidence region. Evidence: probe error deciles on the parent reveal over 2,600 passengers concentrated between predicted probabilities 0.44 and 0.69, with decile 6 systematically overestimating positive outcomes (mean predicted 0.690 vs empirical rate 0.636), generating threshold misclassifications around the decision cutoff.",
+   "fold_scores": [
+    0.8159861989649224,
+    0.8102357676825762,
+    0.8159861989649224,
+    0.8204833141542003,
+    0.8084004602991944
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_09",
+  "parent": "pipeline_06",
+  "description": "Probe error analysis reveals that borderline misclassifications are concentrated in intermediate probability regions (0.40 to 0.70) where over 2,600 passengers lack sufficient individual signal. We hypothesize that exploiting traveling group cohesion and physical voyage constraints will resolve ambiguous passengers: (1) recovering missing HomePlanet via strict Deck rules (A/B/C/T -> Europa, G -> Earth) and group co-travelers; (2) logically resolving CryoSleep when TotalSpend > 0 (confined to cabin if in cryosleep) and imputing missing cabin Deck/Side from party members; and (3) adding relational companion interaction signals (GroupCryoRatio, GroupZeroSpendRatio, SpendDiffFromGroupMean). We embed these domain consistency rules into the FeatureEngineer transformer and evaluate soft-voting boosting ensembles.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8124922660338767,
+  "duration_s": 29.30990528408438,
+  "extra": {
+   "grid": [
+    {
+     "ensemble_variant": "xgb_lgb_weighted_xgb",
+     "mean_test_score": 0.8124922660338767
+    },
+    {
+     "ensemble_variant": "xgb_lgb_equal",
+     "mean_test_score": 0.8118018172421619
+    },
+    {
+     "ensemble_variant": "xgb_lgb_rf_weighted",
+     "mean_test_score": 0.8112267741139274
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_6f73d6d90cd3",
+   "parent_candidate": "expansion_f453085aa940_variant_1",
+   "direction": "Out-of-fold probe error analysis on the parent ensemble shows that extreme confidence ranges are well separated (<3% error rate in deciles 0-1 and 8-9), while errors are heavily concentrated in intermediate probability deciles (0.40 to 0.70), where ~2,600 passengers exhibit a misclassification rate of nearly 40%. The goal is to resolve borderline passenger uncertainty by exploiting traveling group cohesion to recover missing travel attributes and enforce consistency constraints between activity indicators and companion behaviors.",
+   "fold_scores": [
+    0.8159861989649224,
+    0.8090856814261069,
+    0.8171362852213916,
+    0.8176064441887226,
+    0.8026467203682394
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_05",
+  "parent": "pipeline_04",
+  "description": "Probe error analysis and the controller direction indicate an informational plateau under the current representation, where borderline passengers near probability 0.5 cannot be resolved by model sweeps alone. We hypothesize that two critical information sources are missing: (1) spatial position along the ship, contained in the cabin number (CabinNum from 'deck/num/side'), and (2) fine-grained expenditure allocation dynamics (log1p spend transforms to normalize extreme skew for the MLP, luxury spend aggregates, and relative amenity spending fractions). We enrich the feature engineering pipeline with CabinNum, log1p spend features, luxury amenity ratios, and an IsChild indicator, then evaluate the parent's best soft voting ensemble configurations.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8122625796474436,
+  "duration_s": 22.088071063160896,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "xgb_lgb_ensemble",
+     "mean_test_score": 0.8122625796474436
+    },
+    {
+     "model_variant": "xgb_lgb_mlp_ensemble",
+     "mean_test_score": 0.8118023466259394
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_db085f3961bd",
+   "parent_candidate": "expansion_d13c05636558_variant_2",
+   "direction": "Goal: resolve prediction ambiguity on borderline passengers by extracting richer relational signals among co-travelers and passenger groups, as well as nuanced expenditure allocation patterns. Evidence: Two consecutive model expansions and ensembling improved CV accuracy by less than 0.001, well below the ~0.011 fold-to-fold standard deviation, demonstrating that model architecture sweeps have hit an informational plateau under the current representation.",
+   "fold_scores": [
+    0.8125359401955147,
+    0.8113858539390454,
+    0.8142610695802185,
+    0.8176064441887226,
+    0.8055235903337169
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_07",
+  "parent": "pipeline_06",
+  "description": "Probe error analysis reveals that classification errors and calibration drift are concentrated in intermediate confidence deciles (probabilities 0.44 to 0.69 across >2,600 passengers), where simple unweighted soft voting struggles to resolve borderline trade-offs between member models. Following the controller direction, we hypothesize that (1) introducing bagging via RandomForest adds an orthogonal inductive bias to the existing boosting models, and (2) stacking with learned meta-estimators (regularized LogisticRegression or MLP) will learn optimal non-linear blending weights and calibrated decision thresholds on out-of-fold probability predictions, sharpening boundary separation on ambiguous cases.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8112275681895935,
+  "duration_s": 101.55106501933187,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "voting_soft_xgb_lgb_rf",
+     "mean_test_score": 0.8112275681895935
+    },
+    {
+     "model_variant": "stacking_logreg",
+     "mean_test_score": 0.8073153559014049
+    },
+    {
+     "model_variant": "stacking_mlp",
+     "mean_test_score": 0.8066251056286069
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_43eb25a2e6e9",
+   "parent_candidate": "expansion_f453085aa940_variant_1",
+   "direction": "Probe error analysis on the parent model shows classification errors and calibration drift heavily concentrated in intermediate confidence deciles (probabilities 0.44 to 0.69, where observed outcome rates deviate from predicted probabilities by over 5 percentage points across more than 2,600 passengers). The goal is to sharpen decision boundary separation and improve calibration on these ambiguous borderline cases through diverse complementary predictive hypotheses and learned non-linear combination of member predictions.",
+   "fold_scores": [
+    0.8171362852213916,
+    0.8039102932719954,
+    0.8113858539390454,
+    0.8193325661680092,
+    0.8043728423475259
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_04",
+  "parent": "pipeline_02",
+  "description": "Probe error analysis and the controller direction indicate that tree-based models have plateaued at ~80.67% accuracy due to axis-aligned step partitions struggling on over 1,700 borderline passengers concentrated near the 0.5 decision threshold (probabilities 0.44\u20130.59). We hypothesize that introducing models with smooth continuous inductive biases (e.g. neural network MLP or regularized logistic regression) and combining diverse model representations via soft-voting ensembling will resolve threshold ambiguity and improve generalization. We augment the numerical preprocessing pipeline with median imputation and standard scaling, then evaluate a choose_from grid contrasting a standalone neural network (MLPClassifier) and soft VotingClassifier ensembles combining tree models (XGBoost, LightGBM) with continuous linear and neural estimators.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8077753242310205,
+  "duration_s": 38.03478026762605,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "xgb_lgb_mlp_ensemble",
+     "mean_test_score": 0.8077753242310205
+    },
+    {
+     "model_variant": "xgb_lgb_ensemble",
+     "mean_test_score": 0.8074303645270519
+    },
+    {
+     "model_variant": "xgb_lgb_lr_ensemble",
+     "mean_test_score": 0.8049002409357916
+    },
+    {
+     "model_variant": "standalone_mlp",
+     "mean_test_score": 0.8007580113963092
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_d13c05636558",
+   "parent_candidate": "expansion_251d5cf6956b_variant_3",
+   "direction": "Goal: Capture smooth continuous decision boundaries to disambiguate predictions near the classification threshold. Evidence: Tree-based models have plateaued at ~80.67% accuracy across folds (fold score spread 0.795-0.823), and error analysis showed over 1,700 passengers concentrated in intermediate probability deciles (0.44 to 0.59) where discrete axis-aligned partitions fail to separate classes cleanly, indicating the need for an alternative model family with smooth continuous inductive bias or an ensemble integrating diverse structural representations.",
+   "fold_scores": [
+    0.8171362852213916,
+    0.8016101207590569,
+    0.8136860264519838,
+    0.8187571921749137,
+    0.7876869965477561
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_02",
+  "parent": "pipeline_01",
+  "description": "Probe analysis revealed over 1,700 passengers clustered near the decision threshold (deciles 4-5 with probabilities between 0.44 and 0.59) where LightGBM's leaf-wise tree growth can create over-specialized splits on noisy boundary instances. CatBoost's oblivious (symmetric) trees enforce uniform split criteria across all nodes at each depth, providing an inductive bias that strongly regularizes borderline regions, while XGBoost's depth-wise splits with row/column subsampling and L2 leaf regularization offer an alternative inductive bias. We replace the LightGBM estimator in the parent pipeline with a choose_from grid spanning CatBoost and XGBoost across depths 4 and 6 while keeping the parent's feature engineering and preprocessing identical.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8067415038866695,
+  "duration_s": 19.241559092886746,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "xgboost_depth4",
+     "mean_test_score": 0.8067415038866695
+    },
+    {
+     "model_variant": "xgboost_depth6",
+     "mean_test_score": 0.8039806351414216
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_251d5cf6956b",
+   "parent_candidate": "expansion_c55e95b842d5_variant_3",
+   "direction": "Goal: improve separation on ambiguous samples near the classification boundary (deciles 4-5 where predictions hover between 0.44 and 0.59) by exploring distinct model families with complementary inductive biases. Evidence: probe decile analysis shows over 1,700 instances clustered in high-uncertainty bands (mean prediction 0.446 with 44.9% positive rate; mean prediction 0.585 with 59.0% positive rate), and the current portfolio spans only a single model family.",
+   "fold_scores": [
+    0.8108108108108109,
+    0.7964347326049454,
+    0.8090856814261069,
+    0.8227848101265823,
+    0.7945914844649021
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_01",
+  "parent": null,
+  "description": "Establish a strong initial gradient boosting baseline using LightGBM. The pipeline extracts structured features from composite fields (Cabin deck/num/side and Passenger group size), calculates total passenger expenditure across amenities, handles categorical columns and missing values cleanly, and tunes LightGBM capacity via choose_from over learning rates and tree complexity.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.8062803444435549,
+  "duration_s": 17.067208574153483,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "lgbm_lr0.05_leaves15",
+     "mean_test_score": 0.8062803444435549
+    },
+    {
+     "model_variant": "lgbm_lr0.03_leaves31",
+     "mean_test_score": 0.8028298209822584
+    },
+    {
+     "model_variant": "lgbm_lr0.05_leaves31",
+     "mean_test_score": 0.8012190384934798
+    },
+    {
+     "model_variant": "lgbm_lr0.10_leaves31",
+     "mean_test_score": 0.797309009913373
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_c55e95b842d5",
+   "parent_candidate": "root",
+   "direction": "Establish initial competitive tabular classification candidates on the locked evaluation benchmark. Evidence: Exploratory baseline achieved ~79.9% cross-validation accuracy, while missing values across all passenger attributes (~2% per column) and structured composite identifiers indicate room for better tabular feature processing and diverse model architectures.",
+   "fold_scores": [
+    0.8142610695802185,
+    0.7993099482461185,
+    0.8102357676825762,
+    0.8187571921749137,
+    0.7888377445339471
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_03",
+  "parent": "pipeline_02",
+  "description": "Probe analysis revealed that approximately 20% of passengers cluster around the decision threshold (probability deciles 4-5) where individual records lack discriminative power. We hypothesize that incorporating group-level travel context (group size and solo traveler indicator derived from PassengerId group ID 'gggg'), spatial cabin location (cabin number extracted from 'deck/num/side'), and amenity spending composition (relative expenditure shares for each amenity plus log-transformed total spend) will disambiguate these borderline predictions. We evaluate these enriched features across XGBoost and LightGBM model variants.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.7936273442602557,
+  "duration_s": 20.69084939919412,
+  "extra": {
+   "grid": [
+    {
+     "model_variant": "xgb_depth4",
+     "mean_test_score": 0.7936273442602557
+    },
+    {
+     "model_variant": "xgb_depth5",
+     "mean_test_score": 0.791671800586425
+    },
+    {
+     "model_variant": "lgbm_leaves15",
+     "mean_test_score": 0.7909814179676824
+    },
+    {
+     "model_variant": "lgbm_leaves31",
+     "mean_test_score": 0.7898303391166306
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_536a6c6f124d",
+   "parent_candidate": "expansion_251d5cf6956b_variant_3",
+   "direction": "Disambiguate uncertain predictions around the decision boundary (where probe analysis shows ~20% of passengers cluster in probability deciles 4-5 with near-chance accuracy) by leveraging group-level travel context, co-passenger affinities, and relative amenity consumption profiles. Evidence indicates passengers travelling in shared groups exhibit strongly correlated travel attributes, offering discriminative context that individual passenger records alone do not capture.",
+   "fold_scores": [
+    0.7993099482461185,
+    0.7837837837837838,
+    0.7952846463484762,
+    0.7997698504027618,
+    0.7899884925201381
+   ]
+  }
+ }
+]

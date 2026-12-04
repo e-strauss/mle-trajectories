@@ -1,0 +1,2547 @@
+{
+  "task": {
+    "description": "# TrackTheTrackers\n\n## Task\n\nThis scenario is about web tracking, where third parties can see traffic on certain websites (e.g., via embedded external content such as javascript or images for visitor analytics, social media integration or ad serving). You are given data about domains and their trackers on the web, plus some additional metadata. Your task is to predict which third-party trackers each domain in `input/target.tsv` uses. For each domain, submit up to 10 candidate tracker ids \u2014 order doesn't affect scoring, but only your first 10 guesses per domain count, so submit your best 10, not more.\n\nIMPORTANT: Note that this is an end-to-end prediction task. In contrast to classical competitions like Kaggle, you are not given a dataset with features for training and prediction. Instead you are only given the targets that you need to predict for and a \"pile of data\" in the `input/` folder. You have to build your own training data and features from that!\n\n\n## Scoring\n\nMetric: **Recall@10** \u2014 for each domain, the fraction of its true trackers that appear anywhere in your (up to 10) predicted trackers for that domain, averaged across all domains.\n\n\n## Submission format\n\nA TSV with a header row and columns `domain_id`, `tracking_domain_id` \u2014 one row per (domain, predicted tracker) pair, up to 10 rows per `domain_id`. Extra rows beyond 10 for a domain are ignored. Domains from `target.tsv` with no predicted rows score 0 for that domain.\n\n\n## Data files (`input/`)\n\n**`tracking_graph_train.parquet`** \u2014 Known tracker presence on domains.\n- `domain_id`: the domain being tracked.\n- `tracking_domain_id`: the tracker domain doing the tracking.\n- `tracker_id`: a compact 0\u2013354 index for the same tracker as `tracking_domain_id`.\n\n**`domains.parquet`** \u2014 hostname lookup for every domain id used anywhere in this dataset.\n- `domain`: the hostname.\n- `domain_id`: the numeric id used everywhere else to refer to this domain.\n\n**`link-graph.parquet`** \u2014 hyperlinks between domains.\n- `source_domain_id`: the domain containing the hyperlink.\n- `target_domain_id`: the domain the hyperlink points to.\n\n**`trackers.tsv`** \u2014 metadata for the 355 candidate trackers.\n- `domain`: the tracker's own hostname.\n- `tracking_domain_id`: the tracker's domain id, matches `tracking_domain_id` elsewhere.\n- `tracker_id`: the tracker's compact 0\u2013354 index, matches `tracker_id` elsewhere.\n- `company`: the company operating this tracker.\n- `country`: the operating company's country.\n- `category`: the tracker's function (e.g. Advertising, Analytics).\n- `brand`: parent brand/product grouping, where known.\n\n**`url-classification.csv`** \u2014 content-category label for a subset of domains.\n- `index`: row number.\n- `url`: the classified URL.\n- `category`: the content category assigned to that URL.\n\n**`freedom-of-the-press.csv`** \u2014 country-level press-freedom score, joinable by TLD.\n- `tld`: a top-level domain, e.g. `de`.\n- `country`: the country associated with that TLD.\n- `freedom_of_the_press`: press-freedom score for that country \u2014 lower means more free.\n\n**`target.tsv`** \u2014 the domains you need to predict trackers for.\n- `domain_id`: a domain you must submit predictions for.\n\n\n\n\n## Hardware\n\nThe solution runs on a single machine with:\n- **CPU:** 16 physical cores (Intel Xeon Gold 6326 @ 2.90GHz)\n- **Memory:** 512 GB RAM\n- **GPU:** 1x NVIDIA A100-SXM4-80GB (80 GB, CUDA driver 565.57.01)\n\n## Data location\n\nThe `input/` files above are listed in the task sources (absolute paths).\n",
+    "sources": {
+      "tracking_graph_train": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/tracking_graph_train.parquet",
+      "domains": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/domains.parquet",
+      "link_graph": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/link-graph.parquet",
+      "trackers": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/trackers.tsv",
+      "url_classification": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/url-classification.csv",
+      "freedom_of_the_press": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/freedom-of-the-press.csv",
+      "target": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/target.tsv"
+    },
+    "train_source": null,
+    "target": null,
+    "drop_columns": []
+  },
+  "sources": {
+    "tracking_graph_train": {
+      "path": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/tracking_graph_train.parquet"
+    },
+    "domains": {
+      "path": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/domains.parquet"
+    },
+    "link_graph": {
+      "path": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/link-graph.parquet"
+    },
+    "trackers": {
+      "path": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/trackers.tsv"
+    },
+    "url_classification": {
+      "path": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/url-classification.csv"
+    },
+    "freedom_of_the_press": {
+      "path": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/freedom-of-the-press.csv"
+    },
+    "target": {
+      "path": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/target.tsv"
+    }
+  },
+  "budget": {
+    "max_actions": 400,
+    "max_expansions": 200,
+    "max_explorations": 40,
+    "max_evaluation_setups": 3,
+    "max_requested_explorations": 2,
+    "max_evaluations": 800,
+    "max_probes": 12,
+    "max_repairs": 2,
+    "execution_timeout": 7200,
+    "max_model_calls": 1500,
+    "max_wall_seconds": 32400
+  },
+  "policy": "draft-greedy",
+  "memory": {
+    "name": "full",
+    "params": {}
+  },
+  "model": "gemini/gemini-3.8-flash (reasoning high)",
+  "config": {
+    "execution": {
+      "cpu_threads": 16,
+      "grid_n_jobs": 1
+    },
+    "hardware": {
+      "memory_gb": 512,
+      "gpus": [
+        "NVIDIA A100-SXM4-80GB, 80 GB"
+      ]
+    },
+    "plans": {
+      "restrict_primitives": false
+    },
+    "prompts": {
+      "default": {
+        "data_volume_study": true
+      }
+    },
+    "memory": {
+      "window": {},
+      "full": {},
+      "aide": {
+        "explorations": 4
+      }
+    },
+    "policy": {
+      "greedy": {},
+      "draft-greedy": {
+        "num_drafts": 3
+      },
+      "mcts": {
+        "exploration": 1.414
+      },
+      "mcgs": {
+        "seed": 42,
+        "exploration": 1.414
+      }
+    },
+    "controller": {
+      "llm": {},
+      "auto": {
+        "time_margin": 1.0
+      }
+    }
+  },
+  "policy_params": {
+    "num_drafts": 3
+  },
+  "controller": "llm",
+  "controller_params": {},
+  "prompts": {
+    "name": "default",
+    "params": {
+      "data_volume_study": true
+    }
+  },
+  "elapsed_s": 33027.31558295991,
+  "state": "complete",
+  "evaluation": {
+    "components": {
+      "X": "bab572e89ece5342516f12a39258189180136c66a6112d54eca672daaeb93397",
+      "y": "87ab949f524d8d3cefa84b8a3ed586fca6e500498f2374c0fb05441cb9794d6f",
+      "cv": "97ef9f78a1e6ae5e4c04798752f4ca1c593c0f226b57bc08e9728b15a7a9eed2",
+      "scoring": "13996fb4d7bb35efe05a21e98f76db435a66b45e21b1a83ddd95c906855604dc",
+      "row_keys": "ca485433c930abb7bff0ee5f1201755007f64bdd1e8d7587482c881a2e939e38"
+    },
+    "boundary_graph": {
+      "roots": {
+        "X": {
+          "node": "710cbf676dfb33b86dba811d90845a9166e09c90296f8d99073e3ddfdc0a380f"
+        },
+        "y": {
+          "node": "54340ef57dda474d4093bbca3389d9056e289883db3d4634f7c9bd2c2041f8ee"
+        },
+        "cv": {
+          "splitter": "sklearn.model_selection._split.KFold",
+          "state": {
+            "mapping": [
+              [
+                "n_splits",
+                5
+              ],
+              [
+                "shuffle",
+                true
+              ],
+              [
+                "random_state",
+                42
+              ]
+            ]
+          }
+        },
+        "split_kwargs": {
+          "mapping": []
+        },
+        "scoring": "custom:recall_at_10",
+        "row_keys": null
+      },
+      "nodes": {
+        "bc3cafdd93805a5d9f93fde7b414b74961921608e6254a0c206460b5670f8879": {
+          "op": "Value",
+          "fields": {
+            "value": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/tracking_graph_train.parquet"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "93a907b10cf025f36caca5ad301ed2186053d6ef83157d4c26232f6146b005d4": {
+          "op": "Call",
+          "fields": {
+            "func": {
+              "callable": "pandas.read_parquet"
+            },
+            "args": {
+              "tuple": [
+                {
+                  "node": "bc3cafdd93805a5d9f93fde7b414b74961921608e6254a0c206460b5670f8879"
+                }
+              ]
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "columns",
+                  {
+                    "list": [
+                      "domain_id",
+                      "tracker_id"
+                    ]
+                  }
+                ]
+              ]
+            },
+            "globals": {
+              "mapping": []
+            },
+            "closure": {
+              "tuple": []
+            },
+            "defaults": {
+              "tuple": []
+            },
+            "kwdefaults": {
+              "mapping": []
+            },
+            "no_cache": false
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "daf6ec1d4b68e13e872bd9167293115b457b6781e068ea132e57777a7fc3da6b": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "93a907b10cf025f36caca5ad301ed2186053d6ef83157d4c26232f6146b005d4"
+            },
+            "method_name": "groupby",
+            "args": {
+              "tuple": [
+                "domain_id"
+              ]
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "as_index",
+                  false
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "16f53e1125bdf3c3757a973de3d444c1f48d4c4e20d5086f8074d35d9a2cb026": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "daf6ec1d4b68e13e872bd9167293115b457b6781e068ea132e57777a7fc3da6b"
+            },
+            "method_name": "agg",
+            "args": {
+              "tuple": [
+                {
+                  "mapping": [
+                    [
+                      "tracker_id",
+                      "count"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "kwargs": {
+              "mapping": []
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "1afa294a48f61a5bd044677862462d400de0471530449b608e931206d17743b4": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "16f53e1125bdf3c3757a973de3d444c1f48d4c4e20d5086f8074d35d9a2cb026"
+            },
+            "method_name": "rename",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "columns",
+                  {
+                    "mapping": [
+                      [
+                        "tracker_id",
+                        "tracker_count"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "5a795768d5d3874979b66fbd48a9af72649e4fc3c9a457a35c58482672543547": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "1afa294a48f61a5bd044677862462d400de0471530449b608e931206d17743b4"
+            },
+            "key": "tracker_count"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "52c9b8f1af939eb548030fb25f2d10751ec84b1f20b41b51df22b76104d46630": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "5a795768d5d3874979b66fbd48a9af72649e4fc3c9a457a35c58482672543547"
+            },
+            "right": 2,
+            "op": {
+              "callable": "_operator.ge"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "d00afd3f43e379d041002e377aa8009dc66fb008417a492c3f77cc02a26107e2": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "5a795768d5d3874979b66fbd48a9af72649e4fc3c9a457a35c58482672543547"
+            },
+            "right": 20,
+            "op": {
+              "callable": "_operator.le"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "86d0b2aff1f76a5f888378f8158a08a488b483fb277f02f15deaa6c4674b69b5": {
+          "op": "BinOp",
+          "fields": {
+            "left": {
+              "node": "52c9b8f1af939eb548030fb25f2d10751ec84b1f20b41b51df22b76104d46630"
+            },
+            "right": {
+              "node": "d00afd3f43e379d041002e377aa8009dc66fb008417a492c3f77cc02a26107e2"
+            },
+            "op": {
+              "callable": "_operator.and_"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "67372995f89eba2c0c47b05ff412afc6ff82df28b86e5ad8b02f8369f4508075": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "1afa294a48f61a5bd044677862462d400de0471530449b608e931206d17743b4"
+            },
+            "key": {
+              "node": "86d0b2aff1f76a5f888378f8158a08a488b483fb277f02f15deaa6c4674b69b5"
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "bff5ff304e5501ae81660625934eb87cc632c0b2d0ea252cbc2745fd4eb7fead": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "67372995f89eba2c0c47b05ff412afc6ff82df28b86e5ad8b02f8369f4508075"
+            },
+            "method_name": "sample",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "n",
+                  50000
+                ],
+                [
+                  "random_state",
+                  42
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "0a9016060a492f1f3a40a5587efa349e88f0c1b03284e01d8a663b08bf5caef3": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "bff5ff304e5501ae81660625934eb87cc632c0b2d0ea252cbc2745fd4eb7fead"
+            },
+            "method_name": "sort_values",
+            "args": {
+              "tuple": [
+                "domain_id"
+              ]
+            },
+            "kwargs": {
+              "mapping": []
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "0b72a58bee0f39d8b35cf89662c1b27ff7ca0f64c3dc05ac9891fa827c3e7cea": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "0a9016060a492f1f3a40a5587efa349e88f0c1b03284e01d8a663b08bf5caef3"
+            },
+            "method_name": "reset_index",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "drop",
+                  true
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "b8911025a5d59212e9a3a54255be0353c8be237819508c7f22e5a65a77395dae": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "0b72a58bee0f39d8b35cf89662c1b27ff7ca0f64c3dc05ac9891fa827c3e7cea"
+            },
+            "key": {
+              "list": [
+                "domain_id"
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "aa2792837e210004c5dc173288a6e4a225f08bad5094cec9f59cafb59654e337": {
+          "op": "Value",
+          "fields": {
+            "value": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/domains.parquet"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "8231272ead59cb57281a0cb1b9640558ec6c9303fac70e7dd7f06648ac66f848": {
+          "op": "Call",
+          "fields": {
+            "func": {
+              "callable": "pandas.read_parquet"
+            },
+            "args": {
+              "tuple": [
+                {
+                  "node": "aa2792837e210004c5dc173288a6e4a225f08bad5094cec9f59cafb59654e337"
+                }
+              ]
+            },
+            "kwargs": {
+              "mapping": []
+            },
+            "globals": {
+              "mapping": []
+            },
+            "closure": {
+              "tuple": []
+            },
+            "defaults": {
+              "tuple": []
+            },
+            "kwdefaults": {
+              "mapping": []
+            },
+            "no_cache": false
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "f45a01b4c04afe99239a6a49ba8808fe6a90886c3513bf37ba13e66e1fa89595": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "b8911025a5d59212e9a3a54255be0353c8be237819508c7f22e5a65a77395dae"
+            },
+            "method_name": "merge",
+            "args": {
+              "tuple": [
+                {
+                  "node": "8231272ead59cb57281a0cb1b9640558ec6c9303fac70e7dd7f06648ac66f848"
+                }
+              ]
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "on",
+                  "domain_id"
+                ],
+                [
+                  "how",
+                  "left"
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "710cbf676dfb33b86dba811d90845a9166e09c90296f8d99073e3ddfdc0a380f": {
+          "op": "SplitX",
+          "fields": {
+            "X": {
+              "node": "f45a01b4c04afe99239a6a49ba8808fe6a90886c3513bf37ba13e66e1fa89595"
+            },
+            "cv": {
+              "splitter": "sklearn.model_selection._split.KFold",
+              "state": {
+                "mapping": [
+                  [
+                    "n_splits",
+                    5
+                  ],
+                  [
+                    "shuffle",
+                    true
+                  ],
+                  [
+                    "random_state",
+                    42
+                  ]
+                ]
+              }
+            },
+            "split_kwargs": {
+              "mapping": []
+            }
+          },
+          "is_X": true,
+          "is_y": false
+        },
+        "35e47797bfaaa6be55b9ef343db51cc6edcf38a5b42d632f35799a0868020c9a": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "b8911025a5d59212e9a3a54255be0353c8be237819508c7f22e5a65a77395dae"
+            },
+            "method_name": "merge",
+            "args": {
+              "tuple": [
+                {
+                  "node": "93a907b10cf025f36caca5ad301ed2186053d6ef83157d4c26232f6146b005d4"
+                }
+              ]
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "on",
+                  "domain_id"
+                ],
+                [
+                  "how",
+                  "inner"
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "1166d16f106f850b16e3a5a3d5ea232ab777231c5677b3078f5bd6105863e387": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "35e47797bfaaa6be55b9ef343db51cc6edcf38a5b42d632f35799a0868020c9a"
+            },
+            "method_name": "assign",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "val",
+                  1
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "2b1a780247dbe7c2209fcd695cd4df8e0fe093f6a4336012dcd99946eaae3b31": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "1166d16f106f850b16e3a5a3d5ea232ab777231c5677b3078f5bd6105863e387"
+            },
+            "method_name": "pivot_table",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "index",
+                  "domain_id"
+                ],
+                [
+                  "columns",
+                  "tracker_id"
+                ],
+                [
+                  "values",
+                  "val"
+                ],
+                [
+                  "fill_value",
+                  0
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "83465fa5ac740b37f107123a447ab9d7e33b5289d6a659a10c7bb59e0d37a42c": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "2b1a780247dbe7c2209fcd695cd4df8e0fe093f6a4336012dcd99946eaae3b31"
+            },
+            "method_name": "reindex",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "columns",
+                  {
+                    "list": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14,
+                      15,
+                      16,
+                      17,
+                      18,
+                      19,
+                      20,
+                      21,
+                      22,
+                      23,
+                      24,
+                      25,
+                      26,
+                      27,
+                      28,
+                      29,
+                      30,
+                      31,
+                      32,
+                      33,
+                      34,
+                      35,
+                      36,
+                      37,
+                      38,
+                      39,
+                      40,
+                      41,
+                      42,
+                      43,
+                      44,
+                      45,
+                      46,
+                      47,
+                      48,
+                      49,
+                      50,
+                      51,
+                      52,
+                      53,
+                      54,
+                      55,
+                      56,
+                      57,
+                      58,
+                      59,
+                      60,
+                      61,
+                      62,
+                      63,
+                      64,
+                      65,
+                      66,
+                      67,
+                      68,
+                      69,
+                      70,
+                      71,
+                      72,
+                      73,
+                      74,
+                      75,
+                      76,
+                      77,
+                      78,
+                      79,
+                      80,
+                      81,
+                      82,
+                      83,
+                      84,
+                      85,
+                      86,
+                      87,
+                      88,
+                      89,
+                      90,
+                      91,
+                      92,
+                      93,
+                      94,
+                      95,
+                      96,
+                      97,
+                      98,
+                      99,
+                      100,
+                      101,
+                      102,
+                      103,
+                      104,
+                      105,
+                      106,
+                      107,
+                      108,
+                      109,
+                      110,
+                      111,
+                      112,
+                      113,
+                      114,
+                      115,
+                      116,
+                      117,
+                      118,
+                      119,
+                      120,
+                      121,
+                      122,
+                      123,
+                      124,
+                      125,
+                      126,
+                      127,
+                      128,
+                      129,
+                      130,
+                      131,
+                      132,
+                      133,
+                      134,
+                      135,
+                      136,
+                      137,
+                      138,
+                      139,
+                      140,
+                      141,
+                      142,
+                      143,
+                      144,
+                      145,
+                      146,
+                      147,
+                      148,
+                      149,
+                      150,
+                      151,
+                      152,
+                      153,
+                      154,
+                      155,
+                      156,
+                      157,
+                      158,
+                      159,
+                      160,
+                      161,
+                      162,
+                      163,
+                      164,
+                      165,
+                      166,
+                      167,
+                      168,
+                      169,
+                      170,
+                      171,
+                      172,
+                      173,
+                      174,
+                      175,
+                      176,
+                      177,
+                      178,
+                      179,
+                      180,
+                      181,
+                      182,
+                      183,
+                      184,
+                      185,
+                      186,
+                      187,
+                      188,
+                      189,
+                      190,
+                      191,
+                      192,
+                      193,
+                      194,
+                      195,
+                      196,
+                      197,
+                      198,
+                      199,
+                      200,
+                      201,
+                      202,
+                      203,
+                      204,
+                      205,
+                      206,
+                      207,
+                      208,
+                      209,
+                      210,
+                      211,
+                      212,
+                      213,
+                      214,
+                      215,
+                      216,
+                      217,
+                      218,
+                      219,
+                      220,
+                      221,
+                      222,
+                      223,
+                      224,
+                      225,
+                      226,
+                      227,
+                      228,
+                      229,
+                      230,
+                      231,
+                      232,
+                      233,
+                      234,
+                      235,
+                      236,
+                      237,
+                      238,
+                      239,
+                      240,
+                      241,
+                      242,
+                      243,
+                      244,
+                      245,
+                      246,
+                      247,
+                      248,
+                      249,
+                      250,
+                      251,
+                      252,
+                      253,
+                      254,
+                      255,
+                      256,
+                      257,
+                      258,
+                      259,
+                      260,
+                      261,
+                      262,
+                      263,
+                      264,
+                      265,
+                      266,
+                      267,
+                      268,
+                      269,
+                      270,
+                      271,
+                      272,
+                      273,
+                      274,
+                      275,
+                      276,
+                      277,
+                      278,
+                      279,
+                      280,
+                      281,
+                      282,
+                      283,
+                      284,
+                      285,
+                      286,
+                      287,
+                      288,
+                      289,
+                      290,
+                      291,
+                      292,
+                      293,
+                      294,
+                      295,
+                      296,
+                      297,
+                      298,
+                      299,
+                      300,
+                      301,
+                      302,
+                      303,
+                      304,
+                      305,
+                      306,
+                      307,
+                      308,
+                      309,
+                      310,
+                      311,
+                      312,
+                      313,
+                      314,
+                      315,
+                      316,
+                      317,
+                      318,
+                      319,
+                      320,
+                      321,
+                      322,
+                      323,
+                      324,
+                      325,
+                      326,
+                      327,
+                      328,
+                      329,
+                      330,
+                      331,
+                      332,
+                      333,
+                      334,
+                      335,
+                      336,
+                      337,
+                      338,
+                      339,
+                      340,
+                      341,
+                      342,
+                      343,
+                      344,
+                      345,
+                      346,
+                      347,
+                      348,
+                      349,
+                      350,
+                      351,
+                      352,
+                      353,
+                      354
+                    ]
+                  }
+                ],
+                [
+                  "fill_value",
+                  0
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "d5fb0622dafa6e2332bb120063a0f20a56a2a4da8e1a6e2c7a4a2cefd496cad6": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "83465fa5ac740b37f107123a447ab9d7e33b5289d6a659a10c7bb59e0d37a42c"
+            },
+            "method_name": "rename",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "columns",
+                  {
+                    "mapping": [
+                      [
+                        0,
+                        "t_0"
+                      ],
+                      [
+                        1,
+                        "t_1"
+                      ],
+                      [
+                        2,
+                        "t_2"
+                      ],
+                      [
+                        3,
+                        "t_3"
+                      ],
+                      [
+                        4,
+                        "t_4"
+                      ],
+                      [
+                        5,
+                        "t_5"
+                      ],
+                      [
+                        6,
+                        "t_6"
+                      ],
+                      [
+                        7,
+                        "t_7"
+                      ],
+                      [
+                        8,
+                        "t_8"
+                      ],
+                      [
+                        9,
+                        "t_9"
+                      ],
+                      [
+                        10,
+                        "t_10"
+                      ],
+                      [
+                        11,
+                        "t_11"
+                      ],
+                      [
+                        12,
+                        "t_12"
+                      ],
+                      [
+                        13,
+                        "t_13"
+                      ],
+                      [
+                        14,
+                        "t_14"
+                      ],
+                      [
+                        15,
+                        "t_15"
+                      ],
+                      [
+                        16,
+                        "t_16"
+                      ],
+                      [
+                        17,
+                        "t_17"
+                      ],
+                      [
+                        18,
+                        "t_18"
+                      ],
+                      [
+                        19,
+                        "t_19"
+                      ],
+                      [
+                        20,
+                        "t_20"
+                      ],
+                      [
+                        21,
+                        "t_21"
+                      ],
+                      [
+                        22,
+                        "t_22"
+                      ],
+                      [
+                        23,
+                        "t_23"
+                      ],
+                      [
+                        24,
+                        "t_24"
+                      ],
+                      [
+                        25,
+                        "t_25"
+                      ],
+                      [
+                        26,
+                        "t_26"
+                      ],
+                      [
+                        27,
+                        "t_27"
+                      ],
+                      [
+                        28,
+                        "t_28"
+                      ],
+                      [
+                        29,
+                        "t_29"
+                      ],
+                      [
+                        30,
+                        "t_30"
+                      ],
+                      [
+                        31,
+                        "t_31"
+                      ],
+                      [
+                        32,
+                        "t_32"
+                      ],
+                      [
+                        33,
+                        "t_33"
+                      ],
+                      [
+                        34,
+                        "t_34"
+                      ],
+                      [
+                        35,
+                        "t_35"
+                      ],
+                      [
+                        36,
+                        "t_36"
+                      ],
+                      [
+                        37,
+                        "t_37"
+                      ],
+                      [
+                        38,
+                        "t_38"
+                      ],
+                      [
+                        39,
+                        "t_39"
+                      ],
+                      [
+                        40,
+                        "t_40"
+                      ],
+                      [
+                        41,
+                        "t_41"
+                      ],
+                      [
+                        42,
+                        "t_42"
+                      ],
+                      [
+                        43,
+                        "t_43"
+                      ],
+                      [
+                        44,
+                        "t_44"
+                      ],
+                      [
+                        45,
+                        "t_45"
+                      ],
+                      [
+                        46,
+                        "t_46"
+                      ],
+                      [
+                        47,
+                        "t_47"
+                      ],
+                      [
+                        48,
+                        "t_48"
+                      ],
+                      [
+                        49,
+                        "t_49"
+                      ],
+                      [
+                        50,
+                        "t_50"
+                      ],
+                      [
+                        51,
+                        "t_51"
+                      ],
+                      [
+                        52,
+                        "t_52"
+                      ],
+                      [
+                        53,
+                        "t_53"
+                      ],
+                      [
+                        54,
+                        "t_54"
+                      ],
+                      [
+                        55,
+                        "t_55"
+                      ],
+                      [
+                        56,
+                        "t_56"
+                      ],
+                      [
+                        57,
+                        "t_57"
+                      ],
+                      [
+                        58,
+                        "t_58"
+                      ],
+                      [
+                        59,
+                        "t_59"
+                      ],
+                      [
+                        60,
+                        "t_60"
+                      ],
+                      [
+                        61,
+                        "t_61"
+                      ],
+                      [
+                        62,
+                        "t_62"
+                      ],
+                      [
+                        63,
+                        "t_63"
+                      ],
+                      [
+                        64,
+                        "t_64"
+                      ],
+                      [
+                        65,
+                        "t_65"
+                      ],
+                      [
+                        66,
+                        "t_66"
+                      ],
+                      [
+                        67,
+                        "t_67"
+                      ],
+                      [
+                        68,
+                        "t_68"
+                      ],
+                      [
+                        69,
+                        "t_69"
+                      ],
+                      [
+                        70,
+                        "t_70"
+                      ],
+                      [
+                        71,
+                        "t_71"
+                      ],
+                      [
+                        72,
+                        "t_72"
+                      ],
+                      [
+                        73,
+                        "t_73"
+                      ],
+                      [
+                        74,
+                        "t_74"
+                      ],
+                      [
+                        75,
+                        "t_75"
+                      ],
+                      [
+                        76,
+                        "t_76"
+                      ],
+                      [
+                        77,
+                        "t_77"
+                      ],
+                      [
+                        78,
+                        "t_78"
+                      ],
+                      [
+                        79,
+                        "t_79"
+                      ],
+                      [
+                        80,
+                        "t_80"
+                      ],
+                      [
+                        81,
+                        "t_81"
+                      ],
+                      [
+                        82,
+                        "t_82"
+                      ],
+                      [
+                        83,
+                        "t_83"
+                      ],
+                      [
+                        84,
+                        "t_84"
+                      ],
+                      [
+                        85,
+                        "t_85"
+                      ],
+                      [
+                        86,
+                        "t_86"
+                      ],
+                      [
+                        87,
+                        "t_87"
+                      ],
+                      [
+                        88,
+                        "t_88"
+                      ],
+                      [
+                        89,
+                        "t_89"
+                      ],
+                      [
+                        90,
+                        "t_90"
+                      ],
+                      [
+                        91,
+                        "t_91"
+                      ],
+                      [
+                        92,
+                        "t_92"
+                      ],
+                      [
+                        93,
+                        "t_93"
+                      ],
+                      [
+                        94,
+                        "t_94"
+                      ],
+                      [
+                        95,
+                        "t_95"
+                      ],
+                      [
+                        96,
+                        "t_96"
+                      ],
+                      [
+                        97,
+                        "t_97"
+                      ],
+                      [
+                        98,
+                        "t_98"
+                      ],
+                      [
+                        99,
+                        "t_99"
+                      ],
+                      [
+                        100,
+                        "t_100"
+                      ],
+                      [
+                        101,
+                        "t_101"
+                      ],
+                      [
+                        102,
+                        "t_102"
+                      ],
+                      [
+                        103,
+                        "t_103"
+                      ],
+                      [
+                        104,
+                        "t_104"
+                      ],
+                      [
+                        105,
+                        "t_105"
+                      ],
+                      [
+                        106,
+                        "t_106"
+                      ],
+                      [
+                        107,
+                        "t_107"
+                      ],
+                      [
+                        108,
+                        "t_108"
+                      ],
+                      [
+                        109,
+                        "t_109"
+                      ],
+                      [
+                        110,
+                        "t_110"
+                      ],
+                      [
+                        111,
+                        "t_111"
+                      ],
+                      [
+                        112,
+                        "t_112"
+                      ],
+                      [
+                        113,
+                        "t_113"
+                      ],
+                      [
+                        114,
+                        "t_114"
+                      ],
+                      [
+                        115,
+                        "t_115"
+                      ],
+                      [
+                        116,
+                        "t_116"
+                      ],
+                      [
+                        117,
+                        "t_117"
+                      ],
+                      [
+                        118,
+                        "t_118"
+                      ],
+                      [
+                        119,
+                        "t_119"
+                      ],
+                      [
+                        120,
+                        "t_120"
+                      ],
+                      [
+                        121,
+                        "t_121"
+                      ],
+                      [
+                        122,
+                        "t_122"
+                      ],
+                      [
+                        123,
+                        "t_123"
+                      ],
+                      [
+                        124,
+                        "t_124"
+                      ],
+                      [
+                        125,
+                        "t_125"
+                      ],
+                      [
+                        126,
+                        "t_126"
+                      ],
+                      [
+                        127,
+                        "t_127"
+                      ],
+                      [
+                        128,
+                        "t_128"
+                      ],
+                      [
+                        129,
+                        "t_129"
+                      ],
+                      [
+                        130,
+                        "t_130"
+                      ],
+                      [
+                        131,
+                        "t_131"
+                      ],
+                      [
+                        132,
+                        "t_132"
+                      ],
+                      [
+                        133,
+                        "t_133"
+                      ],
+                      [
+                        134,
+                        "t_134"
+                      ],
+                      [
+                        135,
+                        "t_135"
+                      ],
+                      [
+                        136,
+                        "t_136"
+                      ],
+                      [
+                        137,
+                        "t_137"
+                      ],
+                      [
+                        138,
+                        "t_138"
+                      ],
+                      [
+                        139,
+                        "t_139"
+                      ],
+                      [
+                        140,
+                        "t_140"
+                      ],
+                      [
+                        141,
+                        "t_141"
+                      ],
+                      [
+                        142,
+                        "t_142"
+                      ],
+                      [
+                        143,
+                        "t_143"
+                      ],
+                      [
+                        144,
+                        "t_144"
+                      ],
+                      [
+                        145,
+                        "t_145"
+                      ],
+                      [
+                        146,
+                        "t_146"
+                      ],
+                      [
+                        147,
+                        "t_147"
+                      ],
+                      [
+                        148,
+                        "t_148"
+                      ],
+                      [
+                        149,
+                        "t_149"
+                      ],
+                      [
+                        150,
+                        "t_150"
+                      ],
+                      [
+                        151,
+                        "t_151"
+                      ],
+                      [
+                        152,
+                        "t_152"
+                      ],
+                      [
+                        153,
+                        "t_153"
+                      ],
+                      [
+                        154,
+                        "t_154"
+                      ],
+                      [
+                        155,
+                        "t_155"
+                      ],
+                      [
+                        156,
+                        "t_156"
+                      ],
+                      [
+                        157,
+                        "t_157"
+                      ],
+                      [
+                        158,
+                        "t_158"
+                      ],
+                      [
+                        159,
+                        "t_159"
+                      ],
+                      [
+                        160,
+                        "t_160"
+                      ],
+                      [
+                        161,
+                        "t_161"
+                      ],
+                      [
+                        162,
+                        "t_162"
+                      ],
+                      [
+                        163,
+                        "t_163"
+                      ],
+                      [
+                        164,
+                        "t_164"
+                      ],
+                      [
+                        165,
+                        "t_165"
+                      ],
+                      [
+                        166,
+                        "t_166"
+                      ],
+                      [
+                        167,
+                        "t_167"
+                      ],
+                      [
+                        168,
+                        "t_168"
+                      ],
+                      [
+                        169,
+                        "t_169"
+                      ],
+                      [
+                        170,
+                        "t_170"
+                      ],
+                      [
+                        171,
+                        "t_171"
+                      ],
+                      [
+                        172,
+                        "t_172"
+                      ],
+                      [
+                        173,
+                        "t_173"
+                      ],
+                      [
+                        174,
+                        "t_174"
+                      ],
+                      [
+                        175,
+                        "t_175"
+                      ],
+                      [
+                        176,
+                        "t_176"
+                      ],
+                      [
+                        177,
+                        "t_177"
+                      ],
+                      [
+                        178,
+                        "t_178"
+                      ],
+                      [
+                        179,
+                        "t_179"
+                      ],
+                      [
+                        180,
+                        "t_180"
+                      ],
+                      [
+                        181,
+                        "t_181"
+                      ],
+                      [
+                        182,
+                        "t_182"
+                      ],
+                      [
+                        183,
+                        "t_183"
+                      ],
+                      [
+                        184,
+                        "t_184"
+                      ],
+                      [
+                        185,
+                        "t_185"
+                      ],
+                      [
+                        186,
+                        "t_186"
+                      ],
+                      [
+                        187,
+                        "t_187"
+                      ],
+                      [
+                        188,
+                        "t_188"
+                      ],
+                      [
+                        189,
+                        "t_189"
+                      ],
+                      [
+                        190,
+                        "t_190"
+                      ],
+                      [
+                        191,
+                        "t_191"
+                      ],
+                      [
+                        192,
+                        "t_192"
+                      ],
+                      [
+                        193,
+                        "t_193"
+                      ],
+                      [
+                        194,
+                        "t_194"
+                      ],
+                      [
+                        195,
+                        "t_195"
+                      ],
+                      [
+                        196,
+                        "t_196"
+                      ],
+                      [
+                        197,
+                        "t_197"
+                      ],
+                      [
+                        198,
+                        "t_198"
+                      ],
+                      [
+                        199,
+                        "t_199"
+                      ],
+                      [
+                        200,
+                        "t_200"
+                      ],
+                      [
+                        201,
+                        "t_201"
+                      ],
+                      [
+                        202,
+                        "t_202"
+                      ],
+                      [
+                        203,
+                        "t_203"
+                      ],
+                      [
+                        204,
+                        "t_204"
+                      ],
+                      [
+                        205,
+                        "t_205"
+                      ],
+                      [
+                        206,
+                        "t_206"
+                      ],
+                      [
+                        207,
+                        "t_207"
+                      ],
+                      [
+                        208,
+                        "t_208"
+                      ],
+                      [
+                        209,
+                        "t_209"
+                      ],
+                      [
+                        210,
+                        "t_210"
+                      ],
+                      [
+                        211,
+                        "t_211"
+                      ],
+                      [
+                        212,
+                        "t_212"
+                      ],
+                      [
+                        213,
+                        "t_213"
+                      ],
+                      [
+                        214,
+                        "t_214"
+                      ],
+                      [
+                        215,
+                        "t_215"
+                      ],
+                      [
+                        216,
+                        "t_216"
+                      ],
+                      [
+                        217,
+                        "t_217"
+                      ],
+                      [
+                        218,
+                        "t_218"
+                      ],
+                      [
+                        219,
+                        "t_219"
+                      ],
+                      [
+                        220,
+                        "t_220"
+                      ],
+                      [
+                        221,
+                        "t_221"
+                      ],
+                      [
+                        222,
+                        "t_222"
+                      ],
+                      [
+                        223,
+                        "t_223"
+                      ],
+                      [
+                        224,
+                        "t_224"
+                      ],
+                      [
+                        225,
+                        "t_225"
+                      ],
+                      [
+                        226,
+                        "t_226"
+                      ],
+                      [
+                        227,
+                        "t_227"
+                      ],
+                      [
+                        228,
+                        "t_228"
+                      ],
+                      [
+                        229,
+                        "t_229"
+                      ],
+                      [
+                        230,
+                        "t_230"
+                      ],
+                      [
+                        231,
+                        "t_231"
+                      ],
+                      [
+                        232,
+                        "t_232"
+                      ],
+                      [
+                        233,
+                        "t_233"
+                      ],
+                      [
+                        234,
+                        "t_234"
+                      ],
+                      [
+                        235,
+                        "t_235"
+                      ],
+                      [
+                        236,
+                        "t_236"
+                      ],
+                      [
+                        237,
+                        "t_237"
+                      ],
+                      [
+                        238,
+                        "t_238"
+                      ],
+                      [
+                        239,
+                        "t_239"
+                      ],
+                      [
+                        240,
+                        "t_240"
+                      ],
+                      [
+                        241,
+                        "t_241"
+                      ],
+                      [
+                        242,
+                        "t_242"
+                      ],
+                      [
+                        243,
+                        "t_243"
+                      ],
+                      [
+                        244,
+                        "t_244"
+                      ],
+                      [
+                        245,
+                        "t_245"
+                      ],
+                      [
+                        246,
+                        "t_246"
+                      ],
+                      [
+                        247,
+                        "t_247"
+                      ],
+                      [
+                        248,
+                        "t_248"
+                      ],
+                      [
+                        249,
+                        "t_249"
+                      ],
+                      [
+                        250,
+                        "t_250"
+                      ],
+                      [
+                        251,
+                        "t_251"
+                      ],
+                      [
+                        252,
+                        "t_252"
+                      ],
+                      [
+                        253,
+                        "t_253"
+                      ],
+                      [
+                        254,
+                        "t_254"
+                      ],
+                      [
+                        255,
+                        "t_255"
+                      ],
+                      [
+                        256,
+                        "t_256"
+                      ],
+                      [
+                        257,
+                        "t_257"
+                      ],
+                      [
+                        258,
+                        "t_258"
+                      ],
+                      [
+                        259,
+                        "t_259"
+                      ],
+                      [
+                        260,
+                        "t_260"
+                      ],
+                      [
+                        261,
+                        "t_261"
+                      ],
+                      [
+                        262,
+                        "t_262"
+                      ],
+                      [
+                        263,
+                        "t_263"
+                      ],
+                      [
+                        264,
+                        "t_264"
+                      ],
+                      [
+                        265,
+                        "t_265"
+                      ],
+                      [
+                        266,
+                        "t_266"
+                      ],
+                      [
+                        267,
+                        "t_267"
+                      ],
+                      [
+                        268,
+                        "t_268"
+                      ],
+                      [
+                        269,
+                        "t_269"
+                      ],
+                      [
+                        270,
+                        "t_270"
+                      ],
+                      [
+                        271,
+                        "t_271"
+                      ],
+                      [
+                        272,
+                        "t_272"
+                      ],
+                      [
+                        273,
+                        "t_273"
+                      ],
+                      [
+                        274,
+                        "t_274"
+                      ],
+                      [
+                        275,
+                        "t_275"
+                      ],
+                      [
+                        276,
+                        "t_276"
+                      ],
+                      [
+                        277,
+                        "t_277"
+                      ],
+                      [
+                        278,
+                        "t_278"
+                      ],
+                      [
+                        279,
+                        "t_279"
+                      ],
+                      [
+                        280,
+                        "t_280"
+                      ],
+                      [
+                        281,
+                        "t_281"
+                      ],
+                      [
+                        282,
+                        "t_282"
+                      ],
+                      [
+                        283,
+                        "t_283"
+                      ],
+                      [
+                        284,
+                        "t_284"
+                      ],
+                      [
+                        285,
+                        "t_285"
+                      ],
+                      [
+                        286,
+                        "t_286"
+                      ],
+                      [
+                        287,
+                        "t_287"
+                      ],
+                      [
+                        288,
+                        "t_288"
+                      ],
+                      [
+                        289,
+                        "t_289"
+                      ],
+                      [
+                        290,
+                        "t_290"
+                      ],
+                      [
+                        291,
+                        "t_291"
+                      ],
+                      [
+                        292,
+                        "t_292"
+                      ],
+                      [
+                        293,
+                        "t_293"
+                      ],
+                      [
+                        294,
+                        "t_294"
+                      ],
+                      [
+                        295,
+                        "t_295"
+                      ],
+                      [
+                        296,
+                        "t_296"
+                      ],
+                      [
+                        297,
+                        "t_297"
+                      ],
+                      [
+                        298,
+                        "t_298"
+                      ],
+                      [
+                        299,
+                        "t_299"
+                      ],
+                      [
+                        300,
+                        "t_300"
+                      ],
+                      [
+                        301,
+                        "t_301"
+                      ],
+                      [
+                        302,
+                        "t_302"
+                      ],
+                      [
+                        303,
+                        "t_303"
+                      ],
+                      [
+                        304,
+                        "t_304"
+                      ],
+                      [
+                        305,
+                        "t_305"
+                      ],
+                      [
+                        306,
+                        "t_306"
+                      ],
+                      [
+                        307,
+                        "t_307"
+                      ],
+                      [
+                        308,
+                        "t_308"
+                      ],
+                      [
+                        309,
+                        "t_309"
+                      ],
+                      [
+                        310,
+                        "t_310"
+                      ],
+                      [
+                        311,
+                        "t_311"
+                      ],
+                      [
+                        312,
+                        "t_312"
+                      ],
+                      [
+                        313,
+                        "t_313"
+                      ],
+                      [
+                        314,
+                        "t_314"
+                      ],
+                      [
+                        315,
+                        "t_315"
+                      ],
+                      [
+                        316,
+                        "t_316"
+                      ],
+                      [
+                        317,
+                        "t_317"
+                      ],
+                      [
+                        318,
+                        "t_318"
+                      ],
+                      [
+                        319,
+                        "t_319"
+                      ],
+                      [
+                        320,
+                        "t_320"
+                      ],
+                      [
+                        321,
+                        "t_321"
+                      ],
+                      [
+                        322,
+                        "t_322"
+                      ],
+                      [
+                        323,
+                        "t_323"
+                      ],
+                      [
+                        324,
+                        "t_324"
+                      ],
+                      [
+                        325,
+                        "t_325"
+                      ],
+                      [
+                        326,
+                        "t_326"
+                      ],
+                      [
+                        327,
+                        "t_327"
+                      ],
+                      [
+                        328,
+                        "t_328"
+                      ],
+                      [
+                        329,
+                        "t_329"
+                      ],
+                      [
+                        330,
+                        "t_330"
+                      ],
+                      [
+                        331,
+                        "t_331"
+                      ],
+                      [
+                        332,
+                        "t_332"
+                      ],
+                      [
+                        333,
+                        "t_333"
+                      ],
+                      [
+                        334,
+                        "t_334"
+                      ],
+                      [
+                        335,
+                        "t_335"
+                      ],
+                      [
+                        336,
+                        "t_336"
+                      ],
+                      [
+                        337,
+                        "t_337"
+                      ],
+                      [
+                        338,
+                        "t_338"
+                      ],
+                      [
+                        339,
+                        "t_339"
+                      ],
+                      [
+                        340,
+                        "t_340"
+                      ],
+                      [
+                        341,
+                        "t_341"
+                      ],
+                      [
+                        342,
+                        "t_342"
+                      ],
+                      [
+                        343,
+                        "t_343"
+                      ],
+                      [
+                        344,
+                        "t_344"
+                      ],
+                      [
+                        345,
+                        "t_345"
+                      ],
+                      [
+                        346,
+                        "t_346"
+                      ],
+                      [
+                        347,
+                        "t_347"
+                      ],
+                      [
+                        348,
+                        "t_348"
+                      ],
+                      [
+                        349,
+                        "t_349"
+                      ],
+                      [
+                        350,
+                        "t_350"
+                      ],
+                      [
+                        351,
+                        "t_351"
+                      ],
+                      [
+                        352,
+                        "t_352"
+                      ],
+                      [
+                        353,
+                        "t_353"
+                      ],
+                      [
+                        354,
+                        "t_354"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "9739ce911030608d866a0dcdf36ec7383b085094bd6db72c596367dda8f110a3": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "d5fb0622dafa6e2332bb120063a0f20a56a2a4da8e1a6e2c7a4a2cefd496cad6"
+            },
+            "method_name": "reset_index",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "drop",
+                  true
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "54340ef57dda474d4093bbca3389d9056e289883db3d4634f7c9bd2c2041f8ee": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "9739ce911030608d866a0dcdf36ec7383b085094bd6db72c596367dda8f110a3"
+            },
+            "method_name": "astype",
+            "args": {
+              "tuple": [
+                "int8"
+              ]
+            },
+            "kwargs": {
+              "mapping": []
+            }
+          },
+          "is_X": false,
+          "is_y": true
+        }
+      }
+    },
+    "scoring": "custom:recall_at_10",
+    "rows": 50000,
+    "fold_fingerprint": "6b633a2984e2b09cbfc82c7b9f5753378b610fd1b5fe665b69fff97846772fa4",
+    "audit": {
+      "rows": 50000,
+      "folds": 5,
+      "labels_missing": 0,
+      "row_keys": "not declared",
+      "fold_sizes": [
+        {
+          "train": 40000,
+          "test": 10000
+        },
+        {
+          "train": 40000,
+          "test": 10000
+        },
+        {
+          "train": 40000,
+          "test": 10000
+        },
+        {
+          "train": 40000,
+          "test": 10000
+        },
+        {
+          "train": 40000,
+          "test": 10000
+        }
+      ]
+    },
+    "version": 3,
+    "spec": {
+      "scoring": "recall@10",
+      "cv": "KFold",
+      "folds": 5,
+      "seed": 42,
+      "group_column": null,
+      "time_column": null,
+      "rationale": "POPULATION COMPARISON (Adversarial ROC AUC against target domains across selection rules):\n- tc_ge_2 (tracker_count >= 2): AUC = 0.4965 +/- 0.0059 (retention 46.2%, 8,635,505 domains)\n- tc_2_to_20 (2 <= tracker_count <= 20): AUC = 0.4994 +/- 0.0030 (retention 46.2%, 8,630,889 domains) [LOCKED: lowest AUC indistinguishable from target, 0.499 ~ 0.50]\n- tc_2_to_15 (2 <= tracker_count <= 15): AUC = 0.5005 +/- 0.0048 (retention 46.2%, 8,623,306 domains)\n- tc_2_to_10 (2 <= tracker_count <= 10): AUC = 0.5057 +/- 0.0050 (retention 45.9%, 8,575,627 domains)\n- link_and_tc_2_to_20 (has link & 2 <= tc <= 20): AUC = 0.5305 +/- 0.0059 (retention 43.0%, 8,030,239 domains)\n- link_and_tc_ge_2 (has link & tc >= 2): AUC = 0.5349 +/- 0.0055 (retention 43.0%, 8,034,846 domains)\n- tc_ge_3 (tracker_count >= 3): AUC = 0.5526 +/- 0.0096 (retention 23.1%, 4,313,286 domains)\n- tc_3_to_20 (3 <= tracker_count <= 20): AUC = 0.5533 +/- 0.0051 (retention 23.1%, 4,308,670 domains)\n- tc_le_15 (tracker_count <= 15): AUC = 0.5720 +/- 0.0031 (retention 99.9%, 18,670,700 domains)\n- all_train (tracker_count >= 1): AUC = 0.5729 +/- 0.0045 (retention 100.0%, 18,682,899 domains)\n- tc_1_to_20 (1 <= tracker_count <= 20): AUC = 0.5740 +/- 0.0014 (retention 100.0%, 18,678,283 domains)\n- tc_le_20 (tracker_count <= 20): AUC = 0.5740 +/- 0.0014 (retention 100.0%, 18,678,283 domains)\n- tc_le_10 (tracker_count <= 10): AUC = 0.5741 +/- 0.0035 (retention 99.7%, 18,623,021 domains)\n- tc_le_5 (tracker_count <= 5): AUC = 0.5870 +/- 0.0051 (retention 96.6%, 18,055,440 domains)\n- has_link (in_degree > 0 or out_degree > 0): AUC = 0.6018 +/- 0.0061 (retention 94.1%, 17,577,712 domains)\n- in_link (in_degree > 0): AUC = 0.6276 +/- 0.0085 (retention 87.5%, 16,347,018 domains)\n- tc_ge_5 (tracker_count >= 5): AUC = 0.6962 +/- 0.0030 (retention 6.2%, 1,158,047 domains)\n- tc_ge_10 (tracker_count >= 10): AUC = 0.8743 +/- 0.0028 (retention 0.5%, 90,936 domains)\n\nLEARNING CURVE STUDY:\n- Model: PyTorch 2-layer MLP (TF-IDF char n-grams + degree -> 128 -> 355 logits, BCEWithLogitsLoss on GPU)\n- Scores and times:\n  * N = 1,000: Recall@10 = 0.7742 +/- 0.0070, time/fold = 1.47s, 5-fold pipeline = ~7.4s\n  * N = 3,000: Recall@10 = 0.7996 +/- 0.0159, time/fold = 0.15s, 5-fold pipeline = ~0.8s\n  * N = 10,000: Recall@10 = 0.8857 +/- 0.0035, time/fold = 0.86s, 5-fold pipeline = ~4.3s\n  * N = 25,000: Recall@10 = 0.9117 +/- 0.0036, time/fold = 1.69s, 5-fold pipeline = ~8.4s\n  * N = 50,000: Recall@10 = 0.8635 +/- 0.0004, time/fold = 2.78s, 5-fold pipeline = ~13.9s\n  * N = 18,682,899 (all train): Recall@10 = 0.8132 +/- 0.0005, time/fold = 899.2s, 5-fold pipeline = ~4496s\n- Choice of pool size: 50,000 domains sampled from the locked 2 <= tracker_count <= 20 population. It matches the prediction target size (50k domains), runs 5-fold cross-validation in under 14 seconds (permitting over 1,500 full model explorations and tuning iterations within the remaining budget), avoids the extreme computational burden of 18.7M domains (~75 min per fold run), and achieves high recall without saturation."
+    },
+    "folds_file": "evaluation/folds.npz",
+    "setup_source": "\"\"\"\nEvaluation Setup for TrackTheTrackers task.\n\nPOPULATION COMPARISON (Adversarial ROC AUC against target domains across selection rules):\n- tc_ge_2 (tracker_count >= 2): AUC = 0.4965 +/- 0.0059 (retention 46.2%, 8,635,505 domains)\n- tc_2_to_20 (2 <= tracker_count <= 20): AUC = 0.4994 +/- 0.0030 (retention 46.2%, 8,630,889 domains) [LOCKED: indistinguishable from target, AUC ~ 0.50]\n- tc_2_to_15 (2 <= tracker_count <= 15): AUC = 0.5005 +/- 0.0048 (retention 46.2%, 8,623,306 domains)\n- tc_2_to_10 (2 <= tracker_count <= 10): AUC = 0.5057 +/- 0.0050 (retention 45.9%, 8,575,627 domains)\n- link_and_tc_2_to_20 (has link & 2 <= tc <= 20): AUC = 0.5305 +/- 0.0059 (retention 43.0%, 8,030,239 domains)\n- link_and_tc_ge_2 (has link & tc >= 2): AUC = 0.5349 +/- 0.0055 (retention 43.0%, 8,034,846 domains)\n- tc_ge_3 (tracker_count >= 3): AUC = 0.5526 +/- 0.0096 (retention 23.1%, 4,313,286 domains)\n- tc_3_to_20 (3 <= tracker_count <= 20): AUC = 0.5533 +/- 0.0051 (retention 23.1%, 4,308,670 domains)\n- tc_le_15 (tracker_count <= 15): AUC = 0.5720 +/- 0.0031 (retention 99.9%, 18,670,700 domains)\n- all_train (tracker_count >= 1): AUC = 0.5729 +/- 0.0045 (retention 100.0%, 18,682,899 domains)\n- tc_1_to_20 (1 <= tracker_count <= 20): AUC = 0.5740 +/- 0.0014 (retention 100.0%, 18,678,283 domains)\n- tc_le_20 (tracker_count <= 20): AUC = 0.5740 +/- 0.0014 (retention 100.0%, 18,678,283 domains)\n- tc_le_10 (tracker_count <= 10): AUC = 0.5741 +/- 0.0035 (retention 99.7%, 18,623,021 domains)\n- tc_le_5 (tracker_count <= 5): AUC = 0.5870 +/- 0.0051 (retention 96.6%, 18,055,440 domains)\n- has_link (in_degree > 0 or out_degree > 0): AUC = 0.6018 +/- 0.0061 (retention 94.1%, 17,577,712 domains)\n- in_link (in_degree > 0): AUC = 0.6276 +/- 0.0085 (retention 87.5%, 16,347,018 domains)\n- tc_ge_5 (tracker_count >= 5): AUC = 0.6962 +/- 0.0030 (retention 6.2%, 1,158,047 domains)\n- tc_ge_10 (tracker_count >= 10): AUC = 0.8743 +/- 0.0028 (retention 0.5%, 90,936 domains)\n\nLEARNING CURVE STUDY:\n- Model: PyTorch 2-layer MLP (TF-IDF char n-grams + degree -> 128 -> 355 logits, BCEWithLogitsLoss on GPU)\n- Scores and times:\n  * N = 1,000: Recall@10 = 0.7742 +/- 0.0070, time/fold = 1.47s, 5-fold pipeline = ~7.4s\n  * N = 3,000: Recall@10 = 0.7996 +/- 0.0159, time/fold = 0.15s, 5-fold pipeline = ~0.8s\n  * N = 10,000: Recall@10 = 0.8857 +/- 0.0035, time/fold = 0.86s, 5-fold pipeline = ~4.3s\n  * N = 25,000: Recall@10 = 0.9117 +/- 0.0036, time/fold = 1.69s, 5-fold pipeline = ~8.4s\n  * N = 50,000: Recall@10 = 0.8635 +/- 0.0004, time/fold = 2.78s, 5-fold pipeline = ~13.9s\n  * N = 18,682,899 (all train): Recall@10 = 0.8132 +/- 0.0005, time/fold = 899.2s, 5-fold pipeline = ~4496s\n- Choice of pool size: 50,000 domains sampled from the locked 2 <= tracker_count <= 20 population.\n  It matches the prediction target size (50,000 domains), runs 5-fold cross-validation in under 14 seconds\n  (allowing over 1,500 full model explorations and tuning iterations within the remaining budget), avoids\n  the extreme computational burden of 18.7M domains (~75 min per fold run), and achieves strong recall.\n\"\"\"\nimport numpy as np\nimport pandas as pd\nimport skrub\nfrom sklearn.model_selection import KFold\nTRACKING_GRAPH_PATH = '/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/tracking_graph_train.parquet'\nDOMAINS_PATH = '/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task/domains.parquet'\n\ndef recall_at_10(estimator, X, y):\n    \"\"\"\n    Competition metric: Recall@10.\n    For each domain, the fraction of its true trackers that appear anywhere in the\n    top 10 predicted trackers for that domain, averaged across all domains.\n    \"\"\"\n    y_arr = np.asarray(y)\n    n_samples = len(y_arr)\n    n_classes = y_arr.shape[1] if y_arr.ndim > 1 else 1\n    if hasattr(estimator, 'predict_proba'):\n        preds = estimator.predict_proba(X)\n    elif hasattr(estimator, 'decision_function'):\n        preds = estimator.decision_function(X)\n    else:\n        preds = estimator.predict(X)\n    if isinstance(preds, list):\n        cols = []\n        for p in preds:\n            p_arr = np.asarray(p)\n            if p_arr.ndim == 2 and p_arr.shape[1] >= 2:\n                cols.append(p_arr[:, 1])\n            elif p_arr.ndim == 2 and p_arr.shape[1] == 1:\n                cols.append(p_arr[:, 0])\n            else:\n                cols.append(p_arr.ravel())\n        preds = np.column_stack(cols)\n    else:\n        preds = np.asarray(preds)\n    if preds.ndim == 2 and preds.shape[1] == n_classes:\n        top_k = min(10, n_classes)\n        top10 = np.argpartition(-preds, top_k, axis=1)[:, :top_k]\n        hits = y_arr[np.arange(n_samples)[:, None], top10].sum(axis=1)\n    elif preds.ndim == 2 and preds.shape[1] <= 10:\n        hits = np.zeros(n_samples, dtype=float)\n        for i in range(n_samples):\n            pred_set = set(preds[i])\n            true_indices = np.flatnonzero(y_arr[i])\n            hits[i] = len(pred_set.intersection(true_indices))\n    else:\n        top_k = min(10, preds.shape[1])\n        top10 = np.argpartition(-preds, top_k, axis=1)[:, :top_k]\n        hits = y_arr[np.arange(n_samples)[:, None], top10].sum(axis=1)\n    true_counts = y_arr.sum(axis=1)\n    recalls = hits / np.maximum(true_counts, 1)\n    return float(np.mean(recalls))\n\ndef locked_setup_helper():\n    tracking_graph = skrub.as_data_op(TRACKING_GRAPH_PATH).skb.apply_func(pd.read_parquet, columns=['domain_id', 'tracker_id'])\n    tracker_counts = tracking_graph.groupby('domain_id', as_index=False).agg({'tracker_id': 'count'}).rename(columns={'tracker_id': 'tracker_count'})\n    valid_domains = tracker_counts[(tracker_counts['tracker_count'] >= 2) & (tracker_counts['tracker_count'] <= 20)]\n    sampled_domains = valid_domains.sample(n=50000, random_state=42).sort_values('domain_id').reset_index(drop=True)\n    domains = skrub.as_data_op(DOMAINS_PATH).skb.apply_func(pd.read_parquet)\n    X_unmarked = sampled_domains[['domain_id']].merge(domains, on='domain_id', how='left')\n    sampled_tracking = sampled_domains[['domain_id']].merge(tracking_graph, on='domain_id', how='inner')\n    sampled_tracking = sampled_tracking.assign(val=1)\n    pivot = sampled_tracking.pivot_table(index='domain_id', columns='tracker_id', values='val', fill_value=0)\n    all_tracker_ids = list(range(355))\n    pivot = pivot.reindex(columns=all_tracker_ids, fill_value=0)\n    pivot = pivot.rename(columns={i: f't_{i}' for i in range(355)})\n    y_unmarked = pivot.reset_index(drop=True).astype('int8')\n    cv = KFold(n_splits=5, shuffle=True, random_state=42)\n    X = X_unmarked.skb.mark_as_X(cv=cv, split_kwargs={})\n    y = y_unmarked.skb.mark_as_y()\n    return {'X': X, 'y': y, 'scoring': recall_at_10}\n\ndef locked_setup_entry():\n    return locked_setup_helper()\n\ndef build_evaluation():\n    return locked_setup_entry()\n",
+    "input_assumption": "static/frozen; content checks out of scope",
+    "id": "44de4c0d5605df2bba71597621edf7747391dd3911cb3bb4d3cb0cbc1ac0fce6"
+  }
+}

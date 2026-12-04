@@ -1,0 +1,301 @@
+{
+  "task": {
+    "description": "# Task\n\nPredict a class based on tabular data.\n\n# Metric\n\nClassification accuracy.\n\n# Submission Format\n\nThe submission format for the competition is a csv file with the following format:\n\n```\nPassengerId,Transported\n0013_01,False\n0018_01,False\n0019_01,False\n0021_01,False\netc.\n```\n\n# Dataset \n\n- **train.csv**\u00a0- Personal records for about two-thirds (~8700) of the passengers, to be used as training data.\n    - `PassengerId`\u00a0- A unique Id for each passenger. Each Id takes the form\u00a0`gggg_pp`\u00a0where\u00a0`gggg`\u00a0indicates a group the passenger is travelling with and\u00a0`pp`\u00a0is their number within the group. People in a group are often family members, but not always.\n    - `HomePlanet`\u00a0- The planet the passenger departed from, typically their planet of permanent residence.\n    - `CryoSleep`\u00a0- Indicates whether the passenger elected to be put into suspended animation for the duration of the voyage. Passengers in cryosleep are confined to their cabins.\n    - `Cabin`\u00a0- The cabin number where the passenger is staying. Takes the form\u00a0`deck/num/side`, where\u00a0`side`\u00a0can be either\u00a0`P`\u00a0for\u00a0*Port*\u00a0or\u00a0`S`\u00a0for\u00a0*Starboard*.\n    - `Destination`\u00a0- The planet the passenger will be debarking to.\n    - `Age`\u00a0- The age of the passenger.\n    - `VIP`\u00a0- Whether the passenger has paid for special VIP service during the voyage.\n    - `RoomService`,\u00a0`FoodCourt`,\u00a0`ShoppingMall`,\u00a0`Spa`,\u00a0`VRDeck`\u00a0- Amount the passenger has billed at each of the\u00a0*Spaceship Titanic*'s many luxury amenities.\n    - `Name`\u00a0- The first and last names of the passenger.\n    - `Transported`\u00a0- Whether the passenger was transported to another dimension. This is the target, the column you are trying to predict.\n- **test.csv**\u00a0- Personal records for the remaining one-third (~4300) of the passengers, to be used as test data. Your task is to predict the value of\u00a0`Transported`\u00a0for the passengers in this set.\n- **sample_submission.csv**\u00a0- A submission file in the correct format.\n    - `PassengerId`\u00a0- Id for each passenger in the test set.\n    - `Transported`\u00a0- The target. For each passenger, predict either\u00a0`True`\u00a0or\u00a0`False`.\n",
+    "sources": {
+      "train": "/home/estrauss-ldap/datasets/space-ship-titanic/input/train.csv",
+      "test": "/home/estrauss-ldap/datasets/space-ship-titanic/input/test.csv",
+      "sample_submission": "/home/estrauss-ldap/datasets/space-ship-titanic/input/sample_submission.csv"
+    },
+    "train_source": "train",
+    "target": "Transported",
+    "drop_columns": []
+  },
+  "sources": {
+    "train": {
+      "path": "/home/estrauss-ldap/datasets/space-ship-titanic/input/train.csv"
+    },
+    "test": {
+      "path": "/home/estrauss-ldap/datasets/space-ship-titanic/input/test.csv"
+    },
+    "sample_submission": {
+      "path": "/home/estrauss-ldap/datasets/space-ship-titanic/input/sample_submission.csv"
+    }
+  },
+  "budget": {
+    "max_actions": 1000,
+    "max_expansions": 80,
+    "max_explorations": 0,
+    "max_evaluation_setups": 3,
+    "max_requested_explorations": 0,
+    "max_evaluations": 400,
+    "max_probes": 4,
+    "max_repairs": 2,
+    "execution_timeout": 900,
+    "max_model_calls": 1000,
+    "max_wall_seconds": 7200
+  },
+  "policy": "islands",
+  "memory": {
+    "name": "window",
+    "params": {}
+  },
+  "model": "gemini/gemini-3.8-flash",
+  "config": {
+    "execution": {
+      "cpu_threads": 8,
+      "grid_n_jobs": 1
+    },
+    "hardware": {
+      "memory_gb": 120,
+      "gpus": [
+        "NVIDIA A100-SXM4-80GB"
+      ]
+    },
+    "plans": {
+      "restrict_primitives": false
+    },
+    "prompts": {
+      "default": {
+        "data_volume_study": true
+      }
+    },
+    "memory": {
+      "window": {},
+      "full": {},
+      "aide": {
+        "explorations": 4
+      }
+    },
+    "policy": {
+      "greedy": {},
+      "draft-greedy": {
+        "num_drafts": 5
+      },
+      "mcts": {
+        "exploration": 1.414
+      },
+      "mcgs": {
+        "seed": 42,
+        "exploration": 1.414
+      }
+    },
+    "controller": {
+      "llm": {},
+      "auto": {
+        "time_margin": 1.0
+      }
+    },
+    "models": {}
+  },
+  "policy_params": {},
+  "controller": "auto",
+  "controller_params": {
+    "time_margin": 1.0
+  },
+  "prompts": {
+    "name": "lean",
+    "params": {}
+  },
+  "elapsed_s": 7200.790156838484,
+  "state": "complete",
+  "evaluation": {
+    "components": {
+      "X": "f49debab2f5993c34e5c2bbe17f8513b398111b30b3318e446d5149cdeced829",
+      "y": "6acb4c80e53abc8f938002c760d6729ca81a6c88fe96846dab7be42b4f58337e",
+      "cv": "ed6900b70fb3682ad0a18efc194c17d191ccdb36b5f2f1a81e747ea450c2e04d",
+      "scoring": "24a1e0563e1e94e35ffff848d16e43ecb9e463f468252bdd65c06e7cf18eec29",
+      "row_keys": "ca485433c930abb7bff0ee5f1201755007f64bdd1e8d7587482c881a2e939e38"
+    },
+    "boundary_graph": {
+      "roots": {
+        "X": {
+          "node": "e04a681354b071d574d7b3762ae4a7cf745e46ea371f75114645b573a14a1fda"
+        },
+        "y": {
+          "node": "8f087fd5e54c3953e643a43987a8ce7e6697a48f40217a758ad082d8f3960e50"
+        },
+        "cv": {
+          "splitter": "sklearn.model_selection._split.StratifiedKFold",
+          "state": {
+            "mapping": [
+              [
+                "n_splits",
+                5
+              ],
+              [
+                "shuffle",
+                true
+              ],
+              [
+                "random_state",
+                42
+              ]
+            ]
+          }
+        },
+        "split_kwargs": {
+          "mapping": []
+        },
+        "scoring": "accuracy",
+        "row_keys": null
+      },
+      "nodes": {
+        "6820a3a2342011b3581f0dfc24e2bb984e1cd8a9a46a3fde63ebc6dd2e4a0cd8": {
+          "op": "Value",
+          "fields": {
+            "value": "/home/estrauss-ldap/datasets/space-ship-titanic/input/train.csv"
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "1b530e09590bed0f19a8e0be4e8779c96d6ac036782d8afe91d0cbcde83bc38f": {
+          "op": "Call",
+          "fields": {
+            "func": {
+              "callable": "pandas.read_csv"
+            },
+            "args": {
+              "tuple": [
+                {
+                  "node": "6820a3a2342011b3581f0dfc24e2bb984e1cd8a9a46a3fde63ebc6dd2e4a0cd8"
+                }
+              ]
+            },
+            "kwargs": {
+              "mapping": []
+            },
+            "globals": {
+              "mapping": []
+            },
+            "closure": {
+              "tuple": []
+            },
+            "defaults": {
+              "tuple": []
+            },
+            "kwdefaults": {
+              "mapping": []
+            },
+            "no_cache": false
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "2c76808a6e7d284e457ac876b453d672f1d7029d794c6231107c5728d1821bb4": {
+          "op": "CallMethod",
+          "fields": {
+            "obj": {
+              "node": "1b530e09590bed0f19a8e0be4e8779c96d6ac036782d8afe91d0cbcde83bc38f"
+            },
+            "method_name": "drop",
+            "args": {
+              "tuple": []
+            },
+            "kwargs": {
+              "mapping": [
+                [
+                  "columns",
+                  {
+                    "list": [
+                      "Transported"
+                    ]
+                  }
+                ]
+              ]
+            }
+          },
+          "is_X": false,
+          "is_y": false
+        },
+        "e04a681354b071d574d7b3762ae4a7cf745e46ea371f75114645b573a14a1fda": {
+          "op": "SplitX",
+          "fields": {
+            "X": {
+              "node": "2c76808a6e7d284e457ac876b453d672f1d7029d794c6231107c5728d1821bb4"
+            },
+            "cv": {
+              "splitter": "sklearn.model_selection._split.StratifiedKFold",
+              "state": {
+                "mapping": [
+                  [
+                    "n_splits",
+                    5
+                  ],
+                  [
+                    "shuffle",
+                    true
+                  ],
+                  [
+                    "random_state",
+                    42
+                  ]
+                ]
+              }
+            },
+            "split_kwargs": {
+              "mapping": []
+            }
+          },
+          "is_X": true,
+          "is_y": false
+        },
+        "8f087fd5e54c3953e643a43987a8ce7e6697a48f40217a758ad082d8f3960e50": {
+          "op": "GetItem",
+          "fields": {
+            "container": {
+              "node": "1b530e09590bed0f19a8e0be4e8779c96d6ac036782d8afe91d0cbcde83bc38f"
+            },
+            "key": "Transported"
+          },
+          "is_X": false,
+          "is_y": true
+        }
+      }
+    },
+    "scoring": "accuracy",
+    "rows": 8693,
+    "fold_fingerprint": "277381b35b522b2fe14bf89d04125ad9142814d3419cfd187e80b56811658892",
+    "audit": {
+      "rows": 8693,
+      "folds": 5,
+      "labels_missing": 0,
+      "row_keys": "not declared",
+      "fold_sizes": [
+        {
+          "train": 6954,
+          "test": 1739
+        },
+        {
+          "train": 6954,
+          "test": 1739
+        },
+        {
+          "train": 6954,
+          "test": 1739
+        },
+        {
+          "train": 6955,
+          "test": 1738
+        },
+        {
+          "train": 6955,
+          "test": 1738
+        }
+      ]
+    },
+    "version": 3,
+    "spec": {
+      "scoring": "accuracy",
+      "cv": "StratifiedKFold",
+      "folds": 5,
+      "seed": 42,
+      "group_column": null,
+      "time_column": null,
+      "rationale": "The task specifies classification accuracy as the evaluation metric on a binary target (Transported). A 5-fold StratifiedKFold preserves the target class ratio across all splits with sufficient validation samples per fold."
+    },
+    "folds_file": "evaluation/folds.npz",
+    "setup_source": "import pandas as pd\nfrom sklearn.model_selection import StratifiedKFold\nimport skrub\nTRAIN_PATH = '/home/estrauss-ldap/datasets/space-ship-titanic/input/train.csv'\n\ndef locked_setup_entry():\n    train_df = skrub.as_data_op(TRAIN_PATH).skb.apply_func(pd.read_csv)\n    X = train_df.drop(columns=['Transported'])\n    y = train_df['Transported']\n    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\n    marked_X = X.skb.mark_as_X(cv=cv, split_kwargs={})\n    marked_y = y.skb.mark_as_y()\n    return {'X': marked_X, 'y': marked_y, 'scoring': 'accuracy'}\n\ndef build_evaluation():\n    return locked_setup_entry()\n",
+    "input_assumption": "static/frozen; content checks out of scope",
+    "id": "823c8c1799c30a8450324f8502a7c89a2ba2a0ea991eb7d91899d2dc411121f4"
+  }
+}

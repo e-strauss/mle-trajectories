@@ -1,0 +1,430 @@
+[
+ {
+  "pipeline": "pipeline_09",
+  "parent": "pipeline_07",
+  "description": "Test label-free indicator activation counts on the selected terrain-geometry pipeline. Hypothesis: explicitly distinguishing absent, single-active and multi-active wilderness/soil patterns helps trees model the observed non-one-hot indicators without repeatedly reconstructing counts through many splits. Inspection found 41% of rows have no active soil indicator and substantial multi-activation; preserve every original indicator. The illumination block did not improve accuracy, and previous small hyperparameter gains remain within fold variability, so test this distinct feature representation rather than extend those searches. Keep the locked evaluation unchanged; score comparisons remain conditional on identical harness rows and folds because provenance is unresolved.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9606276968615157,
+  "duration_s": 194.38973314967006,
+  "extra": {
+   "grid": [
+    {
+     "indicator_counts": "<CallMethod 'assign'>",
+     "mean_test_score": 0.9606276968615157
+    },
+    {
+     "indicator_counts": "<CallMethod 'assign'>",
+     "mean_test_score": 0.9600326998365007
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_efa5f2e97e57",
+   "parent_candidate": "expansion_8e44cbc60c65_variant_2",
+   "direction": null,
+   "fold_scores": [
+    0.9607376963115184,
+    0.9605951970240149,
+    0.9605501972490138
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_10",
+  "parent": "pipeline_09",
+  "description": "Ablate the activation-count block to identify which count drives its apparent gain. Adding both counts increased accuracy from 0.960033 to 0.960628, but paired fold changes were +0.000982, -0.000172 and +0.000975; the unusually small resulting fold standard deviation does not establish a reliable improvement. The indicators are genuinely multi-active, so counts have a plausible label-free interpretation. Hypothesis: Soil_Activation_Count provides most of the benefit by distinguishing the many absent and multi-active soil patterns, while Wilderness_Activation_Count may be redundant. This experiment isolates those contributions without introducing another feature family. Provenance remains unresolved, so comparisons are conditional on identical harness rows and folds.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9606276968615157,
+  "duration_s": 358.7162746237591,
+  "extra": {
+   "grid": [
+    {
+     "activation_count_ablation": "<CallMethod 'assign'>",
+     "mean_test_score": 0.9606276968615157
+    },
+    {
+     "activation_count_ablation": "<CallMethod 'assign'>",
+     "mean_test_score": 0.9605351973240133
+    },
+    {
+     "activation_count_ablation": "<CallMethod 'assign'>",
+     "mean_test_score": 0.9600326998365007
+    },
+    {
+     "activation_count_ablation": "<CallMethod 'assign'>",
+     "mean_test_score": 0.9599977000114999
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_6fd894e1f3c0",
+   "parent_candidate": "expansion_efa5f2e97e57_variant_2",
+   "direction": null,
+   "fold_scores": [
+    0.9607376963115184,
+    0.9605951970240149,
+    0.9605501972490138
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_11",
+  "parent": "pipeline_09",
+  "description": "Test whether the new geometry and activation-count features change the optimal boosting duration. The previous duration search used raw predictors; the selected enriched pipeline now scores 0.960628 at 350 rounds. Ablation suggests soil activation count supplies most of the apparent gain, but the paired fold gains are inconsistent and the unusually small fold standard deviation is not decisive evidence. Hypothesis: explicit interaction features let the model converge sooner, making fewer rounds preferable, or allow additional rounds to resolve residual boundaries. Preserve the locked evaluation exactly; comparisons remain conditional on identical harness rows and folds because provenance is unresolved.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9606276968615157,
+  "duration_s": 807.2602942241356,
+  "extra": {
+   "grid": [
+    {
+     "boosting_duration_enriched": 350,
+     "mean_test_score": 0.9606276968615157
+    },
+    {
+     "boosting_duration_enriched": 175,
+     "mean_test_score": 0.9606101969490153
+    },
+    {
+     "boosting_duration_enriched": 700,
+     "mean_test_score": 0.9603901980490098
+    },
+    {
+     "boosting_duration_enriched": 1400,
+     "mean_test_score": 0.9600251998740007
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_c984601bcc87",
+   "parent_candidate": "expansion_efa5f2e97e57_variant_2",
+   "direction": null,
+   "fold_scores": [
+    0.9607376963115184,
+    0.9605951970240149,
+    0.9605501972490138
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_12",
+  "parent": "pipeline_09",
+  "description": "Measure the training-volume learning curve for the selected geometry-plus-activation-count pipeline. Hypothesis: its explicit interactions improve sample efficiency, but accuracy may still increase with training volume. The earlier raw-feature learning curve was rising at the locked population limit; meanwhile, 175 versus 350 boosting rounds is effectively tied and 700 rounds is worse, so further duration tuning has little evidential support. This experiment changes only training fraction, not the modeled population. Comparisons remain conditional on identical harness rows and folds because the provenance audit could not verify the locked fingerprint.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9606276968615157,
+  "duration_s": 260.38414095994085,
+  "extra": {
+   "grid": [
+    {
+     "enriched_training_fraction": 1.0,
+     "mean_test_score": 0.9606276968615157
+    },
+    {
+     "enriched_training_fraction": 0.5,
+     "mean_test_score": 0.9590227048864755
+    },
+    {
+     "enriched_training_fraction": 0.25,
+     "mean_test_score": 0.9572727136364318
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_b93224441326",
+   "parent_candidate": "expansion_efa5f2e97e57_variant_2",
+   "direction": null,
+   "fold_scores": [
+    0.9607376963115184,
+    0.9605951970240149,
+    0.9605501972490138
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_07",
+  "parent": "pipeline_06",
+  "description": "Test a label-free terrain feature block rather than another small hyperparameter adjustment. Hypothesis: explicit hydrology geometry and relative-distance features expose useful oblique boundaries that axis-aligned LightGBM trees approximate inefficiently. The histogram-bin improvement (0.00013 accuracy) is within fold variability, and prior capacity, duration and regularization changes have likewise not established meaningful gains. Preserve the selected model and locked evaluation; comparisons remain conditional on unchanged harness rows and folds because provenance is unresolved.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9600326998365007,
+  "duration_s": 180.6104378066957,
+  "extra": {
+   "grid": [
+    {
+     "terrain_geometry": "<CallMethod 'assign'>",
+     "mean_test_score": 0.9600326998365007
+    },
+    {
+     "terrain_geometry": "<X>",
+     "mean_test_score": 0.9596702016489917
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_8e44cbc60c65",
+   "parent_candidate": "expansion_03fc1f26c293_variant_2",
+   "direction": null,
+   "fold_scores": [
+    0.9597552012239938,
+    0.9607676961615192,
+    0.9595752021239894
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_08",
+  "parent": "pipeline_07",
+  "description": "Test a label-free illumination feature block on the selected terrain-geometry pipeline. Hypothesis: circular aspect and slope-oriented exposure features make useful oblique terrain boundaries easier for axis-aligned trees to learn. The geometry block improved accuracy from 0.959670 to 0.960033, with positive paired changes in all three folds, although the mean gain remains smaller than the fold standard deviation and is not decisive evidence. This motivates another physically interpretable feature test rather than more small hyperparameter adjustments. Preserve the locked evaluation unchanged; comparisons remain conditional on identical harness rows and folds because provenance is unresolved.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9600326998365007,
+  "duration_s": 204.2055254187435,
+  "extra": {
+   "grid": [
+    {
+     "illumination_features": "<CallMethod 'assign'>",
+     "mean_test_score": 0.9600326998365007
+    },
+    {
+     "illumination_features": "<CallMethod 'assign'>",
+     "mean_test_score": 0.9599302003489982
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_8a75bf20ef67",
+   "parent_candidate": "expansion_8e44cbc60c65_variant_2",
+   "direction": null,
+   "fold_scores": [
+    0.9597552012239938,
+    0.9607676961615192,
+    0.9595752021239894
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_06",
+  "parent": "pipeline_04",
+  "description": "Test numeric histogram resolution on the selected LightGBM pipeline. Hypothesis: finer bins preserve useful thresholds in elevation and distance features that the default histogram discretization loses. Leaf capacity, duration, leaf-size regularization and feature subsampling have yielded differences within fold variability; feature subsampling did not improve the 0.95954 incumbent. Changing histogram resolution tests a distinct source of approximation error without adding label-dependent features. Preserve the locked evaluation exactly and treat comparisons as conditional on unchanged harness rows and folds, since provenance remains unverifiable.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9596702016489917,
+  "duration_s": 243.57894903980196,
+  "extra": {
+   "grid": [
+    {
+     "histogram_bins": 511,
+     "mean_test_score": 0.9596702016489917
+    },
+    {
+     "histogram_bins": 1023,
+     "mean_test_score": 0.9595427022864885
+    },
+    {
+     "histogram_bins": 255,
+     "mean_test_score": 0.9595402022989884
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_03fc1f26c293",
+   "parent_candidate": "expansion_65f5b0124fd9_variant_3",
+   "direction": null,
+   "fold_scores": [
+    0.9593502032489838,
+    0.96040019799901,
+    0.9592602036989815
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_04",
+  "parent": "pipeline_03",
+  "description": "Test stronger leaf-size regularization on the selected 350-round, 63-leaf LightGBM pipeline. Hypothesis: requiring more observations per leaf improves generalization on the noisy, multi-active terrain indicators. Larger trees and longer boosting runs have not improved accuracy; the incumbent's advantage over 700 rounds is within fold variability, so it is not evidence of a meaningful gain. Existing provenance audits cannot verify the harness fingerprint or independent-execution reproducibility; preserve the locked setup exactly and treat comparisons as conditional on unchanged harness rows and folds, rather than repeating explorations that cannot access the required artifacts.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9595402022989884,
+  "duration_s": 286.7065084790811,
+  "extra": {
+   "grid": [
+    {
+     "leaf_minimum": 300,
+     "mean_test_score": 0.9595402022989884
+    },
+    {
+     "leaf_minimum": 30,
+     "mean_test_score": 0.9595227023864882
+    },
+    {
+     "leaf_minimum": 100,
+     "mean_test_score": 0.9593627031864841
+    },
+    {
+     "leaf_minimum": 1000,
+     "mean_test_score": 0.9589877050614746
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_65f5b0124fd9",
+   "parent_candidate": "expansion_4954182e3981_variant_1",
+   "direction": null,
+   "fold_scores": [
+    0.9592302038489807,
+    0.9599202003989981,
+    0.9594702026489867
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_05",
+  "parent": "pipeline_04",
+  "description": "Test feature subsampling on the selected LightGBM pipeline. Hypothesis: sampling predictors per tree reduces reliance on noisy or redundant terrain and multi-active indicator features, improving generalization. Leaf-count, boosting-duration and minimum-leaf-size changes have produced only small differences; the incumbent's 0.0000175 advantage over the 30-row leaf minimum is well within fold variability and is not convincing evidence of improvement. Preserve the locked evaluation exactly; provenance remains unresolved, so comparisons are conditional on unchanged harness rows and folds.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9595402022989884,
+  "duration_s": 246.70187133084983,
+  "extra": {
+   "grid": [
+    {
+     "feature_fraction": 1.0,
+     "mean_test_score": 0.9595402022989884
+    },
+    {
+     "feature_fraction": 0.8,
+     "mean_test_score": 0.959435202823986
+    },
+    {
+     "feature_fraction": 0.6,
+     "mean_test_score": 0.9593402032989835
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_08200aee9c74",
+   "parent_candidate": "expansion_65f5b0124fd9_variant_3",
+   "direction": null,
+   "fold_scores": [
+    0.9592302038489807,
+    0.9599202003989981,
+    0.9594702026489867
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_03",
+  "parent": "pipeline_01",
+  "description": "Test boosting duration on the selected 63-leaf LightGBM pipeline. Hypothesis: 700 boosting rounds may not be the best bias\u2013variance tradeoff; fewer rounds could reduce overfitting, while additional rounds could resolve remaining terrain interactions. Increasing leaf count did not improve the incumbent's 0.95943 accuracy, and the 31-versus-63-leaf difference is within fold noise, so retain 63 leaves and vary only the number of rounds. The rising training-volume curve suggests a larger population could help, but this experiment preserves the locked population.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9595227023864882,
+  "duration_s": 741.096257626079,
+  "extra": {
+   "grid": [
+    {
+     "boosting_rounds": 350,
+     "mean_test_score": 0.9595227023864882
+    },
+    {
+     "boosting_rounds": 700,
+     "mean_test_score": 0.9594252028739856
+    },
+    {
+     "boosting_rounds": 1100,
+     "mean_test_score": 0.95920020399898
+    },
+    {
+     "boosting_rounds": 1600,
+     "mean_test_score": 0.959120204398978
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_4954182e3981",
+   "parent_candidate": "expansion_f5cb225347b2_variant_3",
+   "direction": null,
+   "fold_scores": [
+    0.9592152039239804,
+    0.9601151994240029,
+    0.959237703811481
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_01",
+  "parent": null,
+  "description": "Establish a histogram gradient-boosting baseline and measure the required training-volume learning curve. Hypothesis: nonlinear interactions among elevation, distances and the preserved multi-active indicators provide strong accuracy, and increasing training volume improves generalization. Distribution audits support the locked 400,002-row population, but no modeling scores yet exist. Change only training fraction across variants; keep model settings, features and validation folds fixed.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9594252028739856,
+  "duration_s": 322.84455271810293,
+  "extra": {
+   "grid": [
+    {
+     "training_fraction": 1.0,
+     "mean_test_score": 0.9594252028739856
+    },
+    {
+     "training_fraction": 0.5,
+     "mean_test_score": 0.9573152134239328
+    },
+    {
+     "training_fraction": 0.25,
+     "mean_test_score": 0.9551727241363793
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_f5cb225347b2",
+   "parent_candidate": "root",
+   "direction": null,
+   "fold_scores": [
+    0.9590127049364753,
+    0.9597777011114944,
+    0.9594852025739872
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_02",
+  "parent": "pipeline_01",
+  "description": "Test whether greater tree capacity improves the full-fraction LightGBM baseline. The learning curve rises from 0.95517 to 0.95732 to 0.95943, with the latest gain exceeding fold variability; a larger modeled population is therefore likely to help, but the locked population must remain unchanged. Hypothesis: increasing leaf count captures finer terrain\u2013soil interactions and improves accuracy beyond the current 63-leaf model.",
+  "metric": "accuracy",
+  "cv": "StratifiedKFold",
+  "score": 0.9594252028739856,
+  "duration_s": 641.551270426251,
+  "extra": {
+   "grid": [
+    {
+     "num_leaves": 63,
+     "mean_test_score": 0.9594252028739856
+    },
+    {
+     "num_leaves": 31,
+     "mean_test_score": 0.9592702036489817
+    },
+    {
+     "num_leaves": 127,
+     "mean_test_score": 0.9591127044364778
+    },
+    {
+     "num_leaves": 255,
+     "mean_test_score": 0.9589152054239728
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_658dbc3f4daa",
+   "parent_candidate": "expansion_f5cb225347b2_variant_3",
+   "direction": null,
+   "fold_scores": [
+    0.9590127049364753,
+    0.9597777011114944,
+    0.9594852025739872
+   ]
+  }
+ }
+]

@@ -1,0 +1,9 @@
+{
+  "id": "trackthetrackers-task_20260927_144724_47a9",
+  "created_at": "2026-09-27T12:47:24.122896+00:00",
+  "input_source": "/home/estrauss-ldap/repos/mle-claude/tasks/trackthetrackers-task",
+  "venv": "/home/estrauss-ldap/repos/mle-claude/.venv",
+  "cwd_at_creation": "/home/estrauss-ldap/repos/mle-claude",
+  "scoring": "plan:recall_at_10",
+  "cv": "KFold(n_splits=3, random_state=42, shuffle=True)"
+}

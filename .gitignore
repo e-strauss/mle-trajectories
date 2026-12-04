@@ -4,7 +4,7 @@
 .env.local
 .skrubify.env
 
-**/input/**
+**/input/
 *.png
 __pycache__/
 
@@ -24,6 +24,10 @@ __pycache__/
 # like the pipelines beside it, not ignored as raw data
 !**/journal_slim.json
 !**/final_state.json
+# Small study records consumed by the registry (dataset/run depth only).
+!/*/*/workspace.json
+!/*/*/graph.json
+!/*/*/pipelines/results.json
 # how a sample was built IS the record of that sample: the data under
 # sample/input/ is ignored by the input/ rule above, but the recipe's own output
 # - sizes, knobs, seed, row counts before and after - is the only thing left
@@ -38,3 +42,6 @@ __pycache__/
 # download caches next to a dataset: the BEAVER dump, and Kaggle competition
 # files that get_data.sh splits into input/
 */raw/
+
+# Local recovery copies retained during corpus migrations.
+/.local-archives/

@@ -1,0 +1,266 @@
+[
+ {
+  "pipeline": "pipeline_07",
+  "parent": "pipeline_04",
+  "description": "Add bounded shared-neighbour tracker profiles to the selected CUDA residual MLP. Hypothesis: websites sharing hyperlink destinations or sources supply complementary tracker evidence beyond the parent's one-hop profiles. Exploration_e27a0cf3248d found shared-destination Recall@10 of 0.831\u20130.839 on covered validation domains and shared-source recall of 0.777\u20130.782, with target coverage of 72.4% and 86.1%, respectively. Both recovered substantial true-tracker relevance outside diagnostic one-hop guesses, but that comparator was not the learned parent, so learned-model improvement remains unproven. Compare against the parent's 0.865227 \u00b1 0.002455 on unchanged locked folds.",
+  "metric": "custom:recall_at_10",
+  "cv": "Custom deterministic three-split domain-level evaluation. Uniformly sample and persist 1,206,000 distinct domains with at least two distinct known trackers, using seed 42. Reserve three disjoint validation subsets of 2,000 domains each. Every split trains on the same remaining 1,200,000 domains and scores its designated validation subset; all 6,000 reserved domains are excluded from every training split. Persist domain IDs and splits for all later experiments. Fit learned preprocessing only on training rows. Auxiliary tracker-label sources must exclude every locked-pool domain before any supervised aggregation, join, or graph walk; external labelled domains remain available as auxiliary information, not additional supervised training rows. No validation labels may enter features or fitted transformations.",
+  "score": 0.8838668893499002,
+  "duration_s": 6336.717334260233,
+  "extra": {
+   "grid": [
+    {
+     "two_hop_evidence": "shared_destination_and_source",
+     "mean_test_score": 0.8838668893499002
+    },
+    {
+     "two_hop_evidence": "shared_destination_only",
+     "mean_test_score": 0.8794452363025118
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_00a937188bb8",
+   "parent_candidate": "expansion_728623f58d1d_variant_2",
+   "direction": "Seek complementary relational evidence that improves tracker recovery beyond the parent's current local evidence. Changing the retrieval objective produced 0.864623 versus 0.865227, within fold noise, while the alternative tree family scored substantially lower at 0.832367. These results justify a new signal direction rather than another tuning sweep. The earlier relational improvement over the hostname-only baseline suggests that broader relationships among websites may contain useful information, although their additional value remains an untested hypothesis. Preserve the locked population and exclusion of all locked-pool labels from auxiliary sources; judge improvement against the parent's fold spread of 0.002455.",
+   "fold_scores": [
+    0.8825166244251964,
+    0.8844031836219336,
+    0.8846808600025705
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_10",
+  "parent": "pipeline_07",
+  "description": "Test domain-normalized listwise softmax training on the selected two-hop residual MLP in one configuration. Hypothesis: competition among tracker scores makes better use of the complementary relational evidence for top-ten retrieval than independent BCE optimization. The selected parent scores 0.883867 \u00b1 0.000961; neighbourhood sampling and specificity weighting did not improve it. The earlier softmax experiment scored 0.864623 versus 0.865227 on weaker one-hop evidence, an inconclusive difference that does not establish its effect here. Inverse-cardinality BCE already supports the population-optimal ordering for domain-averaged recall, so this tests optimization and inductive bias, not correction of an inherently misaligned loss. No assumption is made about missed trackers being near rank ten.",
+  "metric": "custom:recall_at_10",
+  "cv": "Custom deterministic three-split domain-level evaluation. Uniformly sample and persist 1,206,000 distinct domains with at least two distinct known trackers, using seed 42. Reserve three disjoint validation subsets of 2,000 domains each. Every split trains on the same remaining 1,200,000 domains and scores its designated validation subset; all 6,000 reserved domains are excluded from every training split. Persist domain IDs and splits for all later experiments. Fit learned preprocessing only on training rows. Auxiliary tracker-label sources must exclude every locked-pool domain before any supervised aggregation, join, or graph walk; external labelled domains remain available as auxiliary information, not additional supervised training rows. No validation labels may enter features or fitted transformations.",
+  "score": 0.8833209513282269,
+  "duration_s": 3314.659034382552,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_de4b02b79e03",
+   "parent_candidate": "expansion_00a937188bb8_variant_2",
+   "direction": "Improve top-ten retrieval through a different learning objective rather than another neighbourhood-construction adjustment. The selected parent scores 0.883867 after a substantial gain from complementary relational evidence; changing neighbour sampling scores 0.883158, a tie within fold spread, while specificity weighting provides no improvement. The earlier objective comparison also tied, but used the weaker parent scoring 0.865227 and therefore does not establish the result with the richer evidence. Test whether a different retrieval-focused learning direction makes better use of that evidence, without assuming the remaining errors lie near the cutoff. Keep the population and folds unchanged and bound this to one configuration whose complete three-fold cost fits the 6,252 seconds remaining.",
+   "fold_scores": [
+    0.8797131503257664,
+    0.885721158008658,
+    0.8845285456502562
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_09",
+  "parent": "pipeline_07",
+  "description": "Test source-order-independent bounded neighbourhood sampling on the selected CUDA residual MLP. Hypothesis: deterministic uniform hash sampling recovers more representative communities than taking the first parquet rows, improving Recall@10 beyond 0.883867 \u00b1 0.000961. Finding_ac1707c23b2f shows truncation affects approximately 21\u201324% of focal domains and 17\u201320% of intermediaries. The previous sampling experiment failed before scoring, so this hypothesis remains untested; specificity weighting scored lower and addresses a different mechanism. Change only neighbour selection, preserving the locked evaluation, model, loss, normalization and neighbourhood caps.",
+  "metric": "custom:recall_at_10",
+  "cv": "Custom deterministic three-split domain-level evaluation. Uniformly sample and persist 1,206,000 distinct domains with at least two distinct known trackers, using seed 42. Reserve three disjoint validation subsets of 2,000 domains each. Every split trains on the same remaining 1,200,000 domains and scores its designated validation subset; all 6,000 reserved domains are excluded from every training split. Persist domain IDs and splits for all later experiments. Fit learned preprocessing only on training rows. Auxiliary tracker-label sources must exclude every locked-pool domain before any supervised aggregation, join, or graph walk; external labelled domains remain available as auxiliary information, not additional supervised training rows. No validation labels may enter features or fitted transformations.",
+  "score": 0.8831580844973453,
+  "duration_s": 7057.993491631933,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_4365594765e3",
+   "parent_candidate": "expansion_00a937188bb8_variant_2",
+   "direction": "Reduce dependence on source-file ordering when selecting bounded neighbourhood evidence. Approximately 21\u201324% of focal domains and 17\u201320% of intermediaries lose neighbours through truncation, so the retained evidence may systematically omit useful communities. The previous experiment addressing this hypothesis failed before scoring and provides no performance evidence; the separate specificity-weighting experiment did not improve the parent. Test whether more representative neighbourhood evidence improves Recall@10 beyond the parent's 0.883867 \u00b1 0.000961 while keeping graph volume and the locked population unchanged. The remaining 13,448 seconds comfortably permit a substantive experiment.",
+   "fold_scores": [
+    0.8799718217498016,
+    0.8857910804473303,
+    0.8837113512949041
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_08",
+  "parent": "pipeline_07",
+  "description": "Replace equal averaging of covered two-hop intermediaries with degree-based information weighting. Hypothesis: widely shared hyperlink hubs dilute tracker evidence, whereas less ubiquitous hubs identify more specific website communities. Both two-hop blocks improved the learned model, but their covered profiles frequently span nearly all 355 trackers; exploration_e27a0cf3248d also found intermediaries with over a million external terminals. Test whether weighting hub specificity improves ordering beyond the selected parent's Recall@10 of 0.883867 \u00b1 0.000961. This isolates evidence weighting; it does not test removal of parquet-order truncation.",
+  "metric": "custom:recall_at_10",
+  "cv": "Custom deterministic three-split domain-level evaluation. Uniformly sample and persist 1,206,000 distinct domains with at least two distinct known trackers, using seed 42. Reserve three disjoint validation subsets of 2,000 domains each. Every split trains on the same remaining 1,200,000 domains and scores its designated validation subset; all 6,000 reserved domains are excluded from every training split. Persist domain IDs and splits for all later experiments. Fit learned preprocessing only on training rows. Auxiliary tracker-label sources must exclude every locked-pool domain before any supervised aggregation, join, or graph walk; external labelled domains remain available as auxiliary information, not additional supervised training rows. No validation labels may enter features or fitted transformations.",
+  "score": 0.8821205770192999,
+  "duration_s": 3298.516919524409,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_0536ffa28893",
+   "parent_candidate": "expansion_00a937188bb8_variant_2",
+   "direction": "Improve the relevance and reliability of relational evidence rather than treating all retained neighbours as equally informative. The parent's Recall@10 of 0.883867 improves substantially over 0.865227, and using both relational directions beats the single-direction result by 0.004422, beyond their fold spreads. However, existing construction truncates approximately 21\u201323% of focal domains and 17\u201320% of intermediaries using parquet row order, while retained evidence often spans nearly all trackers. Test whether reducing arbitrary information loss and dilution yields better tracker ordering on the unchanged locked population, preserving exclusion of every locked-pool domain from auxiliary label sources.",
+   "fold_scores": [
+    0.8815720407409068,
+    0.8837545725108226,
+    0.8810351178061704
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_04",
+  "parent": "pipeline_03",
+  "description": "Add learned hostname character signal to the selected relational residual MLP. Hypothesis: lexical patterns supply complementary tracker evidence beyond neighbour profiles and TLD, improving the parent's Recall@10 of 0.864837 \u00b1 0.004011. The independently learned hostname-based candidate scored 0.797973, supporting this signal source but not proving complementarity. Approximately 7% of validation and target domains have no hyperlinks; test this slice without assuming it has higher error. Change only the hostname feature block, retaining the objective, relational features, training schedule, population, and folds.",
+  "metric": "custom:recall_at_10",
+  "cv": "Custom deterministic three-split domain-level evaluation. Uniformly sample and persist 1,206,000 distinct domains with at least two distinct known trackers, using seed 42. Reserve three disjoint validation subsets of 2,000 domains each. Every split trains on the same remaining 1,200,000 domains and scores its designated validation subset; all 6,000 reserved domains are excluded from every training split. Persist domain IDs and splits for all later experiments. Fit learned preprocessing only on training rows. Auxiliary tracker-label sources must exclude every locked-pool domain before any supervised aggregation, join, or graph walk; external labelled domains remain available as auxiliary information, not additional supervised training rows. No validation labels may enter features or fitted transformations.",
+  "score": 0.8652270902429184,
+  "duration_s": 2751.047209185548,
+  "extra": {
+   "grid": [
+    {
+     "hostname_signal": "relational_plus_character_ngrams",
+     "mean_test_score": 0.8652270902429184
+    },
+    {
+     "hostname_signal": "relational_only",
+     "mean_test_score": 0.8648372862968644
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_728623f58d1d",
+   "parent_candidate": "expansion_03b365ebffa6_variant_1",
+   "direction": "Improve the parent's tracker recovery using complementary non-relational signal, especially where relational evidence is sparse or absent. The relational candidate scores 0.864837 \u00b1 0.004011, while an independently learned non-relational candidate reaches 0.797973, suggesting useful signal outside the parent's current direction. About 7% of validation and prediction domains have no hyperlinks in either direction. Test complementarity on the locked folds without assuming that this coverage group has higher error; retain the locked population and auxiliary-label exclusions.",
+   "fold_scores": [
+    0.8617823156268396,
+    0.8673261814574315,
+    0.8665727736444842
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_05",
+  "parent": "pipeline_04",
+  "description": "Test domain-normalized listwise softmax loss on the selected relational-plus-hostname residual MLP. Hypothesis: allocating learning effort to relative tracker scores improves finite-budget top-ten retrieval compared with independent label-probability fitting. The parent's Recall@10 is 0.865227 \u00b1 0.002455; the hostname gain of 0.000390 is inconclusive. Existing inverse-cardinality-weighted BCE already has a population-optimal ordering consistent with domain-averaged recall, so this experiment tests optimization and inductive bias, not a correction of an inherently misaligned baseline. For normalized positive targets, softmax cross-entropy learns expected domain-normalized tracker relevance directly. The approximately 0.9983 validation cardinality ceiling supports pursuing better retrieval rather than changing the ten-guess limit.",
+  "metric": "custom:recall_at_10",
+  "cv": "Custom deterministic three-split domain-level evaluation. Uniformly sample and persist 1,206,000 distinct domains with at least two distinct known trackers, using seed 42. Reserve three disjoint validation subsets of 2,000 domains each. Every split trains on the same remaining 1,200,000 domains and scores its designated validation subset; all 6,000 reserved domains are excluded from every training split. Persist domain IDs and splits for all later experiments. Fit learned preprocessing only on training rows. Auxiliary tracker-label sources must exclude every locked-pool domain before any supervised aggregation, join, or graph walk; external labelled domains remain available as auxiliary information, not additional supervised training rows. No validation labels may enter features or fitted transformations.",
+  "score": 0.8652270902429184,
+  "duration_s": 2848.6044350285083,
+  "extra": {
+   "grid": [
+    {
+     "retrieval_objective": "inverse_cardinality_bce",
+     "mean_test_score": 0.8652270902429184
+    },
+    {
+     "retrieval_objective": "normalized_positive_softmax",
+     "mean_test_score": 0.8646230863764145
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_77b388a6fe82",
+   "parent_candidate": "expansion_728623f58d1d_variant_2",
+   "direction": "Test a different learning objective on the selected parent, aiming to improve the ordering that determines the ten selected trackers rather than overall label-probability accuracy. The hostname extension's gain of 0.000390 is smaller than fold-score spread and is therefore a tie, not evidence for further tuning in that direction. The validation cardinality ceiling is approximately 0.9983 versus the parent's 0.8652, so the ten-guess limit explains little of the remaining loss. Evaluate whether more directly prioritizing domain-averaged retrieval improves Recall@10, retaining the locked population, splits, leakage restrictions, and available evidence. Substantial runtime remains for this scored change of direction.",
+   "fold_scores": [
+    0.8617823156268396,
+    0.8673261814574315,
+    0.8665727736444842
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_03",
+  "parent": "pipeline_02",
+  "description": "Replace the parent's linear relational learner with a CUDA residual multilabel MLP, keeping its features and locked evaluation unchanged. Hypothesis: nonlinear interactions between incoming and outgoing tracker profiles, neighbourhood coverage, and TLD improve tracker ordering beyond the linear parent's Recall@10 of 0.845267 \u00b1 0.004435. The earlier hostname MLP used different evidence, so its lower score does not test this hypothesis. This is a model-family comparison, not another regularization sweep.",
+  "metric": "custom:recall_at_10",
+  "cv": "Custom deterministic three-split domain-level evaluation. Uniformly sample and persist 1,206,000 distinct domains with at least two distinct known trackers, using seed 42. Reserve three disjoint validation subsets of 2,000 domains each. Every split trains on the same remaining 1,200,000 domains and scores its designated validation subset; all 6,000 reserved domains are excluded from every training split. Persist domain IDs and splits for all later experiments. Fit learned preprocessing only on training rows. Auxiliary tracker-label sources must exclude every locked-pool domain before any supervised aggregation, join, or graph walk; external labelled domains remain available as auxiliary information, not additional supervised training rows. No validation labels may enter features or fitted transformations.",
+  "score": 0.8648372862968644,
+  "duration_s": 1259.812795419246,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_03b365ebffa6",
+   "parent_candidate": "expansion_4eb94a5a4098_variant_1",
+   "direction": "Test a qualitatively different learned family that can capture nonlinear dependencies in the relational evidence, rather than another tuning sweep. The parent achieves Recall@10 0.845267 \u00b1 0.004435 versus 0.797973 \u00b1 0.007836 for the earlier learned baseline, supporting relational signal. Its two configurations differ by only 0.003766 and are tied within fold noise. The failed alternative-family attempt supplies no performance evidence. Seek complementary improvements on the unchanged locked population while preserving all held-out-label exclusions.",
+   "fold_scores": [
+    0.8593648111649272,
+    0.8688644751082251,
+    0.866282572617441
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_02",
+  "parent": null,
+  "description": "Establish a learned linear relational family from root. Hypothesis: domains linked to similar externally labelled domains share tracker usage, providing signal complementary to hostname-based neural predictions. Fit a CUDA multilabel logistic model on one-hop neighbour tracker profiles and label-free domain metadata. The neural baseline is 0.797973 \u00b1 0.007836 Recall@10; compare on the unchanged locked folds and treat differences within fold spread as inconclusive. The failed tree fit supplies no performance evidence.",
+  "metric": "custom:recall_at_10",
+  "cv": "Custom deterministic three-split domain-level evaluation. Uniformly sample and persist 1,206,000 distinct domains with at least two distinct known trackers, using seed 42. Reserve three disjoint validation subsets of 2,000 domains each. Every split trains on the same remaining 1,200,000 domains and scores its designated validation subset; all 6,000 reserved domains are excluded from every training split. Persist domain IDs and splits for all later experiments. Fit learned preprocessing only on training rows. Auxiliary tracker-label sources must exclude every locked-pool domain before any supervised aggregation, join, or graph walk; external labelled domains remain available as auxiliary information, not additional supervised training rows. No validation labels may enter features or fitted transformations.",
+  "score": 0.8452669113430143,
+  "duration_s": 2460.1465227901936,
+  "extra": {
+   "grid": [
+    {
+     "linear_l2": "l2_0_0001",
+     "mean_test_score": 0.8452669113430143
+    },
+    {
+     "linear_l2": "l2_0_001",
+     "mean_test_score": 0.8415005882289938
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_4eb94a5a4098",
+   "parent_candidate": "root",
+   "direction": "From root, establish a different predictive family testing whether relationships between domains provide signal complementary to the existing learned baseline. The baseline achieves Recall@10 0.797973 with fold spread 0.007836, but no successful independent family has yet been scored; the second family's failed fit supplies no performance evidence. The hyperlink source and external labelled domains offer an untested direction. Respect the locked auxiliary-label exclusion policy throughout, and treat score differences within fold spread as ties rather than improvements.",
+   "fold_scores": [
+    0.8390076015036734,
+    0.8487381673881673,
+    0.848054965137202
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_06",
+  "parent": "pipeline_04",
+  "description": "Replace the selected residual MLP with GPU multi-output gradient-boosted trees. Hypothesis: threshold-based interactions between incoming/outgoing tracker profiles, coverage, and geography provide a useful alternative inductive bias. The linear-to-MLP change improved Recall@10 by 0.01957, whereas adding hostname signal and changing to softmax loss produced differences below fold noise; another neural tuning sweep is therefore not justified. The earlier tree attempt failed before scoring and supplies no evidence against this family. Compare against the selected parent's 0.865227 \u00b1 0.002455 and the relational-only MLP's 0.864837 \u00b1 0.004011, acknowledging that trees will not consume the learned hostname embedding.",
+  "metric": "custom:recall_at_10",
+  "cv": "Custom deterministic three-split domain-level evaluation. Uniformly sample and persist 1,206,000 distinct domains with at least two distinct known trackers, using seed 42. Reserve three disjoint validation subsets of 2,000 domains each. Every split trains on the same remaining 1,200,000 domains and scores its designated validation subset; all 6,000 reserved domains are excluded from every training split. Persist domain IDs and splits for all later experiments. Fit learned preprocessing only on training rows. Auxiliary tracker-label sources must exclude every locked-pool domain before any supervised aggregation, join, or graph walk; external labelled domains remain available as auxiliary information, not additional supervised training rows. No validation labels may enter features or fitted transformations.",
+  "score": 0.8323667937755399,
+  "duration_s": 1883.77826059144,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_5ab9f9b22745",
+   "parent_candidate": "expansion_728623f58d1d_variant_2",
+   "direction": "Test a different learned model family on the selected parent to improve tracker retrieval across heterogeneous domain populations. Changing the relational learner previously improved Recall@10 from 0.845267 to 0.864837, exceeding fold noise, whereas the last two expansions produced differences below fold spread and are ties. This supports changing inductive bias rather than continuing the same tuning direction. The current score of 0.865227 remains well below the approximately 0.9983 cardinality ceiling, and 34,131 seconds remain for substantive comparisons. Preserve the locked population, folds, and auxiliary-label exclusions.",
+   "fold_scores": [
+    0.8281032403827683,
+    0.8362873556998557,
+    0.8327097852439959
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_11",
+  "parent": "pipeline_07",
+  "description": "Test one content-centric alternative by replacing the parent's costly relational tracker-profile block with audited content-category features, while retaining its hostname branch and learned residual MLP. Hypothesis: semantic neighbourhood composition provides useful tracker-ranking evidence through a different signal source. This is a feature-representation substitution, not an additive test of complementarity to the full parent. The parent scores 0.883867 \u00b1 0.000961, but its measured three-fold cost is approximately 3,148 seconds, exceeding the actual 2,148 seconds remaining. A full-parent augmentation is therefore not justified. Category audits establish comparable training/target coverage and leakage-safe availability, but the incomplete lightweight comparison establishes no learned semantic improvement.",
+  "metric": "custom:recall_at_10",
+  "cv": "Custom deterministic three-split domain-level evaluation. Uniformly sample and persist 1,206,000 distinct domains with at least two distinct known trackers, using seed 42. Reserve three disjoint validation subsets of 2,000 domains each. Every split trains on the same remaining 1,200,000 domains and scores its designated validation subset; all 6,000 reserved domains are excluded from every training split. Persist domain IDs and splits for all later experiments. Fit learned preprocessing only on training rows. Auxiliary tracker-label sources must exclude every locked-pool domain before any supervised aggregation, join, or graph walk; external labelled domains remain available as auxiliary information, not additional supervised training rows. No validation labels may enter features or fitted transformations.",
+  "score": 0.8047299763045119,
+  "duration_s": 1229.4808383481577,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_452b67ac77ec",
+   "parent_candidate": "expansion_00a937188bb8_variant_2",
+   "direction": "Seek complementary content-semantic evidence beyond the parent's relational evidence. The parent scores 0.883867 \u00b1 0.000961, while the latest neighbourhood-sampling and objective changes differ by less than fold noise; these are ties, not improvement trends, so another sweep is unjustified. Content metadata exists for approximately 1.56 million source rows, but its incremental predictive value remains untested. Pursue this different signal direction without assuming it improves uncovered domains. Keep the experiment bounded to the remaining 2,814 seconds, including construction and scoring on every locked fold.",
+   "fold_scores": [
+    0.7966303972536751,
+    0.8092328914141413,
+    0.8083266402457192
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_01",
+  "parent": null,
+  "description": "Establish a CUDA multilabel neural-network candidate on the locked folds. Hypothesis: hostname character patterns, geography, and label-free graph observables reproduce the useful signal demonstrated by the pre-lock MLP curve (Recall@10 0.791325), while inverse-cardinality-weighted BCE prioritizes domain-averaged recall rather than frequent trackers or high-cardinality domains. This is the first scored family baseline, not a hyperparameter sweep; subsequent root candidates should compare other model families.",
+  "metric": "custom:recall_at_10",
+  "cv": "Custom deterministic three-split domain-level evaluation. Uniformly sample and persist 1,206,000 distinct domains with at least two distinct known trackers, using seed 42. Reserve three disjoint validation subsets of 2,000 domains each. Every split trains on the same remaining 1,200,000 domains and scores its designated validation subset; all 6,000 reserved domains are excluded from every training split. Persist domain IDs and splits for all later experiments. Fit learned preprocessing only on training rows. Auxiliary tracker-label sources must exclude every locked-pool domain before any supervised aggregation, join, or graph walk; external labelled domains remain available as auxiliary information, not additional supervised training rows. No validation labels may enter features or fitted transformations.",
+  "score": 0.7979730002639833,
+  "duration_s": 972.2356061153114,
+  "extra": {},
+  "meta_mle": {
+   "expansion_id": "expansion_9a85b3316807",
+   "parent_candidate": "root",
+   "direction": "Establish an initial learned ranking candidate under the locked evaluation, prioritizing domain-averaged Recall@10 despite strong tracker-frequency imbalance. The pre-lock learned-model curve reached 0.791325 Recall@10 at the chosen training size, demonstrating useful predictive signal, but no candidate has yet been scored on the locked folds. Begin broad model-family comparison rather than tuning a single approach; preserve the locked auxiliary-label exclusions throughout.",
+   "fold_scores": [
+    0.7872749147975349,
+    0.8008171987734488,
+    0.8058268872209662
+   ]
+  }
+ }
+]

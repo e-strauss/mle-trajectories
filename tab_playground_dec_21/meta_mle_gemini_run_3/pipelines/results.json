@@ -1,0 +1,316 @@
+[
+ {
+  "pipeline": "pipeline_08",
+  "parent": "pipeline_05",
+  "description": "Expand on top candidate expansion_01b30a5e21e5_variant_1 (0.962268 accuracy) directly targeting the empirical finding from probe probe_2d2ab749b31f that >94% of errors occur across adjacent ecological elevation boundaries (54.2% mutual confusion between Spruce/Fir and Lodgepole Pine, 24.2% between Lodgepole Pine and Ponderosa Pine, and 15.8% between Spruce/Fir and timberline Krummholz). To give the tree learners cleaner ecological partitioning signals without fitting spurious CTGAN noise, we introduce: 1) ecological soil-climatic zone groupings (lower montane soils 1-6, montane soils 7-13, montane/subalpine soils 14-24, subalpine/alpine soils 25-40, plus rock-outcrop and stony soil composites) that directly bound tree species elevation tolerances; 2) fire-elevation ratio interaction (Elevation / (Horizontal_Distance_To_Fire_Points + 100)) reflecting Lodgepole post-fire seral dominance; and 3) a choose_from capacity grid comparing 1000 trees at num_leaves=31 against 850 trees at num_leaves=45 (max_depth=9) with increased leaf sample and L1/L2 penalties to maintain generalization across folds.",
+  "metric": "accuracy",
+  "cv": "stratified",
+  "score": 0.9625839999176828,
+  "duration_s": 1367.4932887898758,
+  "extra": {
+   "grid": [
+    {
+     "model": "lgbm_1000_leaves31_lr005",
+     "mean_test_score": 0.9625839999176828
+    },
+    {
+     "model": "lgbm_850_leaves45_depth9_lr005",
+     "mean_test_score": 0.9625109999472453
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_0f878ed4778a",
+   "parent_candidate": "expansion_01b30a5e21e5_variant_1",
+   "direction": "Probe probe_2d2ab749b31f revealed that over 94% of all errors in top candidate expansion_01b30a5e21e5_variant_1 stem from confusion between adjacent ecological elevation bands: 54.2% mutual confusion between Spruce/Fir (1) and Lodgepole Pine (2), 24.2% between Lodgepole Pine (2) and Ponderosa Pine (3), and 15.8% between Spruce/Fir (1) and timberline Krummholz (7). To partition these adjacent boundaries without overfitting synthetic CTGAN artifacts, we engineer: 1) ecological soil-climatic zone aggregations (lower montane soils 1-6, montane soils 7-13, montane/subalpine soils 14-24, subalpine/alpine soils 25-40, plus rock-outcrop and stony composites) that directly govern species elevation limits; 2) slope-projected solar incidence (Slope * cos(Aspect_rad)) and absolute water table elevation (Elevation - Vertical_Distance_To_Hydrology); and 3) wildfire-elevation interaction (Elevation / (Horizontal_Distance_To_Fire_Points + 100)) reflecting Lodgepole post-burn dominance. We then test a choose_from capacity grid: Variant 1 scales boosting to 1000 trees at lr=0.05 with num_leaves=31, min_child_samples=100, and feature subsampling (colsample_bytree=0.9, subsample=0.9); Variant 2 tests moderate leaf capacity num_leaves=45 (max_depth=9) at 850 trees with enhanced regularisation (min_child_samples=120, reg_lambda=7.5, reg_alpha=1.0, colsample_bytree=0.85).",
+   "fold_scores": [
+    0.9629132685433657,
+    0.9625142406285602,
+    0.9623244905811227
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_10",
+  "parent": "pipeline_08",
+  "description": "Expand on top candidate expansion_0f878ed4778a_variant_1 (0.962584 accuracy) following the controller's direction to resolve the primary ecological boundary misclassifications identified in probe probe_2d2ab749b31f (>94% of errors between Spruce/Fir, Lodgepole Pine, Ponderosa Pine, and Krummholz). Because species altitudinal limits shift significantly across Roosevelt National Forest's four wilderness areas (ranging from lower-elevation Cache la Poudre canyon to high-elevation Neota), we add explicit wilderness-conditioned elevation interactions (Elevation * Wilderness_Area[1..4]) along with roadway-firepoint distance contrast ratios. We then evaluate a choose_from capacity grid scaling to 1100 trees at lr=0.045 with feature subsampling (colsample_bytree=0.85) to decorrelate tree splits across num_leaves=35 vs num_leaves=45 with regularized min_child_samples and L1/L2 penalties, fitting comfortably within the remaining run time budget.",
+  "metric": "accuracy",
+  "cv": "stratified",
+  "score": 0.9625639999329328,
+  "duration_s": 1677.6488692555577,
+  "extra": {
+   "grid": [
+    {
+     "model": "lgbm_1100_leaves35_lr0045",
+     "mean_test_score": 0.9625639999329328
+    },
+    {
+     "model": "lgbm_1100_leaves45_lr0045",
+     "mean_test_score": 0.9625622499581828
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_d0dcdd20699b",
+   "parent_candidate": "expansion_0f878ed4778a_variant_1",
+   "direction": "Expand on top candidate expansion_0f878ed4778a_variant_1 (0.962584 accuracy) to resolve the major ecological boundary misclassifications documented in probe probe_2d2ab749b31f (Spruce/Fir vs Lodgepole Pine, Lodgepole Pine vs Ponderosa Pine, and Spruce/Fir vs Krummholz). We introduce: 1) wilderness-conditioned elevation interactions (Elevation * Wilderness_Area[1..4]) that permit trees to branch on distinct species altitudinal limits within each wilderness domain; 2) 3D hydrology features (surface water elevation Elevation - Vertical_Distance_To_Hydrology and Euclidean 3D distance sqrt(H_Dist^2 + V_Dist^2)); 3) roadway-fire point distance contrasts; and 4) a choose_from grid evaluating feature fraction subsampling (feature_fraction=0.85) to decorrelate tree splits across num_leaves=35 vs num_leaves=45 at 1100 boosting iterations (learning_rate=0.045) to refine decision boundaries without overfitting.",
+   "fold_scores": [
+    0.9628322685838657,
+    0.9625389906347477,
+    0.9623207405801851
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_09",
+  "parent": "pipeline_08",
+  "description": "Expand on top candidate expansion_0f878ed4778a_variant_1 (0.962584 accuracy) following the controller's guidance to target the primary error clusters revealed by probe probe_2d2ab749b31f: 1) the ~24,000 mutual confusions between Spruce/Fir (1) and Krummholz (7) at the subalpine-alpine timberline, and 2) the ~81,000 mutual confusions between Spruce/Fir (1) and Lodgepole Pine (2) at overlapping elevations. We introduce domain-grounded ecological features: (a) explicit alpine Cryorthents/Cryumbrepts/Cryaquolls soil grouping (soils 34-40) and subalpine Leighcan till soil grouping (soils 21-25, 27-28, 31-33, 38-39); (b) Southwest solar radiation index cos((Aspect - 225) * pi / 180) and its elevation interaction (Elevation * Southwestness), isolating warm, dry SW-facing slopes preferred by Lodgepole Pine from cool, moist slopes preferred by Spruce/Fir. We evaluate a choose_from capacity grid scaling to 1250 boosting iterations at a reduced learning rate of 0.04, comparing num_leaves=35 (min_child_samples=80, reg_lambda=5.0) against num_leaves=42 (min_child_samples=100, reg_lambda=7.0) to capture finer non-linear boundary transitions without overfitting across folds.",
+  "metric": "accuracy",
+  "cv": "stratified",
+  "score": 0.9625549999443704,
+  "duration_s": 1906.390233698301,
+  "extra": {
+   "grid": [
+    {
+     "model": "lgbm_1250_leaves35_lr004",
+     "mean_test_score": 0.9625549999443704
+    },
+    {
+     "model": "lgbm_1250_leaves42_lr004",
+     "mean_test_score": 0.9625519999342455
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_74bfaf9be2f3",
+   "parent_candidate": "expansion_0f878ed4778a_variant_1",
+   "direction": "Expand on top candidate expansion_0f878ed4778a_variant_1 (0.962584 accuracy) to resolve the remaining misclassifications identified in probe probe_2d2ab749b31f: 1) the ~24,000 mutual confusions between Spruce/Fir (1) and Krummholz (7) at timberline, addressed by explicit USFS alpine soil series indicators (Cryorthents/Cryumbrepts soils 34-40) and Leighcan subalpine till series (soils 21-25, 27-28, 31-33, 38-39); 2) the ~81,000 mutual confusions between Spruce/Fir (1) and Lodgepole Pine (2) at identical elevations, addressed by the Southwest solar radiation index (cos((Aspect - 225) * pi / 180)), its elevation interaction (Elevation * cos((Aspect - 225) * pi / 180)), and diurnal drying contrast (Hillshade_3pm - Hillshade_9am); and 3) scaling boosting iterations to 1250 at learning_rate=0.04 with a choose_from grid comparing num_leaves=35 (min_child_samples=80, reg_lambda=5.0) against num_leaves=42 (min_child_samples=100, reg_lambda=7.0) to capture finer non-linear boundary transitions without overfitting across folds.",
+   "fold_scores": [
+    0.9627775186112407,
+    0.9625074906268727,
+    0.9623799905949977
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_05",
+  "parent": "pipeline_04",
+  "description": "Expand on the best candidate expansion_082c745e99b5_variant_2 (0.962218 accuracy, fold std 0.00016) following the controller's guidance. The prior experiment confirmed that domain interactions and synthetic artifact indicator sums drastically improved accuracy from 0.9495 to 0.9622. We now build upon this by: 1) normalizing azimuth with Aspect % 360 to reconcile out-of-range angles; 2) capturing synthetic CTGAN generation signatures via anomaly counts for negative distances and out-of-range hillshades; 3) adding ecological terrain interactions (Elevation * cos(Aspect_rad), Elevation * sin(Aspect_rad), and aggregate horizontal distance); 4) scaling boosting iterations to 750 at learning_rate=0.06 while testing moderate vs heavy leaf regularization (min_child_samples=100 with reg_lambda=5.0 and reg_alpha=0.5 versus min_child_samples=150 with reg_lambda=10.0 and reg_alpha=1.0) to capture finer non-linear boundaries while maintaining cross-fold stability.",
+  "metric": "accuracy",
+  "cv": "stratified",
+  "score": 0.9622684999554328,
+  "duration_s": 1258.6462086187676,
+  "extra": {
+   "grid": [
+    {
+     "model": "lgbm_750_mc100_l2_5_l1_05",
+     "mean_test_score": 0.9622684999554328
+    },
+    {
+     "model": "lgbm_750_mc150_l2_10_l1_1",
+     "mean_test_score": 0.9622309999496202
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_01b30a5e21e5",
+   "parent_candidate": "expansion_082c745e99b5_variant_2",
+   "direction": "Expand on top candidate expansion_082c745e99b5_variant_2 (accuracy 0.962218, fold std 0.00016) by enriching feature engineering with physical and CTGAN artifact interactions, and scaling boosting capacity under matched regularization. Specifically: 1) Add cyclic normalized azimuth (Aspect % 360) to eliminate raw boundary split discontinuities across negative (-33) and overflow (407) generated values; 2) Add CTGAN artifact counts for negative distance anomalies and out-of-range hillshades (<0 or >255); 3) Add ecological solar interaction (Elevation * cos(Aspect_rad)) capturing elevation-dependent solar exposure shifts, morning-vs-evening insolation (Hillshade_9am - Hillshade_3pm), and pairwise distance interactions between roadways, fire points, and hydrology; 4) Evaluate a choose_from capacity grid at 750 trees and learning_rate=0.06 comparing moderate leaf regularization (min_child_samples=100, reg_lambda=5.0, reg_alpha=0.5) versus stronger regularization (min_child_samples=150, reg_lambda=10.0, reg_alpha=1.0) to determine if deeper boosting improves accuracy without overfitting across folds.",
+   "fold_scores": [
+    0.9624467687766156,
+    0.9622854905713727,
+    0.9620732405183101
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_07",
+  "parent": "pipeline_05",
+  "description": "Execute the required post-lock data volume learning curve study on top candidate expansion_01b30a5e21e5_variant_1 (0.962268 accuracy) as directed by the controller. Under the locked 3-fold stratified CV evaluation, all feature transformations and base LightGBM hyperparameters are held strictly constant while evaluating a choose_from grid over deterministic nested training fractions (frac=0.25 vs frac=0.50 vs frac=1.00) in fit. This directly establishes the empirical scaling curve d(Accuracy)/d(log(N)) to determine whether model capacity and performance are saturating or actively climbing toward the locked 4M row population ceiling.",
+  "metric": "accuracy",
+  "cv": "stratified",
+  "score": 0.9622684999554328,
+  "duration_s": 1356.0020172782242,
+  "extra": {
+   "grid": [
+    {
+     "subsample_fraction": "train_frac_1.00",
+     "mean_test_score": 0.9622684999554328
+    },
+    {
+     "subsample_fraction": "train_frac_0.50",
+     "mean_test_score": 0.9619567499091829
+    },
+    {
+     "subsample_fraction": "train_frac_0.25",
+     "mean_test_score": 0.9612467499435576
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_b2f70299a092",
+   "parent_candidate": "expansion_01b30a5e21e5_variant_1",
+   "direction": "Expand on top candidate expansion_01b30a5e21e5_variant_1 (0.962268 accuracy) to conduct the required post-lock data volume learning curve study on this 4-million-row dataset. While keeping the locked validation folds completely fixed and preserving all feature engineering (cyclic aspect solar orientation, synthetic artifact indicator sums and anomaly counts, 3D terrain/hydrology interactions) and base LightGBM hyperparameters (750 trees, lr=0.06, min_child_samples=100, reg_lambda=5.0, reg_alpha=0.5), evaluate a choose_from grid over deterministic training subsample fractions in fit: frac=0.25 vs frac=0.5 vs frac=1.0. This measures the empirical scaling trajectory d(Accuracy)/d(log(N)) on the locked metric to verify whether the model is approaching saturation or still steep at the locked 4M population ceiling.",
+   "fold_scores": [
+    0.9624467687766156,
+    0.9622854905713727,
+    0.9620732405183101
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_06",
+  "parent": "pipeline_05",
+  "description": "Expand on top performer expansion_01b30a5e21e5_variant_1 (0.962268 accuracy) by following the controller's direction to capture higher-order non-linear boundaries between the dominant, overlapping Cover_Type 1 (Spruce/Fir) and 2 (Lodgepole Pine) zones. We introduce targeted physical and ecological terrain interactions: 1) hydrology slope ratio (Vertical_Distance_To_Hydrology / (Horizontal_Distance_To_Hydrology.abs() + 10.0)), 2) moisture-fire contrast (Horizontal_Distance_To_Hydrology / (Horizontal_Distance_To_Fire_Points.clip(lower=0) + 100.0)), and 3) elevation-steepness interaction (Elevation * Slope). We then evaluate a choose_from capacity grid testing num_leaves=63 (750 trees, min_child_samples=100, reg_lambda=5.0, reg_alpha=0.5) against deeper num_leaves=127 (650 trees, min_child_samples=150, reg_lambda=10.0, reg_alpha=1.0) to unlock finer leaf partitioning while constraining cross-fold variance.",
+  "metric": "accuracy",
+  "cv": "stratified",
+  "score": 0.9622504999479329,
+  "duration_s": 1380.5407008538023,
+  "extra": {
+   "grid": [
+    {
+     "model": "lgbm_750_leaves63_mc100",
+     "mean_test_score": 0.9622504999479329
+    },
+    {
+     "model": "lgbm_650_leaves127_mc150",
+     "mean_test_score": 0.9621502499545578
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_217f1b633e8f",
+   "parent_candidate": "expansion_01b30a5e21e5_variant_1",
+   "direction": "The parent expansion_01b30a5e21e5_variant_1 (0.962268 accuracy, fold std 0.00015) reached a statistical tie with its predecessor (0.962218) because default num_leaves=31 caps tree capacity: with 4,000,000 rows, each leaf averages ~130,000 observations, restricting the model from capturing the subtle non-linear interactions necessary to separate the overlapping Cover_Type 1 (Spruce/Fir) and Cover_Type 2 (Lodgepole Pine) elevation zones. We expand on this parent by: 1) enriching the feature space with hydrologic and solar ecological gradients that differentiate spruce/fir from lodgepole pine (hydrology slope ratio Vertical_Dist / (abs(Horizontal_Dist) + 10), moisture-fire contrast Horizontal_Dist_Hydrology / (Horizontal_Dist_Fire + 100), and Elevation * Slope interaction); 2) scaling model tree capacity to test num_leaves=63 (with 750 trees, min_child_samples=100, reg_lambda=5.0, reg_alpha=0.5) versus num_leaves=127 (with 650 trees, min_child_samples=150, reg_lambda=10.0, reg_alpha=1.0) under colsample_bytree=0.8 and subsample=0.8 to unlock higher-order interaction depth while controlling fold variance within the remaining compute budget.",
+   "fold_scores": [
+    0.9624587687706156,
+    0.9623282405820601,
+    0.9619644904911226
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_04",
+  "parent": "pipeline_03",
+  "description": "Expand on top candidate expansion_bc51974c040a_variant_1 (0.94956 accuracy) following the controller's direction. We incorporate synthetic artifact indicator sums (`soil_type_sum` and `wilderness_area_sum`) to capture CTGAN generation distortions where synthetic observations have zero or multiple active binary indicators, along with physical 3D terrain gradients: slope-projected aspect terms (Slope * cos(Aspect), Slope * sin(Aspect)), diurnal solar dynamics (total hillshade and Noon - 9am morning contrast), and absolute vertical distance to hydrology. To control the fold variance and overfitting observed in higher-capacity ensembles, we evaluate a choose_from regularization grid over min_child_samples (50 vs 100) and L2 leaf penalty reg_lambda (1.0 vs 5.0) at 500 trees.",
+  "metric": "accuracy",
+  "cv": "stratified",
+  "score": 0.9622177499509954,
+  "duration_s": 790.0383484698832,
+  "extra": {
+   "grid": [
+    {
+     "model": "lgbm_500_mc100_l2_5",
+     "mean_test_score": 0.9622177499509954
+    },
+    {
+     "model": "lgbm_500_mc50_l2_1",
+     "mean_test_score": 0.9620614999456828
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_082c745e99b5",
+   "parent_candidate": "expansion_bc51974c040a_variant_1",
+   "direction": "Expand on top candidate expansion_bc51974c040a_variant_1 (0.94956 accuracy) by introducing synthetic artifact indicators and physical terrain interaction features, while tuning leaf regularization. Specifically: 1) Add soil_type_sum and wilderness_area_sum to capture synthetic CTGAN generation artifacts (rows with zero or multiple active binary indicators); 2) Add total hillshade (9am + Noon + 3pm) and morning contrast (Noon - 9am), absolute vertical hydrology distance, and slope-projected aspect terms (Slope * cos(Aspect), Slope * sin(Aspect)); 3) Address the overfitting observed at higher tree counts by testing regularization variants (min_child_samples=50 vs 100 and reg_lambda) to reduce fold-score variance.",
+   "fold_scores": [
+    0.9624137687931156,
+    0.9622277405569352,
+    0.9620117405029351
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_03",
+  "parent": "pipeline_01",
+  "description": "Expand on the best baseline expansion_c6c5e8a4847a_variant_2 (0.9465 accuracy) following the controller's direction. We introduce physically grounded continuous terrain features: cyclic aspect solar orientation (Northness = cos(Aspect) and Eastness = sin(Aspect)) and diurnal hillshade contrasts (3pm - 9am and Noon - 3pm), strictly omitting categorical argmax indices that degraded prior runs. To enable deeper learning without overfitting across folds, we apply feature subsampling (colsample_bytree=0.8), row subsampling (subsample=0.8, subsample_freq=1), and a slightly dampened learning rate (0.08) across a capacity grid of 500 vs 700 trees.",
+  "metric": "accuracy",
+  "cv": "stratified",
+  "score": 0.949563998874619,
+  "duration_s": 711.4756534090266,
+  "extra": {
+   "grid": [
+    {
+     "model": "lgbm_500_reg",
+     "mean_test_score": 0.949563998874619
+    },
+    {
+     "model": "lgbm_700_reg",
+     "mean_test_score": 0.9459562476081814
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_bc51974c040a",
+   "parent_candidate": "expansion_c6c5e8a4847a_variant_2",
+   "direction": "Expand on top-performing parent expansion_c6c5e8a4847a_variant_2 (lgbm_300, 0.9465 accuracy) by adding physically grounded continuous terrain features (aspect solar orientation cos/sin Northness and Eastness, plus diurnal hillshade contrasts Hillshade_3pm - Hillshade_9am and Hillshade_Noon - Hillshade_3pm) without categorical argmax indices, and evaluate a capacity and regularization grid (scaling tree depth and estimators to 500-700 with feature and row subsampling colsample_bytree=0.8, subsample=0.8) to extend accuracy gains while reducing cross-fold variance.",
+   "fold_scores": [
+    0.9540655229672386,
+    0.9485934871483718,
+    0.9460329865082466
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_01",
+  "parent": null,
+  "description": "Establish the initial LightGBM multiclass classification baseline on the locked 3-fold CV. The pipeline drops constant columns (Soil_Type7, Soil_Type15), creates domain spatial interaction features (Euclidean distance to hydrology, surface water elevation, and distance sums/differences across hydrology, roadways, and fire points), and evaluates LightGBM across tree capacity variants to measure accuracy and convergence on the 4M-row dataset.",
+  "metric": "accuracy",
+  "cv": "stratified",
+  "score": 0.9465352481384312,
+  "duration_s": 313.48637161869556,
+  "extra": {
+   "grid": [
+    {
+     "model": "lgbm_300",
+     "mean_test_score": 0.9465352481384312
+    },
+    {
+     "model": "lgbm_150",
+     "mean_test_score": 0.9395449991152427
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_c6c5e8a4847a",
+   "parent_candidate": "root",
+   "direction": "Establish an initial baseline pipeline using a LightGBM multiclass classifier on the locked 3-fold CV. The pipeline drops constant columns (Soil_Type7, Soil_Type15), engineers domain spatial interactions (Euclidean distance to hydrology sqrt(HD^2 + VD^2), absolute elevation of surface water Elevation - VD_Hydrology, and distance sums/differences between roadways, fire points, and hydrology), and explores subsampling rates and tree capacities to assess convergence speed and accuracy on the 4M dataset.",
+   "fold_scores": [
+    0.9539815230092384,
+    0.9428612357153089,
+    0.9427629856907465
+   ]
+  }
+ },
+ {
+  "pipeline": "pipeline_02",
+  "parent": "pipeline_01",
+  "description": "Expand on baseline lgbm_300 (0.9465 accuracy) by introducing domain-informed terrain and geospatial feature engineering (cyclic aspect transformations, diurnal hillshade contrasts, Manhattan distance to hydrology, and wilderness/soil type active counts and dominant category indices), combined with a choose_from model capacity grid (500 estimators with num_leaves=63 and num_leaves=127) to capture complex non-linear ecological boundaries within the compute budget.",
+  "metric": "accuracy",
+  "cv": "stratified",
+  "score": 0.9434682465588687,
+  "duration_s": 783.015879612416,
+  "extra": {
+   "grid": [
+    {
+     "model": "lgbm_500_leaves63",
+     "mean_test_score": 0.9434682465588687
+    },
+    {
+     "model": "lgbm_500_leaves127",
+     "mean_test_score": 0.9431554967923063
+    }
+   ]
+  },
+  "meta_mle": {
+   "expansion_id": "expansion_5d0a96ad9d22",
+   "parent_candidate": "expansion_c6c5e8a4847a_variant_2",
+   "direction": "Expand on the best baseline candidate (lgbm_300, accuracy 0.9465) by engineering key domain features and scaling model interaction capacity. Domain features include: (1) Aspect cyclic transformation (modulo 360 periodic correction, radians sine and cosine encodings to remove boundary discontinuities from synthetic aspect values ranging -33 to 407); (2) Hillshade diurnal dynamics (morning-to-evening and noon differences: Hillshade_9am - Hillshade_3pm, Hillshade_Noon - Hillshade_3pm, Hillshade_9am - Hillshade_Noon, and hillshade mean); (3) Terrain structural indicators (counts of active Wilderness_Areas and Soil_Types per row, and categorical argmax encoding of dominant wilderness and soil type); (4) Manhatten and ratio distance interactions between hydrology, roadways, and fire points. Model variants will evaluate higher capacity trees (num_leaves=63 and num_leaves=127) with 500-600 boosting iterations to capture deep geographic-ecological boundaries across the 4M-row dataset.",
+   "fold_scores": [
+    0.9572327713836143,
+    0.9277734819433705,
+    0.9453984863496215
+   ]
+  }
+ }
+]

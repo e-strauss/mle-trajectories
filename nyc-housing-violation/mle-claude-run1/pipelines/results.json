@@ -1,0 +1,786 @@
+[
+  {
+    "pipeline": "pipeline_29",
+    "parent": "pipeline_28",
+    "description": "pipeline_23 ensemble (HistGB:LightGBM:logreg = 2:2:1) on the pipeline_28 features (v15 + long history + ACRIS)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.73175,
+    "std": 0.00944,
+    "fold_scores": [
+      0.72231,
+      0.7412
+    ],
+    "duration_s": 769.3,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_32",
+    "parent": "pipeline_28",
+    "description": "+ HPD complaint type mix: counts per top-10 complaint major categories (1y/3y) beyond heat/hot water",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.73161,
+    "std": 0.00959,
+    "fold_scores": [
+      0.72202,
+      0.74119
+    ],
+    "duration_s": 661.0,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_30",
+    "parent": "pipeline_28",
+    "description": "+ owner portfolio (ACRIS grantee of the latest deed before cutoff): portfolio size, violations (all / Class C) per other lot of the same owner, 1y/3y, own lot excluded",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.73153,
+    "std": 0.00955,
+    "fold_scores": [
+      0.72197,
+      0.74108
+    ],
+    "duration_s": 1059.8,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_31",
+    "parent": "pipeline_28",
+    "description": "+ per-unit rates: HPD violation / Class C / complaint / 311 counts (1y-10y windows) divided by residential units",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.7314,
+    "std": 0.0095,
+    "fold_scores": [
+      0.72189,
+      0.7409
+    ],
+    "duration_s": 643.6,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_28",
+    "parent": "pipeline_26",
+    "description": "long history (pipeline_26) + ACRIS ownership/financing (pipeline_24), LightGBM",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.73129,
+    "std": 0.00941,
+    "fold_scores": [
+      0.72188,
+      0.74071
+    ],
+    "duration_s": 633.6,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_26",
+    "parent": "pipeline_21",
+    "description": "+ long history: HPD violations (all, Class C) and HPD complaints over 5y/10y before cutoff (read since 2010, pipeline-local), Class C recency up to 10y",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.73105,
+    "std": 0.00957,
+    "fold_scores": [
+      0.72147,
+      0.74062
+    ],
+    "duration_s": 393.4,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_27",
+    "parent": "pipeline_26",
+    "description": "ablation of pipeline_26: 5y windows only (read since 2015-01-01), so no window reaches into the pre-2013 open-only violations base",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72843,
+    "std": 0.00957,
+    "fold_scores": [
+      0.71886,
+      0.738
+    ],
+    "duration_s": 380.6,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_24",
+    "parent": "pipeline_21",
+    "description": "+ ACRIS ownership/financing events (recorded before cutoff): document counts 1y/3y/10y, deed/mortgage/AL&R/satisfaction counts, recency, amounts; deed-only 10y count, days since last sale, sale amounts",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72617,
+    "std": 0.00978,
+    "fold_scores": [
+      0.7164,
+      0.73595
+    ],
+    "duration_s": 454.2,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_23",
+    "parent": "pipeline_22",
+    "description": "promoted pipeline_22 winner: soft vote HistGB:LightGBM:logreg = 2:2:1 on pipeline_15 features",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72598,
+    "std": 0.00973,
+    "fold_scores": [
+      0.71626,
+      0.73571
+    ],
+    "duration_s": 347.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry."
+    }
+  },
+  {
+    "pipeline": "pipeline_22",
+    "parent": "pipeline_21",
+    "description": "soft-voting ensemble on pipeline_15 features: HistGB (make_model) + LightGBM (pipeline_21 winner) + logistic regression; fused choice over weights (does the linear model add diversity?)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72595,
+    "std": 0.00979,
+    "fold_scores": [
+      0.71616,
+      0.73574
+    ],
+    "duration_s": 946.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry.",
+      "grid": [
+        {
+          "weights": "trees2_lin1",
+          "std_test_score": 0.00979,
+          "mean_test_score": 0.725951
+        },
+        {
+          "weights": "equal",
+          "std_test_score": 0.009756,
+          "mean_test_score": 0.725645
+        },
+        {
+          "weights": "trees",
+          "std_test_score": 0.009694,
+          "mean_test_score": 0.725571
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_25",
+    "parent": "pipeline_21",
+    "description": "+ violation TYPE mix: counts per top-10 HPD order numbers of past Class C and of past Class B violations (1y/3y), e.g. self-closing doors, pests, window guards, lead paint, heat",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72573,
+    "std": 0.00981,
+    "fold_scores": [
+      0.71592,
+      0.73554
+    ],
+    "duration_s": 284.3,
+    "extra": {}
+  },
+  {
+    "pipeline": "pipeline_21",
+    "parent": "pipeline_16",
+    "description": "LightGBM follow-up: pipeline_16 winner sat on the grid edge (fewest trees, fewest leaves) -> sweep toward simpler: num_leaves {7,15} x n_estimators {150,250,400}",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72566,
+    "std": 0.0098,
+    "fold_scores": [
+      0.71586,
+      0.73545
+    ],
+    "duration_s": 1278.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry.",
+      "grid": [
+        {
+          "n_estimators": 400,
+          "num_leaves": 15,
+          "std_test_score": 0.009796,
+          "mean_test_score": 0.725657
+        },
+        {
+          "n_estimators": 250,
+          "num_leaves": 15,
+          "std_test_score": 0.009433,
+          "mean_test_score": 0.725167
+        },
+        {
+          "n_estimators": 400,
+          "num_leaves": 7,
+          "std_test_score": 0.009762,
+          "mean_test_score": 0.724819
+        },
+        {
+          "n_estimators": 150,
+          "num_leaves": 15,
+          "std_test_score": 0.008978,
+          "mean_test_score": 0.723969
+        },
+        {
+          "n_estimators": 250,
+          "num_leaves": 7,
+          "std_test_score": 0.009418,
+          "mean_test_score": 0.723957
+        },
+        {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "std_test_score": 0.009237,
+          "mean_test_score": 0.722209
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_16",
+    "parent": "pipeline_15",
+    "description": "model family: LightGBM on pipeline_15 features (fused sweep: num_leaves x n_estimators, lr 0.03, subsample/colsample 0.8)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.7255,
+    "std": 0.00981,
+    "fold_scores": [
+      0.7157,
+      0.73531
+    ],
+    "duration_s": 894.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry.",
+      "grid": [
+        {
+          "n_estimators": 400,
+          "num_leaves": 15,
+          "std_test_score": 0.009809,
+          "mean_test_score": 0.725505
+        },
+        {
+          "n_estimators": 1200,
+          "num_leaves": 15,
+          "std_test_score": 0.010701,
+          "mean_test_score": 0.724511
+        },
+        {
+          "n_estimators": 400,
+          "num_leaves": 63,
+          "std_test_score": 0.010249,
+          "mean_test_score": 0.723714
+        },
+        {
+          "n_estimators": 1200,
+          "num_leaves": 63,
+          "std_test_score": 0.011762,
+          "mean_test_score": 0.718887
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_15",
+    "parent": "pipeline_07",
+    "description": "+ rodent_inspections + dob_complaints on pipeline_07 (the two small but fold-consistent screen positives, combined); evictions left out (drift)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72505,
+    "std": 0.00982,
+    "fold_scores": [
+      0.71523,
+      0.73486
+    ],
+    "duration_s": 219.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry."
+    }
+  },
+  {
+    "pipeline": "pipeline_17",
+    "parent": "pipeline_15",
+    "description": "model family: XGBoost (GPU hist, native categoricals) on pipeline_15 features (fused sweep: max_depth x n_estimators, lr 0.03)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72481,
+    "std": 0.01012,
+    "fold_scores": [
+      0.71469,
+      0.73493
+    ],
+    "duration_s": 923.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry.",
+      "grid": [
+        {
+          "max_depth": 4,
+          "n_estimators": 400,
+          "std_test_score": 0.010118,
+          "mean_test_score": 0.724811
+        },
+        {
+          "max_depth": 4,
+          "n_estimators": 1200,
+          "std_test_score": 0.010367,
+          "mean_test_score": 0.722924
+        },
+        {
+          "max_depth": 8,
+          "n_estimators": 400,
+          "std_test_score": 0.009265,
+          "mean_test_score": 0.722136
+        },
+        {
+          "max_depth": 8,
+          "n_estimators": 1200,
+          "std_test_score": 0.009234,
+          "mean_test_score": 0.71604
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_07",
+    "parent": "pipeline_01",
+    "description": "+ 311 service requests, non-HPD agencies, both 311 tables as one stream (counts, top-5 complaint types, recency)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72477,
+    "std": 0.00997,
+    "fold_scores": [
+      0.71481,
+      0.73474
+    ],
+    "duration_s": 194.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry."
+    }
+  },
+  {
+    "pipeline": "pipeline_14",
+    "parent": "pipeline_07",
+    "description": "fused-choice HistGB sweep on pipeline_07 features: learning_rate x max_leaf_nodes x min_samples_leaf (max_iter=1000, early stopping, l2=1)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72454,
+    "std": 0.01009,
+    "fold_scores": [
+      0.71445,
+      0.73463
+    ],
+    "duration_s": 2126.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry.",
+      "grid": [
+        {
+          "lr": 0.03,
+          "leaves": 15,
+          "min_leaf": 200,
+          "std_test_score": 0.010088,
+          "mean_test_score": 0.72454
+        },
+        {
+          "lr": 0.03,
+          "leaves": 15,
+          "min_leaf": 20,
+          "std_test_score": 0.009897,
+          "mean_test_score": 0.724368
+        },
+        {
+          "lr": 0.03,
+          "leaves": 31,
+          "min_leaf": 20,
+          "std_test_score": 0.009332,
+          "mean_test_score": 0.724094
+        },
+        {
+          "lr": 0.03,
+          "leaves": 31,
+          "min_leaf": 200,
+          "std_test_score": 0.00941,
+          "mean_test_score": 0.724075
+        },
+        {
+          "lr": 0.08,
+          "leaves": 15,
+          "min_leaf": 20,
+          "std_test_score": 0.010022,
+          "mean_test_score": 0.723932
+        },
+        {
+          "lr": 0.08,
+          "leaves": 15,
+          "min_leaf": 200,
+          "std_test_score": 0.009981,
+          "mean_test_score": 0.723774
+        },
+        {
+          "lr": 0.08,
+          "leaves": 31,
+          "min_leaf": 20,
+          "std_test_score": 0.009735,
+          "mean_test_score": 0.723471
+        },
+        {
+          "lr": 0.08,
+          "leaves": 31,
+          "min_leaf": 200,
+          "std_test_score": 0.009897,
+          "mean_test_score": 0.723217
+        },
+        {
+          "lr": 0.03,
+          "leaves": 63,
+          "min_leaf": 200,
+          "std_test_score": 0.009405,
+          "mean_test_score": 0.723115
+        },
+        {
+          "lr": 0.03,
+          "leaves": 63,
+          "min_leaf": 20,
+          "std_test_score": 0.008844,
+          "mean_test_score": 0.722851
+        },
+        {
+          "lr": 0.08,
+          "leaves": 63,
+          "min_leaf": 200,
+          "std_test_score": 0.009054,
+          "mean_test_score": 0.721845
+        },
+        {
+          "lr": 0.08,
+          "leaves": 63,
+          "min_leaf": 20,
+          "std_test_score": 0.00926,
+          "mean_test_score": 0.721832
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_12",
+    "parent": "pipeline_07",
+    "description": "+ tax-block neighbourhood: other lots' HPD violations (all, Class C) and HPD complaints in the same block, 1y/3y, own lot excluded",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72452,
+    "std": 0.00983,
+    "fold_scores": [
+      0.71469,
+      0.73436
+    ],
+    "duration_s": 255.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry."
+    }
+  },
+  {
+    "pipeline": "pipeline_13",
+    "parent": "pipeline_07",
+    "description": "+ short-horizon activity: 30-day counts before cutoff for HPD violations (all, Class C), HPD complaints and non-HPD 311",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72449,
+    "std": 0.00998,
+    "fold_scores": [
+      0.71451,
+      0.73448
+    ],
+    "duration_s": 291.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry."
+    }
+  },
+  {
+    "pipeline": "pipeline_18",
+    "parent": "pipeline_15",
+    "description": "model family: CatBoost (GPU) on pipeline_15 features, whole-estimator variants over depth x iterations (lr 0.05)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72443,
+    "std": 0.00978,
+    "fold_scores": [
+      0.71465,
+      0.7342
+    ],
+    "duration_s": 985.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry.",
+      "grid": [
+        {
+          "model": "d6_it1000",
+          "std_test_score": 0.009776,
+          "mean_test_score": 0.724426
+        },
+        {
+          "model": "d8_it1000",
+          "std_test_score": 0.010285,
+          "mean_test_score": 0.72229
+        },
+        {
+          "model": "d6_it2500",
+          "std_test_score": 0.010548,
+          "mean_test_score": 0.721322
+        },
+        {
+          "model": "d8_it2500",
+          "std_test_score": 0.011798,
+          "mean_test_score": 0.715861
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_11",
+    "parent": "pipeline_01",
+    "description": "+ evictions block (residential executed evictions: counts, recency)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72421,
+    "std": 0.01001,
+    "fold_scores": [
+      0.71419,
+      0.73422
+    ],
+    "duration_s": 119.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry."
+    }
+  },
+  {
+    "pipeline": "pipeline_10",
+    "parent": "pipeline_01",
+    "description": "+ rodent_inspections block (counts, top-5 results, recency)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72415,
+    "std": 0.01004,
+    "fold_scores": [
+      0.71411,
+      0.73418
+    ],
+    "duration_s": 130.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry."
+    }
+  },
+  {
+    "pipeline": "pipeline_02",
+    "parent": "pipeline_01",
+    "description": "+ hpd_litigations block (case counts 90d/1y/3y, top-5 case types, recency)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72397,
+    "std": 0.00984,
+    "fold_scores": [
+      0.71413,
+      0.73381
+    ],
+    "duration_s": 123.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry."
+    }
+  },
+  {
+    "pipeline": "pipeline_09",
+    "parent": "pipeline_01",
+    "description": "+ dob_complaints block (BIN->BBL; counts, top-5 categories, recency)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72397,
+    "std": 0.01008,
+    "fold_scores": [
+      0.71389,
+      0.73405
+    ],
+    "duration_s": 126.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry."
+    }
+  },
+  {
+    "pipeline": "pipeline_03",
+    "parent": "pipeline_01",
+    "description": "+ hpd_omo_charges block (emergency-repair orders: counts, top-5 work types, recency, award sum)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72389,
+    "std": 0.01021,
+    "fold_scores": [
+      0.71368,
+      0.73411
+    ],
+    "duration_s": 121.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry."
+    }
+  },
+  {
+    "pipeline": "pipeline_05",
+    "parent": "pipeline_01",
+    "description": "+ rare HPD orders: hpd_vacate_orders (counts, reasons, vacated units) + hpd_aep_buildings (AEP start, dated)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72379,
+    "std": 0.01006,
+    "fold_scores": [
+      0.71373,
+      0.73385
+    ],
+    "duration_s": 119.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry."
+    }
+  },
+  {
+    "pipeline": "pipeline_01",
+    "parent": null,
+    "description": "anchor: v1 pipeline_06 feature set (PLUTO + HPD violation/complaint history) on 3 cutoffs, expanding-window time CV",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72373,
+    "std": 0.01006,
+    "fold_scores": [
+      0.71367,
+      0.73379
+    ],
+    "duration_s": 118.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry."
+    }
+  },
+  {
+    "pipeline": "pipeline_08",
+    "parent": "pipeline_01",
+    "description": "+ DOB enforcement: dob_violations (top-5 type codes) + dob_ecb_violations (severity), BBL or BIN->BBL",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72369,
+    "std": 0.00982,
+    "fold_scores": [
+      0.71387,
+      0.73351
+    ],
+    "duration_s": 139.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry."
+    }
+  },
+  {
+    "pipeline": "pipeline_06",
+    "parent": "pipeline_01",
+    "description": "+ hpd_bedbug_reports block (filings, recency, infested-unit sum)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72363,
+    "std": 0.00986,
+    "fold_scores": [
+      0.71377,
+      0.73348
+    ],
+    "duration_s": 117.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry."
+    }
+  },
+  {
+    "pipeline": "pipeline_04",
+    "parent": "pipeline_01",
+    "description": "+ hpd_hwo_charges block (handyman work orders: counts, top-5 work types, recency, cost sum)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.72358,
+    "std": 0.01018,
+    "fold_scores": [
+      0.71339,
+      0.73376
+    ],
+    "duration_s": 123.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry."
+    }
+  },
+  {
+    "pipeline": "pipeline_19",
+    "parent": "pipeline_15",
+    "description": "model family: logistic regression on pipeline_15 features (impute + indicators + quantile-normal; sweep C)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.71863,
+    "std": 0.00956,
+    "fold_scores": [
+      0.70907,
+      0.72819
+    ],
+    "duration_s": 825.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry.",
+      "grid": [
+        {
+          "C": 1.0,
+          "std_test_score": 0.009564,
+          "mean_test_score": 0.718631
+        },
+        {
+          "C": 0.1,
+          "std_test_score": 0.009515,
+          "mean_test_score": 0.718601
+        },
+        {
+          "C": 0.01,
+          "std_test_score": 0.009595,
+          "mean_test_score": 0.718554
+        }
+      ]
+    }
+  },
+  {
+    "pipeline": "pipeline_20",
+    "parent": "pipeline_15",
+    "description": "model family: MLP (skorch, GPU) on pipeline_15 features, dense scaled input; 3x hidden + BatchNorm + SiLU + dropout, AdamW, cosine LR (fused sweep: width x epochs)",
+    "metric": "average_precision",
+    "cv": "CutoffSplit(expanding: 2020->2021, 2020+2021->2022)",
+    "score": 0.71363,
+    "std": 0.0114,
+    "fold_scores": [
+      0.70222,
+      0.72503
+    ],
+    "duration_s": 1163.0,
+    "extra": {
+      "rebuilt": "reconstructed from the harness console output logged in the session after results.json was truncated by ENOSPC on 2026-09-25; score/std/fold_scores/duration are as printed, grid rows lack timing columns. Re-score to restore a harness-written entry.",
+      "grid": [
+        {
+          "hidden": 256,
+          "epochs": 10,
+          "std_test_score": 0.011402,
+          "mean_test_score": 0.713627
+        },
+        {
+          "hidden": 512,
+          "epochs": 10,
+          "std_test_score": 0.010575,
+          "mean_test_score": 0.707463
+        },
+        {
+          "hidden": 256,
+          "epochs": 30,
+          "std_test_score": 0.007046,
+          "mean_test_score": 0.68633
+        },
+        {
+          "hidden": 512,
+          "epochs": 30,
+          "std_test_score": 0.001453,
+          "mean_test_score": 0.643112
+        }
+      ]
+    }
+  }
+]
