@@ -56,9 +56,9 @@ def rank_report(d):
 
 
 lake = skrub.as_data_op(LAKE)
-lots = lake.skb.apply_func(read_lots)
+lots = read_lots(lake)
 viol = load_events("hpd_violations", lake)
-labelled = skrub.deferred(attach_label)(lots, viol)
+labelled = attach_label(lots, viol)
 feats = base_features(lots, viol, lake)
 feats = table_block(feats, ["sr311_2010", "sr311_2020"], lake)
 p = skrub.deferred(fit_predict)(feats, labelled)

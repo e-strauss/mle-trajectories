@@ -82,23 +82,33 @@ def _digits(s, width):
     return s.where(s.str.fullmatch(r"\d+")).str.zfill(width)
 
 
+def _valid10(s):
+    """Keep values that are exactly 10 digits, NA otherwise."""
+    return s.where(s.str.fullmatch(r"\d{10}"))
+
+
 def bbl_key(df, bbl=None, boro=None, block=None, lot=None):
-    """Task BBL rule: a 10-digit `bbl` value if present, else boro(1) + block(5) + lot(4)."""
-    out = pd.Series(pd.NA, index=df.index, dtype="string")
+    """Task BBL rule: a 10-digit `bbl` value if present, else boro(1) + block(5) + lot(4).
+
+    Recorded ops only (which branches exist is decided at build time), so it
+    lowers to fine-grained string ops instead of one opaque UDF."""
+    if bbl is None and boro is None:
+        raise ValueError("pass `bbl` or `boro`/`block`/`lot`")
+    out = None
     if bbl is not None:
-        b = df[bbl].astype("string").str.strip().str.replace(r"\.0$", "", regex=True)
-        out = b.where(b.str.fullmatch(r"\d{10}"))
+        out = _valid10(df[bbl].astype("string").str.strip()
+                              .str.replace(r"\.0$", "", regex=True))
     if boro is not None:
-        bo = df[boro].astype("string").str.strip().str.upper().map(BORO_CODE)
-        built = bo + _digits(df[block], 5) + _digits(df[lot], 4)
-        out = out.fillna(built.where(built.str.fullmatch(r"\d{10}")))
-    return out
+        built = _valid10(df[boro].astype("string").str.strip().str.upper().map(BORO_CODE)
+                         + _digits(df[block], 5) + _digits(df[lot], 4))
+        out = built if out is None else out.fillna(built)
+    return out.astype("string")
 
 
 def read_bin_bridge(lake):
     """BIN -> BBL from building_footprints (base_bbl), one BBL per BIN."""
-    f = pd.read_parquet(f"{lake}/building_footprints", storage_options=STORAGE,
-                        columns=["bin", "base_bbl"])
+    path = skrub.as_data_op(f"{lake}/building_footprints")
+    f = path.skb.apply_func(pd.read_parquet, storage_options=STORAGE, columns=["bin", "base_bbl"])
     f = f.assign(bin=f["bin"].astype("string"),
                  bbl=bbl_key(f, bbl="base_bbl")).dropna(subset=["bbl"])
     return f.drop_duplicates("bin").set_index("bin")["bbl"]
@@ -189,8 +199,9 @@ def read_raw(lake, name, since=READ_SINCE, until=READ_UNTIL):
     s = SPECS[name]
     filters = ([("year", ">=", since.year), ("year", "<=", until.year)]
                if s.partitioned else None)
-    return pd.read_parquet(f"{lake}/{s.table}", storage_options=STORAGE,
-                           columns=s.columns(), filters=filters)
+    table_path = skrub.as_data_op(f"{lake}/{s.table}")
+    return table_path.skb.apply_func(pd.read_parquet, storage_options=STORAGE,
+                                     columns=s.columns(), filters=filters)
 
 
 def keep_allowed(df, name):
@@ -205,26 +216,30 @@ def keep_allowed(df, name):
 def parse_dates(df, name):
     """Step 3 -- the event date (text dates parsed with the spec's format)."""
     s = SPECS[name]
-    return pd.to_datetime(df[s.date], format=s.date_format, errors="coerce")
+    return df[s.date].skb.apply_func(pd.to_datetime, format=s.date_format, errors="coerce")
 
 
 def resolve_key(df, name, bridge=None):
-    """Step 4 -- task BBL rule, then BIN -> BBL via the footprint bridge."""
+    """Step 4 -- task BBL rule, then BIN -> BBL via the footprint bridge. A table
+    with only a BIN (dob_complaints) is keyed by the bridge alone."""
     s = SPECS[name]
+    via_bin = (df[s.bin].astype("string").str.strip().map(bridge).astype("string")
+               if s.bin is not None and bridge is not None else None)
+    if s.bbl is None and s.boro is None:
+        return via_bin
     key = bbl_key(df, s.bbl, s.boro, s.block, s.lot)
-    if s.bin is not None and bridge is not None:
-        key = key.fillna(df[s.bin].astype("string").str.strip().map(bridge))
-    return key
+    return key if via_bin is None else key.fillna(via_bin)
 
 
 def assemble_events(df, date, key, name, since=READ_SINCE, until=READ_UNTIL):
     """Step 5 -- DataFrame[bbl, date, cat, value], history window, keyed rows only."""
     s = SPECS[name]
-    ev = pd.DataFrame({
-        "bbl": key, "date": date,
-        "cat": df[s.cat].astype("string").str.strip() if s.cat else pd.NA,
-        "value": pd.to_numeric(df[s.value], errors="coerce") if s.value else np.nan,
-    })
+    ev = key.to_frame("bbl").assign(
+        date=date,
+        cat=df[s.cat].astype("string").str.strip() if s.cat else pd.NA,
+        value=(df[s.value].skb.apply_func(pd.to_numeric, errors="coerce") if s.value
+               else np.nan),
+    )
     ev = ev[(ev["date"] >= since) & (ev["date"] < until)]
     return ev.dropna(subset=["bbl"]).reset_index(drop=True)
 
@@ -233,50 +248,50 @@ def load_events(name, lake=None, since=READ_SINCE):
     """Plan nodes: read -> filter -> dates -> key -> events (BIN tables get the bridge).
     `since` widens the read window for long-history blocks (default: 3y before
     the first cutoff); features still only use events before each row's cutoff."""
-    lake = skrub.as_data_op(LAKE) if lake is None else lake
-    raw = lake.skb.apply_func(read_raw, name, since)
-    raw = raw.skb.apply_func(keep_allowed, name)
-    date = raw.skb.apply_func(parse_dates, name)
-    bridge = (lake.skb.apply_func(read_bin_bridge) if SPECS[name].bin is not None
+    lake = LAKE if lake is None else lake
+    raw = read_raw(lake, name, since)
+    raw = keep_allowed(raw, name)
+    date = parse_dates(raw, name)
+    bridge = (read_bin_bridge(lake) if SPECS[name].bin is not None
               else None)
-    key = skrub.deferred(resolve_key)(raw, name, bridge)
-    return skrub.deferred(assemble_events)(raw, date, key, name, since)
-
-
-def concat_events(*evs):
-    return pd.concat(evs, ignore_index=True)
+    key = resolve_key(raw, name, bridge)
+    return assemble_events(raw, date, key, name, since)
 
 
 def load_union(names, lake=None):
     """One event stream from several tables with the same meaning (e.g. the two
     311 tables, split at 2020): each read as its own node chain, then concatenated."""
-    lake = skrub.as_data_op(LAKE) if lake is None else lake
-    return skrub.deferred(concat_events)(*[load_events(n, lake) for n in names])
+    lake = LAKE if lake is None else lake
+    first, *rest = [load_events(n, lake) for n in names]
+    return first.skb.concat(rest, axis=0).reset_index(drop=True)
 
 
 # --- rows + raw target ------------------------------------------------------------
 def read_lots(lake, cutoffs=CUTOFFS):
     """(lot, cutoff) rows: each cutoff's PLUTO release, unitsres >= 3."""
-    p = pd.read_parquet(f"{lake}/pluto", storage_options=STORAGE,
-                        columns=["release", *PLUTO_COLS],
-                        filters=[("release", "in", list(cutoffs.values()))])
+    p = skrub.as_data_op(f"{lake}/pluto").skb.apply_func(
+        pd.read_parquet, storage_options=STORAGE, columns=["release", *PLUTO_COLS],
+        filters=[("release", "in", list(cutoffs.values()))])
     parts = []
-    for cut, rel in cutoffs.items():
+    for cut, rel in cutoffs.items():   # build-time loop over the constant cutoffs
         q = p[(p["release"] == rel) & (p["unitsres"] >= 3)].drop(columns="release")
         q = q.assign(bbl=q["bbl"].astype("int64").astype(str), cutoff=cut)
         parts.append(q)
-    return pd.concat(parts, ignore_index=True).sort_values(["cutoff", "bbl"],
-                                                           ignore_index=True)
+    first, *rest = parts
+    lots = first.skb.concat(rest, axis=0) if rest else first
+    return lots.sort_values(["cutoff", "bbl"], ignore_index=True)
 
 
 def attach_label(lots, viol):
     """y = >= 1 Class C violation inspected in [cutoff, cutoff + 12 months)."""
-    c = viol[viol["cat"] == "C"]
-    y = pd.Series(0, index=lots.index)
-    for cut in lots["cutoff"].unique():
-        w = c[(c["date"] >= cut) & (c["date"] < cut + pd.DateOffset(years=1))]
-        m = lots["cutoff"] == cut
-        y[m] = lots.loc[m, "bbl"].isin(set(w["bbl"])).astype(int)
+    keys = lots[["bbl", "cutoff"]]
+    c = viol[viol["cat"] == "C"][["bbl", "date"]]
+    pairs = keys.drop_duplicates().merge(c, on="bbl")
+    in_window = ((pairs["date"] >= pairs["cutoff"])
+                 & (pairs["date"] < pairs["cutoff"] + pd.DateOffset(years=1)))
+    hits = pairs[in_window][["bbl", "cutoff"]].drop_duplicates().assign(y=1)
+    y = (keys.merge(hits, on=["bbl", "cutoff"], how="left")["y"]
+         .fillna(0).astype(int).set_axis(lots.index))
     return lots.assign(y=y)
 
 
@@ -286,10 +301,10 @@ def load_xy(subsample=30_000):
     Returns (X, y, viol). X keeps `bbl` and `cutoff` (needed by the feature
     builders); drop both before the model (see model_features).
     """
-    lake = skrub.as_data_op(LAKE)
-    lots = lake.skb.apply_func(read_lots)
+    lake = LAKE
+    lots = read_lots(lake)
     viol = load_events("hpd_violations", lake)
-    rows = skrub.deferred(attach_label)(lots, viol)
+    rows = attach_label(lots, viol)
     if subsample:
         rows = rows.skb.subsample(n=subsample, how="random")
     y = rows["y"].skb.mark_as_y()
@@ -303,35 +318,66 @@ def top_categories(ev, k):
     """Top-k categories by frequency among events BEFORE the first cutoff (so the
     choice itself never looks at label-window data)."""
     early = ev[ev["date"] < FIRST_CUTOFF]
-    return list(early["cat"].value_counts().head(k).index)
+    return early["cat"].value_counts().head(k).index.tolist()
+
+
+_PAD = "__pad__"   # never a real category; see table_block
+
+
+def _pad_to(cats, k):
+    """Pad a category list to length k with _PAD (one call: stratum lowers a
+    recorded list `+` to an elementwise numeric add)."""
+    return (list(cats) + [_PAD] * k)[:k]
 
 
 def event_features(X, ev, prefix, windows=(90, 365, 1095), cats=None, recency=True,
                    value=False):
-    """Per (lot, cutoff): counts of events in the last w days BEFORE the row's
-    cutoff, optional per-category counts (last 365d / 1095d), days since the last
-    event, and optional value sum (1095d). Strictly date < cutoff."""
-    new = pd.DataFrame(index=X.index)
-    for cut in X["cutoff"].unique():
-        m = (X["cutoff"] == cut).to_numpy()
-        keys = X.loc[m, "bbl"]
-        past = ev[(ev["date"] < cut) & (ev["date"] >= cut - pd.Timedelta(days=max(windows)))]
-        g = past.groupby("bbl")
-        for w in windows:
-            vc = past.loc[past["date"] >= cut - pd.Timedelta(days=w), "bbl"].value_counts()
-            new.loc[m, f"{prefix}_n{w}d"] = keys.map(vc).fillna(0).to_numpy()
-        for c in cats or []:
-            pc = past[past["cat"] == c]
-            for w in (365, 1095):
-                vc = pc.loc[pc["date"] >= cut - pd.Timedelta(days=w), "bbl"].value_counts()
-                new.loc[m, f"{prefix}_{c}_n{w}d"] = keys.map(vc).fillna(0).to_numpy()
-        if recency:
-            last = g["date"].max()
-            new.loc[m, f"{prefix}_days_since"] = (cut - keys.map(last)).dt.days.to_numpy()
-        if value:
-            new.loc[m, f"{prefix}_value_{max(windows)}d"] = keys.map(g["value"].sum()).fillna(0).to_numpy()
-    new.columns = [c.replace(" ", "_").replace("/", "_") for c in new.columns]
-    return pd.concat([X, new], axis=1)
+    """Per (bbl, cutoff): event counts in the last w days before cutoff,
+    per-category counts (365d / 1095d), days since last event, optional
+    value sum. Strictly date < cutoff, and only the last max(windows) days.
+
+    Written as recorded ops (one SQL-like block, not one opaque UDF). `cats` is a
+    list whose items are strings or DataOps (table_block's data-derived top-k);
+    a DataOp category gets a placeholder column, renamed at the end, so the
+    column set and order do not depend on knowing the category at build time.
+    """
+    W = max(windows)
+    clean = lambda s: s.replace(" ", "_").replace("/", "_")
+    name = lambda s: clean(f"{prefix}_{s}")
+
+    # FROM (SELECT DISTINCT bbl, cutoff FROM X) JOIN ev USING (bbl)
+    # WHERE cutoff - W days <= date < cutoff
+    j = X[["bbl", "cutoff"]].drop_duplicates().merge(ev, on="bbl")
+    j = j.assign(age=(j["cutoff"] - j["date"]) / pd.Timedelta(days=1))
+    j = j[(j["age"] > 0) & (j["age"] <= W)]
+
+    # SUM(CASE WHEN <cond> THEN 1 ELSE 0 END) AS <name>
+    counts = {name(f"n{w}d"): j["age"].le(w) for w in windows}
+    rename = {}
+    for i, c in enumerate(cats or []):
+        for w in (365, 1095):
+            if isinstance(c, str):
+                col = name(f"{c}_n{w}d")
+            else:
+                col = f"{prefix}__cat{i}_n{w}d"
+                rename[col] = f"{prefix}_" + c.replace(" ", "_").replace("/", "_") + f"_n{w}d"
+            counts[col] = j["cat"].eq(c) & j["age"].le(w)
+
+    aggs = {k: (k, "sum") for k in counts}
+    if recency: aggs[name("days_since")] = ("age", "min")      # MIN(age)
+    if value:   aggs[name(f"value_{W}d")] = ("value", "sum")   # SUM(value)
+
+    feats = j.assign(**counts).groupby(["bbl", "cutoff"]).agg(**aggs)
+    if recency:   # whole days, as (cutoff - last date).dt.days
+        feats = feats.assign(**{name("days_since"): feats[name("days_since")] // 1})
+
+    # X LEFT JOIN feats, COALESCE(counts, 0); days_since stays NULL
+    zero = dict.fromkeys(set(aggs) - {name("days_since")}, 0)
+    out = X.join(feats, on=["bbl", "cutoff"]).fillna(zero)
+    if not rename:
+        return out
+    pads = [f"{prefix}_{_PAD}_n{w}d" for w in (365, 1095)]   # table_block padding
+    return out.rename(columns=rename).drop(columns=pads, errors="ignore")
 
 
 def model_features(feats):
@@ -345,11 +391,11 @@ def base_features(X, viol, lake=None):
     + HPD violation history (counts 90d/1y/3y, per class A/B/C, recency), Class C
     recency, HPD complaint history (counts, heat/hot water, recency).
     One recorded node per block."""
-    feats = skrub.deferred(event_features)(X, viol, "viol", cats=["A", "B", "C"])
-    feats = skrub.deferred(event_features)(feats, viol[viol["cat"] == "C"], "violC",
+    feats = event_features(X, viol, "viol", cats=["A", "B", "C"])
+    feats = event_features(feats, viol[viol["cat"] == "C"], "violC",
                                            windows=(90,))
     comp = load_events("hpd_complaints", lake)
-    feats = skrub.deferred(event_features)(feats, comp, "comp", cats=["HEAT/HOT WATER"])
+    feats = event_features(feats, comp, "comp", cats=["HEAT/HOT WATER"])
     return feats
 
 
@@ -363,6 +409,18 @@ def make_model():
         HistGradientBoostingClassifier(max_iter=500, learning_rate=0.03,
                                        max_leaf_nodes=15, l2_regularization=1.0,
                                        random_state=0))
+
+
+def apply_hgb(X, y):
+    """make_model as two recorded steps (vectorizer, then HistGB), so each is its
+    own node; make_model stays the Pipeline for the voting ensembles."""
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    from skrub import TableVectorizer, ToCategorical
+    return (X.skb.apply(TableVectorizer(low_cardinality=ToCategorical()))
+             .skb.apply(HistGradientBoostingClassifier(max_iter=500, learning_rate=0.03,
+                                                       max_leaf_nodes=15,
+                                                       l2_regularization=1.0,
+                                                       random_state=0), y=y))
 
 
 # --- Custom / weighted scoring (unused: average_precision is a scorer string) -----
@@ -387,9 +445,11 @@ def table_block(feats, name, lake=None, k_cats=5, value=False, windows=(90, 365,
     """
     ev = load_union(name, lake) if isinstance(name, (list, tuple)) else load_events(name, lake)
     prefix = name if isinstance(name, str) else name[0].rsplit("_", 1)[0]
-    cats = skrub.deferred(top_categories)(ev, k_cats) if k_cats else None
-    return skrub.deferred(event_features)(feats, ev, prefix, windows=windows, cats=cats,
-                                          value=value)
+    cats = None
+    if k_cats:   # pad to k (a table may have fewer categories); pads are dropped
+        top = top_categories(ev, k_cats).skb.apply_func(_pad_to, k_cats)
+        cats = [top[i] for i in range(k_cats)]
+    return event_features(feats, ev, prefix, windows=windows, cats=cats, value=value)
 
 
 def neighbour_features(X, ev, prefix, windows=(365, 1095)):
@@ -444,35 +504,33 @@ ACRIS_SINCE = pd.Timestamp("2008-01-01")   # 12y before the first cutoff (sale r
 
 
 def read_acris_master(lake, since=ACRIS_SINCE):
-    m = pd.read_parquet(f"{lake}/acris_master", storage_options=STORAGE,
-                        columns=["document_id", "doc_type", "document_amt",
-                                 "recorded_datetime"],
-                        filters=[("year", ">=", since.year)])
+    m = skrub.as_data_op(f"{lake}/acris_master").skb.apply_func(
+        pd.read_parquet, storage_options=STORAGE,
+        columns=["document_id", "doc_type", "document_amt", "recorded_datetime"],
+        filters=[("year", ">=", since.year)])
     return m[m["doc_type"].isin(ACRIS_TYPES) & (m["recorded_datetime"] >= since)
              & (m["recorded_datetime"] < READ_UNTIL)]
 
 
 def read_acris_legals(lake):
-    lg = pd.read_parquet(f"{lake}/acris_legals", storage_options=STORAGE,
-                         columns=["document_id", "borough", "block", "lot"])
-    return pd.DataFrame({"document_id": lg["document_id"],
-                         "bbl": bbl_key(lg, boro="borough", block="block", lot="lot")}
-                        ).dropna().drop_duplicates()
+    lg = skrub.as_data_op(f"{lake}/acris_legals").skb.apply_func(
+        pd.read_parquet, storage_options=STORAGE,
+        columns=["document_id", "borough", "block", "lot"])
+    bbl = bbl_key(lg, boro="borough", block="block", lot="lot")
+    return lg[["document_id"]].assign(bbl=bbl).dropna().drop_duplicates()
 
 
 def acris_events(master, legals):
     """(bbl, date, cat=doc_type, value=document_amt), one row per document x lot."""
     ev = master.merge(legals, on="document_id")
-    return pd.DataFrame({"bbl": ev["bbl"], "date": ev["recorded_datetime"],
-                         "cat": ev["doc_type"], "value": ev["document_amt"],
-                         "document_id": ev["document_id"]}).reset_index(drop=True)
+    cols = {"bbl": "bbl", "recorded_datetime": "date", "doc_type": "cat",
+            "document_amt": "value", "document_id": "document_id"}
+    return ev[list(cols)].rename(columns=cols).reset_index(drop=True)
 
 
 def load_acris(lake=None):
-    lake = skrub.as_data_op(LAKE) if lake is None else lake
-    master = lake.skb.apply_func(read_acris_master)
-    legals = lake.skb.apply_func(read_acris_legals)
-    return skrub.deferred(acris_events)(master, legals)
+    lake = LAKE if lake is None else lake
+    return acris_events(read_acris_master(lake), read_acris_legals(lake))
 
 
 def make_lgbm():
@@ -489,6 +547,19 @@ def make_lgbm():
                        n_estimators=400))
 
 
+def apply_lgbm(X, y):
+    """make_lgbm as two recorded steps (vectorizer, then LightGBM), so each is its
+    own node; make_lgbm stays the Pipeline for the voting ensemble."""
+    from lightgbm import LGBMClassifier
+    from skrub import TableVectorizer, ToCategorical
+    return (X.skb.apply(TableVectorizer(low_cardinality=ToCategorical()))
+             .skb.apply(LGBMClassifier(learning_rate=0.03, subsample=0.8, subsample_freq=1,
+                                       colsample_bytree=0.8, min_child_samples=50,
+                                       reg_lambda=1.0, n_jobs=32, random_state=0,
+                                       verbose=-1, num_leaves=15, n_estimators=400),
+                        y=y))
+
+
 # --- long history + ACRIS on top of features_v15 (pipelines 26 / 24 -> 28) -------
 LONG_SINCE = pd.Timestamp("2010-01-01")   # 10y before the first cutoff (see README:
                                           # pre-2013 violations are an open-only base)
@@ -498,20 +569,20 @@ def long_history(feats, lake=None):
     """pipeline_26 block: HPD violations (all, Class C) + complaints over 5y/10y."""
     viol_long = load_events("hpd_violations", lake, since=LONG_SINCE)
     comp_long = load_events("hpd_complaints", lake, since=LONG_SINCE)
-    feats = skrub.deferred(event_features)(feats, viol_long, "violL",
+    feats = event_features(feats, viol_long, "violL",
                                            windows=(1825, 3650), recency=False)
-    feats = skrub.deferred(event_features)(feats, viol_long[viol_long["cat"] == "C"],
+    feats = event_features(feats, viol_long[viol_long["cat"] == "C"],
                                            "violCL", windows=(1825, 3650))
-    return skrub.deferred(event_features)(feats, comp_long, "compL",
+    return event_features(feats, comp_long, "compL",
                                           windows=(1825, 3650), recency=False)
 
 
 def acris_block(feats, lake=None):
     """pipeline_24 block: ACRIS document counts/types/amounts + deed recency."""
     acris = load_acris(lake)
-    feats = skrub.deferred(event_features)(feats, acris, "acris", windows=(365, 1095, 3650),
+    feats = event_features(feats, acris, "acris", windows=(365, 1095, 3650),
                                            cats=["DEED", "MTGE", "AL&R", "SAT"], value=True)
-    return skrub.deferred(event_features)(feats, acris[acris["cat"] == "DEED"], "deed",
+    return event_features(feats, acris[acris["cat"] == "DEED"], "deed",
                                           windows=(3650,), value=True)
 
 
@@ -541,15 +612,15 @@ def make_ensemble(weights=(2, 2, 1)):
 def read_acris_grantees(lake):
     """Grantee names (party_type 2), normalized: upper-case, punctuation and
     corporate suffixes stripped, whitespace collapsed."""
-    pa = pd.read_parquet(f"{lake}/acris_parties", storage_options=STORAGE,
-                         columns=["document_id", "party_type", "name"],
-                         filters=[("party_type", "==", "2")])
+    pa = skrub.as_data_op(f"{lake}/acris_parties").skb.apply_func(
+        pd.read_parquet, storage_options=STORAGE,
+        columns=["document_id", "party_type", "name"],
+        filters=[("party_type", "==", "2")])
     name = (pa["name"].astype("string").str.upper()
             .str.replace(r"[^A-Z0-9 ]", " ", regex=True)
             .str.replace(r"\b(LLC|INC|CORP|CORPORATION|LP|L P|CO|LTD|THE)\b", " ", regex=True)
             .str.replace(r"\s+", " ", regex=True).str.strip())
-    return pd.DataFrame({"document_id": pa["document_id"], "owner": name}
-                        ).dropna().query("owner != ''")
+    return pa[["document_id"]].assign(owner=name).dropna().query("owner != ''")
 
 
 def owner_portfolio(X, acris, grantees, viol, windows=(365, 1095)):
@@ -586,8 +657,6 @@ def per_unit_rates(feats):
     """History counts divided by residential units (a count means different things
     for a 3-unit and a 100-unit building). Row-local, no cross-row information."""
     units = feats["unitsres"].where(feats["unitsres"] > 0)
-    cols = [c for c in feats.columns
-            if c.startswith(("viol_n", "viol_C_n", "violL_n", "violCL_n", "comp_n",
-                             "compL_n", "sr311_n"))]
-    rates = feats[cols].div(units, axis=0).add_suffix("_per_unit")
-    return pd.concat([feats, rates], axis=1)
+    counts = feats.filter(regex=r"^(viol_n|viol_C_n|violL_n|violCL_n|comp_n|compL_n|sr311_n)")
+    rates = counts.div(units, axis=0).add_suffix("_per_unit")
+    return feats.join(rates)

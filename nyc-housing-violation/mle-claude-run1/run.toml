@@ -1,2 +1,5 @@
 agent = "mle-claude"
 label = "Claude Code run 1"
+aliases = ["mle-claude-run1_v2"]
+representation = "rewrite"
+note = "Canonical fine-grained DataOps representation, formerly mle-claude-run1_v2. results.json retains the original agent scores; runtime_stats_pipelines.json contains separate measurements of the rewrite. Original code is retained at Git revision 9fc743352a37b4f9c349a1599d723388c0621b64 under this run's path; see the repository README's NYC provenance note."

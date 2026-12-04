@@ -25,10 +25,10 @@ WS_ROOT = Path(__file__).resolve().parent.parent
 TASK_ROOT = "gs://mle-nyc-lake/tasks/housing_violation_risk/v1"
 
 # --- rows: labelled training lots (all cutoffs) and the test lots -----------------
-lake = skrub.as_data_op(LAKE)
-train_lots = skrub.deferred(attach_label)(lake.skb.apply_func(read_lots, CUTOFFS),
-                                          load_events("hpd_violations", lake)).skb.eval()
-test_lots = read_lots(LAKE, {TEST_CUTOFF: TEST_RELEASE})
+lake = LAKE
+train_lots = attach_label(read_lots(lake, CUTOFFS),
+                          load_events("hpd_violations", lake)).skb.eval()
+test_lots = read_lots(lake, {TEST_CUTOFF: TEST_RELEASE}).skb.eval()
 
 # --- the pipeline_29 plan, rooted on an overridable variable ---------------------
 data = skrub.var("lots", value=train_lots)

@@ -39,11 +39,11 @@ def top_owners(acris, grantees, cut=pd.Timestamp("2022-01-01"), n=15):
 
 
 lake = skrub.as_data_op(LAKE)
-lots = lake.skb.apply_func(read_lots, ALL_CUTS)
+lots = read_lots(lake, ALL_CUTS)
 viol = load_events("hpd_violations", lake)
 acris = load_acris(lake)
-grantees = lake.skb.apply_func(read_acris_grantees)
-labelled = skrub.deferred(attach_label)(lots[lots["cutoff"] < TEST_CUTOFF], viol)
+grantees = read_acris_grantees(lake)
+labelled = attach_label(lots[lots["cutoff"] < TEST_CUTOFF], viol)
 feats = skrub.deferred(owner_portfolio)(lots, acris, grantees, viol)
 scored = feats.loc[labelled.index].assign(y=labelled["y"])
 

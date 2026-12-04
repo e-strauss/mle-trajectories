@@ -58,7 +58,7 @@ master = lake.skb.apply_func(read_master)
 legals = lake.skb.apply_func(read_legals)
 legals = legals.assign(bbl=legals.skb.apply_func(bbl_key, boro="borough", block="block",
                                                   lot="lot"))
-lots = lake.skb.apply_func(read_lots, {T: "21v4"})
+lots = read_lots(lake, {T: "21v4"})
 multi = lots["bbl"]
 
 # ACRIS
@@ -75,7 +75,7 @@ party_types = lake.skb.apply_func(read_parties_sample)["party_type"].value_count
 
 # HPD order codes
 viol = load_events("hpd_violations", lake)
-labelled = skrub.deferred(attach_label)(lots, viol)
+labelled = attach_label(lots, viol)
 orders = lake.skb.apply_func(read_orders)
 orders = orders.assign(key=orders.skb.apply_func(bbl_key, bbl="bbl", boro="boroid",
                                                   block="block", lot="lot"))

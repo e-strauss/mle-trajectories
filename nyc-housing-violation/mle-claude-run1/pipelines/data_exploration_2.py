@@ -54,9 +54,9 @@ def table_audit(name, lake, lots, labelled):
 
 names = sys.argv[1:] or [n for n in SPECS if n != "hpd_violations"]
 lake = skrub.as_data_op(LAKE)
-lots = lake.skb.apply_func(read_lots, ALL_CUTS)
+lots = read_lots(lake, ALL_CUTS)
 viol = load_events("hpd_violations", lake)
-labelled = skrub.deferred(attach_label)(lots[lots["cutoff"] < TEST_CUTOFF], viol)
+labelled = attach_label(lots[lots["cutoff"] < TEST_CUTOFF], viol)
 base_rate = labelled.groupby("cutoff")["y"].agg(["size", "mean"])
 report = skrub.deferred(to_frame)(*[table_audit(n, lake, lots, labelled) for n in names])
 result = skrub.as_data_op({"base_rate": base_rate, "report": report})

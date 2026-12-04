@@ -37,11 +37,11 @@ def standalone_ap(scored, cols):
 
 
 lake = skrub.as_data_op(LAKE)
-lots = lake.skb.apply_func(read_lots, ALL_CUTS)
+lots = read_lots(lake, ALL_CUTS)
 viol = load_events("hpd_violations", lake)
 viol_long = load_events("hpd_violations", lake, since=LONG_SINCE)
 comp_long = load_events("hpd_complaints", lake, since=LONG_SINCE)
-labelled = skrub.deferred(attach_label)(lots[lots["cutoff"] < TEST_CUTOFF], viol)
+labelled = attach_label(lots[lots["cutoff"] < TEST_CUTOFF], viol)
 
 feats = skrub.deferred(event_features)(lots, viol_long, "violL", windows=(1095, 1825, 3650),
                                        recency=False)
